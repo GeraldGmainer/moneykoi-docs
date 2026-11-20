@@ -575,6 +575,7 @@
   area: app
   tier: free
   status: planned
+  note: built on main 2026-11-20 · total balance (small, medium) · quick booking (small + lock screen) · scan receipt (small) · iOS 17+ · ships with the first iOS version after 2.2.0 · budget, goal, shopping and category widgets not scheduled
 - id: languages
   name: Languages
   area: app

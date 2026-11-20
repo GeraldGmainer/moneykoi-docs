@@ -22,6 +22,7 @@ items:
       - iOS 17 and later · the lock-screen quick-booking widget in phase 2 · *Add home screen widget* stays hidden on iOS
       - phases 3–4 (budget, goal/loan, shopping list, category) not scheduled
       - 2026-11-12 it was: after iOS is live · plan `plan_later/IOS_WIDGET_PLAN.md`
+      - built 2026-11-20 · widget kinds `BalanceWidget`, `QuickBookingWidget`, `ScanReceiptWidget` are frozen after the first TestFlight build: renaming one removes every placed widget of it
   - id: D-HOM-5
     question: Where do locked pages sit in the Free drawer?
     status: decided

@@ -63,3 +63,21 @@ groups:
         text: "Pro → Home ⋮ › edit cards → *Net worth* → the same figure as Analytics › Net worth · an investment and a card owed → *Investments* and *Liabilities* rows · below zero → red figure · *Show more* → Analytics · simulator *Free* → the card leaves Home · *Investor* preset → *Net worth* in the old *Savings rate* slot · light + dark · de + ja"
       - id: C-HOM-025
         text: Every release · shopping widget with items placed on the previous version → update over it (Play or `adb install -r`) → rows show the items · none stuck on *Loading…* / *読み込んでいます…*
+  - id: ios-widgets
+    title: iOS widgets
+    setup: HOME_WIDGET §17 · a dev release build over the existing dev app, App Group provisioned (T-PLAT-37)
+    items:
+      - id: C-HOM-029
+        text: "Fresh install, app never opened → balance widget says *Open Money Koi once to show the balance* · en, de, ja"
+      - id: C-HOM-030
+        text: "Open the app once → the amount appears · add a booking → widget follows within about a second · airplane mode, force-quit, reboot → last value stays"
+      - id: C-HOM-031
+        text: "Light, dark and tinted (iOS 18) → readable · quick booking and scan glyphs not blank"
+      - id: C-HOM-032
+        text: "Quick booking tapped with the app closed, in the background, deep in a page → quick entry with keyboard each time · scan → scanner · balance → Home"
+      - id: C-HOM-033
+        text: "Tap, then background and resume without tapping → nothing opens again · tap while signed out → app opens normally, nothing else"
+      - id: C-HOM-034
+        text: "Lock screen › add the round quick-booking widget → monochrome readable → tap → unlock → quick entry"
+      - id: C-HOM-035
+        text: "`./publish.sh ios testflight` → archive contains `MoneyKoiWidgets.appex` · App Store Connect validation passes (extension version = app version, App Group provisioned)"

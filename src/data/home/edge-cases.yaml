@@ -268,3 +268,46 @@ items:
     then: "status icons turn dark over the pale drawer · fixed 2026-11-20 (device test F1)"
     status: fixed
     risk: low
+  - id: E-HOM-30
+    group: iOS widgets
+    title: "Balance widget before the app was ever opened"
+    when: "iOS widget placed right after install, Money Koi not opened yet"
+    then: "a hint to open Money Koi once · never a 0 · same contract as Android"
+    status: by-design
+    risk: low
+  - id: E-HOM-31
+    group: iOS widgets
+    title: "Balance widget while signed out"
+    when: "signed out, or no book open"
+    then: "the open-app hint, not the last account's balance"
+    status: by-design
+    risk: medium
+  - id: E-HOM-32
+    group: iOS widgets
+    title: "Amounts hidden in the app"
+    when: "hide amounts on (AMOUNT_PRIVACY)"
+    then: "the widget shows the balance masked too"
+    status: by-design
+    risk: medium
+  - id: E-HOM-33
+    group: iOS widgets
+    title: "A widget kind renamed in an update"
+    when: "an update ships `BalanceWidget`, `QuickBookingWidget` or `ScanReceiptWidget` under another name"
+    then: "iOS removes every placed widget of the old kind · the names are frozen after the first TestFlight build (D-HOM-4)"
+    status: by-design
+    risk: high
+    tests:
+      - file: test/features/home_widget/ios_widget_contract_test.dart
+        name: the balance provider the app reloads is a kind the extension declares
+      - file: test/features/home_widget/ios_widget_contract_test.dart
+        name: the action widgets carry the names of their Android providers
+  - id: E-HOM-34
+    group: iOS widgets
+    title: "App group of the wrong flavor"
+    when: "a dev build writes into the prod group, or the reverse"
+    then: "the widget never sees the balance · each Xcode configuration names its flavor's group, and a test fails when Dart and Xcode drift"
+    status: by-design
+    risk: medium
+    tests:
+      - file: test/features/home_widget/ios_widget_contract_test.dart
+        name: every Xcode configuration sets the group of its flavor

@@ -562,3 +562,18 @@ items:
       TZ=Europe/Vienna fvm flutter test test/features/analytics test/features/budget_goals test/features/budget_book test/features/booking test/features/home test/features/data_import test/features/investment test/features/quick_add test/shared
       fvm flutter analyze
     related: [T-PLAT-34]
+  - id: T-PLAT-37
+    title: iOS widgets · App Group, signing and the first archive
+    owner: gerald
+    detail: |
+      - the widget extension is on `main` since 2026-11-20 · **the next iOS archive fails without these steps** · Android is not affected
+      - 1 · developer.apple.com › Identifiers › App Groups › + · `group.com.psyren.moneykoi` and `group.com.psyren.moneykoi.dev`
+      - 2 · App IDs `com.psyren.moneykoi.MoneyKoiWidgets` and `com.psyren.moneykoi.dev.MoneyKoiWidgets` (or let automatic signing create them) · App Groups on all four App IDs, each with its flavor's group
+      - 3 · Xcode › targets Runner and MoneyKoiWidgets › Signing & Capabilities · team 97YRVYQ66A, automatic · the App Groups row is not red · the entitlements read `$(APP_GROUP_ID)`; refused → ask an agent for one entitlements file per flavor
+      - 4 · device checks C-HOM-029…034 on a dev release build · then C-HOM-035, the archive, before *Add for Review*
+      - kinds are frozen from the first TestFlight build on (E-HOM-33)
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app
+      open ios/Runner.xcworkspace
+      ./publish.sh ios testflight
+    related: [T-PLAT-35, D-HOM-4, C-HOM-035]

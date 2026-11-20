@@ -15,6 +15,8 @@ gerald:
   - text: "Play shows 2.2.1 live → push its release notes migration"
   - section: "iOS · after 2.2.0 is live"
   - text: "2.2.0 approved and released first · steps on plan 2.2.0"
+  - ref: T-PLAT-37
+    note: "iOS widgets ship in this version · App Group + signing before the archive"
   - ref: T-PLAT-35
     note: "2.2.1 is that next version · `ios metadata` before *Add for Review*"
   - text: "`./publish.sh ios promote` → version 2.2.1 · reviewer notes by hand · *Submit for Review*"
@@ -31,6 +33,8 @@ agents:
   - text: "Book again: the form's ⋮ and the selection bar (D-BKG-45)"
     done: 2026-11-20
   - text: "Calculator tools: nothing left, row removed from the catalog"
+    done: 2026-11-20
+  - text: "iOS widgets phases 0–2: balance, quick booking, scan receipt, lock screen"
     done: 2026-11-20
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
