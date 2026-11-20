@@ -15,11 +15,14 @@ gerald:
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
   - section: "iOS"
   - ref: T-MON-04
-    note: "iOS products → entitlements + packages · .p8 key · Server Notifications V2"
+    note: "iOS products → entitlements + packages · .p8 key · Server Notifications V2, Production **and** Sandbox URL"
+  - text: "Review account for Apple **without Cloud** · the current one predates Nov 8 → early-adopter Cloud → signed in, the paywall sells nothing and App Review can buy no product · new account → its email + password into ASC › App Review › Sign-In Information · Play keeps the old one (T-PLAT-05)"
+  - text: "ASC › App Privacy: Purchases › Purchase History + Identifiers › User ID (RevenueCat), App Functionality, not tracking → *Publish* · 1.19 sold nothing, so they are likely missing"
+  - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · the paywall says *then €69.99* on iOS too (offering metadata)"
   - ref: T-PLAT-13
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
   - text: "`./publish.sh ios testflight` → build 42 on TestFlight"
-  - text: "iPhone, sandbox account: 5 prices, one purchase, restore, camera *Continue*, Apple sign-in"
+  - text: "iPhone, TestFlight build (own Apple ID, sandbox, no charge): 5 prices, Pro without account, Cloud on a no-plan account → the book syncs (webhook), restore, camera *Continue*, Apple sign-in"
   - text: "App Store Connect, per language (en-US, de-DE, ja): delete the old screenshots, drag in `ios/fastlane/screenshots/<locale>/` · `iphone63_*` main iPhone slot, `ipad_*` iPad 13\", `iphone69_*` optional (Media Manager) · the lanes skip screenshots"
   - ref: T-PLAT-34
     note: "promote 42 (text, keywords, reviewer notes) · tick the 5 products · reply · Submit for Review"
@@ -33,7 +36,7 @@ agents:
     done: 2026-11-20
   - text: "Store listing text + every screenshot set for both stores (other session)"
     done: 2026-11-20
-  - text: "Checked the listing: field lengths, screenshot sizes · reviewer notes renamed to the current sign-in buttons, camera note mentioned"
+  - text: "Checked the listing: field lengths, screenshot sizes · reviewer notes renamed to the current sign-in buttons, camera note mentioned, Pro without account / Cloud needs one"
     done: 2026-11-20
   - text: "Full app suite + analyze on the release tree"
     done: 2026-11-20
