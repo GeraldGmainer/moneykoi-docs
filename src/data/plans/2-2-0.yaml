@@ -24,9 +24,10 @@ gerald:
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
   - text: "`./publish.sh ios testflight` → the same build number on TestFlight"
   - text: "iPhone, TestFlight build (own Apple ID, sandbox, no charge): 5 prices, Pro without account, Cloud on a no-plan account → the book syncs (webhook), restore, camera *Continue*, Apple sign-in"
-  - text: "App Store Connect, per language (en-US, de-DE, ja): delete the old screenshots, drag in `ios/fastlane/screenshots/<locale>/` · `iphone63_*` main iPhone slot, `ipad_*` iPad 13\", `iphone69_*` optional (Media Manager) · the lanes skip screenshots"
+  - text: "✓ 16:17 · Screenshots: `./publish.sh ios screenshots` replaces every screenshot of the 2.2.0 version with `ios/fastlane/screenshots/` (en-US, de-DE, ja; iPhone 6.3\" + 6.9\", iPad 13\") · the header is still dragged in by hand"
+  - text: "Listing text (subtitle, keywords, description from `a7e3c6954`) is not in App Store Connect yet → `./publish.sh ios metadata`, or leave the old text for this review"
   - ref: T-PLAT-34
-    note: "`./publish.sh ios promote` (pubspec build; text, keywords, reviewer notes) · tick the 5 products · reply · Submit for Review"
+    note: "`./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
   - text: "Tag `v2.2.0` on the commit the builds came from (HEAD at build time) · push app, docs, supabase"
