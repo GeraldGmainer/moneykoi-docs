@@ -509,7 +509,8 @@ items:
       - rejected: 1.19.0 (37), reviewed on iPhone 17 Pro Max + iPad Air 11" (M3), iOS 27.2.1 · three issues
       - **2.1(b) plan details did not load** → RevenueCat finds no App Store product in the offering, so the paywall gets an error, not prices · paid-apps agreement is fine (T-MON-02 ✓ 2026-11-15) · fix = T-MON-04's left items: entitlements, each iOS product into its package, the In-App Purchase key (.p8), Server Notifications V2
       - verified 2026-11-20, prod build on a simulator: the paywall says *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR` "no App Store products registered in the RevenueCat dashboard for your offerings" · build 37 had the paywall compiled out (no `MONETIZATION` define) except the Cloud claim's *See plans* (`claim_progress_page.dart`), and the review notes promised *Settings › Get Money Koi Pro*
-      - review account `apple-review@` signs in, but has Cloud for life (`manual` grant, 11-01) and an empty book with setup not done → the paywall sells it nothing · remove that grant before resubmitting
+      - ✓ 2026-11-20 15:40: RevenueCat iOS offering has all 5 packages · review account has no plan (grant deleted) · simulator StoreKit gets 401 from the sandbox (no Apple account on it) → the real check is TestFlight on the iPhone
+      - review account `apple-review@` signs in, but had Cloud for life (`manual` grant, 11-01) and an empty book with setup not done → the paywall sells it nothing · remove that grant before resubmitting
       - **2.1(b) in-app purchases not submitted** → version page › *In-App Purchases and Subscriptions* › tick all 5 (each needs its review screenshot) · they only reach review with a version
       - **5.1.1(iv) camera note** → fixed in the app: one *Continue*, no *Not now* (E-SCN-85) · needs a **new binary** with `d859412c2` → 2.2.0+42 from `main`
       - same version page, no new app record: 1.19.0 was never released, so it becomes **2.2.0** (decided 2026-11-20: Play has 2.1.0 (41) from the tag, `main` ships as 2.2.0+42 on both stores) · `promote` passes `app_version` from `pubspec.yaml` and renames the editable version (fastlane `ensure_version!`) · refused → edit the version number field by hand
@@ -523,7 +524,7 @@ items:
 
       Guideline 5.1.1(iv), camera: the message before the camera permission request now has a single "Continue" button and always leads to the system permission request. The "Not now" button was removed.
 
-      The plans open from Settings > "Get Money Koi Pro", with "Restore purchases" on the same screen. The receipt scanner is on Home > "Scan receipt".
+      The plans open from Settings > "Get Money Koi Pro", with "Restore purchases" on the same screen. "Cloud lifetime upgrade" is offered to owners of Pro: after buying Pro, it appears in place of "Cloud lifetime". The receipt scanner is on Home > "Scan receipt".
 
       Best regards,
       Gerald Gmainer

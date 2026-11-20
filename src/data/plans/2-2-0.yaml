@@ -15,11 +15,11 @@ gerald:
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
   - section: "iOS"
   - ref: T-MON-04
-    note: "entitlements ✓ 11-20 · left: iOS products into the 5 packages of `default` (0 at 15:00) · .p8 key ✓ · Server Notifications V2, Production **and** Sandbox URL"
+    note: "entitlements ✓ · 5 iOS packages ✓ · .p8 key ✓ (all 11-20) · left: Server Notifications V2, Production **and** Sandbox URL"
   - text: "Check after T-MON-04: prod build on a simulator → Settings › *Get Money Koi Pro* lists prices · 2026-11-20 it said *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR`: no App Store products in the offering = Apple's 2.1(b)"
-  - text: "`apple-review@` signs in on prod (checked 2026-11-20) but has Cloud for life (a `manual` grant from 11-01) and an empty book, setup not done → signed in, the paywall sells nothing · delete its `public.entitlement` row on **prod** (`cwhepr…`; still there at 14:25), so App Review can buy all 5 · Play's review account stays as it is (T-PLAT-05)"
+  - text: "`apple-review@`: Cloud grant deleted on prod ✓ 11-20 · no plan, empty book, setup not done → App Review can buy all 5"
   - text: "ASC › App Privacy: nothing to do · published 2026-11-01 with 13 data types, Purchase History and User ID among them (checked 2026-11-20)"
-  - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · the paywall says *then €69.99* on iOS too (offering metadata)"
+  - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · not blocking: the offering has no `launch_until` metadata, so no paywall shows a launch-price line"
   - ref: T-PLAT-13
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
   - text: "`./publish.sh ios testflight` → build 42 on TestFlight"
