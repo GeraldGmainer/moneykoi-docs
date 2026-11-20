@@ -18,7 +18,7 @@ gerald:
     note: "entitlements ✓ 11-20 · left: iOS products into the 5 packages of `default` (0 at 15:00) · .p8 key ✓ · Server Notifications V2, Production **and** Sandbox URL"
   - text: "Check after T-MON-04: prod build on a simulator → Settings › *Get Money Koi Pro* lists prices · 2026-11-20 it said *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR`: no App Store products in the offering = Apple's 2.1(b)"
   - text: "`apple-review@` signs in on prod (checked 2026-11-20) but has Cloud for life (a `manual` grant from 11-01) and an empty book, setup not done → signed in, the paywall sells nothing · delete its `public.entitlement` row on **prod** (`cwhepr…`; still there at 14:25), so App Review can buy all 5 · Play's review account stays as it is (T-PLAT-05)"
-  - text: "ASC › App Privacy: Purchases › Purchase History + Identifiers › User ID (RevenueCat), App Functionality, not tracking → *Publish* · 1.19 sold nothing, so they are likely missing"
+  - text: "ASC › App Privacy: nothing to do · published 2026-11-01 with 13 data types, Purchase History and User ID among them (checked 2026-11-20)"
   - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · the paywall says *then €69.99* on iOS too (offering metadata)"
   - ref: T-PLAT-13
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
