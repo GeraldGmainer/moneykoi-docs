@@ -61,7 +61,7 @@ items:
     detail: |
       - **Android done 2026-10-18** · own service account `id-revenuecat-play@…` · webhook test 200 on prod
       - iOS app in RevenueCat ✓ 2026-11-15 · its 5 products show **no entitlement** yet
-      - left: attach `pro.lifetime` → `pro` · each `cloud.*` → `pro` + `cloud` · same as Android
+      - ✓ 2026-11-20: entitlements on both apps · `pro` = `pro.lifetime` + the 4 Cloud products (10 rows) · `cloud` = the 4 Cloud products (8 rows) · `pro.lifetime` must never sit on `cloud`: it would sell Cloud for life as Pro (app + webhook read `cloud`)
       - left: each App Store product into its package of the offering · else the paywall lists nothing
       - left: In-App Purchase key (.p8) on the App Store app · Server Notifications V2 URL in App Store Connect
       - project + both apps · entitlements `pro` / `cloud` · each Cloud product → both · one offering
