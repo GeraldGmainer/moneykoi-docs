@@ -64,7 +64,7 @@ groups:
 
   - id: all-data
     title: Download all data
-    setup: Pro (simulator)
+    setup: any plan · free since 2.2.0 (D-DATA-13)
     items:
       - id: C-DATA-008
         text: "Two books, one joined → zip: profile.json + README + backup per book · joined = own entries"
@@ -84,7 +84,7 @@ groups:
       - id: C-DATA-012
         text: "*Erase data* → trash empty too · partner's phone empties"
       - id: C-DATA-027
-        text: "Simulator *Free* → book card ⋮ *Export data* · *Download all data* · *Export bookings* · Budget Book ⋮ *Export* · PDF → each opens the paywall at *Data export*"
+        text: "Simulator *Free* → book card ⋮ *Export data* · *Export bookings* · Budget Book ⋮ *Export* · PDF → each opens the paywall at *Data export* · *Download all data* carries no lock and makes the zip (D-DATA-13, 2.2.0)"
       - id: C-DATA-028
         text: "Simulator *Free* → CSV import and *Restore from a backup* still work, no lock"
       - id: C-DATA-056

@@ -34,9 +34,11 @@ items:
       - source: iOS simulator round, IOS-11-4
   - id: D-DATA-13
     question: Free way out for a free account's server data?
-    status: open
+    status: decided
+    date: 2026-11-13
     answer: |
-      - GDPR Art. 20 + 15 · only full export now needs Pro
+      - **decided: *Download all data* is free for every plan** · built 2026-11-13, ships in 2.2.0 · the other exports stay Pro
+      - GDPR Art. 20 + 15 · until then only full export needed Pro
       - terms check asks: export on request via support enough? (T-MON-05)
       - same gap: read-only shared book on Free (E-MON-23)
     related: [R-MON-21, E-MON-23]

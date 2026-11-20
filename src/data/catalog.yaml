@@ -411,9 +411,9 @@
 - id: download-all-data
   name: Download all data
   area: data
-  feature: exportFiltered
+  tier: free
   note: profile + a backup per book
-  since: Pro since 2026-10-21 · free before
+  since: free for every plan since 2.2.0 (2026-11-13, D-DATA-13) · Pro 2026-10-21 → 11-13
   web: missing
   webNote: web reads only the active book
   docs: data

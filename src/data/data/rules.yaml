@@ -182,19 +182,21 @@ items:
   # Your data
   - id: R-DATA-20
     group: Your data
-    title: "*Download all data*: Pro, everyone"
+    title: "*Download all data*: free, every plan"
     text: |
       - zip: `profile.json` + README + one `.moneykoi` per book
       - joined book → only own entries
-      - **Pro** since 2026-10-21 · free before (D-DATA-12)
-      - Free: row wears the lock → paywall *Data export*
+      - **free for every plan** since 2026-11-13 (2.2.0, D-DATA-13) · no lock on the row · Pro 2026-10-21 → 11-13, free before (D-DATA-12)
+      - the other exports stay Pro (R-MON-21)
     source: BACKUP §4f, MONETIZATION §3 rule 5
     tests:
       - file: test/features/backup/use_cases/export_all_data_use_case_test.dart
         name: 'one zip: a restorable backup per book, the profile and a README'
       - file: test/features/backup/use_cases/export_all_data_use_case_test.dart
-        name: without Pro nothing is read or saved
-    related: [R-MON-21]
+        name: a Free plan gets the whole copy
+      - file: test/features/backup/ui/backup_restore_page_test.dart
+        name: the all-data copy carries no plan lock, the booking export keeps its own
+    related: [R-MON-21, D-DATA-13]
   - id: R-DATA-21
     group: Your data
     title: Books read where their rows are

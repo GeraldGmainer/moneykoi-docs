@@ -176,7 +176,8 @@ items:
     title: Import free · export Pro
     text: |
       - free: CSV import · restoring a backup file
-      - **Pro**: every export · ZIP · *Download all data* · CSV · PDF · backup file
+      - **Pro**: every export · ZIP · CSV · PDF · backup file
+      - free: *Download all data* since 2026-11-13 (2.2.0, D-DATA-13) · the way out GDPR asks for
       - exports: one gate `Feature.exportFiltered` · paywall *Data export*
       - decided 2026-10-21 · reverses 2026-10-16's free export (D-DATA-12)
     source: §3 rule 5, §8 item 6, §9b rule 6
@@ -184,7 +185,7 @@ items:
       - file: test/features/data_export/export_book_archive_use_case_test.dart
         name: without Pro the export is refused before the book is read
       - file: test/features/backup/use_cases/export_all_data_use_case_test.dart
-        name: without Pro nothing is read or saved
+        name: a Free plan gets the whole copy
     related: [D-DATA-12, D-DATA-13, R-DATA-02, R-DATA-20, R-DATA-22]
   - id: R-MON-59
     group: Data stays yours

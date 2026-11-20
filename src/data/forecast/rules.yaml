@@ -323,6 +323,25 @@ items:
       - file: src/app/(main)/forecast/page.test.tsx
         repo: web
         name: hovering a day shows what moved it and where it closes
+  - id: R-FC-52
+    group: The numbers
+    title: Forecast accuracy · expected vs. real
+    text: |
+      - *What's in this forecast* › the accuracy row → *Forecast accuracy* · the row is always there, *The first comparison appears after two weeks* until then
+      - one row per month end, today first: what the forecast expected 2–5 weeks before, the real closing, the gap (green above, red below)
+      - the average gap leads the page
+      - a month end with no forecast from back then is left out · leaving other accounts out of the forecast starts the log anew
+      - app only · built 2026-11-13, ships in 2.2.0
+    source: FORECAST §12.2
+    tests:
+      - file: test/features/forecast/ui/forecast_accuracy_page_test.dart
+        name: the average gap leads; each row shows the real closing as a level and the gap as a signed delta
+      - file: test/features/forecast/ui/forecast_accuracy_page_test.dart
+        name: without a comparison the page says when the first one comes, and lists nothing
+      - file: test/features/forecast/use_cases/get_forecast_scorecard_use_case_test.dart
+        name: today first, then each calendar month end the log can still hold
+    checks: [C-FC-040]
+    related: [R-FC-24]
   - id: R-FC-51
     group: Reading
     title: The forecast as a year calendar (app)

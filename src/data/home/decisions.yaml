@@ -5,8 +5,9 @@ items:
     answer: Not built · editor first, measure the ask (D9)
   - id: D-HOM-2
     question: Net-worth card
-    status: open
-    answer: Unblocked · build on the Analytics series · name reserved
+    status: decided
+    date: 2026-11-13
+    answer: "**built 2026-11-13**, ships in 2.2.0 · Pro gallery card over the Analytics figure · takes the savings-rate slot in the *Investor* preset (R-HOM-43)"
   - id: D-HOM-3
     question: Bar with 3 or 5 tabs
     status: decided

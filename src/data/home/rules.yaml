@@ -268,6 +268,23 @@ items:
       - file: test/features/home/use_cases/get_dashboard_layout_use_case_test.dart
         name: top expenses wait for four bookings in two categories, so they never repeat the recent list
     related: [R-HOM-01, D-HOM-12]
+  - id: R-HOM-43
+    group: Home cards
+    title: Net worth card · Pro
+    text: |
+      - Home card gallery → *Net worth* · the Analytics figure, so both always agree
+      - the figure (a level, no sign, red below zero) · *Assets* always · *Investments* and *Liabilities* only when not zero
+      - no chart · *Show more* opens Analytics
+      - Pro (the Analytics feature) · left off Home while locked · one per Home · the *Investor* preset has it where *Savings rate* was
+      - built 2026-11-13, ships in 2.2.0 (D-HOM-2)
+    source: HOME_CARDS §6.11
+    tests:
+      - file: test/features/home/ui/widgets/glance_cards_test.dart
+        name: 'accounts only: the figure and the assets row, both unsigned levels'
+      - file: test/features/home/ui/widgets/glance_cards_test.dart
+        name: investments and debts get their own rows; a negative net worth is adverse
+    checks: [C-HOM-028]
+    related: [D-HOM-2]
   - id: R-HOM-42
     group: New users
     title: Just-in-time hints
