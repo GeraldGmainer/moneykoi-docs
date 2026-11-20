@@ -1,5 +1,5 @@
 # App 2.2.0, Fri 2026-11-20: the first build from main after 2.1.0 (41, live on Play since 2026-11-15),
-# and iOS's first release (the rejected 1.19.0 resubmitted as 2.2.0, T-PLAT-34). One build, 2.2.0+42,
+# and iOS's first release (the rejected 1.19.0 resubmitted as 2.2.0, T-PLAT-34). One build, 2.2.0+<pubspec build> (43 in the tree since 11-20 afternoon),
 # on both stores. Test plan: src/data/releases/2.2.0.yaml. App only, no web deploy.
 title: "2.2.0"
 goal: "Light mode, price changes, bulk edit · Android update + iOS's first release · Fri Nov 20"
@@ -9,7 +9,7 @@ gerald:
     note: "prod · bulk tag deletes · the app falls back without it"
   - text: "Check the `account` function on prod · Delete account calls it (T-PLAT-13 step 4)"
   - section: "Android"
-  - text: "`./publish.sh internal` → 2.2.0 (42) on the internal track"
+  - text: "`./publish.sh internal` → 2.2.0 with the pubspec build (43, commit the bump first) on the internal track"
   - text: "Nothing 3a, update over 2.1.0: light mode, bulk edit, scanner strip, create menu, widgets"
   - text: "`./publish.sh promote` → production, 100 % · uploads the new listing too: text, feature graphic, phone + tablet screenshots (app `a7e3c6954`, `d52277614`)"
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
@@ -22,11 +22,11 @@ gerald:
   - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · not blocking: the offering has no `launch_until` metadata, so no paywall shows a launch-price line"
   - ref: T-PLAT-13
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
-  - text: "`./publish.sh ios testflight` → build 42 on TestFlight"
+  - text: "`./publish.sh ios testflight` → the same build number on TestFlight"
   - text: "iPhone, TestFlight build (own Apple ID, sandbox, no charge): 5 prices, Pro without account, Cloud on a no-plan account → the book syncs (webhook), restore, camera *Continue*, Apple sign-in"
   - text: "App Store Connect, per language (en-US, de-DE, ja): delete the old screenshots, drag in `ios/fastlane/screenshots/<locale>/` · `iphone63_*` main iPhone slot, `ipad_*` iPad 13\", `iphone69_*` optional (Media Manager) · the lanes skip screenshots"
   - ref: T-PLAT-34
-    note: "promote 42 (text, keywords, reviewer notes) · tick the 5 products · reply · Submit for Review"
+    note: "`./publish.sh ios promote` (pubspec build; text, keywords, reviewer notes) · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
   - text: "Tag `v2.2.0` on the commit the builds came from (HEAD at build time) · push app, docs, supabase"
