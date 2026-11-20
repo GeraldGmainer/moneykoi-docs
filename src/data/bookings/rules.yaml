@@ -117,7 +117,8 @@ items:
     text: |
       - `1.234,56` = `1,234.56`
       - one separator + 3 digits → thousands (`1.500` = 1500)
-      - digits in a word (`7up`) never an amount
+      - digits in a word (`7up`) never an amount · Japanese glued to digits is fine (`コーヒー350円`)
+      - `12 Euro 80` = 12.80 · `50 Cent` = 0.50 · full-width digits read
     source: QUICK_BOOKING §3
     tests:
       - file: test/features/booking/quick_add/quick_booking_parser_test.dart
@@ -467,3 +468,22 @@ items:
     tests:
       - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
         name: delete takes a split purchase whole, and restore brings every row back
+  - id: R-BKG-61
+    group: The booking form
+    title: Book again
+    text: |
+      - an existing booking → ⋮ › *Book again* · or select exactly one booking → *Book again* in the bar
+      - opens a **new** booking, dated today · amount, category, account, description, tags copied
+      - receipt, recurring link and creator are not copied · the original stays as it is
+      - a split purchase is copied whole, as a new purchase
+      - unsaved changes on the open form → *Discard / Keep editing* first
+      - not on a balance correction or an opening balance · not for read-only members
+    source: FORMS §3, BOOKING_SPLIT §4, BOOKING_BULK §3
+    related: [R-BKG-57]
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a copy is a new booking dated today, without the receipt or the recurring slot of the original
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a split purchase repeats whole, as new parts in a new group
+      - file: test/features/booking_bulk/ui/transaction_list_selection_test.dart
+        name: Book again is in the bar only while one booking is selected

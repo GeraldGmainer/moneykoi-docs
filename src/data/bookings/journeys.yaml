@@ -123,3 +123,14 @@ items:
       - fix the parts → *Save*
     result: the receipt's booking spread over its categories
     checks: [C-BKG-054]
+  - id: J-BKG-33
+    group: Entering
+    title: Books the same thing again
+    from: a booking in *Transactions*, *Search* or the calendar
+    steps:
+      - "open it → ⋮ › *Book again*"
+      - "or: hold the row → *Book again* in the bar"
+      - the form opens filled in, dated today, keypad closed
+      - change what differs → *Save*
+    result: a second booking · the first unchanged
+    checks: [C-BKG-059]

@@ -709,18 +709,42 @@ items:
     group: Quick booking
     title: Japanese amount without a space
     when: "`コーヒー350円` · `350円コーヒー` · `ランチ1200円 昨日` · full-width `コーヒー ３５０円`"
-    then: "no amount, the whole text stays the description · only `コーヒー 350円` with a space is read · Japanese is typed and dictated without spaces (found 2026-11-18, D-BKG-44)"
-    status: known-issue
+    then: |
+      - 350 / 1200, the word is the description, `昨日` sets the date, with or without a space · fixed 2026-11-20
+      - full-width digits and `￥` read too · `コーヒー350` without `円` → 350
+      - latin letters still hold their digits: `iPhone15ケース 2980円` → 2980, description `iPhone15ケース`
+      - before: no amount, the whole text stayed the description (found 2026-11-18, D-BKG-44)
+    status: fixed
     risk: medium
     related: [D-BKG-44]
+    tests:
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: the amount behind the word
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: the amount in front of the word
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: with a date behind it
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: full-width digits and the full-width yen sign
   - id: E-BKG-89
     group: Quick booking
     title: Euros and cents as two numbers
     when: "`Mittagessen 12 Euro 80` · `Kaffee 3 € 50`"
-    then: "12.00 and 3.00, the cents land in the description (`Mittagessen 80`) · how dictation often writes a spoken amount (found 2026-11-18, D-BKG-44)"
-    status: known-issue
+    then: |
+      - 12.80 and 3.50 · two digits after the currency are its cents · fixed 2026-11-20
+      - one digit only with a cent word: `1 Euro 5 Cent` → 1.05 · `5 Euro 2 Bier` stays 5, description `2 Bier`
+      - a cent word alone: `Kaugummi 50 Cent` → 0.50 · a yen book never merges
+      - before: 12.00 and 3.00, the cents landed in the description (found 2026-11-18, D-BKG-44)
+    status: fixed
     risk: medium
     related: [D-BKG-44]
+    tests:
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: two digits after the currency are its cents
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: a single digit without a cent word is a count, not cents
+      - file: test/features/booking/quick_add/quick_booking_parser_test.dart
+        name: cents alone are a fraction of the currency
   - id: E-BKG-90
     group: Booking form
     title: "Tablet portrait: keypad under the Save bar"

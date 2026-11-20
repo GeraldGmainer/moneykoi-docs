@@ -317,3 +317,13 @@ items:
       - no offline pack or recogniser on a phone → a hint to the keyboard's mic · microphone and iOS speech permission texts in en/de/ja · Data safety: nothing new while it stays on the phone · device check on the Nothing 3a and an iPhone
       - rejected: a cloud model reading the text · the audio to a cloud service (Voxtral, OpenAI: about $0.003 a minute, Data safety lists voice recordings) · AI models on the phone (iPhone 15 Pro and later, Pixel 10 only)
     related: [T-BKG-08, E-BKG-88, E-BKG-89]
+  - id: D-BKG-45
+    question: Booking templates · what ships first, and where?
+    status: decided
+    date: 2026-11-20
+    answer: |
+      - **Book again only, in 2.2.1** · saved templates (a synced table, Home tiles) wait in *Later*
+      - a copy is a new booking dated today · amount, category, account, description and tags copied · receipt and recurring link dropped · a split purchase copied whole
+      - in the booking form's ⋮ and in the selection bar while exactly one booking is selected · there is no read-only booking sheet to put it on
+      - the label reads *Book again* / *Erneut buchen* / *もう一度記録*: *Repeat* sat next to *Make recurring* in the same menu
+    related: [R-BKG-61, J-BKG-33]
