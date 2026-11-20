@@ -1,0 +1,37 @@
+# App 2.2.0, Fri 2026-11-20: the first build from main after 2.1.0 (41, live on Play since 2026-11-15),
+# and iOS's first release (the rejected 1.19.0 resubmitted as 2.2.0, T-PLAT-34). One build, 2.2.0+42,
+# on both stores. Test plan: src/data/releases/2.2.0.yaml. App only, no web deploy.
+title: "2.2.0"
+goal: "Light mode, price changes, bulk edit · Android update + iOS's first release · Fri Nov 20"
+gerald:
+  - section: "Server, before any build"
+  - ref: T-OFF-04
+    note: "prod · bulk tag deletes · the app falls back without it"
+  - text: "Check the `account` function on prod · Delete account calls it (T-PLAT-13 step 4)"
+  - section: "Android"
+  - text: "`./publish.sh internal` → 2.2.0 (42) on the internal track"
+  - text: "Nothing 3a, update over 2.1.0: light mode, bulk edit, scanner strip, create menu, widgets"
+  - text: "`./publish.sh promote` → production, 100 %"
+  - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
+  - section: "iOS"
+  - ref: T-MON-04
+    note: "iOS products → entitlements + packages · .p8 key · Server Notifications V2"
+  - ref: T-PLAT-13
+    note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
+  - text: "`./publish.sh ios testflight` → build 42 on TestFlight"
+  - text: "iPhone, sandbox account: 5 prices, one purchase, restore, camera *Continue*, Apple sign-in"
+  - ref: T-PLAT-34
+    note: "promote 42 · tick the 5 products · reply · Submit for Review"
+  - text: "Apple approves → *Release this version* (manual release)"
+  - section: "After"
+  - text: "Tag `v2.2.0` on the version commit · push app, docs, supabase"
+agents:
+  - text: "Release notes en/de/ja, changelog migration, docs test plan 2.2.0"
+    done: 2026-11-20
+  - text: "Docs for the 11-19 features: net worth card, accuracy page, free all-data download"
+    done: 2026-11-20
+  - text: "Full app suite + analyze on the release tree"
+    done: 2026-11-20
+    sub:
+      - text: "15,574 passed · 42 skipped · 0 failed · analyze: 1 old info in a perf test"
+        done: 2026-11-20

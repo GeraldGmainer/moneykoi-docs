@@ -5,7 +5,7 @@
 # additions to 1, 3, 4, 9, 10, 11): production was still on 2.0.0, the build is 2.1.0+41.
 # Every test step is a check in its area (ticks are shared with the area's *What to test* page).
 version: 2.1.0
-status: testing
+status: released
 source: From the release notes (2026-11-13, 2.2.0 folded in 2026-11-15) · app 2.1.0 items 1–10, web 1.9.1 items 11–14 · ticks shared with each area's *What to test*
 items:
   - n: 1

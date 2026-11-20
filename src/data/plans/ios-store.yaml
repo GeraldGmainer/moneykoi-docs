@@ -3,7 +3,7 @@ title: "iOS store"
 goal: "iOS app in the App Store"
 gerald:
   - ref: T-PLAT-34
-    note: "rejected 2026-11-20 · IAPs + camera note"
+    note: "rejected 2026-11-20 · resubmitted as 2.2.0 · steps on the 2.2.0 plan"
   - ref: T-MON-02
   - ref: T-PLAT-13
   - ref: T-MON-04

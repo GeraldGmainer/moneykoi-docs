@@ -1,0 +1,110 @@
+# App 2.2.0, prepared 2026-11-20 from the release notes
+# (moneykoi-supabase 20261120120000_release_notes_app_2_2_0.sql). One item per note.
+# The first build from main after 2.1.0 (41, live on Play since 2026-11-15): 2.2.0+42, the same
+# build on Play and on the App Store (iOS's first release, T-PLAT-34). App only, no web row.
+# Every test step is a check in its area (ticks are shared with the area's *What to test* page).
+version: 2.2.0
+status: testing
+source: From the release notes (2026-11-20) · app 2.2.0 items 1–12 · ticks shared with each area's *What to test*
+items:
+  - n: 1
+    title: Light mode · System, Light, Dark
+    area: settings
+    what: |
+      - Settings › *Appearance* (de *Design*) → *System* · *Light* · *Dark* · dark stays the default
+      - every tab, sheet, dialog and the keypad readable in light · no white flash on a cold start
+      - widgets keep their own *Appearance*
+    checks: [C-SET-018, C-SET-026, C-SET-019, C-SET-020, C-SET-021, C-SET-022, C-SET-023]
+    screens: [Settings › Appearance, Home, Budget Book, Analytics, scanner, widgets]
+  - n: 2
+    title: Price changes · personal price index
+    area: analytics
+    what: |
+      - Analytics › *Price changes* · per piece and per kilo · personal index vs. a year ago · ⋮ → official food prices AT / DE
+      - the scanner reads quantities, weights and deposits for it
+    checks: [C-ANL-014, C-ANL-015, C-ANL-016, C-ANL-017, C-ANL-018]
+    related: [D-ANL-15]
+    screens: [Analytics price card, product sheet, scanner review]
+  - n: 3
+    title: Bulk edit · several bookings at once
+    area: bookings
+    what: |
+      - Budget Book › *Transactions* and search: long press, drag, day header → select
+      - tags, category, date, account, description, delete · a split purchase is one unit
+      - bulk tag deletes use `20261117120000_booking_tag_delete_many` on prod (T-OFF-04) · without it they go one by one
+    checks: [C-BKG-058]
+    related: [T-OFF-04]
+    screens: [Budget Book transactions, search, bulk action bar]
+  - n: 4
+    title: Create menu · hold +
+    area: home
+    what: |
+      - hold **+** → *New booking* · *Add receipt* · *Scan receipt* · *Quick entry* · TalkBack reaches it
+    checks: [C-HOM-027]
+    screens: [bottom bar, create menu]
+  - n: 5
+    title: Receipt scanner · strip, end when sure, vouchers
+    area: scanner
+    what: |
+      - strip at the edge: what is read, what is missing, which way · written hints for warnings only
+      - the scan ends by itself once the items add up · vouchers count as a payment · spread discount named in the review
+      - account from the payment on the receipt · camera note: one *Continue* (E-SCN-85)
+    checks: [C-SCN-040, C-SCN-041, C-SCN-042, C-SCN-043, C-SCN-044, C-SCN-045, C-SCN-010]
+    related: [E-SCN-84, E-SCN-85]
+    screens: [scanner camera, receipt review]
+  - n: 6
+    title: Forecast accuracy page
+    area: forecast
+    what: |
+      - *What's in this forecast* › accuracy row → expected vs. real per month end, average gap on top
+    checks: [C-FC-040]
+    related: [R-FC-52]
+    screens: [forecast sources page, forecast accuracy page]
+  - n: 7
+    title: Net worth card · Pro
+    area: home
+    what: |
+      - Home gallery → *Net worth* · same figure as Analytics · *Investor* preset
+    checks: [C-HOM-028]
+    related: [R-HOM-43, D-HOM-2]
+    screens: [Home, card editor]
+  - n: 8
+    title: Download all data · every plan
+    area: data
+    what: |
+      - Free → *Download all data* makes the zip, no lock · the other exports stay Pro
+    checks: [C-DATA-008, C-DATA-027]
+    related: [D-DATA-13, R-DATA-20]
+    screens: [Backup & restore › Your data]
+  - n: 9
+    title: Bank import · groups, familiar files, learned transfers
+    area: data
+    what: |
+      - possible duplicates and recurring-booked rows in closed groups
+      - a familiar file skips the columns step · category guess by whole words
+      - a row made a transfer remembers the other account's IBAN · undo forgets it
+    checks: [C-DATA-078, C-DATA-079, C-DATA-080]
+    screens: [import wizard, categories step, review]
+  - n: 10
+    title: Speed · large books
+    area: offline
+    what: |
+      - Home, Budget Book and Analytics share one booking list · balances in one grouped query
+    checks: [C-OFF-040, C-OFF-041, C-OFF-042, C-OFF-043]
+    related: [T-OFF-05]
+    screens: [Home, Budget Book, Analytics]
+  - n: 11
+    title: Profile · stats strip and sheet
+    area: settings
+    what: |
+      - profile card: bookings · accounts · days recorded · tap → every statistic in a sheet
+    checks: [C-SET-027]
+    screens: [Profile, stats sheet]
+  - n: 12
+    title: Fixes · loans, goals, calculator, app lock, blur, dates, splash
+    area: platform
+    what: |
+      - installment paid early counts · goal below target after a withdrawal not completed
+      - calculator 1.005 → 1.01 · clock set back keeps the lock · amount blur grows with text size
+      - upcoming payments by calendar days across a clock change · splash gone after 3 s at most
+    screens: [loan detail, goal detail, keypad, app lock, Home upcoming]

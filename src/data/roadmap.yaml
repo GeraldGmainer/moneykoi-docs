@@ -5,25 +5,6 @@
 # manifest permission) is done before the Sunday, not on it.
 # Every planned row of catalog.yaml must sit in a bucket — /meta/health/ fails otherwise.
 # A release ships → delete its bucket.
-- id: nov-15
-  title: Nov 15
-  date: 2026-11-15
-  goal: The bank's CSV, every month
-  items:
-    - ref: T-DATA-05
-      why: first · everything was built on synthetic bank files
-    - ref: T-DATA-07
-      why: server migration before the app build · else settings pushes fail
-    - ref: statement-import
-      size: L
-      why: app built 2026-11-10, web 2026-11-11 · one release · waits for real files, the migration + the device pass
-    - ref: T-DATA-08
-      why: web after the migration
-    - ref: T-DATA-09
-      why: Data safety review before the Sunday · IBAN fingerprint
-    - ref: T-SCN-05
-      why: the scanner rework ships with it (merged 2026-11-13) · hover never ran on a phone
-
 - id: nov
   title: Nov 22 → Nov 29
   goal: Free basics every budget app has
