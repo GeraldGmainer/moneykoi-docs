@@ -1,0 +1,30 @@
+# App 2.2.1, Sun 2026-11-22: the first build after 2.2.0 (43, Play 2026-11-20). Android first:
+# iOS 2.2.0 is still in review (submitted 2026-11-20 16:33) · iOS takes 2.2.1 once 2.2.0 is live.
+# Contents not decided yet: the candidates below, from the known issues found 2026-11-18 → 11-20
+# and the roadmap bucket nov. Started at Gerald's request, 2026-11-20.
+title: "2.2.1"
+goal: "Fixes after 2.2.0 · Android Sun Nov 22 · iOS once 2.2.0 is live"
+date: 2026-11-22
+gerald:
+  - section: "Decide"
+  - text: "Pick the 2.2.1 contents · candidates under *Agents*"
+  - section: "Android · Sun Nov 22"
+  - text: "`./publish.sh internal` → device pass on the internal build"
+  - text: "`./publish.sh promote` → production"
+  - text: "Play shows 2.2.1 live → push its release notes migration"
+  - section: "iOS · after 2.2.0 is live"
+  - text: "2.2.0 approved and released first · steps on plan 2.2.0"
+  - ref: T-PLAT-35
+    note: "2.2.1 is that next version · `ios metadata` before *Add for Review*"
+  - text: "`./publish.sh ios promote` → version 2.2.1 · reviewer notes by hand · *Submit for Review*"
+  - section: "After"
+  - text: "Tag `v2.2.1` on the build commit · push app, docs, supabase"
+agents:
+  - section: "Candidates · Gerald picks"
+  - text: "Fix E-ACC-85 · password sign-in overflows with the keyboard up"
+  - text: "Fix E-OFF-44 · sync before book setup logs an error to Sentry"
+  - text: "Quick entry reads `12 Euro 80` and Japanese without spaces (E-BKG-89, E-BKG-88)"
+  - text: "Booking templates · roadmap *Nov 22 → Nov 29*, size S"
+  - section: "Release"
+  - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
+  - text: "Full app suite + analyze on the release tree"
