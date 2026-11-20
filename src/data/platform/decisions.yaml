@@ -237,7 +237,7 @@ items:
     answer: |
       - German: **Anfangssaldo** everywhere · setup said *Startsaldo*
       - Japanese: **カテゴリ** and **端末** · カテゴリー (43 lines) and デバイス (1) changed
-      - the store listings still say カテゴリー · changed with the next listing update
+      - the store listings said カテゴリー · changed to カテゴリ in the 2.2 listing (2026-11-20)
   - id: D-PLAT-23
     question: Build 2.1.0 from the tag `v2.1.0` or from today's `main`?
     status: open
@@ -266,3 +266,16 @@ items:
       - no signature check · the format facts get the same fact check as the RKSV post
       - recommended: yes, live together with the RKSV post · before December, indexing takes weeks
     related: [T-PLAT-27]
+  - id: D-PLAT-25
+    question: How do the re-shot store screenshots look?
+    status: decided
+    date: 2026-11-20
+    answer: |
+      - **koi paper** · Gerald 2026-11-20 · from T-PLAT-24's wish: less like every other app, less "made with AI"
+      - moneykoi.com's washi paper · the caption in the site's serif, ink · the key words in koi italic · the plan badge an ink pill
+      - app screens **dark**, the default theme · no light frame
+      - **Home first, the scanner second** in every set (Gerald 2026-11-20) · the 2026-11-19 research wanted the scanner first · tablets and iPad got a scan frame too (the review page) · `ja` has none (yen books have no scanner), quick entry second instead
+      - captions carry the research's terms: *ohne Bankzugang* · *Kassenbon scannen, direkt am Handy* · *Budgets wie Umschläge, nur digital* · *Ein Haushaltsbuch für Paare und Familien*
+      - texts rewritten the same day: Play short *Kassenbon scannen, Ausgaben tracken, Budget planen – offline & ohne Bankzugang* · split, bulk edit, bank import every month, light and dark theme, price changes (de/en) · App Store subtitle *Ausgaben, Budget & Kassenbon* / *Expenses & receipt scanner*
+      - how it is made: `moneykoi-app/store/screenshots/spec.md` · what a listing may say: `STORE_LISTING_AI_CONTEXT.md` §1
+    related: [T-PLAT-24, T-PLAT-16, T-PLAT-17]
