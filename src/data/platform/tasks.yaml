@@ -219,7 +219,7 @@ items:
     owner: gerald
     waitsFor: [T-PLAT-11]
     detail: |
-      - ⚠️ **the `account` function goes to prod before the next app build or web deploy** · both delete accounts through it now · without it *Delete account* fails on both
+      - ✓ `account` function on prod, checked 2026-11-20 (Gerald) · app + web delete accounts through it
       - without the key the function still deletes · it only keeps and revokes no Apple token (logged)
       - 1 · developer.apple.com › Certificates, IDs & Profiles › Keys › + · name *Money Koi Sign in with Apple* · tick **Sign in with Apple** › Configure › primary App ID `com.psyren.moneykoi` · Register · download `AuthKey_<KEY_ID>.p8` (once only) · note the Key ID
       - 1b · Identifiers › `com.psyren.moneykoi.dev` › Sign in with Apple › Edit → *Group with an existing primary App ID* = `com.psyren.moneykoi` · else the one key answers `invalid_client` for dev builds
@@ -504,8 +504,10 @@ items:
   - id: T-PLAT-34
     title: App Review rejection 2026-11-20 · answer it
     owner: gerald
+    status: done
     waitsFor: [T-MON-04]
     detail: |
+      - **done 2026-11-20** · 1.19.0 review canceled · 2.2.0 (43) *Waiting for Review* · release on approval: plan 2.2.0 (Gerald, 11-20)
       - rejected: 1.19.0 (37), reviewed on iPhone 17 Pro Max + iPad Air 11" (M3), iOS 27.2.1 · three issues
       - **2.1(b) plan details did not load** → RevenueCat finds no App Store product in the offering, so the paywall gets an error, not prices · paid-apps agreement is fine (T-MON-02 ✓ 2026-11-15) · fix = T-MON-04's left items: entitlements, each iOS product into its package, the In-App Purchase key (.p8), Server Notifications V2
       - verified 2026-11-20, prod build on a simulator: the paywall says *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR` "no App Store products registered in the RevenueCat dashboard for your offerings" · build 37 had the paywall compiled out (no `MONETIZATION` define) except the Cloud claim's *See plans* (`claim_progress_page.dart`), and the review notes promised *Settings › Get Money Koi Pro*
@@ -548,7 +550,9 @@ items:
   - id: T-PLAT-36
     title: Test the 11-20 fixes that went into build 43 after the release suite
     owner: ai
+    status: done
     detail: |
+      - **done 2026-11-20** · the 9 folders: 6,574 passed · 12 skipped · 0 failed · analyze: the old perf-test info only · no `lib`/`test` change since build 43
       - the full suite ran on `c64234b5c` (15,574 passed) · nine fix commits landed at 12:27 after it and ship in 2.2.0 (43)
       - `0eeb37e5f` analytics · `6e085cdad` budgets · `3834b9796` budget book · `ed76e4a8b` booking form · `578835227` a11y · `79ca76f9c` home · `b97cb7f60` drawer · `e24acc59b` import · `1b27de087` copy
       - run the test folders they touch, analyze, report failures as tasks · nothing to fix if green

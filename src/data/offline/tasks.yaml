@@ -51,7 +51,9 @@ items:
   - id: T-OFF-04
     title: Push booking_tag_delete_many to prod before the next app release
     owner: gerald
+    status: done
     detail: |
+      - **done 2026-11-20** · on prod before 2.2.0 (Gerald)
       - `20261117120000_booking_tag_delete_many.sql` · batched tag-link deletes (R-OFF-71)
       - without it the app still works: the batch is refused and its tag links go one by one
       - same route as the other prod migrations

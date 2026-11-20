@@ -4,7 +4,7 @@
 # build on Play and on the App Store (iOS's first release, T-PLAT-34). App only, no web row.
 # Every test step is a check in its area (ticks are shared with the area's *What to test* page).
 version: 2.2.0
-status: testing
+status: released
 source: From the release notes (2026-11-20) · app 2.2.0 items 1–12 · ticks shared with each area's *What to test*
 items:
   - n: 1

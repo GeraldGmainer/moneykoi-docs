@@ -130,7 +130,7 @@
   web: app-only
   webNote: the web lists the parts as separate bookings
   docs: bookings
-  note: one purchase in several categories · built 2026-11-14, not released
+  note: one purchase in several categories · live since 2.1.0
 - id: booking-templates
   name: Repeat booking / templates
   area: money

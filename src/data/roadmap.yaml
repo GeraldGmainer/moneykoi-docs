@@ -9,9 +9,6 @@
   title: Nov 22 → Nov 29
   goal: Free basics every budget app has
   items:
-    - ref: split-transactions
-      size: 3 × M
-      why: the scanner's receipt groups need it · one release per phase · from Nov 22, the bank import took local migration v27 (split → v28)
     - ref: booking-templates
       size: S
       why: small · rides along with split

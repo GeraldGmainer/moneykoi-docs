@@ -57,11 +57,13 @@ items:
   - id: T-MON-04
     title: RevenueCat · project and webhook
     owner: gerald
+    status: done
     waitsFor: [T-MON-01, T-MON-02, T-MON-03]
     detail: |
+      - **done 2026-11-20** · Sandbox URL set (Gerald) · the `pro.lifetime` check below → T-MON-31
       - **Android done 2026-10-18** · own service account `id-revenuecat-play@…` · webhook test 200 on prod
       - iOS app in RevenueCat ✓ 2026-11-15 · its 5 products show **no entitlement** yet
-      - left, only if Android `pro.lifetime` sat on `cloud` before 2026-11-20 (it was there when checked that afternoon, attach date unknown): on prod `SELECT profile_id, cloud, plus, note, updated_at FROM public.entitlement WHERE source = 'store' AND note LIKE '%pro.lifetime%' AND cloud;` · rows = Pro buyers who got Cloud, ask before changing them
+      - moved to T-MON-31: Pro buyers who may have got Cloud
       - ✓ 2026-11-20: entitlements on both apps · `pro` = `pro.lifetime` + the 4 Cloud products (10 rows) · `cloud` = the 4 Cloud products (8 rows) · `pro.lifetime` must never sit on `cloud`: it would sell Cloud for life as Pro (app + webhook read `cloud`)
       - left: each App Store product into its package of the offering · else the paywall lists nothing
       - ✓ In-App Purchase key (.p8) + App Store Connect API key on the App Store app, both *Valid credentials* (checked 2026-11-20) · Server Notifications: Production URL set, RevenueCat says *configured correctly* · left: the same URL as Sandbox URL · optional: vendor number
@@ -270,3 +272,13 @@ items:
       - may the web price be lower than the store price, and may the app say so?
       - what it needs: payment provider or merchant of record (VAT, invoices, refunds), RevenueCat web purchases so the app unlocks, the store's Cloud subscription vs a web one on the same account
       - output: the rules with sources and their date, a recommendation, a price idea · nothing built
+  - id: T-MON-31
+    title: Check Pro buyers for a Cloud grant
+    owner: gerald
+    detail: |
+      - from T-MON-04 · only if Android `pro.lifetime` sat on the `cloud` entitlement before 2026-11-20
+      - it was there when checked that afternoon · attach date unknown
+      - rows = Pro buyers who got Cloud · ask an agent before changing them
+    command: |
+      SELECT profile_id, cloud, plus, note, updated_at FROM public.entitlement WHERE source = 'store' AND note LIKE '%pro.lifetime%' AND cloud;
+    related: [T-MON-04]

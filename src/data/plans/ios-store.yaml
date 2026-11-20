@@ -3,11 +3,12 @@ title: "iOS store"
 goal: "iOS app in the App Store"
 gerald:
   - ref: T-PLAT-34
-    note: "rejected 2026-11-20 · resubmitted as 2.2.0 · steps on the 2.2.0 plan"
+    note: "1.19.0 rejected + canceled · 2.2.0 *Waiting for Review* since 11-20 · release step on the 2.2.0 plan"
   - ref: T-MON-02
   - ref: T-PLAT-13
   - ref: T-MON-04
-    note: "iOS app in ✓ · left: entitlements + packages for the 5 App Store products"
+    note: "done 11-20 · entitlements, 5 packages, .p8, Server Notifications"
+  - ref: T-MON-31
   - ref: T-PLAT-05
   - text: "Decide D-PLAT-8 · iPad"
   - text: "Decide D-PLAT-5 · Cupertino look"
@@ -22,4 +23,6 @@ agents:
   - text: "T-PLAT-10 step 10 names metals.dev · prices come from gold-api.com + Coinranking"
     done: 2026-11-11
   - text: "iOS description in step with the Play listing at submission"
+    note: "written 11-20 in `ios/fastlane/metadata/` · uploads with the next version (T-PLAT-35)"
+    done: 2026-11-20
   - text: "WidgetKit phase 0 · after iOS is live · D-HOM-4 (`ios-widgets`)"

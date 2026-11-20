@@ -8,27 +8,42 @@ gerald:
   - ref: T-OFF-04
     note: "prod · bulk tag deletes · the app falls back without it"
   - text: "Check the `account` function on prod · Delete account calls it (T-PLAT-13 step 4)"
+    done: 2026-11-20
   - section: "Android"
   - text: "`./publish.sh internal` → 2.2.0 with the pubspec build (43, commit the bump first) on the internal track"
+    done: 2026-11-20
   - text: "Nothing 3a, update over 2.1.0: light mode, bulk edit, scanner strip, create menu, widgets"
+    done: 2026-11-20
   - text: "`./publish.sh promote` → production, 100 % · uploads the new listing too: text, feature graphic, phone + tablet screenshots (app `a7e3c6954`, `d52277614`)"
+    done: 2026-11-20
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
+    done: 2026-11-20
   - section: "iOS"
   - ref: T-MON-04
-    note: "entitlements ✓ · 5 iOS packages ✓ · .p8 key ✓ (all 11-20) · Server Notifications: Production ✓ (RevenueCat: configured correctly) · left: the same URL as **Sandbox** URL"
+    note: "entitlements ✓ · 5 iOS packages ✓ · .p8 key ✓ (all 11-20) · Server Notifications: Production ✓ (RevenueCat: configured correctly) · Sandbox URL ✓ · pro.lifetime check → T-MON-31"
   - text: "Check after T-MON-04: prod build on a simulator → Settings › *Get Money Koi Pro* lists prices · 2026-11-20 it said *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR`: no App Store products in the offering = Apple's 2.1(b)"
+    note: "superseded: the simulator gets 401 from the sandbox · TestFlight on the iPhone passed (T-PLAT-34)"
+    done: 2026-11-20
   - text: "`apple-review@`: Cloud grant deleted on prod ✓ 11-20 · no plan, empty book, setup not done → App Review can buy all 5"
+    done: 2026-11-20
   - text: "ASC › App Privacy: nothing to do · published 2026-11-01 with 13 data types, Purchase History and User ID among them (checked 2026-11-20)"
+    done: 2026-11-20
   - text: "ASC › `cloud.lifetime` €69.99 + `cloud.lifetime.upgrade` €44.99 from Jan 17 2027 as a scheduled price change · not blocking: the offering has no `launch_until` metadata, so no paywall shows a launch-price line"
   - ref: T-PLAT-13
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
   - text: "`./publish.sh ios testflight` → the same build number on TestFlight"
+    done: 2026-11-20
   - text: "iPhone, TestFlight build (own Apple ID, sandbox, no charge): 5 prices, Pro without account, Cloud on a no-plan account → the book syncs (webhook), restore, camera *Continue*, Apple sign-in"
+    note: "build 43, 11-20 evening: prices load, purchases and the rest work (T-PLAT-34)"
+    done: 2026-11-20
   - text: "✓ 16:17 · Screenshots: `./publish.sh ios screenshots` replaces every screenshot of the 2.2.0 version with `ios/fastlane/screenshots/` (en-US, de-DE, ja; iPhone 6.3\" + 6.9\", iPad 13\") · the header is still dragged in by hand"
+    done: 2026-11-20
   - text: "Listing text (subtitle, keywords, description from `a7e3c6954`): left for the next version (Gerald, 11-20) · run `./publish.sh ios metadata` while that version is still *Prepare for Submission*, before *Add for Review*"
+    done: 2026-11-20
   - text: "✓ 16:33 submitted: version 2.2.0 (43) + all 5 products + the subscription group in one submission, *Waiting for Review*"
+    done: 2026-11-20
   - ref: T-PLAT-34
-    note: "`./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
+    note: "1.19.0 review canceled · 2.2.0 (43) *Waiting for Review* · `./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
   - ref: T-PLAT-35
