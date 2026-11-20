@@ -9,12 +9,6 @@
   title: Nov 22 → Nov 29
   goal: Free basics every budget app has
   items:
-    - ref: booking-templates
-      size: S
-      why: small · rides along with split
-    - ref: calculator-tools
-      size: S each
-      why: T1 + T2 built · T3 waits on the subscription check-up · T4 optional
     - ref: ios-widgets
       why: iPhone gets what Android has
     - ref: T-MON-02
@@ -75,6 +69,8 @@
       why: after the Nov 8 paywall release · no date yet (D-BOOK-6)
     - ref: voice-input
       why: decided 2026-11-18 · on the phone only, no cloud AI (D-BKG-44) · no plan yet
+    - ref: booking-templates
+      why: Book again shipped first in 2.2.1 (Gerald, 2026-11-20) · saved templates need a synced table · no date
     - ref: shopping-item-photo
       why: asked 2026-11-17 · no plan yet
     - ref: attachments

@@ -15,11 +15,13 @@ items:
   - id: D-HOM-4
     question: iOS widgets
     status: decided
-    date: 2026-11-12
+    date: 2026-11-20
     answer: |
-      - **after iOS is live** · store launch + New Year push first
-      - WidgetKit phase 0 stays parked until then
-      - planned (`plans/IOS_WIDGET_PLAN.md`) · icon assets port directly
+      - **2026-11-20: phases 0–2 now, by an agent** · total balance, quick booking, scan receipt · ships with the first iOS version after 2.2.0
+      - the agent adds the Xcode target and App Group by script · Gerald: App Group in the portal, signing, TestFlight
+      - iOS 17 and later · the lock-screen quick-booking widget in phase 2 · *Add home screen widget* stays hidden on iOS
+      - phases 3–4 (budget, goal/loan, shopping list, category) not scheduled
+      - 2026-11-12 it was: after iOS is live · plan `plan_later/IOS_WIDGET_PLAN.md`
   - id: D-HOM-5
     question: Where do locked pages sit in the Free drawer?
     status: decided

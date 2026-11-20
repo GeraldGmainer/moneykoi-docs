@@ -8,6 +8,7 @@ date: 2026-11-22
 gerald:
   - section: "Decide"
   - text: "Pick the 2.2.1 contents · candidates under *Agents*"
+    done: 2026-11-20
   - section: "Android · Sun Nov 22"
   - text: "`./publish.sh internal` → device pass on the internal build"
   - text: "`./publish.sh promote` → production"
@@ -26,7 +27,11 @@ agents:
   - text: "Fix E-OFF-44 · sync before book setup logs an error to Sentry"
     done: 2026-11-20
   - text: "Quick entry reads `12 Euro 80` and Japanese without spaces (E-BKG-89, E-BKG-88)"
-  - text: "Booking templates · roadmap *Nov 22 → Nov 29*, size S"
+    done: 2026-11-20
+  - text: "Book again: the form's ⋮ and the selection bar (D-BKG-45)"
+    done: 2026-11-20
+  - text: "Calculator tools: nothing left, row removed from the catalog"
+    done: 2026-11-20
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"
