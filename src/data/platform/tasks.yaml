@@ -345,8 +345,10 @@ items:
     related: [D-PLAT-15, R-PLAT-35, C-PLAT-025]
   - id: T-PLAT-24
     title: Re-shoot every store screenshot and the site media after the hover scanner
-    owner: gerald
+    owner: ai
+    status: done
     detail: |
+      - **done 2026-11-20** · store: every Play + App Store set in the koi-paper look, the scanner second (D-PLAT-25) · site: every screenshot, every clip, a new scan clip of the live pass, the `/scanner` steps rewritten · left for Gerald: the uploads (Play rides with `./publish.sh promote`, App Store screenshots dragged in) and the site deploy (push)
       - Gerald, 2026-11-11: once the hover scanner is in, redo **all** frames — Android phone + tablets, iPhone + iPad — so they look less like every other app, less "made with AI"
       - new video showcase for `moneykoi-site` (the scan clip shows the old two-step flow) + new site screenshots
       - harness and order: `STORE_LISTING_AI_CONTEXT.md` §7 · `store/screenshots/spec.md` · the store tour's `scan` step still goes through gallery import → review
