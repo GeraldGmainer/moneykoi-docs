@@ -314,3 +314,13 @@ items:
     then: "the y-axis rounds to whole numbers and repeats *300* · open (device re-check 2026-11-18)"
     status: known-issue
     risk: low
+  - id: E-INV-33
+    group: Valuation
+    title: "A hundredth-sized crypto holding rounded up"
+    when: "Holdings list, 0.025 BTC"
+    then: "reads *0.025* · fixed 2026-11-20 · before, the compact quantity cut to two decimals and showed *0.03*, 20 % more than held (device test D1)"
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/investment/ui/widgets/quantity_text_test.dart
+        name: "a hundredth-sized balance keeps its second significant digit instead of rounding up"

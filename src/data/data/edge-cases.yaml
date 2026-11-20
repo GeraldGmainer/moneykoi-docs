@@ -844,3 +844,10 @@ items:
     tests:
       - file: test/features/backup/ui/backup_restore_page_test.dart
         name: "the list pads itself and starts under the app bar, so the koi glow is not cut inside the page (device test B-U14)"
+  - id: E-DATA-106
+    group: CSV import
+    title: "Large import promised a cloud upload on a local book"
+    when: "no account, Review step with 2,000+ rows"
+    then: "no *keep uploading to the cloud* note · a synced book still shows it · fixed 2026-11-20 (device test A-U4)"
+    status: fixed
+    risk: low

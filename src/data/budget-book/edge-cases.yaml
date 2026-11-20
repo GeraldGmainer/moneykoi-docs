@@ -168,3 +168,10 @@ items:
     tests:
       - file: test/features/budget_book/bloc/budget_book_bloc_test.dart
         name: "a book switch clears the filter of the book left behind"
+  - id: E-BB-19
+    group: Small screens
+    title: "Calendar at the largest text size"
+    when: "iOS largest Dynamic Type / Android font size 2.0 · Budget Book › Calendar"
+    then: "day numbers and amounts stop growing at 115 %, as in the forecast calendar · fixed 2026-11-20 · before, *10*–*19* lost their second digit and the cells overflowed (device test F3) · the app-bar filter button now reads *Filters* to a screen reader"
+    status: fixed
+    risk: low

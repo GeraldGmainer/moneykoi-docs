@@ -348,3 +348,19 @@ items:
     tests:
       - file: test/shared/ui/card/custom_card_with_action_test.dart
         name: "without an option button a long subtitle wraps on the body"
+  - id: E-ANL-36
+    group: Numbers
+    title: "Month-vs-month card: legend and axes"
+    when: "Analytics › Trends › this month vs last month · Spending by date"
+    then: "legend swatches show the solid and the dashed line · y-axis in round steps on one line (*250*, *500*, not *113.3 / k*) · *31* no longer prints on top of *30* · *Spending by date* labels 5, 10 … 30 · fixed 2026-11-20 (device test C1–C4)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/analytics/ui/widgets/dual_line_chart_test.dart
+  - id: E-ANL-37
+    group: Numbers
+    title: "Budget rows: figures floated mid-row"
+    when: "Analytics › Overview › budget progress, a short budget name"
+    then: "the figures end at the bar's right edge · fixed 2026-11-20 · before, a Flexible and a Spacer split the free space (device test C5)"
+    status: fixed
+    risk: low

@@ -254,3 +254,17 @@ items:
     tests:
       - file: test/main/ui/widgets/create_menu_test.dart
         name: "the open menu keeps its rows and the × in the semantics tree"
+  - id: E-HOM-28
+    group: Getting started
+    title: "Long press on the checklist opened the paywall"
+    when: "Free plan, new book · hold the *Getting started* card or its button a moment too long"
+    then: "nothing happens · other cards still open *Customize Home* (the paywall on Free) · fixed 2026-11-20 (device test E-U2)"
+    status: fixed
+    risk: low
+  - id: E-HOM-29
+    group: Home
+    title: "iPhone, light: white clock over the open drawer"
+    when: "light theme · Home (dark koi header) · open the drawer"
+    then: "status icons turn dark over the pale drawer · fixed 2026-11-20 (device test F1)"
+    status: fixed
+    risk: low

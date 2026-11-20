@@ -721,3 +721,17 @@ items:
     status: known-issue
     risk: medium
     related: [D-BKG-44]
+  - id: E-BKG-90
+    group: Booking form
+    title: "Tablet portrait: keypad under the Save bar"
+    when: "iPad mini (or any short tablet) in portrait · *New booking*"
+    then: "the keypad sits right under the amount, so amount and keys are on screen together · fixed 2026-11-20 · before, it came last, below the fold behind *Save*, and scrolling to it pushed the amount off the top (device test F6)"
+    status: fixed
+    risk: medium
+  - id: E-BKG-91
+    group: Quick booking
+    title: "Unlabelled buttons for a screen reader"
+    when: "TalkBack / VoiceOver · quick entry ✓ · the × of every record sheet (bulk *Tags*, *Note*, …)"
+    then: "read *Save* and *Close* · fixed 2026-11-20 (device test, a11y sweep)"
+    status: fixed
+    risk: low
