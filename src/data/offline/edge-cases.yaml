@@ -424,8 +424,18 @@ items:
         name: an edit made while its batch is in flight keeps the row pending and its outbox row
   - id: E-OFF-44
     group: The pull
-    title: "Sync before the book is set up"
-    when: "an account whose server book was never set up signs in and sits on the setup screen"
-    then: "known issue, found 2026-11-20 · the realtime-triggered `syncAll` hits a null check in `SupabaseClient.getTenantId` (`supabase_client.dart:192`) and logs an error, also to Sentry · nothing on screen, setup still works"
-    status: known-issue
-    risk: low
+    title: "Account whose token carries the book only in app_metadata"
+    when: "an account's `user_metadata` lacks `tenant_id` / `profile_id`, `app_metadata` has them · signs in, sits on setup, taps *Quick Start*"
+    then: |
+      - the app reads both ids from `app_metadata` first, `user_metadata` only as the fallback · setup ends in the book, every pull runs · fixed 2026-11-20
+      - before: every pull hit a null check in `SupabaseClient.getTenantId` (Sentry FLUTTER-47 on the simulator) · in production (FLUTTER-4A/4B, App Review's iPhone on 2.2.0 (43)) setup's own pull failed too: *Quick Start* ended in an error, the book stayed empty
+      - neither id anywhere: the pull fails as *no session*, a warning, never a crash
+    status: fixed
+    risk: high
+    tests:
+      - file: test/core/identity/session_claims_source_test.dart
+        name: ids carried only in app_metadata still resolve
+      - file: test/core/identity/session_claims_source_test.dart
+        name: app_metadata wins over a user_metadata naming another book
+      - file: test/core/identity/session_claims_source_test.dart
+        name: a book id with no active pref comes from the claim, and none is unauthenticated rather than a null crash

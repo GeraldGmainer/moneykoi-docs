@@ -296,6 +296,18 @@ items:
     tests:
       - file: test/features/monetization/data/revenue_cat_purchase_gateway_test.dart
         name: a device without billing is the store unavailable, a warning kept out of the crash reports
+  - id: E-MON-67
+    group: Paywall & store
+    title: Store offers no product
+    when: paywall on an iOS simulator without StoreKit, or while App Store Connect has not cleared the products (RevenueCat `CONFIGURATION_ERROR`)
+    then: |
+      - *store unavailable* + retry, as E-MON-53
+      - a warning in the log, no crash report · fixed 2026-11-20 · before, each open sent one (Sentry FLUTTER-49, FLUTTER-3R)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/monetization/data/revenue_cat_purchase_gateway_test.dart
+        name: no product the store would sell is the store unavailable, a warning kept out of the crash reports
   - id: E-MON-54
     group: Paywall & store
     title: Cloud bought, nothing unlocked

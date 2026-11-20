@@ -22,7 +22,9 @@ gerald:
 agents:
   - section: "Candidates · Gerald picks"
   - text: "Fix E-ACC-85 · password sign-in overflows with the keyboard up"
+    done: 2026-11-20
   - text: "Fix E-OFF-44 · sync before book setup logs an error to Sentry"
+    done: 2026-11-20
   - text: "Quick entry reads `12 Euro 80` and Japanese without spaces (E-BKG-89, E-BKG-88)"
   - text: "Booking templates · roadmap *Nov 22 → Nov 29*, size S"
   - section: "Release"

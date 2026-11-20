@@ -85,6 +85,8 @@ groups:
         text: That card goes after the first booking, or with Cloud
       - id: C-ACC-085
         text: "iPhone: *Continue with Apple* → pick the account → as Apple's sheet closes, *Signing in…* over a dimmed page → next screen · again with Wi-Fi off after the sheet → *Cancel* → page back, no error · leave it → after 20 s *Signing in took too long…*"
+      - id: C-ACC-086
+        text: "Build with the E-OFF-44 fix · `apple-review@` reset to setup not done (or a fresh Apple ID) → sign in → *Quick Start* → Home with the book, no error · restart → book still there · Sentry: no FLUTTER-4A/4B/47"
 
   - id: untested
     title: Never run on a device yet

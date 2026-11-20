@@ -67,3 +67,14 @@ items:
     command: |
       .fvm/flutter_sdk/bin/flutter run --release --flavor dev --dart-define=MK_LOAD_PROBE=true
       adb logcat -s flutter | grep '\[load\]'
+  - id: T-OFF-06
+    title: Give user_metadata the book ids on prod (2.2.0 (43) in App Review)
+    owner: gerald
+    detail: |
+      - App Review's iPhone failed setup on 2.2.0 (43) (Sentry FLUTTER-4A/4B, 2026-11-20): the account's `user_metadata` has no `tenant_id` / `profile_id`, only `app_metadata` has them, and that build reads `user_metadata` (E-OFF-44)
+      - the fix is in the app from 2026-11-20 on, not in build 43 · this backfill makes 43 work for such accounts now: setup refreshes the session before its pull
+      - 1 → which accounts lack them (expect `apple-review@`) · 2 → copy the ids over · touches `user_metadata` only, the server never reads it for access
+      - App Review rejects meanwhile → reply in the Resolution Center that setup works again, no new build needed
+    command: |
+      psql "$PROD_DATABASE_URL" -c "select email, raw_app_meta_data->>'provider' as provider, created_at from auth.users where raw_app_meta_data ? 'tenant_id' and (raw_user_meta_data->>'tenant_id' is null or raw_user_meta_data->>'profile_id' is null);"
+      psql "$PROD_DATABASE_URL" -c "update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) || jsonb_strip_nulls(jsonb_build_object('tenant_id', raw_app_meta_data->>'tenant_id', 'profile_id', raw_app_meta_data->>'profile_id')) where raw_app_meta_data ? 'tenant_id' and (raw_user_meta_data->>'tenant_id' is null or raw_user_meta_data->>'profile_id' is null);"

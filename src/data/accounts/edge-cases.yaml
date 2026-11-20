@@ -451,6 +451,19 @@ items:
     group: Small screens
     title: "Password sign-in overflows with the keyboard up"
     when: "Sign in › Sign in with email › Password on an iPhone 16 Pro, keyboard open"
-    then: "known issue, found 2026-11-20 on the simulator · the page's column overflows by 157 px (`email_signin_page.dart:173`) · the fields and *Sign in* still work"
-    status: known-issue
+    then: "no overflow · the art folds away with the column's height following it · fixed 2026-11-20 · before, the column overflowed by 157 px for the first frames of the fold (Sentry FLUTTER-46, debug builds; a release build clipped it)"
+    status: fixed
     risk: low
+    tests:
+      - file: test/features/auth/ui/widgets/sign_in_layout_test.dart
+        name: the art folding away under the opening keyboard never overflows the password form
+  - id: E-ACC-86
+    group: Sign-in
+    title: "Screens loading while the session ends"
+    when: "the session ends (sign-out, a refresh the server refuses) while Home is still loading · the wipe has not cleared the open book yet"
+    then: "the book's currency lookup stops as *no open book*, a warning · the app goes to Welcome · fixed 2026-11-20 · before, it logged *Profile not found* to Sentry (FLUTTER-40)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/currency/service/currency_query_service_test.dart
+        name: gone while the book is still named, as mid sign-out, is no open book
