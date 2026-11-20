@@ -521,11 +521,11 @@ items:
 
       Thank you for the review.
 
-      Guideline 2.1(b), In-App Purchases: the iOS products were not yet linked in our purchase backend, so the plans could not load. This is fixed and tested in the sandbox. All five In-App Purchase products (pro.lifetime, cloud.lifetime, cloud.lifetime.upgrade, cloud.monthly, cloud.yearly) are now submitted with this version, each with an App Review screenshot. The Paid Apps Agreement is active.
+      Guideline 2.1(b), In-App Purchases: the iOS products were not yet linked in our purchase backend, so the plans could not load. This is fixed and tested in the sandbox with a TestFlight build. Version 2.2.0 (build 43) is now submitted together with all five In-App Purchase products (pro.lifetime, cloud.lifetime, cloud.lifetime.upgrade, cloud.monthly, cloud.yearly) and the Money Koi Cloud subscription group, each with an App Review screenshot. The Paid Apps Agreement is active.
 
       Guideline 5.1.1(iv), camera: the message before the camera permission request now has a single "Continue" button and always leads to the system permission request. The "Not now" button was removed.
 
-      The plans open from Settings > "Get Money Koi Pro", with "Restore purchases" on the same screen. "Cloud lifetime upgrade" is offered to owners of Pro: after buying Pro, it appears in place of "Cloud lifetime". The receipt scanner is on Home > "Scan receipt".
+      The plans open from Settings > "Get Money Koi Pro", with "Restore purchases" on the same screen. Pro can be bought without an account; Cloud plans lead to sign-in first. "Cloud lifetime upgrade" is offered to owners of Pro: after buying Pro, it appears in place of "Cloud lifetime". The receipt scanner is on Home > "Scan receipt". The screen recording attached earlier shows the previous build.
 
       Best regards,
       Gerald Gmainer
