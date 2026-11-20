@@ -63,7 +63,7 @@ items:
       - iOS app in RevenueCat ✓ 2026-11-15 · its 5 products show **no entitlement** yet
       - ✓ 2026-11-20: entitlements on both apps · `pro` = `pro.lifetime` + the 4 Cloud products (10 rows) · `cloud` = the 4 Cloud products (8 rows) · `pro.lifetime` must never sit on `cloud`: it would sell Cloud for life as Pro (app + webhook read `cloud`)
       - left: each App Store product into its package of the offering · else the paywall lists nothing
-      - ✓ In-App Purchase key (.p8) + App Store Connect API key on the App Store app, both *Valid credentials* (checked 2026-11-20) · left: Server Notifications V2 URL in App Store Connect, Production + Sandbox · optional: vendor number
+      - ✓ In-App Purchase key (.p8) + App Store Connect API key on the App Store app, both *Valid credentials* (checked 2026-11-20) · Server Notifications: Production URL set, RevenueCat says *configured correctly* · left: the same URL as Sandbox URL · optional: vendor number
       - project + both apps · entitlements `pro` / `cloud` · each Cloud product → both · one offering
       - `pro.lifetime`, `cloud.lifetime`, `cloud.lifetime.upgrade` → **Non-consumable**, or a restore finds nothing
       - **Restore Behavior = keep original App User ID**

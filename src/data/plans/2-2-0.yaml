@@ -15,7 +15,7 @@ gerald:
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
   - section: "iOS"
   - ref: T-MON-04
-    note: "entitlements ✓ · 5 iOS packages ✓ · .p8 key ✓ (all 11-20) · left: Server Notifications V2, Production **and** Sandbox URL"
+    note: "entitlements ✓ · 5 iOS packages ✓ · .p8 key ✓ (all 11-20) · Server Notifications: Production ✓ (RevenueCat: configured correctly) · left: the same URL as **Sandbox** URL"
   - text: "Check after T-MON-04: prod build on a simulator → Settings › *Get Money Koi Pro* lists prices · 2026-11-20 it said *The store isn't reachable*, RevenueCat `CONFIGURATION_ERROR`: no App Store products in the offering = Apple's 2.1(b)"
   - text: "`apple-review@`: Cloud grant deleted on prod ✓ 11-20 · no plan, empty book, setup not done → App Review can buy all 5"
   - text: "ASC › App Privacy: nothing to do · published 2026-11-01 with 13 data types, Purchase History and User ID among them (checked 2026-11-20)"
