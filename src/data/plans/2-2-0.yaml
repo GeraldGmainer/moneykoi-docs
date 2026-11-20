@@ -25,7 +25,7 @@ gerald:
   - text: "`./publish.sh ios testflight` → the same build number on TestFlight"
   - text: "iPhone, TestFlight build (own Apple ID, sandbox, no charge): 5 prices, Pro without account, Cloud on a no-plan account → the book syncs (webhook), restore, camera *Continue*, Apple sign-in"
   - text: "✓ 16:17 · Screenshots: `./publish.sh ios screenshots` replaces every screenshot of the 2.2.0 version with `ios/fastlane/screenshots/` (en-US, de-DE, ja; iPhone 6.3\" + 6.9\", iPad 13\") · the header is still dragged in by hand"
-  - text: "Listing text (subtitle, keywords, description from `a7e3c6954`) is not in App Store Connect yet → `./publish.sh ios metadata`, or leave the old text for this review"
+  - text: "Listing text (subtitle, keywords, description from `a7e3c6954`): left for the next version (Gerald, 11-20) · run `./publish.sh ios metadata` while that version is still *Prepare for Submission*, before *Add for Review*"
   - ref: T-PLAT-34
     note: "`./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
