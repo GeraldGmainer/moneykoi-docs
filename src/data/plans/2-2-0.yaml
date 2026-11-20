@@ -31,8 +31,14 @@ gerald:
     note: "`./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
+  - ref: T-PLAT-35
+    note: "next iOS version · new listing text before *Add for Review* · de/ja header"
   - text: "Tag `v2.2.0` on the commit the builds came from (HEAD at build time) · push app, docs, supabase"
 agents:
+  - text: "iOS submission support: review account checked on a prod simulator build, RevenueCat cause found and its iOS setup verified, screenshots uploaded with the new `ios screenshots` lane, fastlane metadata path fixed"
+    done: 2026-11-20
+  - ref: T-PLAT-36
+    note: "the nine 12:27 fixes in build 43"
   - text: "Release notes en/de/ja, changelog migration, docs test plan 2.2.0"
     done: 2026-11-20
   - text: "Docs for the 11-19 features: net worth card, accuracy page, free all-data download"

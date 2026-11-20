@@ -532,3 +532,29 @@ items:
       Best regards,
       Gerald Gmainer
     related: [T-PLAT-10, T-MON-02, T-MON-04, E-SCN-85, C-SCN-010]
+  - id: T-PLAT-35
+    title: App Store · new listing text with the next iOS version
+    owner: gerald
+    detail: |
+      - App Store Connect still has the 11-01 subtitle, keywords and description · the 2.2 text (`a7e3c6954`) is in `ios/fastlane/metadata/` · 2.2.0 went to review with the old text (Gerald, 2026-11-20)
+      - next version: `./publish.sh ios metadata` while it is still *Prepare for Submission* · once *Add for Review* puts it in a draft (*Ready for Review*), fastlane finds no version and retries for ~40 min
+      - promotional text can change any time, also while 2.2.0 is in review
+      - German + Japanese product page header: the cream one from `ios/fastlane/header/<locale>/`, by hand, if not swapped on 11-20 · fastlane cannot upload headers
+      - reviewer notes stay a paste: `ios/fastlane/review_notes.txt` → App Review Information › Notes · deliver would untick *Sign-in required*
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app
+      ./publish.sh ios metadata
+    related: [T-PLAT-34, T-PLAT-10]
+  - id: T-PLAT-36
+    title: Test the 11-20 fixes that went into build 43 after the release suite
+    owner: ai
+    detail: |
+      - the full suite ran on `c64234b5c` (15,574 passed) · nine fix commits landed at 12:27 after it and ship in 2.2.0 (43)
+      - `0eeb37e5f` analytics · `6e085cdad` budgets · `3834b9796` budget book · `ed76e4a8b` booking form · `578835227` a11y · `79ca76f9c` home · `b97cb7f60` drawer · `e24acc59b` import · `1b27de087` copy
+      - run the test folders they touch, analyze, report failures as tasks · nothing to fix if green
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app
+      git diff --name-only c64234b5c 1b27de087 -- lib test
+      TZ=Europe/Vienna fvm flutter test test/features/analytics test/features/budget_goals test/features/budget_book test/features/booking test/features/home test/features/data_import test/features/investment test/features/quick_add test/shared
+      fvm flutter analyze
+    related: [T-PLAT-34]

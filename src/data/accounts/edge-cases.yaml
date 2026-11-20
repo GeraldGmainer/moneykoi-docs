@@ -447,3 +447,10 @@ items:
         name: "signed in before the own profile is pulled: a loaded null, and the cache stays empty"
       - file: test/features/profile/service/profile_query_service_test.dart
         name: "leaves the settings cache empty while the own profile is not on the device yet"
+  - id: E-ACC-85
+    group: Small screens
+    title: "Password sign-in overflows with the keyboard up"
+    when: "Sign in › Sign in with email › Password on an iPhone 16 Pro, keyboard open"
+    then: "known issue, found 2026-11-20 on the simulator · the page's column overflows by 157 px (`email_signin_page.dart:173`) · the fields and *Sign in* still work"
+    status: known-issue
+    risk: low

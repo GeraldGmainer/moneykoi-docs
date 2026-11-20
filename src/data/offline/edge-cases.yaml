@@ -422,3 +422,10 @@ items:
         name: a batch is never larger than the configured size
       - file: test/core/offline_first/queue/queue_batch_test.dart
         name: an edit made while its batch is in flight keeps the row pending and its outbox row
+  - id: E-OFF-44
+    group: The pull
+    title: "Sync before the book is set up"
+    when: "an account whose server book was never set up signs in and sits on the setup screen"
+    then: "known issue, found 2026-11-20 · the realtime-triggered `syncAll` hits a null check in `SupabaseClient.getTenantId` (`supabase_client.dart:192`) and logs an error, also to Sentry · nothing on screen, setup still works"
+    status: known-issue
+    risk: low

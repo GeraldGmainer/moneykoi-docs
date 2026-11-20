@@ -39,7 +39,7 @@ items:
       - 2026-11-15: all 5 products *Ready to Submit* · `cloud.lifetime` €49.99 = launch price
       - first products go **with an app version**: version page › *In-App Purchases and Subscriptions* › tick all 5
       - version already in review → *Remove from Review* · tick the 5 · resubmit
-      - schedule from Jan 17 2027: `cloud.lifetime` €69.99 · `cloud.lifetime.upgrade` €44.99
+      - left, by Jan 16 2027: App Store › each product › Price Schedule › planned change from Jan 17 2027: `cloud.lifetime` €69.99 · `cloud.lifetime.upgrade` €44.99 · the offering has no `launch_until` metadata, so no paywall shows a launch-price line
   - id: T-MON-03
     title: Google · payments and products
     owner: gerald
@@ -61,6 +61,7 @@ items:
     detail: |
       - **Android done 2026-10-18** · own service account `id-revenuecat-play@…` · webhook test 200 on prod
       - iOS app in RevenueCat ✓ 2026-11-15 · its 5 products show **no entitlement** yet
+      - left, only if Android `pro.lifetime` sat on `cloud` before 2026-11-20 (it was there when checked that afternoon, attach date unknown): on prod `SELECT profile_id, cloud, plus, note, updated_at FROM public.entitlement WHERE source = 'store' AND note LIKE '%pro.lifetime%' AND cloud;` · rows = Pro buyers who got Cloud, ask before changing them
       - ✓ 2026-11-20: entitlements on both apps · `pro` = `pro.lifetime` + the 4 Cloud products (10 rows) · `cloud` = the 4 Cloud products (8 rows) · `pro.lifetime` must never sit on `cloud`: it would sell Cloud for life as Pro (app + webhook read `cloud`)
       - left: each App Store product into its package of the offering · else the paywall lists nothing
       - ✓ In-App Purchase key (.p8) + App Store Connect API key on the App Store app, both *Valid credentials* (checked 2026-11-20) · Server Notifications: Production URL set, RevenueCat says *configured correctly* · left: the same URL as Sandbox URL · optional: vendor number
