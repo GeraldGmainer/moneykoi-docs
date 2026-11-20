@@ -11,7 +11,7 @@ gerald:
   - section: "Android"
   - text: "`./publish.sh internal` → 2.2.0 (42) on the internal track"
   - text: "Nothing 3a, update over 2.1.0: light mode, bulk edit, scanner strip, create menu, widgets"
-  - text: "`./publish.sh promote` → production, 100 %"
+  - text: "`./publish.sh promote` → production, 100 % · uploads the new listing too: text, feature graphic, phone + tablet screenshots (app `a7e3c6954`, `d52277614`)"
   - text: "Play shows 2.2.0 live → push `20261120120000_release_notes_app_2_2_0`"
   - section: "iOS"
   - ref: T-MON-04
@@ -20,15 +20,20 @@ gerald:
     note: "Apple revoke · key + secrets · not blocking, the function deletes without them"
   - text: "`./publish.sh ios testflight` → build 42 on TestFlight"
   - text: "iPhone, sandbox account: 5 prices, one purchase, restore, camera *Continue*, Apple sign-in"
+  - text: "App Store Connect, per language (en-US, de-DE, ja): delete the old screenshots, drag in `ios/fastlane/screenshots/<locale>/` · `iphone63_*` main iPhone slot, `ipad_*` iPad 13\", `iphone69_*` optional (Media Manager) · the lanes skip screenshots"
   - ref: T-PLAT-34
-    note: "promote 42 · tick the 5 products · reply · Submit for Review"
+    note: "promote 42 (text, keywords, reviewer notes) · tick the 5 products · reply · Submit for Review"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
-  - text: "Tag `v2.2.0` on the version commit · push app, docs, supabase"
+  - text: "Tag `v2.2.0` on the commit the builds came from (HEAD at build time) · push app, docs, supabase"
 agents:
   - text: "Release notes en/de/ja, changelog migration, docs test plan 2.2.0"
     done: 2026-11-20
   - text: "Docs for the 11-19 features: net worth card, accuracy page, free all-data download"
+    done: 2026-11-20
+  - text: "Store listing text + every screenshot set for both stores (other session)"
+    done: 2026-11-20
+  - text: "Checked the listing: field lengths, screenshot sizes · reviewer notes renamed to the current sign-in buttons, camera note mentioned"
     done: 2026-11-20
   - text: "Full app suite + analyze on the release tree"
     done: 2026-11-20
