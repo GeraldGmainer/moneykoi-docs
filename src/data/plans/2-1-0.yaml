@@ -12,6 +12,7 @@ gerald:
   - text: "Device pass · import checks C-DATA-057 → C-DATA-076"
     sub:
       - text: "open-with has never run on a device"
+        done: 2026-11-21
     done: 2026-11-15
   - text: "Device check C-SET-016 · review card on an internal-track build"
     done: 2026-11-15

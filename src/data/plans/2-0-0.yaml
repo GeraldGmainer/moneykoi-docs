@@ -25,6 +25,7 @@ gerald:
   - ref: T-MON-07
   - ref: T-MON-05
   - text: "Revert `lib/main.dart:116` (`showDebugBanner: false`)"
+    done: 2026-11-21
   - text: "Build with `--dart-define=MONETIZATION=true`"
     done: 2026-11-07
     note: "moot · `c12ed80e3` removed the define, paywall in every build"
@@ -35,6 +36,7 @@ gerald:
   - text: "1.20.0 live, Android only"
     done: true
   - text: "Launch price live the same day (T-MON-09 + T-MON-21)"
+    done: 2026-11-21
   - text: "Watch RevenueCat + store consoles: download-to-paid < 1.5 % · annual → lifetime · Y1 retention"
   - section: "After the agents"
   - text: "Tiny bundle (T-DATA-01, EC-BOOK-1, supabase §13.3, `check_theme.sh`) → paste its git block"

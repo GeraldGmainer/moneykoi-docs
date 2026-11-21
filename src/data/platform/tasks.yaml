@@ -67,6 +67,7 @@ items:
   - id: T-PLAT-06
     title: "JWT Phase A: deploy the new Supabase API keys (dev, then prod)"
     owner: gerald
+    status: done
     detail: |
       - **done:** `SUPABASE_PUBLISHABLE_KEY` in the app's `.env.dev` + `.env.prod` · the code is built in app, web, admin and supabase since 2026-09-28
       - **left, per project — dev, then ≥ 48 h, then prod:** secret key, cron secret, Vault, cron headers, merge, cron re-schedule, web + admin + scripts env, the checks

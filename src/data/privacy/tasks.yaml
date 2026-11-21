@@ -22,6 +22,7 @@ items:
   - id: T-PRIV-03
     title: Store privacy forms
     owner: gerald
+    status: done
     detail: |
       - Play Data safety: "App interactions", optional, not shared
       - Apple label: "Product interaction", not linked, not tracking
