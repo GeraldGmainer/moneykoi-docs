@@ -107,6 +107,7 @@ items:
     text: |
       - gain · realized · XIRR · yield · ROI
       - 2nd buy ≠ "+48 %" · a sell keeps its realized gain
+      - XIRR from 30 days held on · shorter reads *—* (D-INV-13)
     source: INVESTMENTS §3.3
     tests:
       - file: test/features/investment/domain/services/period_change_test.dart

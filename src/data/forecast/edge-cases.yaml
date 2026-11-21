@@ -315,3 +315,15 @@ items:
     tests:
       - file: test/shared/ui/chart/nice_axis_test.dart
         name: a comma money format writes a comma
+  - id: E-FC-34
+    group: Chart
+    title: Top axis label half cut
+    when: a tick just under the top of the plot · Home forecast card, ja (*1.95M*)
+    then: |
+      - fixed 2026-11-21 · a label closer to the top than half a line is left out
+      - was: *ı.95M*, the upper half clipped (device test C-U1)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a tick a few pixels under the top draws no half-cut label (C-U1)

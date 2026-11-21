@@ -85,9 +85,12 @@ items:
     group: Filters
     title: Account filter misses incoming transfers
     when: filter by Savings · a transfer Checking → Savings
-    then: app hides it (source account only) · web shows it · app to change (D-BKG-8)
-    status: known-issue
+    then: "listed under both accounts, as on the web · fixed 2026-11-21 (D-BKG-8) · before, the app matched the source account only"
+    status: fixed
     risk: low
+    tests:
+      - file: test/shared/filtered_bookings/booking_filter_service_test.dart
+        name: "a transfer matches both its source and its destination account (D-BKG-8)"
   - id: E-BB-07
     group: Web
     title: Web dates west of UTC
@@ -175,3 +178,13 @@ items:
     then: "day numbers and amounts stop growing at 115 %, as in the forecast calendar · fixed 2026-11-20 · before, *10*–*19* lost their second digit and the cells overflowed (device test F3) · the app-bar filter button now reads *Filters* to a screen reader"
     status: fixed
     risk: low
+  - id: E-BB-20
+    group: Calendar
+    title: "A day without income or expenses printed 0.00"
+    when: "Budget Book › Calendar · a day holding only a transfer or a planned occurrence (today on a fresh book)"
+    then: "the cell shows the day number only · fixed 2026-11-21 · before, *0.00* under it read as something booked (device test E-U13)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_book/ui/calendar/calendar_month_grid_test.dart
+        name: "a day holding only a transfer prints no 0.00"

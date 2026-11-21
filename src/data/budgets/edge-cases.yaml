@@ -46,9 +46,12 @@ items:
     group: Goals
     title: Celebrations switch
     when: "*celebrations* off"
-    then: web honors it · app never reads it · open
-    status: known-issue
+    then: "no confetti and no haptic in the app either, the milestone is still claimed · fixed 2026-11-21 · before, only the web honored it"
+    status: fixed
     risk: low
+    tests:
+      - file: test/features/budget_goals/ui/pages/goal_detail_page_test.dart
+        name: "celebrations off: the milestone is still claimed, no confetti (E-BUD-33)"
   - id: E-BUD-40
     group: Loans
     title: Debt-free date a month late
@@ -276,3 +279,13 @@ items:
     then: "the name uses the whole row up to the period and the chip · fixed 2026-11-20 · before, *Restaura… Monthly* with free space before the chip (device test F2)"
     status: fixed
     risk: low
+  - id: E-BUD-56
+    group: Budgets
+    title: "Total bar red under 100 %"
+    when: "Home *Budgets* card or the Budgets tab header · one budget over its cap, the total at 69 %"
+    then: "the total bar takes the total's own colour, amber while any budget is over · red only once the total is past 100 % · the red *1 over budget* line stays · fixed 2026-11-21 · before, the worst budget's red next to *69 %* (device test F-U4)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_goals/budgets_overview_test.dart
+        name: "a total at 69 % with one cap over reads warn, not over"

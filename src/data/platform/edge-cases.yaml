@@ -27,10 +27,16 @@ items:
     title: iOS build lags the Android release
     when: Android 1.x is out, the same iOS version still in review, the App Store id set
     then: |
-      - *About* and the changelog on iOS show *update available* with the store page still on the old build
-      - the `upgrader` prompt stays quiet (it reads the store's version)
-    status: known-issue
+      - fixed 2026-11-21 · on iOS the *update available* row also asks the App Store's version · it shows once the store has the newer build, and stays away when the lookup fails
+      - was: *About* and the changelog on iOS showed *update available* with the store page still on the old build
+      - the `upgrader` prompt stays quiet as before (it reads the store's version)
+    status: fixed
     risk: low
+    tests:
+      - file: test/features/settings/bloc/changelog_cubit_test.dart
+        name: "no update while the App Store still has the installed version"
+      - file: test/features/settings/bloc/changelog_cubit_test.dart
+        name: "a failed store lookup claims no update"
     related: [R-SET-43]
   - id: E-PLAT-04
     group: Screen & layout

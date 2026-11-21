@@ -1013,7 +1013,7 @@ items:
       - a line: name · *n bookings* · total · one purpose · *Learned* / *Suggested* · the pill *Choose a category* · *Choose for n bookings* while some rows have none · else the category
       - a pick fills the line's rows **without a category** · once none is left, all of them · a guess on another row of the same payee stays (rent and heating from one landlord)
       - a line opens to its rows · one pick per row
-      - **remaining:** *All other expenses without a category (n)* · *All other income without a category (n)* · one pick for the rest
+      - **remaining:** *All expenses without a category (n)* · *All income without a category (n)* · one pick for every open row of that side · only while two or more payees have open rows (one payee: its own line does it, since 2.2.1)
       - a pick **never ticks** a row · a possible duplicate stays unticked · a pick teaches the payee (Pro) like a pick in *Review* · Amazon one line, learns nothing (D-BANK-21)
       - not on a line: a row with a file category, a transfer, a split
       - a row still without a category: *Review* is reached anyway · the row stays unticked · nothing imports without a category

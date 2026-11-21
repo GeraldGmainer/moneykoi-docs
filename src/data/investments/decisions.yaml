@@ -76,9 +76,11 @@ items:
       - b) one inset for all three · the title stops moving, step 1's no longer lines up with the search field
   - id: D-INV-13
     question: Annualized return (XIRR) · from what holding span on?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
-      - today: shown from the second day · a short span blows a small gain up to an absurd rate (E-INV-31)
+      - **b) from 30 days on** (Gerald, 2026-11-21, with the 2.2.1 fixes) · shorter reads *—* · app 2.2.1, web still open
+      - before: shown from the second day · a short span blew a small gain up to an absurd rate (E-INV-31)
       - a) only from one year on · below it the simple return (the usual reporting rule, GIPS)
       - b) from 30 days on
       - c) always, but a rate past a cap (e.g. ±1000 %) reads *—*

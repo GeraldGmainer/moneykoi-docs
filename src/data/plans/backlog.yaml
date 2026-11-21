@@ -77,6 +77,7 @@ agents:
   - text: "Shell: signed-out loading flag · cache clear on 3 sign-out paths · null profile · no error boundary"
     done: 2026-11-12
   - text: "Web `/login`: password or code sign-in over an open session keeps the old cache"
+  - text: "Web XIRR: `—` under 30 days held, as the app (D-INV-13)"
   - text: "Analytics: \"All\" variability shows this month only · duplicate budget-progress logic"
     done: 2026-11-12
   - text: "Overview RPC carries a second copy of budget progress · merge with its next change"

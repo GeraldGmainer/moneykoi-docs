@@ -241,6 +241,6 @@ items:
     group: Categories
     title: "Recents row cut at the sheet gutter"
     when: "category picker › *Recents* (or *Favorites*) longer than the sheet"
-    then: "the chip row is clipped at the sheet's inner padding (*Pet Foc*), not at the screen edge · open · the list's viewport clips it; a fix moves the sheet padding into the lists (device test B-U3)"
-    status: known-issue
+    then: "the row scrolls out to the sheet edge · fixed 2026-11-21 · the lists pad themselves now · before, clipped at the sheet's inner padding (*Pet Foc*) (device test B-U3)"
+    status: fixed
     risk: low

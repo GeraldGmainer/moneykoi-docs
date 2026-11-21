@@ -36,6 +36,27 @@ agents:
     done: 2026-11-20
   - text: "iOS widgets phases 0–2: balance, quick booking, scan receipt, lock screen"
     done: 2026-11-20
+  - section: "Fixes · picked 2026-11-21"
+  - text: "XIRR reads — under 30 days held (E-INV-31, D-INV-13 b)"
+    done: 2026-11-21
+  - text: "Account filter shows incoming transfers too (E-BB-11)"
+    done: 2026-11-21
+  - text: "iOS update row waits for the App Store version (E-PLAT-03)"
+    done: 2026-11-21
+  - text: "Profile stats: 1 Balance check, 1 Goal reached (plural labels)"
+    done: 2026-11-21
+  - text: "Goal celebrations switch honored in the app (E-BUD-33)"
+    done: 2026-11-21
+  - text: "Import: no duplicate remaining row for one payee (E-DATA-107)"
+    done: 2026-11-21
+  - text: "Calendar: no 0.00 on a day without income or expenses (E-BB-20)"
+    done: 2026-11-21
+  - text: "Charts: no half-cut top label, flat line axis keeps decimals (E-FC-34, E-INV-32)"
+    done: 2026-11-21
+  - text: "Budgets total bar colored by the total, amber while one is over (E-BUD-56)"
+    done: 2026-11-21
+  - text: "Sort chips and Recents run to the screen edge (E-INV-34, E-LED-27)"
+    done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"

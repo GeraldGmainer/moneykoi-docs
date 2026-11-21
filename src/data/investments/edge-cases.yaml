@@ -84,7 +84,7 @@ items:
     risk: low
     tests:
       - file: test/features/investment/domain/services/dst_day_count_test.dart
-        name: two days held across the spring change still counts as two days for local ledger dates
+        name: 31 days held across the spring change still counts as 31 days for local ledger dates
   - id: E-INV-10
     group: App
     title: "App: transfer copied the number"
@@ -304,16 +304,24 @@ items:
     group: Valuation
     title: "Annualized return of a one-day-old position"
     when: "a position bought yesterday, valued 50 % above cost · its page › *Annualized return (XIRR)*"
-    then: "+50 % over one day annualizes to about 10^64 % · the row prints *+9,223,372,036,854,775,807,000…%* (int64 max), runs off the card and squeezes its label to one letter per line · open, D-INV-13 (device re-check 2026-11-18)"
-    status: known-issue
+    then: "reads *—* until the position is 30 days old (D-INV-13 b) · a long figure shrinks to half the row, the label keeps its width · fixed 2026-11-21 · before, +50 % over one day annualized to about 10^64 % and printed *+9,223,372,036,854,775,807,000…%* (int64 max) · web: still from the second day (`xirr.ts`)"
+    status: fixed
     risk: medium
+    tests:
+      - file: test/features/investment/domain/services/xirr_test.dart
+        name: "a position bought yesterday, 50 % up, is null rather than ~10^64 % (E-INV-31)"
+      - file: test/features/investment/domain/services/xirr_test.dart
+        name: "a span of 29 days is null, 30 days gets a rate"
   - id: E-INV-32
     group: Valuation
     title: "Flat value line labels its axis 301 / 300 / 300"
     when: "a position or the Home investments card whose value has not moved"
-    then: "the y-axis rounds to whole numbers and repeats *300* · open (device re-check 2026-11-18)"
-    status: known-issue
+    then: "labels under 1,000 take the decimals their step needs: *299.5 / 300 / 300.5* · fixed 2026-11-21 · before, whole numbers repeated *300*"
+    status: fixed
     risk: low
+    tests:
+      - file: test/shared/ui/chart/nice_axis_test.dart
+        name: "a flat line under a thousand keeps its ticks apart (E-INV-32)"
   - id: E-INV-33
     group: Valuation
     title: "A hundredth-sized crypto holding rounded up"
@@ -324,3 +332,10 @@ items:
     tests:
       - file: test/features/investment/ui/widgets/quantity_text_test.dart
         name: "a hundredth-sized balance keeps its second significant digit instead of rounding up"
+  - id: E-INV-34
+    group: Holdings
+    title: "Sort chips cut at the page gutter"
+    when: "Holdings › the sort chips (*Value · Gain · Gain %…*) wider than the screen"
+    then: "phone: the row runs on under the gutter to the screen edge · tablet: the chips wrap onto two lines inside the column · fixed 2026-11-21 · before, the cut fell right after *Gain* of *Gain %* and read *Value · Gain · Gain* (device test F-U2, D-U6)"
+    status: fixed
+    risk: low
