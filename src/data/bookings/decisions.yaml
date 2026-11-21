@@ -289,16 +289,20 @@ items:
     related: [T-BKG-07]
   - id: D-BKG-42
     question: Ledger · an edited booking jumps to the top of its day. Keep?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **b) newest created first** (Gerald, 2026-11-21) · `created_at` sorts a day, an edit, bulk change or undo never moves a row · new bookings still land on top · since 2.2.1
       - today: rows of a day sort by `updated_at` newest first · any edit, bulk edit or undo reshuffles the day (device test A-U3)
       - a) keep · the last touched row is on top, where the eye is after saving
       - b) `created_at` as the tie-breaker · the order inside a day never moves after an edit · recommended by the device test
       - c) a time of day on bookings · out of scope
   - id: D-BKG-43
     question: Amount keypad sheet · *Total* twice (sheet title and field label). Drop one?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **a) title only** (Gerald, 2026-11-21) · a sheet with one amount names it in its title, the keypad repeats no label · sheets with several amounts keep the label to say which one is open · since 2.2.1
       - seen on *Add receipt* (hold +) · the shared `AmountFieldTile` sheet shows its title and the field's label (device test A-U5)
       - a) title only · the sheet already names the field
       - b) label only · the sheet stays titleless like the booking keypad
@@ -327,3 +331,12 @@ items:
       - in the booking form's ⋮ and in the selection bar while exactly one booking is selected · there is no read-only booking sheet to put it on
       - the label reads *Book again* / *Erneut buchen* / *もう一度記録*: *Repeat* sat next to *Make recurring* in the same menu
     related: [R-BKG-61, J-BKG-33]
+  - id: D-BKG-46
+    question: Auto-capture · when is the device go / no-go?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **phase 0 in January 2027** (Gerald, 2026-11-21) · no app change
+      - real notifications from own bank apps + Android redaction + the iOS Wallet trigger → go / no-go
+      - the build stays in *Later* until the go · `AUTO_CAPTURE_PLAN.md`
+    related: [D-BKG-12, T-BKG-10]

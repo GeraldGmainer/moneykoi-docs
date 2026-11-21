@@ -439,3 +439,15 @@ items:
         name: app_metadata wins over a user_metadata naming another book
       - file: test/core/identity/session_claims_source_test.dart
         name: a book id with no active pref comes from the claim, and none is unauthenticated rather than a null crash
+  - id: E-OFF-45
+    group: The outbox
+    title: "Pending dot stayed after a scanned split synced"
+    when: "a receipt scanned into a split, its photo uploading · Budget Book list right after saving"
+    then: |
+      - the dots clear as soon as the queue settles · fixed 2026-11-21 (Gerald's 2.2.0 report)
+      - was: the list reloads only on the queue's settled event, and that named just the type pushed last (the receipt, after its photo) · the parts were synced but still showed the dot until a pull-to-refresh
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/core/offline_first/queue/queue_manager_test.dart
+        name: "the settled event names every type pushed while busy, not only the last one"

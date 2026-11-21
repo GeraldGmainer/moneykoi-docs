@@ -74,6 +74,26 @@ agents:
     done: 2026-11-21
   - text: "Categories bone, badge and demo strip text cap, ja picker, import progress"
     done: 2026-11-21
+  - section: "Second round · decided 2026-11-21"
+  - text: "A day's bookings sorted by creation, an edit never moves a row (D-BKG-42)"
+    done: 2026-11-21
+  - text: "Keypad repeats no label on a one-amount sheet (D-BKG-43)"
+    done: 2026-11-21
+  - text: "Percentages take the money format's decimal mark (D-ANL-16)"
+    done: 2026-11-21
+  - text: "Position wizard titles on one line (D-INV-12)"
+    done: 2026-11-21
+  - text: "Four theme calls, ScrollableNavBar deleted (D-PLAT-14)"
+    done: 2026-11-21
+  - text: "Import marks shortened names, a new category can be renamed (D-DATA-56)"
+    done: 2026-11-21
+  - section: "From Gerald's report · 2026-11-21"
+  - text: "Pending dot cleared once the queue settles (E-OFF-45)"
+    done: 2026-11-21
+  - text: "Scanned split leads with the receipt icon (E-BKG-92)"
+    done: 2026-11-21
+  - text: "No line when split parts already match (E-BKG-93)"
+    done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"

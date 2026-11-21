@@ -759,3 +759,20 @@ items:
     then: "read *Save* and *Close* · fixed 2026-11-20 (device test, a11y sweep)"
     status: fixed
     risk: low
+  - id: E-BKG-92
+    group: Split
+    title: "A scanned split led with the split icon"
+    when: "a receipt scanned into several categories · Budget Book row of the purchase"
+    then: "the purchase row leads with the receipt icon, a split typed by hand keeps the split icon · fixed 2026-11-21 (Gerald)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/budget_book/split_group_tile_test.dart
+        name: "a split from a scanned receipt leads with the receipt icon"
+  - id: E-BKG-93
+    group: Split
+    title: "A green line when the parts already match"
+    when: "booking form, split · the parts add up to the total, a zero total included"
+    then: "no line · only *left to assign* or *over the total* show, when something is off · fixed 2026-11-21 (Gerald)"
+    status: fixed
+    risk: low

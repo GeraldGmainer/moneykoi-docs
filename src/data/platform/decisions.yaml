@@ -137,8 +137,10 @@ items:
 
   - id: D-PLAT-14
     question: Four theme calls that move pixels?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **all four** (Gerald, 2026-11-21) · drawer glyph = primary text in dark (`#E6E6E6`, was white) · loading overlay `scrimStrong` (0.4) · remote-loading bar accent → secondary accent · inline error inset 40 · `ScrollableNavBar` and `tabLabelIdle` deleted · since 2.2.1
       - drawer button glyph: pure white on every tab · candidate: `primaryTextColor` off Home
       - loading overlay dims 0.5 · candidate: `scrim` (0.33) or `scrimStrong` (0.4)
       - remote-loading bar: Material blue · candidate: accent → secondary accent
@@ -314,3 +316,45 @@ items:
       - chart axes and chart labels in **万 / 億** (195万), not k / M (device test C-U2)
       - **no space** between a number and its counter (3件, 2か月), as 304 of 347 strings already had (C-U3)
       - **支出**, never 出費 · **カテゴリ**, never カテゴリー
+  - id: D-PLAT-30
+    question: Growth · faceless or the developer's face?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **the developer, in text** (Gerald, 2026-11-21) · Reddit, forums, replies · always disclosed
+      - video stays faceless · replaces *faceless* of the 11-19 growth plan for text channels
+  - id: D-PLAT-31
+    question: Positioning · a new main line?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **yes, store + site** (Gerald, 2026-11-21)
+      - de *Das Haushaltsbuch für alle, die ihre Daten nicht hergeben.*
+      - en *The household budget book for people who keep their data to themselves.*
+      - Play long description opener + `/de`, `/en` hero subline · uploads stay Gerald's
+  - id: D-PLAT-32
+    question: Onboarding · promise *Ready in 3 minutes*?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **only after timing 5 first runs** (Gerald, 2026-11-21) · T-PLAT-38
+      - all five within 3 minutes → onboarding + site may say *In 3 Minuten startklar*
+      - otherwise no time promise anywhere
+    related: [T-PLAT-38]
+  - id: D-PLAT-33
+    question: Site · which Austrian content?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **4 posts, de + en** (Gerald, 2026-11-21): 13th / 14th salary · ORF fee · operating costs · employee tax return
+      - **a bank export guide per bank** · only once that bank's real file is in the corpus (T-DATA-10)
+      - a bank's name in any copy needs the same file · claim register
+    related: [T-DATA-10]
+  - id: D-PLAT-34
+    question: Reddit · ask for bank CSV header lines?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **yes** (Gerald, 2026-11-21) · r/Austria, r/Finanzen where the rules allow
+      - column names only, never a booking · disclosed as the developer (D-PLAT-30)
+    related: [T-PLAT-39, D-PLAT-30]

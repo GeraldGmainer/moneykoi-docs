@@ -102,7 +102,7 @@ items:
       - "or: category picker → last row *Split across categories* → part one's sheet opens with the total"
       - "tap part one → lower its amount → *Apply*"
       - "*Add part* → sheet opens with the rest filled in → category → *Apply*"
-      - "*Parts match the total* → *Save*"
+      - "the parts add up (no line left) → *Save*"
     result: one booking per part · one group in the ledger
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart

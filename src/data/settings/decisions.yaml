@@ -45,6 +45,7 @@ items:
     question: Scanner camera in light mode · pin the whole camera screen dark?
     status: open
     answer: |
+      - 2026-11-21 (Gerald): kept for 2.2.1 · revisit with the accent-colour work · pinning the live camera dark needs a dark-only palette scope first
       - built: only what is drawn on the camera feed stays dark (frame, koi corners, row ticks) · panels and buttons follow the theme
       - why: the same panels are the review pages' save bar and sheets · pinning them would put dark panels on light review pages
       - 1: keep it · 2: pin the live camera screen dark (needs a dark-only subtree, the theme has none yet)

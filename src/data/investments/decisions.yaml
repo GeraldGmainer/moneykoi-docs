@@ -69,8 +69,10 @@ items:
       - app + web
   - id: D-INV-12
     question: New position wizard · one gutter for the step titles?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **all three on one line** (Gerald, 2026-11-21) · the step titles and intros sit where step 1's does, on the card edge · the title no longer moves between steps · since 2.2.1
       - today: step 1 *Asset* sits on the page gutter (above the search and list), steps 2 and 3 line up with the text inside the cards · the title moves ~16 dp between steps (device test B-U9)
       - a) keep · each title lines up with its own step's content
       - b) one inset for all three · the title stops moving, step 1's no longer lines up with the search field

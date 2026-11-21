@@ -3,8 +3,10 @@
 items:
   - id: D-DATA-1
     question: Who may create a backup?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **owner and admin, as shipped** (Gerald, 2026-11-21) · members export their own view through the CSV export
       - shipped: owner + admin · plan said any member
       - a product call for Gerald, not a bug
   - id: D-DATA-2
@@ -527,11 +529,81 @@ items:
     related: [D-DATA-53, D-DATA-54, R-DATA-103, R-DATA-106, R-DATA-78, J-DATA-22, J-DATA-23]
   - id: D-DATA-56
     question: Import · a category or account name over 20 characters, cut hard or at a word?
-    status: open
+    status: decided
+    date: 2026-11-21
     answer: |
+      - **d) hard cut, marked for renaming** (Gerald, 2026-11-21) · *Categories* and *Accounts* show *Shortened to 20 characters* · a new category gets *Rename* in its sheet (an account's sheet already had a name field) · a name the book already has picks that category · two names renamed alike make one category · app 2.2.1, the web keeps the plain cut
       - today: cut hard to 20 · *Household & Utilities* becomes a new category *Household & Utilitie* (device test B-U13)
       - kept hard on purpose (BOOKING_IMPORT_AI_CONTEXT §5): a word cut merges more names into one · *Household & Utilities* and *Household & Garden* would both become *Household*
       - a) keep the hard cut
       - b) cut at a word, like the description (D-BANK-9) · app and web
       - c) a longer name limit · server column, migration, every form
       - d) hard cut, but the Categories step marks a cut name for renaming
+  - id: D-DATA-57
+    question: Import · Money Koi in Android's Share sheet?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **yes, free** (Gerald, 2026-11-21) · bank apps *share* their export · open-with alone misses them
+      - **CSV labels only**: `text/csv`, `text/comma-separated-values`, `application/csv`
+      - never *unknown file* (`application/octet-stream`) · Money Koi would show for every shared file
+      - label *In Money Koi importieren* · Pro → bank import, Free → simple import, as D-DATA-52
+      - `IMPORT_FRICTION_PLAN.md` phase 1 · roadmap `nov`
+    related: [D-DATA-52, T-DATA-11]
+  - id: D-DATA-58
+    question: Import · say more clearly that a full re-import is safe?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **yes, result + file step** (Gerald, 2026-11-21) · app + web · free
+      - result: *{n} already in the book, skipped* + *Next time, simply export the whole period again. Whatever is already in the book is skipped.*
+      - file step: *Better to export too much than too little: duplicates are recognized*
+      - `IMPORT_FRICTION_PLAN.md` phase 2 · roadmap `nov`
+  - id: D-DATA-59
+    question: Import · a file read without confidence · how does Gerald learn its format?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - ***Send column headers*** (Gerald, 2026-11-21) · free · app + web
+      - opens the user's own mail app → `support@moneykoi.com` · no server
+      - header line, delimiter, encoding, column count · no header row → only the column kinds
+      - **no amounts, no names** · a header cell that reads as an IBAN, amount or date is dropped
+      - on *Columns* only after a read without confidence, and on *no rows*
+      - `IMPORT_FRICTION_PLAN.md` phase 4
+    related: [D-DATA-54, T-DATA-10]
+  - id: D-DATA-60
+    question: Web import · drop anywhere, paste a table?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **both** (Gerald, 2026-11-21) · free
+      - a CSV dropped on any web page → the import with that file · held in memory, never the URL
+      - *Paste a table* on the file step · rows copied from online banking · no preamble, so no balance compare
+      - `IMPORT_FRICTION_PLAN.md` phase 5 · roadmap `nov`
+  - id: D-DATA-61
+    question: Import · an *Open bank app* button?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **planned, not built yet** (Gerald, 2026-11-21) · **Pro**: kept per saved format
+      - Android first · picked once on the result · then on the import reminder and the file step
+      - only bank apps verified on a device · never Play's *all apps* permission
+      - iPhone only for a bank with a verified link · waits for T-DATA-11
+    related: [T-DATA-11]
+  - id: D-DATA-62
+    question: iPhone · a Share Extension for bank files?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **test first, at the iOS launch** (Gerald, 2026-11-21) · the app already registers for CSV
+      - a bank app that doesn't list Money Koi → an agent plans the extension
+    related: [T-DATA-12]
+  - id: D-DATA-63
+    question: Import · a personal import email address?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **no** (Gerald, 2026-11-21)
+      - the server would receive bank data · breaks *Money Koi's server never receives them*
+      - Austrian banks mostly mail PDFs, not CSV
+      - opening the attachment from the mail app already works (open-with)
