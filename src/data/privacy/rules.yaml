@@ -313,6 +313,28 @@ items:
       - file: test/app/sentry/sentry_helper_test.dart
         name: never records or captures the screen
     related: [D-PRIV-1]
+  - id: R-PRIV-43
+    group: What leaves the phone
+    title: "Error reports on the web: opt-out, scrubbed, EU"
+    text: |
+      - Sentry EU · in the browser only, the server reports nothing
+      - only the published site (my.moneykoi.com) · never a local, preview or test build
+      - no user, IP, cookies, headers, request bodies or query strings · the app's scrubbing · no replay, no screenshots, no tracing
+      - errors and session start/end · failed network requests are dropped
+      - Settings › Privacy › *Error reports* · on by default, per browser · off stops Sentry at once · survives a logout
+      - the same switch as the app (Gerald, 2026-11-21)
+    source: moneykoi-web APP_SHELL §5a
+    tests:
+      - file: src/lib/error-reports/error-reports.test.ts
+        repo: web
+        name: "starts once, in production, with no user info, cookies, headers, bodies or query"
+      - file: src/lib/error-reports/error-reports.test.ts
+        repo: web
+        name: "a logout clears this browser’s storage but keeps reports switched off (T-PLAT-32)"
+      - file: src/lib/error-reports/scrub.test.ts
+        repo: web
+        name: "keeps the stack, scrubs the message and drops the user, headers and query"
+    related: [R-PRIV-40, T-PLAT-33]
   - id: R-PRIV-41
     group: What leaves the phone
     title: "Live prices: the only request"

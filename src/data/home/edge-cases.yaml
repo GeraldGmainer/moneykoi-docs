@@ -318,3 +318,16 @@ items:
     then: "the count stays at its normal size inside its pill · fixed 2026-11-21 · before, *2* grew over the bell and the avatar's edge (device test F-U10)"
     status: fixed
     risk: low
+  - id: E-HOM-36
+    group: Home
+    title: "Home broke apart at the largest text size"
+    when: "iOS AX5 / Android font size 2.0 · Home"
+    then: "card titles, badges, *Show details* and trend pills stop at 130 % (D-HOM-19) · the total balance's loading placeholder stays in its row like the amount · fixed 2026-11-21 · before, four layout errors on the first frame, titles broken letter by letter, pills overflowing (device test F4)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/home/ui/widgets/cash_flow_overview_test.dart
+        name: "the largest system text caps the title and the pills at 130 %, nothing overflows (device test F4)"
+      - file: test/shared/ui/card/custom_card_with_action_test.dart
+        name: "the largest system text caps the title, badge and footer at 130 %, the body keeps growing (device test F4)"
+    related: [D-HOM-19]

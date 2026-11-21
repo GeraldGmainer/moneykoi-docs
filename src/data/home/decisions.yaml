@@ -165,3 +165,14 @@ items:
       - opens the import by plan, as open-with · hidden for a member who may not import, and in demo
       - `IMPORT_FRICTION_PLAN.md` phase 3 · roadmap `nov`
     related: [D-HOM-11]
+
+  - id: D-HOM-19
+    question: Card titles at the largest text size?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **stop growing at 130 %** (Gerald, 2026-11-21) · card titles, their badge, *Show details* and the trend pills · like the bottom bar and the view tabs
+      - amounts and body text keep following the system size
+      - before: iOS AX5 broke titles letter by letter (*Cas h flo w*), the pills overflowed, the forecast footer overlapped (device test F4)
+      - a) cap at 130 % · b) titles wrap by word, cards get taller · c) keep as is
+    related: [E-HOM-36]

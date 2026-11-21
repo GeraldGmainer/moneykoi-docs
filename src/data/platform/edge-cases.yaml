@@ -295,3 +295,13 @@ items:
     then: "*2026年 ▾ 11月 ▾* · the locale's own year-month order decides, the year carries 年 · fixed 2026-11-21 · before, *11月 ▾ 2026 ▾* (device test C-U16)"
     status: fixed
     risk: low
+  - id: E-PLAT-26
+    group: Accessibility
+    title: "Settings value cut in half at the largest text size"
+    when: "iOS AX5 / Android font size 2.0 · Settings › a row with a value (*Appearance › Light*)"
+    then: "above 200 % the value moves under the title · fixed 2026-11-21 · before, the value took the whole row, was cut in half, and a debug build asserted (device test F-U12)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/settings/ui/widgets/budget_settings_tile_test.dart
+        name: "the largest system text puts the value under the title (device test F-U12)"

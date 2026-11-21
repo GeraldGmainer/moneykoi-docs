@@ -108,6 +108,15 @@ agents:
     done: 2026-11-21
   - text: "Site: features line and import posts updated"
     done: 2026-11-21
+  - section: "Third round · decided 2026-11-21"
+  - text: "Home investments line counts unpriced-series positions (D-INV-14)"
+    done: 2026-11-21
+  - text: "Largest text: card chrome stops at 130 %, settings value under the title (D-HOM-19)"
+    done: 2026-11-21
+  - text: "Web: XIRR — under 30 days, as in the app (D-INV-13)"
+    done: 2026-11-21
+  - text: "Web: Sentry with a per-browser switch (T-PLAT-32 · Gerald: T-PLAT-33)"
+    done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"

@@ -304,7 +304,7 @@ items:
     group: Valuation
     title: "Annualized return of a one-day-old position"
     when: "a position bought yesterday, valued 50 % above cost · its page › *Annualized return (XIRR)*"
-    then: "reads *—* until the position is 30 days old (D-INV-13 b) · a long figure shrinks to half the row, the label keeps its width · fixed 2026-11-21 · before, +50 % over one day annualized to about 10^64 % and printed *+9,223,372,036,854,775,807,000…%* (int64 max) · web: still from the second day (`xirr.ts`)"
+    then: "reads *—* until the position is 30 days old (D-INV-13 b) · a long figure shrinks to half the row, the label keeps its width · fixed 2026-11-21 · before, +50 % over one day annualized to about 10^64 % and printed *+9,223,372,036,854,775,807,000…%* (int64 max) · web the same since 2026-11-21 (`xirr.ts`)"
     status: fixed
     risk: medium
     tests:
@@ -312,6 +312,9 @@ items:
         name: "a position bought yesterday, 50 % up, is null rather than ~10^64 % (E-INV-31)"
       - file: test/features/investment/domain/services/xirr_test.dart
         name: "a span of 29 days is null, 30 days gets a rate"
+      - file: src/app/(main)/investments/lib/xirr.test.ts
+        repo: web
+        name: "a span of 29 days is null, 30 days gets a rate, as in the app (D-INV-13)"
   - id: E-INV-32
     group: Valuation
     title: "Flat value line labels its axis 301 / 300 / 300"
@@ -339,3 +342,16 @@ items:
     then: "phone: the row runs on under the gutter to the screen edge · tablet: the chips wrap onto two lines inside the column · fixed 2026-11-21 · before, the cut fell right after *Gain* of *Gain %* and read *Value · Gain · Gain* (device test F-U2, D-U6)"
     status: fixed
     risk: low
+  - id: E-INV-35
+    group: Valuation
+    title: "Home value line ended far below the headline"
+    when: "Home › Investments · a position priced in the headline but without a price series (no series downloaded, or one recorded value)"
+    then: "the line counts it at its last known price on every day and ends at the headline (D-INV-14) · fixed 2026-11-21 · before, it left the position out and ended near $3.1k under $6,365 (device test D2)"
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/home/view_models/investments_glance_chart_test.dart
+        name: "a quoted position without a series counts at its current price, so the line ends at the headline (D2)"
+      - file: test/features/home/view_models/investments_glance_chart_test.dart
+        name: "a recorded value is carried back to the range start, not left out before it"
+    related: [D-INV-14]

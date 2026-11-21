@@ -81,9 +81,21 @@ items:
     status: decided
     date: 2026-11-21
     answer: |
-      - **b) from 30 days on** (Gerald, 2026-11-21, with the 2.2.1 fixes) · shorter reads *—* · app 2.2.1, web still open
+      - **b) from 30 days on** (Gerald, 2026-11-21, with the 2.2.1 fixes) · shorter reads *—* · app 2.2.1 · web since 2026-11-21 (`xirr.ts`)
       - before: shown from the second day · a short span blew a small gain up to an absurd rate (E-INV-31)
       - a) only from one year on · below it the simple return (the usual reporting rule, GIPS)
       - b) from 30 days on
       - c) always, but a rate past a cap (e.g. ±1000 %) reads *—*
       - the row also needs to survive a long figure: the label should keep its width
+  - id: D-INV-14
+    question: Home › Investments · a position without a price series in the value line?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **carried at its last known price** (Gerald, 2026-11-21) · counted on every day of the range, so the line ends at the headline
+      - a current price but no series (no series downloaded) → that price, flat across the range
+      - a recorded value that starts inside the range → carried back flat to the range start
+      - no price at all → still left out, as in the headline
+      - before: such positions dropped out of the line silently · it ended near $3.1k under a $6,365 headline (device test D2)
+      - a) carry the last known price · b) leave them out and name them in a note · c) keep as is
+    related: [E-INV-35]
