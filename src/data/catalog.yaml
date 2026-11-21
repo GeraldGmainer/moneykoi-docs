@@ -147,8 +147,10 @@
 - id: detect-recurring
   name: Detect recurring rules from bookings
   area: money
-  tier: free
+  tier: pro
   status: planned
+  docs: recurring
+  note: new payments, price changes, dormant ones · Home one at a time · a list after a bank import · Free sees the count (D-REC-3) · `SMART_RECURRING_PLAN.md`
 - id: bill-qr
   name: Scan a bill's payment code
   area: money
@@ -218,6 +220,16 @@
   name: Budget rollover
   area: money
   feature: budgetRollover
+  note: surplus only · opt-in per budget · capped at one budget amount · part of *Close the month* (D-BUD-21)
+  docs: budgets
+- id: month-close
+  name: Close the month
+  area: money
+  tier: pro
+  status: planned
+  note: review only, nothing locked · budgets, carry-over, month summary · Home card days 1–7 + opt-in notification on the 1st (D-BUD-20) · `MONTH_CLOSE_PLAN.md`
+  web: app-only
+  docs: budgets
 - id: voice-input
   name: Voice input for bookings
   area: money
@@ -349,7 +361,7 @@
   tier: pro
   status: planned
   docs: analytics
-  note: a summary of each month · no plan yet
+  note: the month summary of *Close the month* (D-BUD-20) · `MONTH_CLOSE_PLAN.md`
 - id: personal-inflation
   name: Price changes of what was bought
   area: viewing
@@ -405,6 +417,29 @@
   area: data
   tier: free
   note: from Files or a mail attachment · into the active book · since 2026-11-10
+  web: app-only
+  docs: data
+- id: share-import
+  name: Share a bank file into Money Koi
+  area: data
+  tier: free
+  status: planned
+  note: Android Share sheet · CSV labels only · Pro → bank import, Free → simple import (D-DATA-57) · `IMPORT_FRICTION_PLAN.md`
+  web: app-only
+  docs: data
+- id: import-header-mail
+  name: Send a bank file's column headers
+  area: data
+  tier: free
+  status: planned
+  note: the user's own mail app · column names only, no data (D-DATA-59) · app + web
+  docs: data
+- id: import-open-bank-app
+  name: Open the bank app from the import
+  area: data
+  tier: pro
+  status: planned
+  note: picked once per saved format · Android first, verified bank apps only (D-DATA-61) · waits for T-DATA-11
   web: app-only
   docs: data
 - id: book-export
@@ -526,6 +561,14 @@
   feature: webDashboard
   note: follows the book · free member of a Cloud book can use it
   docs: privacy
+- id: web-import-drop-paste
+  name: Drop or paste a bank file anywhere
+  area: web
+  tier: free
+  status: planned
+  note: a CSV dropped on any web page opens the import · a table pasted from online banking (D-DATA-60)
+  web: web-only
+  docs: data
 
 # App & privacy
 - id: sign-in

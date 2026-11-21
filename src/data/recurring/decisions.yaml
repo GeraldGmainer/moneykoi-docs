@@ -22,3 +22,14 @@ items:
       - web copy not changed yet
     related: [R-REC-10, D-HOM-13]
 
+  - id: D-REC-3
+    question: Detect recurring payments from bookings · plan, scope, timing?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **Pro** (Gerald, 2026-11-21) · was planned free
+      - finds new payments, price changes, dormant ones · *missed occurrence* dropped
+      - from the book's history + a bank import · Home: one suggestion at a time, at most weekly
+      - after an import: a list on the result · *{n} recurring payments found* → tick → *Add as recurring payments*
+      - Free: one Pro line with the count · ships right after the contract tracker · `SMART_RECURRING_PLAN.md`
+    related: [D-REC-2]

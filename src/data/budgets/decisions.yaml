@@ -52,3 +52,25 @@ items:
       - built 2026-11-17 · before, only payments on or after the due date counted, so an early payer got *missed*
       - source: bug hunt 60
     related: [E-BUD-54]
+  - id: D-BUD-20
+    question: Monthly closing · what is *Close {month}*?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **one flow, Pro** (Gerald, 2026-11-21) · import reminder → bank import → balance compare → *Close {month}*
+      - the page: budgets over / under, carry-over, month summary
+      - **review only** · nothing locked · an old month stays editable
+      - the *closed* mark syncs with the book · **any member** may close · the card hides for everyone
+      - starts from a Home card on days 1–7 + an opt-in notification on the 1st · merged with the import reminder
+      - Free: nothing · `MONTH_CLOSE_PLAN.md` · roadmap `feb-apr`
+    related: [D-BUD-21, D-REC-3]
+  - id: D-BUD-21
+    question: Budget rollover · which direction?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **surplus only** (Gerald, 2026-11-21) · opt-in per budget · overspending never shrinks next month
+      - capped at one budget amount · 12 months back · 12 weeks · 3 years
+      - computed from bookings, never stored · app + web in the same release
+      - part of *Close {month}* · no longer tied to accent colors
+    related: [D-BUD-20]

@@ -100,3 +100,27 @@ items:
       - answer sheet: `STORE_LISTING_AI_CONTEXT.md` §8.1 · the listing may say *stored only as a fingerprint*
       - same pass as T-PRIV-03
       - **agent review 2026-11-13 → no change**: every 2.1.0 server addition is Cloud-only *Other financial info* (fingerprint, learned payees, `import_ref`) · the CSV open-with filter is no permission · `in_app_review` sends Money Koi nothing · console: only confirm *Other financial info* is still ticked
+  - id: T-DATA-10
+    title: One real export per bank
+    owner: gerald
+    detail: |
+      - one CSV each · own accounts or testers · into `moneykoi-imports/<bank>/` + `.expect.json` (its README)
+      - Erste / Sparkasse (George) · Bank Austria · BAWAG / easybank: do they differ? · N26 · bankdirekt · Advanzia, if it exports CSV
+      - DKB: the Visa and the savings export are still missing
+      - unlocks: the bank's name in copy, its site export guide, the cleaner's words (D-PLAT-33)
+  - id: T-DATA-11
+    title: Share a bank file from each bank app
+    owner: gerald
+    detail: |
+      - after phase 1 of `IMPORT_FRICTION_PLAN.md` is in a build (D-DATA-57)
+      - George, Mein ELBA, Bank Austria, BAWAG, N26 · export → Share → *In Money Koi importieren* listed?
+      - not listed → note the type the app sends · each app's package name (for D-DATA-61)
+    command: |
+      adb logcat | grep -i "START u0"
+      # share the export while this runs · the line names the action, type and package
+  - id: T-DATA-12
+    title: iPhone · share a bank file from each bank app
+    owner: gerald
+    detail: |
+      - at the iOS launch · the same five apps on an iPhone · Share → Money Koi listed?
+      - one missing → an agent plans a Share Extension (D-DATA-62)

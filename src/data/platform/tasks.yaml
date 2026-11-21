@@ -578,3 +578,17 @@ items:
       open ios/Runner.xcworkspace
       ./publish.sh ios testflight
     related: [T-PLAT-35, D-HOM-4, C-HOM-035]
+  - id: T-PLAT-38
+    title: Time 5 first runs
+    owner: gerald
+    detail: |
+      - 5 people · a fresh install · Welcome → *Quick start* → first booking · a stopwatch
+      - all ≤ 3 minutes → *In 3 Minuten startklar* may ship (D-PLAT-32)
+      - same session as the hallway test (plan store-growth)
+  - id: T-PLAT-39
+    title: "Reddit: ask for bank CSV header lines"
+    owner: gerald
+    detail: |
+      - r/Austria, r/Finanzen · read each sidebar first · disclosed as the developer (D-PLAT-30)
+      - ask for the first line of the bank's CSV export · column names only, never a booking
+      - answers → an agent, into the corpus notes (T-DATA-10)

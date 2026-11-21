@@ -1,0 +1,33 @@
+# Bank file → book in fewer steps, and the month close. All decided by Gerald on 2026-11-21.
+# Sources: moneykoi-app .agents/plans/IMPORT_FRICTION_PLAN.md, .agents/plan_later/MONTH_CLOSE_PLAN.md,
+# .agents/plan_later/SMART_RECURRING_PLAN.md (the 2026-11-21 block), roadmap.yaml (nov, jan, feb-apr).
+title: "Import & month close"
+goal: "Bank file → book in fewer taps · close a month (Pro)"
+gerald:
+  - section: "Bank files"
+  - ref: T-DATA-10
+  - ref: T-PLAT-39
+  - section: "Devices"
+  - ref: T-DATA-11
+  - ref: T-DATA-12
+  - ref: T-BKG-10
+  - section: "Promise"
+  - ref: T-PLAT-38
+agents:
+  - section: "Nov 22 → 29 · IMPORT_FRICTION phases 1–5"
+  - text: "Android share target · CSV labels only (D-DATA-57)"
+  - text: "Result + file-step reassurance copy · app + web (D-DATA-58)"
+  - text: "Checklist: *Or import a bank file* under first entry (D-HOM-18)"
+  - text: "*Send column headers* on Columns · app + web (D-DATA-59)"
+  - text: "Web: drop anywhere + paste a table (D-DATA-60)"
+  - section: "Feb → Apr"
+  - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
+  - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"
+  - section: "Site & store"
+  - text: "Positioning line: Play long description + /de, /en hero (D-PLAT-31)"
+  - text: "Posts de + en: 13th / 14th salary · ORF fee (D-PLAT-33)"
+  - text: "Posts de + en: operating costs · employee tax return (D-PLAT-33)"
+  - text: "A bank export guide per bank once its file is in (T-DATA-10)"
+  - text: "*In 3 Minuten startklar* only after T-PLAT-38 passes (D-PLAT-32)"
+  - section: "Later"
+  - text: "*Open bank app* · after the device pass T-DATA-11 (D-DATA-61)"

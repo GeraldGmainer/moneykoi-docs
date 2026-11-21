@@ -85,3 +85,10 @@ items:
       - count today's taps per way in: the + button, quick-add, Home quick actions, the widget, the scanner, a recurring rule's *book now*
       - look for cuts: better defaults (last account and category), suggestions, saving straight from quick-add, fewer screens
       - output: proposals with the tap count before and after · anything that changes what a user sees is Gerald's call
+  - id: T-BKG-10
+    title: Auto-capture phase 0 · notification samples
+    owner: gerald
+    detail: |
+      - January 2027 (D-BKG-46) · `AUTO_CAPTURE_PLAN.md` phase 0
+      - real payment notifications from own bank apps · the Android 15+ redaction · the iOS Wallet *Transaction* trigger
+      - an agent turns them into fixtures → go / no-go
