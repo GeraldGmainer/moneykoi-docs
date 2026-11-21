@@ -140,3 +140,13 @@ items:
     answer: |
       - **off** · sheet says *Collected automatically*
       - every other scanned bill: on · 2 days before
+  - id: D-FC-24
+    question: Goals and planned payments · how do they work together?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **a linked planned payment** (Gerald, 2026-11-21): a goal with a target date offers *Plan in forecast* · one planned payment with the goal's name, target and date, linked through `forecast_item.goal_id`
+      - editing the goal moves it · reaching or deleting the goal retires it
+      - a planned payment whose name or amount matches a goal is offered *Link to goal*
+      - why: a goal *Japan 4,000 €* moved from 01.07.2027 to 01.12.2026 left its planned payment on 28.11.2026 (Gerald's test) · today nothing links them, `goal_id` exists in the schema since 2026-09-27 but nothing sets it
+      - app + web · after 2.2.1 · no plan file yet · catalog row *goal-planned-payment*, Pro like the forecast
