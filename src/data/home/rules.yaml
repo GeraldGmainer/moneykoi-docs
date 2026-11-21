@@ -130,7 +130,7 @@ items:
     title: Hold + → the create menu
     text: |
       - tap **+** → the full booking form, as before
-      - hold **+** → a card above it, page dimmed, + turns into × · top to bottom: *New booking* · *Add receipt* (typed by hand) · *Scan receipt* · *Quick entry*
+      - hold **+** → a card above it, page dimmed, + turns into × · top to bottom: *Import bank file* (Pro, lock on Free → paywall, since 2.2.1) · *New booking* · *Add receipt* (typed by hand) · *Scan receipt* · *Quick entry*
       - *Quick entry* nearest the thumb · it was what holding + did before
       - hold, slide onto a row, lift → opens it · lift elsewhere → the menu stays for a tap
       - tap the dimmed page, the × or Android back → closes, nothing opens
@@ -142,7 +142,7 @@ items:
       - file: test/main/ui/widgets/create_menu_test.dart
         name: lifting off the rows keeps the menu open for a tap
       - file: test/main/ui/widgets/shell_create_button_test.dart
-        name: lists the four ways to add, quick entry nearest the +
+        name: lists the five ways to add, the bank import farthest and quick entry nearest the +
       - file: test/main/ui/widgets/double_back_to_close_test.dart
         name: with the create menu open, back closes the menu instead
     related: [D-HOM-16, R-BKG-10]

@@ -94,6 +94,8 @@ agents:
     done: 2026-11-21
   - text: "No line when split parts already match (E-BKG-93)"
     done: 2026-11-21
+  - text: "Create menu: Import bank file on top, Pro lock (R-HOM-15)"
+    done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"
