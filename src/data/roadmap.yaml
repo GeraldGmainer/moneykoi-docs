@@ -13,9 +13,6 @@
       why: iPhone gets what Android has
     - ref: T-MON-02
       why: Apple products · iOS sells from its first release
-    - ref: share-import
-      size: S
-      why: bank apps share their export · open-with misses them (D-DATA-57)
     - ref: import-header-mail
       size: S
       why: unread bank files reach Gerald · no data leaves (D-DATA-59)

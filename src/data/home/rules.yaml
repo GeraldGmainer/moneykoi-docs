@@ -232,6 +232,7 @@ items:
       - 5 items: first entry · starting balances · scan · recurring payment · monthly budget · ticked from data, also from the web (D-HOM-11, 2026-11-11)
       - *Set starting balances* opens the balances dialog · only in a book the user owns (4 items in someone else's) · a credit card is typed as what is owed · saving or ticking it by hand lets the balance check appear
       - *Add the first entry* has one button, *Add entry* · scanning is the next-but-one item · no widget item (Tips & features, Settings)
+      - under *Add entry* the line *Or import a bank file* (since 2.2.1, D-HOM-18): Pro → bank import · Free → simple import · only for an owner or admin, like the import · not a sixth item
       - tap an open item's circle → ticked by hand (skip) · tap again → open · a tick from data cannot be taken back
       - next open item expanded with its button · *All set* once, then gone · × has Undo · hand-ticking the last item has Undo
       - never for a read-only member · an existing account on a new phone never sees it
@@ -243,6 +244,10 @@ items:
         name: "ticks come from data: a booking, a starting balance, a scan, an active rule, an active budget"
       - file: test/features/getting_started/ui/getting_started_card_test.dart
         name: × dismisses with an undo
+      - file: test/features/getting_started/ui/getting_started_card_test.dart
+        name: a member of a shared book does not see it, an admin does
+      - file: test/features/getting_started/ui/getting_started_card_test.dart
+        name: "opens the import by plan"
       - file: test/features/getting_started/bloc/getting_started_cubit_test.dart
         name: a hand tick skips an open item at once and records it; a second tap takes it back
       - file: test/features/getting_started/ui/getting_started_card_test.dart
@@ -251,7 +256,7 @@ items:
         name: the action opens the balances dialog; a save settles the question and reloads Home
       - file: test/features/getting_started/use_cases/get_checklist_use_case_test.dart
         name: "an invited member's book has no starting-balances item"
-    related: [R-HOM-01, R-SET-12, D-HOM-11]
+    related: [R-HOM-01, R-SET-12, D-HOM-11, D-HOM-18]
   - id: R-HOM-41
     group: New users
     title: Cards earn their place

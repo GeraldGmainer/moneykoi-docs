@@ -430,8 +430,8 @@
   name: Share a bank file into Money Koi
   area: data
   tier: free
-  status: planned
-  note: Android Share sheet · CSV labels only · Pro → bank import, Free → simple import (D-DATA-57) · `IMPORT_FRICTION_PLAN.md`
+  note: Android share sheet *In Money Koi importieren* · CSV types only, never octet-stream · Pro → bank import, Free → simple import (D-DATA-57, R-DATA-91) · which bank apps list it is T-DATA-11 · iPhone at the iOS launch (D-DATA-62)
+  since: app 2.2.1 · Android
   web: app-only
   docs: data
 - id: import-header-mail

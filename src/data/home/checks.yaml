@@ -13,6 +13,8 @@ groups:
         text: Fresh setup → *Getting started* on Home, 5 items, no widget item · first booking → tick + confetti · *Set starting balances* → Card 500 → account −500, total down by 500 · recurring payment, budget tick · all done → *All set* once → gone on next open · × → Undo restores · no separate *Set starting balance* card
       - id: C-HOM-011
         text: Existing account on a wiped phone → no checklist, no hints · Debug → *Re-arm new-user guidance* brings them back
+      - id: C-HOM-036
+        text: "2.2.1 · fresh setup → *Add the first entry* → *Or import a bank file* under *Add entry* → Pro: bank import · Free: simple import · a member of a shared book: no line · German and Japanese not clipped on a small phone (D-HOM-18)"
       - id: C-HOM-012
         text: One booking → no trend, no timeline, no *Upcoming* · second day booked → trend + timeline appear · first rule → *Upcoming* appears
       - id: C-HOM-013

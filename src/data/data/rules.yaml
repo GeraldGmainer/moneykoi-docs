@@ -379,7 +379,7 @@ items:
       - a saved format + learned payees go back too → R-DATA-88
       - leave the page → undo gone
     source: BOOKING_IMPORT §11
-    related: [R-DATA-88]
+    related: [R-DATA-88, R-DATA-108]
     tests:
       - file: test/features/data_import/use_cases/undo_import_use_case_test.dart
         name: a moved starting balance is put back as it was (D-DATA-17)
@@ -387,6 +387,24 @@ items:
         name: everything the import wrote is deleted, bookings and their labels first
       - file: test/features/data_import/use_cases/undo_import_use_case_test.dart
         name: a category someone booked onto since is kept
+  - id: R-DATA-108
+    group: CSV import
+    title: A full re-export is safe, and the import says so
+    text: |
+      - result: *{n} rows imported earlier* for rows matched as *Already imported* or *Deleted earlier* · no longer counted in *not selected*
+      - result ends with *The next export can cover the whole period again. Rows imported earlier are recognized and left out.* · not after Undo, not after a partial import
+      - File step: *Better to export too much than too little: duplicates are recognized*, always
+      - both imports, every plan: the re-import key and the ±3-day check never depend on the mode
+      - since 2.2.1 · web: not yet, with D-DATA-60 (D-DATA-58)
+    source: BOOKING_IMPORT §12
+    tests:
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: rows imported earlier get their own line, and the result says a full re-export is safe (D-DATA-58)
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: no line for rows imported earlier when there are none
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: the file step explains the feature and offers the picker
+    related: [D-DATA-58, R-DATA-38]
   - id: R-DATA-39
     group: CSV import
     title: Insert or skip, never update
@@ -788,9 +806,11 @@ items:
     related: [D-DATA-38, R-BC-11]
   - id: R-DATA-91
     group: Bank import
-    title: Open a CSV with Money Koi
+    title: Open or share a CSV with Money Koi
     text: |
       - Free · app only · from Files, Downloads or a mail attachment
+      - **share** (Android, since 2.2.1): *Share › In Money Koi importieren* from any app · CSV types only · a PDF or an unlabelled file never lists Money Koi · lands exactly like an opened file (D-DATA-57)
+      - Pro → bank import · Free → simple import (D-DATA-52)
       - decided by **content**: a zip → restore · a table of 2+ columns → import · else *This file can't be opened*
       - into the active book · the File step says *Into {book}*
       - a member gets the owner-or-admin note · nothing is read

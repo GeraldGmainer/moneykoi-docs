@@ -11,6 +11,9 @@ gerald:
     done: 2026-11-20
   - section: "Android · Sun Nov 22"
   - text: "`./publish.sh internal` → device pass on the internal build"
+  - text: "Internal build: share pass C-DATA-085, checklist line C-HOM-036"
+  - ref: T-DATA-11
+    note: "the share target is in this build · bank apps that list Money Koi"
   - text: "`./publish.sh promote` → production"
   - text: "Play shows 2.2.1 live → push its release notes migration"
   - section: "iOS · after 2.2.0 is live"
@@ -95,6 +98,15 @@ agents:
   - text: "No line when split parts already match (E-BKG-93)"
     done: 2026-11-21
   - text: "Create menu: Import bank file on top, Pro lock (R-HOM-15)"
+    done: 2026-11-21
+  - section: "Import friction · picked 2026-11-21"
+  - text: "Android share sheet opens the CSV import (D-DATA-57)"
+    done: 2026-11-21
+  - text: "Result counts earlier imports, re-export note, File-step hint (D-DATA-58)"
+    done: 2026-11-21
+  - text: "Checklist: Or import a bank file under the first entry (D-HOM-18)"
+    done: 2026-11-21
+  - text: "Site: features line and import posts updated"
     done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
