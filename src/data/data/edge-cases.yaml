@@ -861,3 +861,13 @@ items:
     tests:
       - file: test/features/data_import/ui/booking_import_page_test.dart
         name: "one payee holding every open row gets no second row for the same bookings (A-U5)"
+  - id: E-DATA-108
+    group: CSV import
+    title: "Import progress trailed the database by a chunk"
+    when: "a large file, *Importing bookings… n / total*"
+    then: "the count is taken after each chunk is written · fixed 2026-11-21 · before, *500 / 2,472* while 1,000 rows were already saved, then a jump at the end (device test A-U6)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/use_cases/commit_import_use_case_test.dart
+        name: "the bookings count reports what is already written, never a chunk behind (A-U6)"

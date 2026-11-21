@@ -38,3 +38,11 @@ items:
       - **left as they are** · a card's starting balance typed in setup before the fix stays positive
       - the user corrects it by editing the starting balance
       - why: a positive card balance can also be a real credit on the card · nothing tells the two apart
+  - id: D-LED-8
+    question: Does a category's total in a list carry a sign?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **yes, minus for an expense and plus for income** (Gerald, 2026-11-21): Budget Book › Summary rows, the Analytics category ranking and income breakdown, the subcategory sheet, the Home cash-flow breakdown
+      - before, the Summary printed *-¥25,776* and Analytics *¥25,776* for the same total (device test C-U10)
+      - an exact zero stays bare · labelled totals (*INCOME*, *EXPENSES*, *Spent*) keep no sign

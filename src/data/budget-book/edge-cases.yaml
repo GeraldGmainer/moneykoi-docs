@@ -51,7 +51,7 @@ items:
     title: Empty book on a small phone
     when: no bookings · 360×640 dp phone
     then: |
-      - koi shrinks (down to 72 dp), then is dropped · *Add transaction* above the bottom bar
+      - koi shrinks (down to 72 dp), then is dropped · *Add booking* above the bottom bar
       - was a 12 px overflow stripe (fixed 2026-10-18) · every full-page empty state does the same
     status: fixed
     risk: medium
@@ -154,8 +154,8 @@ items:
   - id: E-BB-17
     group: Periods
     title: "Tab switched during the first load"
-    when: "Budget Book opens · *Transactions* tapped before the first load lands, or a sync reload overlaps a period tap"
-    then: "the chosen tab shows its own rows · fixed 2026-11-16 · before, skeletons or a summary page under the Transactions tab until the next load (bug hunt 34)"
+    when: "Budget Book opens · *Bookings* tapped before the first load lands, or a sync reload overlaps a period tap"
+    then: "the chosen tab shows its own rows · fixed 2026-11-16 · before, skeletons or a summary page under the Bookings tab until the next load (bug hunt 34)"
     status: fixed
     risk: medium
     tests:

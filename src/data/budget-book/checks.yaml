@@ -14,9 +14,9 @@ groups:
       - id: C-BB-005
         text: Week start Sunday + month start 25 → periods, labels, paging agree · test over late-Oct DST
       - id: C-BB-006
-        text: "Small_Phone, new book → Book tab: header *October 2026* · smaller koi · *Add transaction* above the bar, no stripe"
+        text: "Small_Phone, new book → Book tab: header *October 2026* · smaller koi · *Add booking* above the bar, no stripe"
       - id: C-BB-007
-        text: Empty book → *Add transaction* + *Scan a receipt* on every tab · scan lands on the scanner
+        text: Empty book → *Add booking* + *Scan a receipt* on every tab · scan lands on the scanner
   - id: release-2-0-0
     title: 2.0.0 · 2026-11-08
     items:

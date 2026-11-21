@@ -244,3 +244,10 @@ items:
     then: "the row scrolls out to the sheet edge · fixed 2026-11-21 · the lists pad themselves now · before, clipped at the sheet's inner padding (*Pet Foc*) (device test B-U3)"
     status: fixed
     risk: low
+  - id: E-LED-28
+    group: Categories
+    title: "Categories read ¥0 before their totals arrive"
+    when: "Categories page opened · totals still loading (≈2 s)"
+    then: "each amount is a bone until the totals land · fixed 2026-11-21 · before, every category showed ¥0 for the first frames, read as real data (device test C-U19)"
+    status: fixed
+    risk: low

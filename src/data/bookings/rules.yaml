@@ -411,7 +411,7 @@ items:
     group: Bulk edit
     title: Selecting bookings
     text: |
-      - *Budget Book* › *Transactions* and the *Search* page's transactions
+      - *Budget Book* › *Bookings* and the *Search* page's bookings
       - hold a row → selecting · then a tap ticks, never opens · hold and drag → every row the finger passes · the list scrolls at its top and bottom edge
       - a day's header ticks the whole day · ☑ in the bar → all · unticking the last row → done
       - a split booking is one tick for all its parts

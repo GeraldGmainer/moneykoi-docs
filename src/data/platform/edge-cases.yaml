@@ -288,3 +288,10 @@ items:
     then: "shorter text *帳簿をアカウントに移して、どの端末でも使えます* fits one line on a 1080 px phone · fixed 2026-11-18 · copy only, a narrower phone can still wrap (device test B-U11)"
     status: fixed
     risk: low
+  - id: E-PLAT-25
+    group: Screen & layout
+    title: "Japanese date picker put the month before the year"
+    when: "Japanese · any date field › the picker's header"
+    then: "*2026年 ▾ 11月 ▾* · the locale's own year-month order decides, the year carries 年 · fixed 2026-11-21 · before, *11月 ▾ 2026 ▾* (device test C-U16)"
+    status: fixed
+    risk: low

@@ -289,3 +289,10 @@ items:
     tests:
       - file: test/features/budget_goals/budgets_overview_test.dart
         name: "a total at 69 % with one cap over reads warn, not over"
+  - id: E-BUD-57
+    group: Loans
+    title: "Loan header values floated mid-card"
+    when: "Budgets & goals › Loans · *Monthly obligations* and *Avg. interest* under the totals"
+    then: "the values end at the card's right edge, under *TOTAL LENT* · fixed 2026-11-21 (device test D-U7, round-2 C3)"
+    status: fixed
+    risk: low

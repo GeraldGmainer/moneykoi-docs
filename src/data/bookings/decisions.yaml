@@ -270,7 +270,7 @@ items:
       - category on income + expenses: greyed, the tap says why (web parity)
       - category on split bookings: skipped and counted
       - after a save: selecting ends
-      - where: *Budget Book* › *Transactions* + *Search*
+      - where: *Budget Book* › *Bookings* + *Search*
       - plan: Free
       - drag-to-select: in the first build
     related: [R-BKG-58, R-BKG-59]

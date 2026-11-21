@@ -327,3 +327,13 @@ items:
     tests:
       - file: test/shared/ui/chart/budget_line_chart_test.dart
         name: a tick a few pixels under the top draws no half-cut label (C-U1)
+  - id: E-FC-35
+    group: Forecast
+    title: "Bare spinner while the forecast is computed"
+    when: "Forecast page opened · the first forecast still computing (≈10 s on a loaded host)"
+    then: "the page shows bones of the hero, the bar and the chart, as Home's card does · fixed 2026-11-21 (device test C-U14)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/forecast/ui/forecast_pages_test.dart
+        name: "shows the page skeleton while loading, not a bare spinner (C-U14)"

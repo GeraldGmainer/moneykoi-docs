@@ -279,3 +279,38 @@ items:
       - texts rewritten the same day: Play short *Kassenbon scannen, Ausgaben tracken, Budget planen – offline & ohne Bankzugang* · split, bulk edit, bank import every month, light and dark theme, price changes (de/en) · App Store subtitle *Ausgaben, Budget & Kassenbon* / *Expenses & receipt scanner*
       - how it is made: `moneykoi-app/store/screenshots/spec.md` · what a listing may say: `STORE_LISTING_AI_CONTEXT.md` §1
     related: [T-PLAT-24, T-PLAT-16, T-PLAT-17]
+  - id: D-PLAT-26
+    question: One word for an entry, transfers included?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **booking** in English, **Buchung** in German, **取引** in Japanese · a transfer is a booking between two accounts (Gerald, 2026-11-21)
+      - English had 48 *transaction* strings beside 210 *booking*, German 15 *Transaktion*: the Budget Book tab, counts, empty states, search, Analytics → all moved in 2.2.1 (device test D-U8)
+      - only an investment trade (a buy or sell) stays a *transaction* / *Transaktion*
+      - considered: *booking* for income and expense, *transaction* once transfers are in · dropped: invisible to a reader, and *New booking* opens a form with a Transfer tab
+      - the rule lives in `moneykoi-app/CLAUDE.md` › Patterns & terminology
+  - id: D-PLAT-27
+    question: Button labels in upper or sentence case?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **sentence case everywhere** (Gerald, 2026-11-21): *Save*, *Add entry*, *Erste Buchung* · `FormButton` no longer upper-cases
+      - before, every `FormButton` was upper case beside sentence-case onboarding buttons (device test E-U6)
+      - the store screenshots shot for 2.2 still show upper-case buttons until the next re-shoot
+  - id: D-PLAT-28
+    question: Show the year of a date in the current year?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - **only when it is not this year** (Gerald, 2026-11-21): ledger rows, day headers, Upcoming, loans, forecast · *Nov 18*, *Wednesday, November 18*
+      - the year stays where a date is checked against its source: the import's date example, the receipt scanner's read date, the Trash
+      - the forecast month tiles never print it: the tile names its month (device test F-U1)
+      - ranges, exports and backups keep the full date
+  - id: D-PLAT-29
+    question: Japanese numbers on charts and with counters?
+    status: decided
+    date: 2026-11-21
+    answer: |
+      - chart axes and chart labels in **万 / 億** (195万), not k / M (device test C-U2)
+      - **no space** between a number and its counter (3件, 2か月), as 304 of 347 strings already had (C-U3)
+      - **支出**, never 出費 · **カテゴリ**, never カテゴリー

@@ -57,6 +57,23 @@ agents:
     done: 2026-11-21
   - text: "Sort chips and Recents run to the screen edge (E-INV-34, E-LED-27)"
     done: 2026-11-21
+  - section: "Small stuff · decided 2026-11-21"
+  - text: "'Booking' for every entry in en and de, Bookings tab (D-PLAT-26)"
+    done: 2026-11-21
+  - text: "Buttons in sentence case (D-PLAT-27)"
+    done: 2026-11-21
+  - text: "Dates without the current year (D-PLAT-28)"
+    done: 2026-11-21
+  - text: "Category totals signed in Analytics and breakdowns too (D-LED-8)"
+    done: 2026-11-21
+  - text: "Japanese: 万/億 axes, no counter space, 支出 (D-PLAT-29)"
+    done: 2026-11-21
+  - text: "Scan copy 'Hold the camera over', balance sheet names the account"
+    done: 2026-11-21
+  - text: "Filter count plural, loans header, setup back arrow, forecast skeleton"
+    done: 2026-11-21
+  - text: "Categories bone, badge and demo strip text cap, ja picker, import progress"
+    done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
   - text: "Full app suite + analyze on the release tree"

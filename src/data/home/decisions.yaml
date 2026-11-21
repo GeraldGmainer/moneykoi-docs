@@ -96,7 +96,7 @@ items:
     date: 2026-11-11
     answer: |
       - hidden until there are **4 bookings in 2 categories** · the editor says why
-      - why: with one booking it repeated *Recent transactions* row for row · at 2 categories alone it still did, two rows each (re-test 2026-11-11)
+      - why: with one booking it repeated *Recent bookings* row for row · at 2 categories alone it still did, two rows each (re-test 2026-11-11)
       - 4 = one more than the card lists by default
     related: [R-HOM-41]
   - id: D-HOM-13

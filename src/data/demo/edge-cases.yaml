@@ -89,3 +89,10 @@ items:
       - file: test/features/demo/demo_generator_test.dart
         name: the month so far holds a pay and everyday spending
     related: [R-DEMO-14]
+  - id: E-DEMO-11
+    group: Accessibility
+    title: "Sample data label gone at the largest text size"
+    when: "demo running · iOS AX5 / Android font size 2.0"
+    then: "the strip's text stops growing at 130 %, like the bottom bar: *Sample data* and *Start a real book* both fit · fixed 2026-11-21 (device test F-U13)"
+    status: fixed
+    risk: low

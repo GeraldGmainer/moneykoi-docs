@@ -258,7 +258,7 @@ items:
     text: |
       - trend + timeline: only once bookings span 2 days
       - *Upcoming*: only once a recurring payment exists
-      - *Top expenses*: only once there are 4 bookings in 2 categories · before that it repeated *Recent transactions* (D-HOM-12, 2026-11-11)
+      - *Top expenses*: only once there are 4 bookings in 2 categories · before that it repeated *Recent bookings* (D-HOM-12, 2026-11-11)
       - zero bookings: the checklist (or, on a phone that did not run setup, the *First entry* card with *Add entry* + *Scan a receipt*)
       - no *Set starting balance* card since 2026-11-11 · the checklist asks (D-HOM-11)
     source: GETTING_STARTED §3, HOME_CARDS §4

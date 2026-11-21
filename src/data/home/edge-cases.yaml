@@ -311,3 +311,10 @@ items:
     tests:
       - file: test/features/home_widget/ios_widget_contract_test.dart
         name: every Xcode configuration sets the group of its flavor
+  - id: E-HOM-35
+    group: Home
+    title: "Unread badge covered the bell at the largest text size"
+    when: "iOS AX5 / Android font size 2.0 · an unread notification"
+    then: "the count stays at its normal size inside its pill · fixed 2026-11-21 · before, *2* grew over the bell and the avatar's edge (device test F-U10)"
+    status: fixed
+    risk: low

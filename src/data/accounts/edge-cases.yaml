@@ -467,3 +467,20 @@ items:
     tests:
       - file: test/features/currency/service/currency_query_service_test.dart
         name: gone while the book is still named, as mid sign-out, is no open book
+  - id: E-ACC-87
+    group: Setup
+    title: "Back arrow on the setup loading page"
+    when: "Quick Start or Personalize · *Feeding the Money Koi…* while the book is created, then *Setup complete!*"
+    then: "no back arrow until Home replaces the page · after an error it returns, to go back to the choice · fixed 2026-11-21 · before, it flashed in twice and invited leaving mid-setup (device test E-U1)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/onboarding/ui/pages/onboarding_page_test.dart
+        name: "the loading page keeps the back button hidden once setup succeeded (E-U1)"
+  - id: E-ACC-88
+    group: Setup
+    title: "Starting balance sheet never named the account"
+    when: "Personalize › accounts › a balance tile, or Home › *Set starting balances* › an account"
+    then: "the keypad sheet reads *Cash · starting balance* (*… · amount owed* for a card) in both places · fixed 2026-11-21 · before, four tiles opened four identical *Starting balance* sheets, the Home dialog only *Bank* (device test E-U8)"
+    status: fixed
+    risk: low
