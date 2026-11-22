@@ -182,6 +182,8 @@ groups:
     items:
       - id: C-DATA-091
         text: "*Accounts* → card *Balance today* lists the new accounts only · leave one empty, type 1,000 on the other · a credit card asks for the amount owed → import → the typed account shows 1,000, the other the file's opening · the transfer is one booking between the two, no category · *Skipped* no longer lists the used opening row · Undo removes both accounts (D-DATA-68, D-DATA-69)"
+      - id: C-DATA-092
+        text: "File with *Category* + *Subcategory* (Freizeit / Kino, Freizeit / Konzert, Essen & Trinken / Bäckerei) → *Categories*: *New subcategory of “Freizeit”* twice, *Bäckerei* under the book's *Essen & Trinken* · import → *Freizeit* once with both subs, a booking never on *Freizeit* itself · Undo → all three gone (D-DATA-70)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

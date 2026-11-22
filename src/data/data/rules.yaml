@@ -267,7 +267,7 @@ items:
     text: |
       - within the same side · income / expense
       - DE/EN/JA synonyms only suggest
-      - new = top-level · never onto a parent with subs
+      - new = top-level, or a subcategory when the file names a parent (R-DATA-111) · a booking never onto a parent with subs
     source: BOOKING_IMPORT §8
   - id: R-DATA-33
     group: CSV import
@@ -280,6 +280,27 @@ items:
       - a row can **become** a transfer since 2026-11-10 → R-DATA-87
     source: BOOKING_IMPORT §5, §16 D12
     related: [R-DATA-40, R-DATA-87]
+  - id: R-DATA-111
+    group: CSV import
+    title: Two-level categories
+    text: |
+      - since 2026-11-22 (D-DATA-70) · both imports · a parent column beside the category, or a path *Freizeit > Kino*
+      - a new category goes **under** its parent: the book's parent of that name when it already has subcategories · else a new parent is created, once for all its subs
+      - stays top-level: under a category with no subcategories yet (its bookings would sit on a parent) · when the file also books on the parent name itself
+      - a category the book has is used where it is · never moved under another parent
+      - the new sub takes its parent's colour · *Categories* says *New subcategory of “Freizeit”*
+      - undo: subs first, then the parent · a parent stays while a sub keeps a booking made since
+    source: BOOKING_IMPORT §8
+    tests:
+      - file: test/features/data_import/domain/import_category_resolver_test.dart
+        name: a parent the book lacks is created too, and two leaves under it share it
+      - file: test/features/data_import/domain/import_category_resolver_test.dart
+        name: a new leaf goes under a parent of the book that has subcategories, in its colour
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: a new parent is made once, before its subcategories, and each sub points at it (D-DATA-70)
+      - file: test/features/data_import/use_cases/undo_import_use_case_test.dart
+        name: subcategories go before their parent, and a parent stays while a kept sub needs it (D-DATA-70)
+    related: [R-DATA-32, D-DATA-70]
   - id: R-DATA-110
     group: CSV import
     title: Starting balances of new accounts

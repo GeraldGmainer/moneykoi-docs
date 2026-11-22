@@ -670,7 +670,7 @@ items:
     date: 2026-11-22
     answer: |
       - **kept** · parent + subcategory are created (replaces D19's flattening)
-      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 4
+      - built 2026-11-22 (R-DATA-111) · not under a book category without subs, not when the file books on the parent itself
   - id: D-DATA-71
     question: Excel files?
     status: decided
