@@ -871,3 +871,18 @@ items:
     tests:
       - file: test/features/data_import/use_cases/commit_import_use_case_test.dart
         name: "the bookings count reports what is already written, never a chunk behind (A-U6)"
+  - id: E-DATA-109
+    group: Bank import
+    title: "A web import erased the app's learned own IBANs"
+    when: "the app learned an own account's IBAN from a row made a transfer (D-DATA-45) · then the web saves a format (an import, or a rename or delete under Settings › Import formats)"
+    then: |
+      - fixed 2026-11-22 in web 1.10.0 · the web writes the app's `ownIbans` back untouched · it still neither learns nor uses them
+      - was: the web rewrote `profile_setting.import_formats` without the key · later rows to that account arrived as ordinary bookings again on the phone · bookings untouched
+      - the vector test that compares the schema with the app's copy runs only beside the app repo, so CI never saw the gap
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/bookings/import/lib/shared-vectors.test.ts
+        repo: web
+        name: "the app's learned own IBANs survive a save and a delete from the web (D-DATA-45)"
+    related: [D-DATA-45, E-DATA-92]

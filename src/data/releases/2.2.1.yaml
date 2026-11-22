@@ -89,7 +89,9 @@ items:
       - rows checked, ticked and edited on *Categories* · *Review* read-only
       - row panel from the right · split parts with own amounts and a wand · label suggestions
       - duplicates and recurring-booked rows grouped · familiar file skips *Columns* · no guess for a marketplace row
+      - a web save keeps the app's learned own IBANs (E-DATA-109, found by the release suite)
     checks: [C-DATA-089]
+    related: [E-DATA-109]
     screens: [bookings/import]
   - n: 10
     title: "Web · Summary redesign"
