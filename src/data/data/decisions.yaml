@@ -663,7 +663,7 @@ items:
     answer: |
       - ***Balance today* per new account** on the Accounts step · the starting balance is set so the account ends there
       - an opening-balance row in the file sets a new account's starting balance (replaces D13's skip)
-      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 3
+      - built 2026-11-22 (R-DATA-110) · a typed balance beats the file's row
   - id: D-DATA-70
     question: Two-level categories in a file?
     status: decided

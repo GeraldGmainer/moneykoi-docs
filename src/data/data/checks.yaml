@@ -176,6 +176,12 @@ groups:
     items:
       - id: C-DATA-090
         text: "*Import bookings* → File step *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Import bank file* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → File step with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
+  - id: import-switch
+    title: Moving over from another app · 2026-11-22
+    setup: a fresh book · a CSV with two accounts, a transfer written as two rows (out of one, into the other) and an *Opening balance* row
+    items:
+      - id: C-DATA-091
+        text: "*Accounts* → card *Balance today* lists the new accounts only · leave one empty, type 1,000 on the other · a credit card asks for the amount owed → import → the typed account shows 1,000, the other the file's opening · the transfer is one booking between the two, no category · *Skipped* no longer lists the used opening row · Undo removes both accounts (D-DATA-68, D-DATA-69)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

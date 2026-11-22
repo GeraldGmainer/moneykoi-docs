@@ -273,13 +273,34 @@ items:
     group: CSV import
     title: Skipped + listed
     text: |
-      - opening balances · a transfer leg without its other row (R-DATA-109)
+      - an opening balance for an account already in the book (R-DATA-110) · a transfer leg without its other row (R-DATA-109)
       - bad dates or amounts · zero amounts
       - each with row number + reason
       - **no category is not a skip** since 2026-11-03 (D-DATA-15) → R-DATA-40
       - a row can **become** a transfer since 2026-11-10 → R-DATA-87
     source: BOOKING_IMPORT §5, §16 D12
     related: [R-DATA-40, R-DATA-87]
+  - id: R-DATA-110
+    group: CSV import
+    title: Starting balances of new accounts
+    text: |
+      - since 2026-11-22 (D-DATA-69) · both imports · only accounts the import **creates** · an account of the book keeps its own (R-DATA-41)
+      - *Accounts* step › card *Balance today*: one optional amount per new account · a credit card or loan takes the amount owed
+      - typed → the account ends at it after the import · its start = typed − the imported rows, dated the earliest row
+      - not typed → the file's opening-balance row (type *opening balance* / *Anfangssaldo* / *開始残高*), the earliest per account · its minus = a debt
+      - a used opening row is no longer listed as skipped · an account only an opening row names is created too, with no bookings
+      - undo deletes the account with its start
+    source: BOOKING_IMPORT §7a
+    tests:
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: "a balance for today: the opening holds it less the rows, dated the earliest row"
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: a liability takes the amount owed as a debt
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: the file's opening row starts the account when no balance was typed, and the typed one wins
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: each new account takes an optional balance for today, a liability as the amount owed (D-DATA-69)
+    related: [R-DATA-33, R-DATA-41, D-DATA-69]
   - id: R-DATA-109
     group: CSV import
     title: Transfers in the file
@@ -948,7 +969,7 @@ items:
     title: File reads back via import
     text: |
       - plain table · no metadata, no booking id
-      - a transfer comes back as a transfer since 2026-11-22 · opening balances → skipped on import
+      - a transfer comes back as a transfer since 2026-11-22 · an opening balance starts the account a fresh book creates (R-DATA-110)
       - text starting `=` `+` `-` `@`, tab or CR → leading `'` · import strips it · amounts stay bare
       - `currency` = ISO code (`USD`) since 2026-11-03 · older files with `$` still import (D-DATA-14)
       - last row ends with a line break
