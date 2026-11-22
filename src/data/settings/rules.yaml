@@ -292,7 +292,8 @@ items:
     text: |
       - a booking saved through the form, back on the main page → Google's / Apple's own review card, about 1.5 s later
       - **no question before it**: Google and Apple forbid *Do you like the app?* and any route around the card · unhappy users have *Feedback* in Settings
-      - only after real use: ≥ 3 bookings on ≥ 2 different days · the first booking is often only a test (D-SET-6) · never in the demo
+      - only after real use: ≥ 3 bookings, and a later day than the first booking saved through the form on this phone (D-SET-6) · 22:00 → 09:00 the next day counts · booking dates don't: a receipt backdated on day one is no return · never in the demo
+      - imported, restored or synced bookings alone never ask: the clock starts at the first form save on this phone
       - never in a launch that showed a getting-started hint · the first 14 days after setup are allowed otherwise
       - never in a launch that showed an update, the paywall or the usage-statistics ask · at most once per launch
       - at most every 120 days, 3 times per install · the store may still show nothing (its own quota) · the app never learns whether a review was left
@@ -302,7 +303,9 @@ items:
       - file: test/features/store_review/review_prompt_test.dart
         name: asks once the app is in use, and records the ask
       - file: test/features/store_review/review_prompt_test.dart
-        name: "too few bookings, or all on too few days: no ask"
+        name: "too few bookings, or no return since the first save: no ask"
+      - file: test/features/store_review/review_prompt_test.dart
+        name: "no first save stamped on this phone: no ask, however many bookings were imported or restored"
       - file: test/features/store_review/review_prompt_test.dart
         name: waits the interval between asks, and stops after the cap
       - file: test/features/store_review/review_prompt_test.dart
@@ -310,7 +313,11 @@ items:
       - file: test/features/store_review/review_prompt_test.dart
         name: never in a launch that showed a getting-started hint
       - file: test/features/store_review/review_prompt_test.dart
-        name: "a test booking alone is not use: the first ask needs 3 bookings on 2 days"
+        name: "a test booking alone is not use: the first ask needs 3 bookings and a later day than the first save"
+      - file: test/features/store_review/review_prompt_test.dart
+        name: "the return counts calendar days: a late first save and a morning save the next day, across the spring DST change"
+      - file: test/features/store_review/review_prompt_test.dart
+        name: the first save is stamped once, behind no gate
       - file: test/core/constants/app_urls_test.dart
         name: "iOS rating opens the App Store's review form, not the listing"
     related: [R-SET-43, C-SET-016, D-SET-6]
