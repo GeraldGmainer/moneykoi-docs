@@ -1,0 +1,126 @@
+# App 2.2.1 and web 1.10.0, prepared 2026-11-22 from the release notes
+# (moneykoi-supabase 20261122120000_release_notes_app_2_2_1_web_1_10_0.sql). One item per note,
+# app first (1–8), web after (9–13). Build 44: Android first, iOS once its 2.2.0 is live (plan 2.2.1).
+# Every test step is a check in its area (ticks are shared with the area's *What to test* page).
+version: 2.2.1
+status: testing
+source: From the release notes (2026-11-22) · app 2.2.1 items 1–8, web 1.10.0 items 9–13 · ticks shared with each area's *What to test*
+items:
+  - n: 1
+    title: Book again
+    area: bookings
+    what: |
+      - booking form ⋮ › *Book again* · selection bar while exactly one booking is selected
+      - a new booking dated today · amount, category, account, description, tags · no receipt, no recurring link · a split copied whole
+    checks: [C-BKG-059]
+    related: [D-BKG-45]
+    screens: [booking form menu, selection bar]
+  - n: 2
+    title: Bank import · share sheet, create menu, checklist, result
+    area: data
+    what: |
+      - Android: a bank app's or Files' *Share* → *In Money Koi importieren* · Pro → bank import, Free → simple import
+      - hold + → *Import bank file* on top, lock on Free · Getting started › *Or import a bank file*
+      - result: rows imported earlier counted · the re-export note · names cut to 20 characters marked, a new category renamable
+    checks: [C-DATA-085, C-DATA-086, C-HOM-037, C-HOM-036, C-DATA-087, C-DATA-088]
+    related: [D-DATA-57, D-DATA-58, D-HOM-18, D-DATA-56, R-HOM-15, T-DATA-11]
+    screens: [Android share sheet, create menu, Getting started card, import result, categories step]
+  - n: 3
+    title: iPhone widgets · balance, quick booking, scan receipt, lock screen
+    area: home
+    what: |
+      - home screen: *Balance* (small, medium), *Quick booking*, *Scan receipt* · lock screen: the round quick booking
+      - iOS only · the archive needs the App Group and signing first (T-PLAT-37)
+    checks: [C-HOM-029, C-HOM-030, C-HOM-031, C-HOM-032, C-HOM-033, C-HOM-034, C-HOM-035]
+    related: [T-PLAT-37, D-HOM-4]
+    screens: [iOS widget gallery, home screen, lock screen]
+  - n: 4
+    title: Quick entry · 12 Euro 80, Japanese without spaces
+    area: bookings
+    what: |
+      - `12 Euro 80` → 12.80 · `3 € 50` → 3.50
+      - `コーヒー350円`, full-width digits, `￥` → read without a space
+    checks: [C-BKG-060]
+    related: [E-BKG-88, E-BKG-89]
+    screens: [Quick entry]
+  - n: 5
+    title: Clearer wording · booking, sentence case, dates, signs, Japanese numbers
+    area: platform
+    what: |
+      - *booking* / *Buchung* for every entry · buttons in sentence case
+      - dates without the current year · category totals signed in Analytics and breakdowns · percentages in the money format's decimal mark
+      - Japanese: 万 / 億 on charts, no space before a counter
+    checks: [C-PLAT-032, C-PLAT-033, C-PLAT-034, C-PLAT-035]
+    related: [D-PLAT-26, D-PLAT-27, D-PLAT-28, D-PLAT-29, D-LED-8, D-ANL-16]
+    screens: [Budget Book, Analytics, forecast, form buttons]
+  - n: 6
+    title: Budget Book · stable day order, transfers in the account filter
+    area: budget-book
+    what: |
+      - a day sorts by creation · an edit, bulk change or undo never moves a row
+      - account filter lists a transfer under both accounts · calendar: no 0.00 on a day without income or expenses
+    checks: [C-BB-009, C-BB-010]
+    related: [D-BKG-42, E-BB-11, E-BB-20]
+    screens: [Budget Book transactions, filter, calendar]
+  - n: 7
+    title: Large text · card chrome stops at 130 %
+    area: platform
+    what: |
+      - card titles, badges, *Show details*, trend pills cap at 130 % · amounts and body text keep growing
+      - Settings: the value moves under its title
+    checks: [C-PLAT-036]
+    related: [D-HOM-19]
+    screens: [Home cards, Settings]
+  - n: 8
+    title: Fixes · XIRR, investments line, celebrations, charts, budgets bar, sign-in, sync dot, split icon, iOS update row
+    area: platform
+    what: |
+      - XIRR — under 30 days · Home investments line ends at the headline · celebrations off → no confetti
+      - chart top label whole, a flat line keeps its decimals · budgets total bar amber while one is over
+      - password sign-in with the keyboard up · setup on an account without `user_metadata` ids · pending dot after a scanned split · scanned split leads with the receipt icon
+      - iOS: *update available* only once the App Store has the version (unit tests, E-PLAT-03)
+    checks: [C-INV-068, C-INV-069, C-INV-070, C-BUD-043, C-BUD-044, C-ACC-087, C-ACC-086, C-OFF-044, C-BKG-061]
+    related: [E-INV-31, D-INV-14, E-BUD-33, E-FC-34, E-INV-32, E-BUD-56, E-ACC-85, E-OFF-44, E-OFF-45, E-BKG-92, E-BKG-93, E-PLAT-03]
+    screens: [position detail, Home investments, goal detail, charts, budgets header, sign-in, Budget Book]
+  - n: 9
+    title: "Web · bank import rework"
+    area: data
+    what: |
+      - rows checked, ticked and edited on *Categories* · *Review* read-only
+      - row panel from the right · split parts with own amounts and a wand · label suggestions
+      - duplicates and recurring-booked rows grouped · familiar file skips *Columns* · no guess for a marketplace row
+    checks: [C-DATA-089]
+    screens: [bookings/import]
+  - n: 10
+    title: "Web · Summary redesign"
+    area: bookings
+    what: |
+      - donut pinned beside the list · groups fold · one-line rows on a wide card
+    checks: [C-BKG-062]
+    screens: [bookings summary]
+  - n: 11
+    title: "Web · Customize dialog"
+    area: home
+    what: |
+      - wide two-pane dialog · drag to reorder · only addable cards · presets in a menu
+      - the balance timeline ends today
+    checks: [C-HOM-038]
+    screens: [dashboard customize]
+  - n: 12
+    title: "Web · error reports"
+    area: privacy
+    what: |
+      - Sentry EU, prod only, scrubbed · Settings › Privacy & Security › *Error reports* per browser, survives a logout
+      - sends nothing until T-PLAT-33 sets the DSN in GitHub · privacy policy names Sentry for the web first
+    checks: [C-PRIV-043]
+    related: [R-PRIV-43, T-PLAT-33]
+    screens: [settings privacy]
+  - n: 13
+    title: "Web · fixes"
+    area: platform
+    what: |
+      - XIRR — under 30 days · asset picker folds to nine with *Show all*
+      - profile wider on a big screen · menus opaque · *Profile Settings* translated · shopping stepper by whole units
+    checks: [C-INV-068, C-PLAT-037]
+    related: [D-INV-13]
+    screens: [investments, profile, menus, shopping]

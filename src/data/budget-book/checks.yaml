@@ -22,3 +22,10 @@ groups:
     items:
       - id: C-BB-008
         text: "Account with a starting balance this month → Budget Book *Income* leaves it out, the balance still holds it · *Summary* → *Export* → PDF opens · week view on another month → week picker opens on that month"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-BB-009
+        text: "Three bookings on one day → edit the middle one → it keeps its place · bulk-change the day, then *Undo* → order unchanged · a new booking still lands on top (D-BKG-42)"
+      - id: C-BB-010
+        text: "Transfer Checking → Savings → filter by *Savings* → listed · filter by *Checking* → listed (E-BB-11) · *Calendar* day holding only that transfer → no 0.00 (E-BB-20)"

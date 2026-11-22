@@ -83,3 +83,10 @@ groups:
         text: "Lock screen › add the round quick-booking widget → monochrome readable → tap → unlock → quick entry"
       - id: C-HOM-035
         text: "`./publish.sh ios testflight` → archive contains `MoneyKoiWidgets.appex` · App Store Connect validation passes (extension version = app version, App Group provisioned)"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-HOM-037
+        text: "Free → hold + → *Import bank file* on top with a lock → paywall · Pro → the bank import opens (R-HOM-15)"
+      - id: C-HOM-038
+        text: "Web 1.10.0 → *Customize* → wide two-pane dialog · drag a card into order · only cards not yet placed are offered · presets in the menu · the balance timeline ends today"

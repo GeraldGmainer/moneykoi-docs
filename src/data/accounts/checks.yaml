@@ -128,3 +128,8 @@ groups:
         text: Onboarding step 1 → language + currency above *Continue* · step 2 → both choices (en) · largest system font → scrolls, nothing clipped
       - id: C-ACC-083
         text: "German · *Welcome back* → *Wiederherstellen* → *Sicherung wiederherstellen* + *Pro-Kauf wiederherstellen* on one line each, not clipped · *Welcome back* itself: terms on screen · also on a ~5\" phone · E-ACC-63 still true?"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-ACC-087
+        text: "iPhone 16 Pro → *Sign in with email* → *Password* → keyboard up → the art folds away, no overflow stripe, the button reachable (E-ACC-85)"

@@ -52,3 +52,10 @@ groups:
         text: Next to "Childcare", "Haushalt", "Funds" → *Car*, *Haus*, *Fun* rows don't land there
       - id: C-BUD-042
         text: "Loan repaid in full → no *Reopen* · loan settled by hand below the principal → *Reopen* still there"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-BUD-043
+        text: "Goal settings › celebrations off → a deposit crosses 25 % → no confetti in the app · back on → the next milestone celebrates, the old one does not replay (E-BUD-33)"
+      - id: C-BUD-044
+        text: "One budget over its cap, the total at 69 % → Home *Budgets* card and the Budgets header: total bar amber · none over → the total's own colour (E-BUD-56)"

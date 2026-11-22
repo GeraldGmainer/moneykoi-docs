@@ -15,7 +15,11 @@ gerald:
   - ref: T-DATA-11
     note: "the share target is in this build · bank apps that list Money Koi"
   - text: "`./publish.sh promote` → production"
-  - text: "Play shows 2.2.1 live → push its release notes migration"
+  - section: "Web 1.10.0 · same day"
+  - ref: T-PLAT-33
+    note: "Sentry project, GitHub variables, privacy policy · before the deploy"
+  - text: "Push `moneykoi-web` main → deploy · About reads 1.10.0 · C-PRIV-043"
+  - text: "Play live + web deployed → push `20261122120000_release_notes_app_2_2_1_web_1_10_0`"
   - section: "iOS · after 2.2.0 is live"
   - text: "2.2.0 approved and released first · steps on plan 2.2.0"
   - ref: T-PLAT-37
@@ -119,4 +123,5 @@ agents:
     done: 2026-11-21
   - section: "Release"
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
+    done: 2026-11-22
   - text: "Full app suite + analyze on the release tree"

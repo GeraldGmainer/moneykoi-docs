@@ -78,3 +78,18 @@ groups:
         text: "Font size 130 % → amounts grow with the text, Budget Book summary whole · 200 % → amounts stop at 130 % · TalkBack / VoiceOver read an amount as one figure"
       - id: C-PLAT-030
         text: "Largest iOS text size → *New booking* → type `1234567.89` → the big amount shrinks onto one line beside the currency, nothing cut (I5-6)"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-PLAT-032
+        text: "en + de → Budget Book tab, counts, empty states, search, Analytics say *booking* / *Buchung*, never *transaction* · an investment buy or sell still a transaction (D-PLAT-26) · every form button in sentence case (D-PLAT-27)"
+      - id: C-PLAT-033
+        text: "A booking from this year → *Nov 18* without the year in ledger rows, day headers, Upcoming, loans, forecast · one from last year keeps it · import date example, scanner's read date and Trash keep it (D-PLAT-28)"
+      - id: C-PLAT-034
+        text: "Japanese → chart axes and labels in 万 / 億 · `3件` without a space · date picker year first (D-PLAT-29) · forecast card's top label whole, never *ı.95M* (E-FC-34)"
+      - id: C-PLAT-035
+        text: "English app, EUR book → a share reads `3,5%` beside `39,99 €` (D-ANL-16) · Analytics ranking, subcategory sheet, Home cash-flow breakdown: an expense total `-`, income `+`, zero bare (D-LED-8)"
+      - id: C-PLAT-036
+        text: "Largest text (iOS AX5, Android 200 %) → Home card titles in whole words, badges, *Show details* and trend pills stop at 130 %, forecast footer clear · Settings: a value sits under its title (D-HOM-19)"
+      - id: C-PLAT-037
+        text: "Web 1.10.0 → menus opaque · *Profile Settings* translated in de + ja · profile cards in two columns on a 2xl screen · shopping stepper on `1.5` → `2.5` / `0.5`"

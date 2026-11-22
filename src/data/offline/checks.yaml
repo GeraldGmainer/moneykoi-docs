@@ -78,3 +78,8 @@ groups:
         text: Edit one booking → Home updated ≤ 0.4 s · `[load]` shows a one-row read, not the whole book · `ui-blocked max` under 32 ms · in a Cloud book, note whether the next pull re-reads the book (D-OFF-3)
       - id: C-OFF-043
         text: Home total, the Accounts list, Analytics balances and a budget's *Spent* show the same figures as before the update
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-OFF-044
+        text: "Cloud book → scan a receipt into a split, photo still uploading → Budget Book right after saving → every part loses its pending dot once the queue settles, no pull-to-refresh (E-OFF-45)"

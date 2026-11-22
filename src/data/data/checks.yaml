@@ -170,3 +170,12 @@ groups:
         text: "Web import → pencil on a row → change the amount → click beside the panel → *Discard changes?* · *Keep editing* → the panel, still with the new amount · Esc → asked again → *Discard* → the row unchanged · open it again, change nothing → a click beside closes at once · German: *Änderungen verwerfen?* · *Weiter bearbeiten* / *Verwerfen* (R-DATA-107)"
       - id: C-DATA-081
         text: "DKB export → after *Choose a CSV file* the import opens on *Accounts* · *Columns* ticked, Back shows it · a Mein ELBA file (no header) or a sheet with *01/02/2026* opens on *Columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54)"
+  - id: release-2-2-1
+    title: 2.2.1 · web 1.10.0
+    items:
+      - id: C-DATA-087
+        text: "Import a file with *Household & Utilities* as category → *Categories* shows *Shortened to 20 characters* · new category's sheet → *Rename* → the bookings carry the new name · a name the book has → picks that one (D-DATA-56)"
+      - id: C-DATA-088
+        text: "File where one payee holds every open row (*ATM withdrawal*, 36 rows) → *Categories* offers them once, no second line for the same rows (E-DATA-107)"
+      - id: C-DATA-089
+        text: "Web 1.10.0 › import → *Categories*: tick, untick, edit a row in the panel from the right (change → close → *Discard / Keep editing*) · split parts with own amounts, the wand fills the gap · *Review* read-only · marketplace row without a guessed category"

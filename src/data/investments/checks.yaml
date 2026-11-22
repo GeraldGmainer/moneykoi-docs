@@ -88,3 +88,12 @@ groups:
     items:
       - id: C-INV-064
         text: "Position bought today → no *Today* change until a fresh quote · BTC `0.00012345` keeps its decimals · gold in oz → four decimals · unit price in the book's money format"
+  - id: release-2-2-1
+    title: 2.2.1 · 2026-11-21
+    items:
+      - id: C-INV-068
+        text: "Position bought yesterday, valued 50 % above cost → *Annualized return (XIRR)* reads — · one held over 30 days → a rate · the web reads the same (D-INV-13, E-INV-31)"
+      - id: C-INV-069
+        text: "Home › *Investments* card with a position that has a price but no series → the line ends at the headline value, flat across the range (D-INV-14) · a value that has not moved → axis labels with decimals, never 301 / 300 / 300 (E-INV-32)"
+      - id: C-INV-070
+        text: "Holdings › sort chips scroll out to the screen edge · tablet → they wrap (E-INV-34) · position wizard in German → each step title on one line (D-INV-12)"

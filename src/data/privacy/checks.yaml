@@ -62,3 +62,8 @@ groups:
         text: "Enable biometrics · leave the app while the prompt is up · timeout *Immediately* · cancel → back in the app → locked"
       - id: C-PRIV-042
         text: "Profile picture + receipt from a geotagged gallery photo → stored file has no GPS (`exiftool`) · picture the right way up"
+  - id: release-2-2-1
+    title: 2.2.1 · web 1.10.0
+    items:
+      - id: C-PRIV-043
+        text: "Web 1.10.0 deployed after T-PLAT-33 → console `setTimeout(() => { throw new Error('sentry test') })` → lands in `moneykoi-web`, readable stack, no personal data · *Error reports* off → reload → repeat → nothing arrives · log out → still off (R-PRIV-43)"
