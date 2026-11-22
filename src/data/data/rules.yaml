@@ -240,8 +240,9 @@ items:
   # CSV import
   - id: R-DATA-30
     group: CSV import
-    title: One CSV · owner/admin · free
+    title: One CSV or Excel file · owner/admin · three free
     text: |
+      - one CSV, or an `.xlsx` since 2026-11-22 (R-DATA-112) · three imports free, then Pro (R-MON-59)
       - into the active book · bookings + needed accounts, categories, labels
       - nothing written before **Import**
       - a bank's monthly file: comfort parts are **Pro** → R-DATA-74
@@ -280,6 +281,24 @@ items:
       - a row can **become** a transfer since 2026-11-10 → R-DATA-87
     source: BOOKING_IMPORT §5, §16 D12
     related: [R-DATA-40, R-DATA-87]
+  - id: R-DATA-112
+    group: CSV import
+    title: Excel files
+    text: |
+      - since 2026-11-22 (D-DATA-71) · both imports · an `.xlsx`: its first sheet, read like a CSV · columns detected the same way
+      - told by what is in the file, never by its name
+      - date cells come in as days · amounts as Excel shows them (15 digits) · Japanese furigana left out of names
+      - an `.xls` (Excel 97–2003) → *Save it in Excel as .xlsx or CSV first* · a ZIP → *Unzip it first*
+      - open with / share an `.xlsx` → the import · any other ZIP → the restore
+    source: BOOKING_IMPORT §3
+    tests:
+      - file: test/features/data_import/domain/import_xlsx_reader_test.dart
+        name: "the first sheet reads like a CSV: header, date cells as days, amounts as written, through to drafts"
+      - file: test/features/data_import/domain/import_xlsx_reader_test.dart
+        name: an .xls file and a ZIP that is no workbook each get their own message
+      - file: test/features/data_import/service/opened_file_sniffer_test.dart
+        name: an Excel workbook is an import, though a ZIP like a backup (D-DATA-71)
+    related: [R-DATA-30, D-DATA-71]
   - id: R-DATA-111
     group: CSV import
     title: Two-level categories

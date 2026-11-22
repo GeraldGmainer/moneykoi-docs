@@ -677,4 +677,4 @@ items:
     date: 2026-11-22
     answer: |
       - **`.xlsx` read** · the first sheet, like a CSV · `.xls` stays unread
-      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 5
+      - built 2026-11-22 (R-DATA-112) · open with and share an `.xlsx` too
