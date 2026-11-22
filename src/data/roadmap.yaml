@@ -96,6 +96,18 @@
       why: phases 0–4 merged 2026-11-16 · waits for the device checks C-ANL-014 – 018
     - ref: koi-pond
       why: after the koi illustrations
+    - ref: import-file-transfers
+      size: M
+      why: moving over from another app · balances match (IMPORT_SWITCH_PLAN phase 2)
+    - ref: import-starting-balances
+      size: M
+      why: the old app's balances carried over (phase 3)
+    - ref: import-subcategories
+      size: S–M
+      why: two-level categories survive the move (phase 4)
+    - ref: import-xlsx
+      size: M
+      why: apps that export Excel only (phase 5)
     - ref: import-open-bank-app
       why: after the bank-app device pass (T-DATA-11, D-DATA-61)
     - ref: D-PRIV-8

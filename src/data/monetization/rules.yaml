@@ -173,9 +173,10 @@ items:
         name: after the plan ends, a list widget still opens its list
   - id: R-MON-21
     group: Data stays yours
-    title: Import free · export Pro
+    title: Three free imports · export Pro
     text: |
-      - free: CSV import · restoring a backup file
+      - free: restoring a backup file
+      - CSV import: **three free, then Pro** since 2026-11-22 (D-DATA-65) · paywall *Unlimited import* · undo gives one back
       - **Pro**: every export · ZIP · CSV · PDF · backup file
       - free: *Download all data* since 2026-11-13 (2.2.0, D-DATA-13) · the way out GDPR asks for
       - exports: one gate `Feature.exportFiltered` · paywall *Data export*
@@ -193,7 +194,7 @@ items:
     text: |
       - `Feature.statementImport` live since 2026-11-10 · paywall *Bank import with saved formats*
       - entry: Budget Book ⋮ › *Import bank file* · the free *Import bookings* never shows a Pro part (D-DATA-52)
-      - the import itself + everything that protects the book stays free (R-DATA-74)
+      - inside the three free imports the bank import opens with every Pro part (D-DATA-67, R-DATA-74)
       - paywall page: *The first file of a bank is mapped once. Every later file goes straight to Review, with its account and categories set.*
       - its points: *Payees remember their category* · *Every row can be edited before the import* · *A monthly reminder for the next file*
     source: feature.dart · en.json `paywall.detail.statementImport.*` · BOOKING_IMPORT §1

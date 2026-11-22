@@ -124,3 +124,10 @@ items:
     detail: |
       - at the iOS launch · the same five apps on an iPhone · Share → Money Koi listed?
       - one missing → an agent plans a Share Extension (D-DATA-62)
+  - id: T-DATA-13
+    title: Exports of the apps people switch from
+    owner: gerald
+    detail: |
+      - one real export each · Money Manager, Wallet, Monefy, Spendee, Bluecoins, Finanzguru, YNAB, Zaim · own data or testers
+      - into `moneykoi-imports/<app>/` + `.expect.json` (its README)
+      - unlocks: transfer pairing, opening rows and subcategories tuned on real files (`IMPORT_SWITCH_PLAN.md` phases 2–5)

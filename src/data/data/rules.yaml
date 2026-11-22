@@ -17,7 +17,7 @@ items:
       - create: Pro + owner or admin
       - restore: everyone, any plan
       - photos, passphrase, reminder → same lock as create
-      - import free · export Pro (R-MON-21)
+      - restore free · three CSV imports free · export Pro (R-MON-21)
     source: BACKUP §6, MONETIZATION §3 rule 5
     tests:
       - file: test/features/backup/use_cases/create_backup_use_case_test.dart
@@ -432,17 +432,26 @@ items:
   # Bank import (2026-11-10)
   - id: R-DATA-74
     group: Bank import
-    title: Import free · monthly comfort is Pro
+    title: Three free imports · monthly comfort is Pro
     text: |
-      - free: the import · re-import key · ±3-day check · *Deleted earlier* · pending rows · balance compare · open-with
-      - **Pro**: saved formats · learned payees · row editing · transfer suggestion · import reminder
+      - **three imports free, then Pro** (D-DATA-65) · simple and bank import share them · a finished import counts · undo gives it back (D-DATA-66)
+      - File step: *2 of 3 free imports left* · result: the same, or *That was the last free import* · used up: the File step shows the lock and *See plans*, no file picker
+      - in every import: re-import key · ±3-day check · *Deleted earlier* · pending rows · balance compare · open-with
+      - **Pro**, and inside the three free imports (D-DATA-67): saved formats · learned payees · row editing · transfer suggestion · import reminder
       - **two entries** (D-DATA-52): *Import bookings* = simple, Settings › Backup & restore and the book card ⋮ · *Import bank file* = Pro, Budget Book ⋮
       - simple import: no Pro part, with Pro too · no lock, no Pro line
-      - *Import bank file* without Pro: the lock → paywall *Bank import with saved formats* → opens after buying
-      - a `.csv` opened with Money Koi: Pro → bank import · Free → simple import
+      - *Import bank file* without Pro, free imports used up: the lock → paywall *Bank import with saved formats* → opens after buying
+      - *Import bookings* used up: the lock → paywall *Unlimited import*
+      - a `.csv` opened with Money Koi: Pro or free imports left → bank import · used up → simple import, on its lock
       - Pro lapsed during a bank import: its Pro parts wear the lock · the result says *With Pro, the next file from this bank goes straight to Review*
-    source: BOOKING_IMPORT §1, §9b, §17 · feature.dart `statementImport`
+    source: BOOKING_IMPORT §1, §9b, §16e, §17 · feature.dart `bookingImport`, `statementImport`
     tests:
+      - file: test/features/monetization/service/feature_access_test.dart
+        name: the two imports share three free uses, then lock
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: undo gives the free import back
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: a used-up import shows the lock instead of the picker
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: "with Pro too: no recognition, no learned payees, no format, no row edit, nothing learned"
       - file: test/features/data_import/ui/bank_import_ui_test.dart
@@ -810,7 +819,7 @@ items:
     text: |
       - Free · app only · from Files, Downloads or a mail attachment
       - **share** (Android, since 2.2.1): *Share › In Money Koi importieren* from any app · CSV types only · a PDF or an unlabelled file never lists Money Koi · lands exactly like an opened file (D-DATA-57)
-      - Pro → bank import · Free → simple import (D-DATA-52)
+      - Pro or free imports left → bank import · used up → simple import, on its lock (D-DATA-52, D-DATA-67)
       - decided by **content**: a zip → restore · a table of 2+ columns → import · else *This file can't be opened*
       - into the active book · the File step says *Into {book}*
       - a member gets the owner-or-admin note · nothing is read

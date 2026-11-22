@@ -396,8 +396,10 @@ items:
     related: [R-DATA-98, R-DATA-100]
   - id: D-DATA-45
     question: "Bank import · remember an own account's IBAN from a row made a transfer?"
-    status: open
+    status: decided
+    date: 2026-11-22
     answer: |
+      - **a) yes** · Gerald confirmed the recommendation (2026-11-22) · the app already learns and uses them · the web keeps them untouched but neither learns nor uses them (E-DATA-109) · web: `IMPORT_SWITCH_PLAN.md` phase 6
       - today: own IBANs are known only from a file's header · ELBA has none → DKB rows into the ELBA account are not suggested (E-DATA-92)
       - a) **yes**: *Make it a transfer* to account X stores that row's IBAN (keyed hash + last 4, never the IBAN) for X · later rows arrive as transfers · recommended · needs the web too
       - b) no · keep the order *ELBA first, then DKB*
@@ -618,3 +620,61 @@ items:
       - the server would receive bank data · same objection as D-DATA-63
       - open: tier · provider · app + web
     related: [D-DATA-63]
+  - id: D-DATA-65
+    question: Is the CSV import free?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **three imports free, then Pro** (Gerald, 2026-11-22) · enough to move over from another app and to try the app · the monthly habit pays
+      - restoring a backup file stays free
+      - replaces *getting data in is never paid* (R-MON-21) · the one move up after the launch
+      - Play text says *three CSV imports* · never *free CSV import*
+    related: [R-MON-21, R-DATA-74, D-DATA-66, D-DATA-67]
+  - id: D-DATA-66
+    question: Free imports · what counts as one?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **a finished import** · undo on the result screen gives it back · a partial or failed import doesn't count
+      - counted on the phone · a reinstall resets it · signing out or leaving a demo doesn't
+      - Pro, a Cloud book and a demo never count
+    related: [D-DATA-65]
+  - id: D-DATA-67
+    question: Free imports · does *Import bank file* share them?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **yes** · one count for both entries · inside the three every Pro part is open: saved formats, learned payees, row editing, transfer suggestion, reminder
+      - after the third: both entries wear the lock
+    related: [D-DATA-65, D-DATA-52]
+  - id: D-DATA-68
+    question: Another app's file · its transfer rows?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **imported as transfers** (Gerald, 2026-11-22) · replaces the skip (D12/D30) for rows the file calls a transfer
+      - a transfer written as two rows (out of A, into B) becomes one
+      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 2
+    related: [D-DATA-65]
+  - id: D-DATA-69
+    question: Accounts an import creates · their balance?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - ***Balance today* per new account** on the Accounts step · the starting balance is set so the account ends there
+      - an opening-balance row in the file sets a new account's starting balance (replaces D13's skip)
+      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 3
+  - id: D-DATA-70
+    question: Two-level categories in a file?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **kept** · parent + subcategory are created (replaces D19's flattening)
+      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 4
+  - id: D-DATA-71
+    question: Excel files?
+    status: decided
+    date: 2026-11-22
+    answer: |
+      - **`.xlsx` read** · the first sheet, like a CSV · `.xls` stays unread
+      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 5

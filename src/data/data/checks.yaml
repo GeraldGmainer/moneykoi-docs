@@ -170,6 +170,12 @@ groups:
         text: "Web import → pencil on a row → change the amount → click beside the panel → *Discard changes?* · *Keep editing* → the panel, still with the new amount · Esc → asked again → *Discard* → the row unchanged · open it again, change nothing → a click beside closes at once · German: *Änderungen verwerfen?* · *Weiter bearbeiten* / *Verwerfen* (R-DATA-107)"
       - id: C-DATA-081
         text: "DKB export → after *Choose a CSV file* the import opens on *Accounts* · *Columns* ticked, Back shows it · a Mein ELBA file (no header) or a sheet with *01/02/2026* opens on *Columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54)"
+  - id: free-imports
+    title: Three free imports · 2026-11-22
+    setup: Free (simulator) · `import_free_used` removed in Debug › Prefs
+    items:
+      - id: C-DATA-090
+        text: "*Import bookings* → File step *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Import bank file* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → File step with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

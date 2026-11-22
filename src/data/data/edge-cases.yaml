@@ -886,3 +886,16 @@ items:
         repo: web
         name: "the app's learned own IBANs survive a save and a delete from the web (D-DATA-45)"
     related: [D-DATA-45, E-DATA-92]
+  - id: E-DATA-110
+    group: Bank import
+    title: A CSV opened after the free imports are used up
+    when: free plan · three imports done · a `.csv` opened with or shared to Money Koi, or the reminder tapped
+    then: |
+      - the import opens on the File step with the lock and *See plans* · the file is not read
+      - after buying: the File step opens in place · the file has to be opened again
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: a used-up import shows the lock instead of the picker
+    related: [D-DATA-65, R-DATA-91]
