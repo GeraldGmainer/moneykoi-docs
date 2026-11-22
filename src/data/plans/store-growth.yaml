@@ -26,6 +26,13 @@ gerald:
   - section: "Reach"
   - ref: T-PLAT-25
   - ref: T-PLAT-18
+  - text: "Reddit: offer swapping honest ratings · r/FreeAppReviews · r/TestersCommunity · r/IndieAppCircle"
+    sub:
+      - text: "Or a credit pool · OnTopRank · CloseTesting · ReviewsExchange"
+      - text: "Rater searches *Money Koi* in Play · no direct link"
+      - text: "Uses the app 3–5 min first · keeps it 3–5 days"
+      - text: "1–2 ratings a day · over 1–2 weeks"
+      - text: "3-way swaps, **no** same-day 1-to-1"
   - text: "Hallway test: 3 strangers · Welcome → first booking in under 2 min"
   - section: "Legal"
   - ref: T-MON-05
