@@ -654,7 +654,7 @@ items:
     answer: |
       - **imported as transfers** (Gerald, 2026-11-22) · replaces the skip (D12/D30) for rows the file calls a transfer
       - a transfer written as two rows (out of A, into B) becomes one
-      - not built yet · `IMPORT_SWITCH_PLAN.md` phase 2
+      - built 2026-11-22 (R-DATA-109)
     related: [D-DATA-65]
   - id: D-DATA-69
     question: Accounts an import creates · their balance?

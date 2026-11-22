@@ -273,13 +273,32 @@ items:
     group: CSV import
     title: Skipped + listed
     text: |
-      - transfers · opening balances
+      - opening balances · a transfer leg without its other row (R-DATA-109)
       - bad dates or amounts · zero amounts
       - each with row number + reason
       - **no category is not a skip** since 2026-11-03 (D-DATA-15) → R-DATA-40
       - a row can **become** a transfer since 2026-11-10 → R-DATA-87
     source: BOOKING_IMPORT §5, §16 D12
     related: [R-DATA-40, R-DATA-87]
+  - id: R-DATA-109
+    group: CSV import
+    title: Transfers in the file
+    text: |
+      - since 2026-11-22 (D-DATA-68) · both imports · a row with a *to account* or the type *Transfer* / *Umbuchung* / *振替*
+      - one row (Money Koi's own export): from the row's account to the to-account, whatever the sign
+      - two rows (out of one account, into another): one transfer when the day and amount match and the signs differ · two equal transfers on one day pair twice
+      - the receiving account shows on *Accounts* like any account · mapped or created
+      - no category, never guessed · *No transfer* in the row's edit sheet → asks for a category
+      - left over: a leg without its other row → skipped, *Transfer without the row of its other account*
+    source: BOOKING_IMPORT §5
+    tests:
+      - file: test/features/data_import/domain/import_draft_builder_test.dart
+        name: "one row out, one row in, same day and amount: one transfer from the paying account"
+      - file: test/features/data_import/domain/import_draft_builder_test.dart
+        name: a leg without its other row, or into the same account, stays skipped
+      - file: test/features/data_import/domain/import_review_builder_test.dart
+        name: "a file's transfer goes to the receiving account it names and books one transfer (D-DATA-68)"
+    related: [R-DATA-33, R-DATA-87, D-DATA-68]
   - id: R-DATA-40
     group: CSV import
     title: No category → guessed, else picked per payee
@@ -746,7 +765,7 @@ items:
       - made in *Edit row*, or suggested · counterparty IBAN = an own account
       - suggestion: **Pro** · own IBANs are known only from saved formats
       - booked **once**, on the paying account · no category
-      - a row the file itself calls a transfer: still skipped (R-DATA-33)
+      - a row the file itself calls a transfer: imported as one since 2026-11-22 (R-DATA-109)
     source: BOOKING_IMPORT §9b, §16 D12
     tests:
       - file: test/features/data_import/domain/import_review_bank_test.dart
@@ -929,14 +948,14 @@ items:
     title: File reads back via import
     text: |
       - plain table · no metadata, no booking id
-      - transfers + opening balances → skipped on import
+      - a transfer comes back as a transfer since 2026-11-22 · opening balances → skipped on import
       - text starting `=` `+` `-` `@`, tab or CR → leading `'` · import strips it · amounts stay bare
       - `currency` = ISO code (`USD`) since 2026-11-03 · older files with `$` still import (D-DATA-14)
       - last row ends with a line break
     source: BOOKING_EXPORT §1, DATA_PORTABILITY §1a
     tests:
       - file: test/features/booking_export/booking_export_round_trip_test.dart
-        name: every booking comes back field by field, transfers and opening balances listed as skipped
+        name: every booking comes back field by field, a transfer as a transfer, the opening balance listed as skipped
       - file: test/features/budget_book/service/booking_csv_builder_test.dart
         name: writes the ISO code, not the symbol, so a dollar is never ambiguous
       - file: test/shared/export/service/csv_encoder_test.dart

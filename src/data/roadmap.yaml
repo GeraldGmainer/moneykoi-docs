@@ -96,9 +96,6 @@
       why: phases 0–4 merged 2026-11-16 · waits for the device checks C-ANL-014 – 018
     - ref: koi-pond
       why: after the koi illustrations
-    - ref: import-file-transfers
-      size: M
-      why: moving over from another app · balances match (IMPORT_SWITCH_PLAN phase 2)
     - ref: import-starting-balances
       size: M
       why: the old app's balances carried over (phase 3)
