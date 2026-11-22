@@ -100,3 +100,5 @@
       why: after the bank-app device pass (T-DATA-11, D-DATA-61)
     - ref: D-PRIV-8
       why: decide first
+    - ref: bank-sync
+      why: kept as an option (Gerald, 2026-11-22) · decide first (D-DATA-64)

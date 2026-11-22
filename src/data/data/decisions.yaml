@@ -607,3 +607,14 @@ items:
       - the server would receive bank data · breaks *Money Koi's server never receives them*
       - Austrian banks mostly mail PDFs, not CSV
       - opening the attachment from the mail app already works (open-with)
+  - id: D-DATA-64
+    question: Bank connection · offer one as an option?
+    status: open
+    answer: |
+      - today: **no** bank connection · CSV import + manual entry
+      - moneykoi.com home + footer no longer say *No bank login* (Gerald, 2026-11-22) · read as a missing feature
+      - kept on the roadmap as an idea · *Later*
+      - needs a licensed account-information provider (PSD2) · costs per connection
+      - the server would receive bank data · same objection as D-DATA-63
+      - open: tier · provider · app + web
+    related: [D-DATA-63]
