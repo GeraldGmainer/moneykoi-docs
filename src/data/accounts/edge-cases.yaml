@@ -274,7 +274,7 @@ items:
   - id: E-ACC-70
     group: Store review
     title: Review account gets no mail
-    when: "`google-review@moneykoi.app` on *Sign in with email* · typed, or the remembered address"
+    when: "`google-review@moneykoi.com` or `apple-review@moneykoi.com` (the `.app` pair until T-PLAT-41) on *Sign in with email* · typed, or the remembered address"
     then: |
       - form switches to *Password* · no link sent
       - *Send email link* after switching back → back to *Password*, still no link

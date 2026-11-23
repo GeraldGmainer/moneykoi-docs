@@ -13,9 +13,9 @@ items:
     owner: gerald
     detail: |
       - DNS + hosting: `moneykoi.com` (site) · `my.moneykoi.com` (web)
-      - `moneykoi.app` + `my.moneykoi.app` → 301 to `.com`, path + query kept (sent invite links, store listings)
+      - ~~`moneykoi.app` + `my.moneykoi.app` → 301 to `.com`~~ dropped 2026-11-23: the domain lapsed 2026-11-11, not renewed (Ahrefs: only spam links) → T-PLAT-41
       - `my.moneykoi.com/.well-known/assetlinks.json` served without a redirect · else app links break
-      - Supabase Auth → URL Configuration, prod + dev: Site URL + `https://my.moneykoi.com/**` · keep `https://my.moneykoi.app/**` while old builds are out
+      - Supabase Auth → URL Configuration, prod + dev: Site URL + `https://my.moneykoi.com/**` · `https://my.moneykoi.app/**` goes (T-PLAT-41)
       - web on `.com` before the app release · the app now accepts only `my.moneykoi.com` (QR, app links)
       - branch push `moneykoi-supabase`: `send-book-invite` (accepts both hosts) + `20261018120000_changelog_domain_moneykoi_com.sql`
       - Play Console: website · privacy policy · account deletion URL
@@ -612,3 +612,22 @@ items:
       # prod: commit, push main (CI runs db push), then
       psql "$PROD_DATABASE_URL" -c "select version from supabase_migrations.schema_migrations where version = '20261123120000';"
     related: [R-PLAT-37, D-PLAT-35, C-PLAT-038]
+  - id: T-PLAT-41
+    title: Drop moneykoi.app from Supabase
+    owner: gerald
+    detail: |
+      - moneykoi.app lapsed 2026-11-11 · on hold at Name.com · free for anyone from about the end of January 2027 · not renewed (2026-11-23)
+      - whoever registers it receives its mail and serves `my.moneykoi.app` → three places must stop trusting it before then
+      - **invite allowlist**: `send-book-invite` no longer takes `my.moneykoi.app` (moneykoi-supabase `78728ce`) · invite emails carry a one-tap login link that would land there · live with the next deploy of the function
+      - **Auth redirect URLs**: Supabase → Authentication → URL Configuration, prod + dev → delete `https://my.moneykoi.app/**` and any other `moneykoi.app` entry · Site URL stays `.com`
+      - **review accounts**: `google-review@` + `apple-review@moneykoi.app` → `@moneykoi.com` · a password reset would reach the domain's next owner · `.com` has no route for them, so they still get no mail (E-ACC-70)
+      - order: a build with moneykoi-app `d1e83fe93` (accepts both addresses) is the one in store review → change both emails (admin API below, no confirmation mail) → Play Console › App access + App Store Connect › review notes → new addresses → an agent drops the `.app` pair from `FeatureConstants.passwordOnlyEmails`
+      - optional: Search Console › Refresh Outdated Content for `https://moneykoi.app/legal/imprint` + `https://my.moneykoi.app/` · Google drops them by itself within weeks
+    command: |
+      # invite function, if it should not wait for the next main push (ships develop's copy)
+      cd ~/Projects/moneykoi/moneykoi-supabase
+      supabase functions deploy send-book-invite --project-ref cwheprirreyscppmbybp
+      # review accounts, prod: once per account, <user-id> from Authentication › Users
+      curl -X PUT "https://cwheprirreyscppmbybp.supabase.co/auth/v1/admin/users/<user-id>" \
+        -H "apikey: $SERVICE_ROLE_KEY" -H "Authorization: Bearer $SERVICE_ROLE_KEY" -H "Content-Type: application/json" \
+        -d '{"email": "google-review@moneykoi.com", "email_confirm": true}'
