@@ -199,7 +199,7 @@ items:
     status: decided
     date: 2026-11-10
     answer: |
-      - export **appends** original_amount · original_currency · fx_rate
+      - export **appends** original_amount · original_currency · fx_rate · to_amount (D-BKG-56)
       - Money Koi import reads them back · other files: face value + warning, as today
   - id: D-BKG-32
     question: Multi-currency · quick add?
@@ -402,4 +402,29 @@ items:
     answer: |
       - **as the book formats money** · the currency's symbol in the book's position and separators · *Kč100.00* in a USD book
       - not the ISO code, not the currency's home format
+  - id: D-BKG-55
+    question: Multi-currency · a foreign account's opening balance without an exchange rate?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **refused** · *An opening balance in another currency needs an exchange rate* · the rate row under it takes one
+      - without an opening balance the account saves · with no book value it would be in the total later and never in the ledger or timeline
+    related: [E-BKG-103]
+  - id: D-BKG-56
+    question: Multi-currency · CSV export of a transfer into an account in another currency?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - export **appends** to_amount (what arrived) · the app's import reads it back · an amount edited in Review estimates it again
+      - app only for now · the web export and import follow · older files work unchanged
+    related: [D-BKG-31]
+  - id: D-BKG-57
+    question: Multi-currency · rewind or bring-back of a backup after an account changed its currency?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - the account currency lock steps aside while a restore runs · the whole book is checked once every row is written
+      - still inconsistent (a booking the file does not cover sits on that account) → the restore fails as a whole, *conflict*
+      - in the server file of 29.11. · not run end to end yet
+    related: [T-BKG-01]
 

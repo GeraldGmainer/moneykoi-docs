@@ -950,3 +950,17 @@ items:
     status: fixed
     risk: medium
     related: [C-BKG-067]
+  - id: E-BKG-103
+    group: Multi-currency
+    title: Foreign account with an opening balance and no exchange rate
+    when: account form · another currency, an opening balance, and no rate from the feed, a booking or the form
+    then: |
+      - Save is refused · *An opening balance in another currency needs an exchange rate* (D-BKG-55)
+      - the red line under the balance takes the rate on tap
+      - before 2026-11-23 it saved without a book value · once a rate arrived, Home's total counted it and the timeline and ledger had no opening row
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/account/use_cases/save_account_use_case_test.dart
+        name: "without a rate an opening balance is refused, never saved at parity or without a book value"
+    related: [D-BKG-55]
