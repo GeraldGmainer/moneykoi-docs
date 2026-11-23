@@ -416,7 +416,7 @@ items:
     date: 2026-11-23
     answer: |
       - export **appends** to_amount (what arrived) · the app's import reads it back · an amount edited in Review estimates it again
-      - app only for now · the web export and import follow · older files work unchanged
+      - app and web export write it · only the app's import reads it back (foreign entries are made in the app) · older files work unchanged
     related: [D-BKG-31]
   - id: D-BKG-57
     question: Multi-currency · rewind or bring-back of a backup after an account changed its currency?
@@ -435,4 +435,13 @@ items:
       - **refused with a reason** · *Not restorable: an account of this booking has changed its currency* · nothing is converted silently
       - trashed rows still do not lock a currency (D-BKG-28 stays) · the server keeps deleted rows for good, a lock by them would never lift
     related: [E-BKG-104]
+  - id: D-BKG-59
+    question: Multi-currency on the server · totals with a foreign account come back unrounded?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **rounded in the server file of 29.11.** · each foreign account's value is rounded to the book currency's decimals, then added, as the app does
+      - `get_total_balance` and `get_dashboard_summary` · the analytics walk keeps its unrounded figures (it must end exactly on its own total)
+      - local stack: *Lukas privat* 97,129.53 on both sides
+    related: [T-BKG-01]
 
