@@ -555,6 +555,7 @@ items:
     text: |
       - the rule holds the foreign amount · each occurrence is booked at the rate of its day
       - no feed rate → the last rate used · none at all → the rule's own rate
+      - the rule form says so under the rate: *Each payment is booked at the exchange rate of its day*
     source: MULTI_CURRENCY §1, RECURRING_BOOKINGS
     related: [D-BKG-30]
     tests:

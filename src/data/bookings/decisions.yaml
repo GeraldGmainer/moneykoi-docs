@@ -395,3 +395,11 @@ items:
       - **once, when accounts are read** · the account's balance is its value at today's rate · every total adds it unchanged
       - its own-currency balance is shown beside it · no rate → 0 in totals, counted
     related: [E-BKG-97]
+  - id: D-BKG-54
+    question: Multi-currency · how is an amount in another currency written?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **as the book formats money** · the currency's symbol in the book's position and separators · *Kč100.00* in a USD book
+      - not the ISO code, not the currency's home format
+
