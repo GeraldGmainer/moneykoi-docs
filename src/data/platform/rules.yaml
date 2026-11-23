@@ -204,3 +204,25 @@ items:
       - file: test/shared/ui/common/tablet_column_test.dart
       - file: test/features/budget_goals/ui/screens/budget_goals_tab_test.dart
     related: [C-PLAT-021, D-PLAT-11]
+  - id: R-PLAT-37
+    group: App start
+    title: Minimum app version · *New version needed*
+    text: |
+      - a floor per platform (Android, iOS) × plan (Free, Pro, Cloud) · set in admin › *Versions* · empty = nothing extra for that plan
+      - **floors stack**: Pro = max(Free, Pro) · Cloud = max(Free, Pro, Cloud)
+      - the phone's plan = the strictest of its books: any book that syncs → Cloud (a free member of a shared Cloud book too) · else Pro if bought · else Free
+      - below the floor → *New version needed* replaces the app · *Update app* (Play's own update screen on Android, else the store page) · *Save all data* (every book as one file, every plan)
+      - read on every cold start and on a resume after 6 h · no network → the last floors read · a blocked phone stays blocked offline · a first start offline opens
+      - version only, never the build number (`2.2.0+43` is not below `2.2.0`)
+      - only the first release after 2.2.1 and later check · 2.2.1 and older never block (E-PLAT-27)
+    source: MIN_VERSION_AI_CONTEXT.md
+    tests:
+      - file: test/features/min_version/domain/min_version_rule_test.dart
+        name: a plan takes the highest floor of its own and every lower plan
+      - file: test/features/min_version/domain/min_version_rule_test.dart
+        name: a free member of a shared Cloud book
+      - file: test/features/min_version/use_cases/check_min_version_use_case_test.dart
+        name: a failed read keeps the last policy, so a blocked phone stays blocked offline
+      - file: test/features/min_version/ui/min_version_gate_test.dart
+        name: below the floor the block replaces the shell, with update and save-all-data
+    related: [D-PLAT-35, T-PLAT-40, C-PLAT-038, E-PLAT-27, E-PLAT-28]

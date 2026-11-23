@@ -596,3 +596,19 @@ items:
       - r/Austria, r/Finanzen · read each sidebar first · disclosed as the developer (D-PLAT-30)
       - ask for the first line of the bank's CSV export · column names only, never a booking
       - answers → an agent, into the corpus notes (T-DATA-10)
+  - id: T-PLAT-40
+    title: Minimum versions · apply the migration, then set floors
+    owner: gerald
+    detail: |
+      - `20261123120000_app_min_version.sql` (moneykoi-supabase): the floors table, `app_min_versions` (anon), `admin_install_versions` (admin) · nothing else changes
+      - until it is on prod: every app reads no floor and opens · admin › Versions shows *not configured*
+      - local stack first, then prod the way the last migration went
+      - a floor only to a version **fully rolled out on Play and live on the App Store** (E-PLAT-28) · Cloud first, Free last
+      - then C-PLAT-038 / C-PLAT-039 on a dev release build
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-supabase
+      supabase migration up
+      psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -c "select public.app_min_versions('android');"   # {"pro": null, "free": null, "cloud": null}
+      # prod: commit, push main (CI runs db push), then
+      psql "$PROD_DATABASE_URL" -c "select version from supabase_migrations.schema_migrations where version = '20261123120000';"
+    related: [R-PLAT-37, D-PLAT-35, C-PLAT-038]

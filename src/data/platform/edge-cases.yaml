@@ -305,3 +305,22 @@ items:
     tests:
       - file: test/features/settings/ui/widgets/budget_settings_tile_test.dart
         name: "the largest system text puts the value under the title (device test F-U12)"
+  - id: E-PLAT-27
+    group: Builds
+    title: Builds up to 2.2.1 ignore the minimum version
+    when: "a floor is set while phones still run 2.2.1 or older"
+    then: "they open as before · only builds that ship the check block · emergency lever for iOS: `[:mav: x.y.z]` in the App Store description makes the old update alert block · Android has none"
+    status: by-design
+    risk: medium
+    related: [R-PLAT-37]
+  - id: E-PLAT-28
+    group: Builds
+    title: A phone that can never reach the floor
+    when: "the floor is above the last build its OS can install (iOS 17, Android's minimum SDK), or Play's staged rollout or App Review has not reached it yet"
+    then: "*New version needed* with no way past it · *Save all data* still writes every book to a file · set a floor only to a version every phone of that platform can install"
+    status: by-design
+    risk: high
+    tests:
+      - file: test/features/min_version/ui/min_version_gate_test.dart
+        name: below the floor the block replaces the shell, with update and save-all-data
+    related: [R-PLAT-37, T-PLAT-40]

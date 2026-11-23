@@ -358,3 +358,13 @@ items:
       - **yes** (Gerald, 2026-11-21) · r/Austria, r/Finanzen where the rules allow
       - column names only, never a booking · disclosed as the developer (D-PLAT-30)
     related: [T-PLAT-39, D-PLAT-30]
+  - id: D-PLAT-35
+    question: Force updates · where, per what, and what a blocked app offers?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **Postgres table + RPC**, not an edge function (Gerald, 2026-11-23) · no cold start, no per-call cost
+      - **per platform × Free / Pro / Cloud** · floors stack upward · a phone takes its strictest book
+      - blocked → **Update app + Save all data** · never a dead end for a phone that cannot update
+      - edited in **admin › Versions** with a would-be-blocked count · **no** server refusal in `sync_all`
+    related: [R-PLAT-37, T-PLAT-40]

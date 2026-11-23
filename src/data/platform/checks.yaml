@@ -93,3 +93,10 @@ groups:
         text: "Largest text (iOS AX5, Android 200 %) → Home card titles in whole words, badges, *Show details* and trend pills stop at 130 %, forecast footer clear · Settings: a value sits under its title (D-HOM-19)"
       - id: C-PLAT-037
         text: "Web 1.10.0 → menus opaque · *Profile Settings* translated in de + ja · profile cards in two columns on a 2xl screen · shopping stepper on `1.5` → `2.5` / `0.5`"
+  - id: min-version
+    title: Minimum version · 2026-11-23
+    items:
+      - id: C-PLAT-038
+        text: "Dev release build from main, no account → admin › Versions › Android Free = `9.0.0` → cold start → *New version needed* with `9.0.0` · *Update app* opens Play (or the store page) · *Save all data* saves a file · airplane mode + cold start → still blocked · floor emptied → cold start → the app (R-PLAT-37)"
+      - id: C-PLAT-039
+        text: "Signed in, own book free, member of a shared Cloud book → floor only on Cloud → blocked · the same floor on Pro only → not blocked · iPhone: the same with the iOS row, *Update app* opens the App Store (R-PLAT-37)"
