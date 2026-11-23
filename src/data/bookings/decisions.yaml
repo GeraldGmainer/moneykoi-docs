@@ -366,3 +366,21 @@ items:
       - **all four** · split of a foreign purchase · the web part (T-BKG-02) · bank files' foreign-amount columns · a foreign subscription in the demo
       - the scanner review screen keeps the book symbol on a trip (2026-11-11, not built)
     related: [E-BKG-53, E-BKG-94, E-DATA-111]
+  - id: D-BKG-50
+    question: Multi-currency on the web · link a goal or loan to a foreign account?
+    status: open
+    answer: |
+      - today: the link is allowed · only the linked booking is blocked on the web
+      - or: foreign accounts are not offered for the link at all
+  - id: D-BKG-51
+    question: Multi-currency on the web · forecast planned items on a foreign account?
+    status: open
+    answer: |
+      - today: the forecast item form hides foreign accounts, like a booking form
+      - or: offered · a planned item is not a booking
+  - id: D-BKG-52
+    question: Multi-currency on the web · a travel purchase on a book-currency account?
+    status: open
+    answer: |
+      - today: locked like every foreign row (amount and accounts read-only)
+      - or: its account stays changeable · the server allows the move

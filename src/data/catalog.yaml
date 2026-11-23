@@ -223,6 +223,9 @@
   name: Multi-currency
   area: money
   feature: multiCurrency
+  web: partial
+  webNote: shows originals, rates and native balances · foreign amounts are entered and changed in the app only (D-BKG-29)
+  docs: bookings
 - id: budget-rollover
   name: Budget rollover
   area: money

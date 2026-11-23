@@ -11,8 +11,10 @@ items:
   - id: T-BKG-02
     title: Multi-currency · web shows, the app enters (D-BKG-35)
     owner: ai
-    waitsFor: [T-BKG-01]
+    status: done
     detail: |
+      - **done 2026-11-23** · moneykoi-web `dc52a05` · tested against mocks only: no database has the migration yet (T-BKG-01) → C-BKG-068 after it
+      - works before the migration for books without foreign rows · open questions D-BKG-50 … D-BKG-52
       - lists + detail: original amount and rate under the book amount
       - a foreign booking: book amount + currency read-only on the web
       - new booking / rule / transfer forms: no foreign account, no cross-currency pair · note *Foreign-currency entries are made in the app*

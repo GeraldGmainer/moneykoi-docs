@@ -873,3 +873,16 @@ items:
     tests:
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
         name: a foreign copy keeps its foreign amount and is worth today
+  - id: E-BKG-97
+    group: On the web
+    title: Foreign-currency rows on the web
+    when: a booking, rule or account in another currency, made in the app
+    then: |
+      - shown: the amount paid abroad under the book amount · the rate on the detail page · a foreign account's own balance with *≈* the book value
+      - locked: amount, currency and accounts of such a booking or rule · date, description, category and tags still save
+      - not offered: foreign accounts in every web form that books (add, receipt, quick entry, rules, import, balance check, linked goal / loan / investment bookings) · note *Foreign-currency entries are made in the app*
+      - no rate → the account shows its own balance and *No exchange rate* · left out of totals, counted
+      - known: the forecast calendar's past days and the analytics charts use the booked value for foreign legs · no *at today's rate* note yet
+    status: by-design
+    risk: medium
+    related: [D-BKG-29, T-BKG-02, C-BKG-068]
