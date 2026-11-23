@@ -99,7 +99,7 @@ items:
         name: the feed wins over a stale manual price, and the ignored price is flagged
       - file: test/features/investment/domain/entities/investment_test.dart
         name: no price at all is the no-price state, never cost dressed up as value
-      - file: test/features/investment/domain/services/fx_service_test.dart
+      - file: test/features/currency/domain/services/fx_service_test.dart
         name: an unknown source currency yields null, not parity
   - id: R-INV-22
     group: What it's worth
@@ -163,7 +163,7 @@ items:
       - stored per unit · only display + input invert · web same
     source: INVESTMENTS §11, §14
     tests:
-      - file: test/features/investment/domain/services/exchange_rate_display_test.dart
+      - file: test/features/currency/domain/services/exchange_rate_display_test.dart
         name: a held currency worth less than one book unit reads as 1 BOOK = r HELD
       - file: test/features/investment/ui/widgets/exchange_rate_tile_test.dart
         name: a weaker currency is quoted per one book unit, and the label says so

@@ -899,3 +899,22 @@ items:
       - file: test/features/data_import/ui/booking_import_page_test.dart
         name: a used-up import shows the lock instead of the picker
     related: [D-DATA-65, R-DATA-91]
+  - id: E-DATA-111
+    group: Bank import
+    title: A card file with the amount paid abroad
+    when: "a column *Fremdwährungsbetrag*, *Originalbetrag*, *Ursprünglicher Betrag* or *Amount (Foreign Currency)* · `250,00 CZK` in one cell, or the code in a column of its own"
+    then: |
+      - the booking keeps the file's amount in the book currency and gains CZK 250 as what was paid · the rate follows from the two amounts
+      - the bank's own rate column is not read (banks print it in either direction)
+      - a figure without a currency code → no foreign amount · the row imports as before · an empty cell likewise
+      - an amount edited in Review drops the foreign amount of that row
+    status: by-design
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_bank_row_test.dart
+        name: "DKB Visa: the amount abroad with its code in one cell becomes the original, the rate follows from the two amounts"
+      - file: test/features/data_import/domain/import_bank_row_test.dart
+        name: amount and code in two columns read the same
+      - file: test/features/data_import/domain/import_bank_row_test.dart
+        name: a figure without a currency is no original
+    related: [D-BKG-49, E-BKG-53]

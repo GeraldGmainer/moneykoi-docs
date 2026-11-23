@@ -487,3 +487,92 @@ items:
         name: a split purchase repeats whole, as new parts in a new group
       - file: test/features/booking_bulk/ui/transaction_list_selection_test.dart
         name: Book again is in the bar only while one booking is selected
+  - id: R-BKG-62
+    group: Multi-currency
+    title: One book currency, any purchase currency
+    text: |
+      - every amount in lists, totals, budgets and charts is the **book currency** · always
+      - a foreign booking adds what was paid abroad: amount · currency · rate · shown under the book amount
+      - chip beside the amount picks the currency · **Pro** · Free tap → paywall · existing foreign bookings stay editable on every plan
+      - foreign amount and book amount are linked: typing the book amount (bank statement) derives the rate · typing a rate recomputes it
+    source: MULTI_CURRENCY §0, §1, MONETIZATION §3a
+    related: [D-BKG-24, D-BKG-25, E-BKG-45, E-BKG-46]
+    tests:
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: a new entry reads the number already typed as the foreign amount
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: the book amount typed from the statement derives the rate
+  - id: R-BKG-63
+    group: Multi-currency
+    title: Which rate
+    text: |
+      - latest feed rate (ECB) → else the last rate used for that currency in the book → else none
+      - none → *Amount in …* stays empty · Save off until an amount or a rate is typed · never 1:1
+      - a saved booking keeps its rate for good · only a level (an account's balance) moves with today's rate
+    source: MULTI_CURRENCY §1, §2
+    related: [D-BKG-26, E-BKG-44]
+    tests:
+      - file: test/features/currency/domain/services/fx_snapshot_test.dart
+        name: the feed outranks the last rate used
+      - file: test/features/currency/domain/services/fx_snapshot_test.dart
+        name: falls back to the last rate used in the book
+      - file: test/features/currency/domain/services/fx_snapshot_test.dart
+        name: nothing known is null, never 1.0
+  - id: R-BKG-64
+    group: Multi-currency
+    title: Foreign-currency account
+    text: |
+      - *Account currency* on the account form · fixed once a booking, transfer or rule uses the account
+      - every booking on it is in its currency · the chip is fixed
+      - balance in its own currency + *≈ … at today's rate* · totals, net worth and forecast count it at today's rate
+      - no rate → shown in its currency, left out of totals, counted (*1 account without exchange rate*)
+      - the book currency cannot change while a foreign booking, rule or account exists
+    source: MULTI_CURRENCY §1, §3
+    related: [D-BKG-33, D-BKG-35, D-BKG-36, E-BKG-47, E-BKG-49, E-BKG-51, E-BKG-52]
+    tests:
+      - file: test/features/account/use_cases/foreign_account_levels_test.dart
+        name: "a foreign account sums its own currency: what left as the original, what arrived as to_amount"
+      - file: test/features/account/use_cases/foreign_account_levels_test.dart
+        name: without a rate the foreign account is left out of the total and counted (A5)
+      - file: test/features/account/use_cases/save_account_use_case_test.dart
+        name: its currency cannot change once a booking points at it (A11)
+  - id: R-BKG-65
+    group: Multi-currency
+    title: Transfer between currencies
+    text: |
+      - two amounts: sent, and *Received in …* · prefilled from today's rate · editable (the bank's figure)
+      - same currency on both sides → one amount · book-wide a transfer still counts 0
+    source: MULTI_CURRENCY §0, §1
+    related: [D-BKG-34, E-BKG-48]
+    tests:
+      - file: test/features/booking/use_cases/save_booking_foreign_test.dart
+        name: a transfer into a foreign account gets what arrived (D13)
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: a saved received amount counts as typed, so an edit never re-estimates it
+  - id: R-BKG-66
+    group: Multi-currency
+    title: Recurring in a foreign currency
+    text: |
+      - the rule holds the foreign amount · each occurrence is booked at the rate of its day
+      - no feed rate → the last rate used · none at all → the rule's own rate
+    source: MULTI_CURRENCY §1, RECURRING_BOOKINGS
+    related: [D-BKG-30]
+    tests:
+      - file: test/features/recurring_booking/use_cases/occurrence_amounts_test.dart
+        name: a foreign rule converts at the rate of its day
+      - file: test/features/recurring_booking/use_cases/occurrence_amounts_test.dart
+        name: without a feed rate, the last rate used in the book
+  - id: R-BKG-67
+    group: Multi-currency
+    title: Split, bulk move, Book again
+    text: |
+      - split of a foreign purchase: parts typed in its currency · one rate · book parts add up to the book total
+      - bulk move onto an account in another currency: book amount stays · the account-currency amount at today's rate
+      - *Book again*: foreign amount copied · book value at today's rate
+    source: MULTI_CURRENCY §3a
+    related: [E-BKG-94, E-BKG-95, E-BKG-96, D-BKG-47, D-BKG-48]
+    tests:
+      - file: test/features/booking/use_cases/split_booking_use_case_test.dart
+        name: parts are booked in its currency at one rate and add up to the book total
+      - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
+        name: a booking already in that currency moves as it is

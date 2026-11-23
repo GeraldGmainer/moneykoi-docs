@@ -368,3 +368,12 @@ items:
       - blocked → **Update app + Save all data** · never a dead end for a phone that cannot update
       - edited in **admin › Versions** with a would-be-blocked count · **no** server refusal in `sync_all`
     related: [R-PLAT-37, T-PLAT-40]
+  - id: D-PLAT-36
+    question: Migrations · how many files?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **one local and one server file per feature per week** · as few as possible
+      - a follow-up change that week edits the feature's own file · while it is unreleased (app) or not applied (server)
+      - released or applied → frozen · new file
+      - in `CLAUDE.md` of app and supabase

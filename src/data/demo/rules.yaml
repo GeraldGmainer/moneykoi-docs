@@ -86,10 +86,13 @@ items:
     text: |
       - first book holds every kind of record
       - a new feature fails the test until the demo shows it
+      - multi-currency: two purchases abroad and one subscription billed in another currency
     source: DEMO §7
     tests:
       - file: test/features/demo/demo_generator_test.dart
         name: every entity a book can hold is in the first book
+      - file: test/features/demo/demo_generator_test.dart
+        name: one subscription is billed in another currency, and so is every booking it made
   - id: R-DEMO-09
     group: The data
     title: Looks real on any day

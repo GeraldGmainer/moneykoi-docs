@@ -76,3 +76,16 @@ groups:
         text: "Scan a receipt into two categories → its Budget Book group leads with the receipt icon (E-BKG-92) · booking form › split, parts that add up to the total → no line under them (E-BKG-93)"
       - id: C-BKG-062
         text: "Web 1.10.0 › *Bookings* › *Summary* on a wide screen → the donut stays beside the list while it scrolls · groups fold · a row fits one line · ⋮ right of *Add booking*"
+  - id: multi-currency
+    title: Multi-currency · on main 2026-11-23
+    items:
+      - id: C-BKG-063
+        text: "After T-BKG-01 · new booking → chip beside the amount → CZK 250 → *Amount in EUR* prefilled → save · the row shows EUR with CZK 250 under it · reopen → both amounts back · Free: chip tap → paywall · sync to a second phone → same two amounts"
+      - id: C-BKG-064
+        text: "Account form › *Account currency* CZK + opening balance → Accounts: CZK and *≈ … at today's rate* · Home total counts it · booking on it: chip fixed to CZK · transfer EUR → CZK account: *Received in CZK* prefilled, editable · balance check counts it in CZK"
+      - id: C-BKG-065
+        text: "CZK booking › *Split across categories* → parts typed in CZK · *left to assign* in CZK · save → the parts' EUR amounts add up to the EUR total (E-BKG-94) · merge back → one booking, CZK total kept"
+      - id: C-BKG-066
+        text: "Select EUR bookings → *More* › *Account* → CZK account → each keeps EUR and gains a CZK amount · *Undo* restores (E-BKG-95) · ⋮ › *Book again* on a CZK booking → CZK kept, EUR at today's rate (E-BKG-96)"
+      - id: C-BKG-067
+        text: "Recurring rule in USD → next occurrence at the day's rate · quick entry `CZK 250 lunch` → CZK booking · trip with a currency → a new booking starts in it · Settings › Currency refuses while foreign rows exist"

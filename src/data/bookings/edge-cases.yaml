@@ -284,6 +284,11 @@ items:
       - Save stays disabled until a book amount or a rate is typed · never booked at 1.0
     status: by-design
     risk: high
+    tests:
+      - file: test/features/currency/domain/services/fx_snapshot_test.dart
+        name: nothing known is null, never 1.0
+      - file: test/features/booking/use_cases/save_booking_foreign_test.dart
+        name: no rate at all refuses the save rather than booking at parity
   - id: E-BKG-45
     group: Multi-currency
     title: Book amount typed from the statement
@@ -293,6 +298,13 @@ items:
       - typing the foreign amount again keeps that rate · typing a rate recomputes the EUR amount
     status: by-design
     risk: medium
+    tests:
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: the book amount typed from the statement derives the rate
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: a new foreign amount keeps the rate
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: a typed rate recomputes the book amount
   - id: E-BKG-46
     group: Multi-currency
     title: Back to the book currency
@@ -300,6 +312,9 @@ items:
     then: the EUR amount stays · the CZK amount and the rate are dropped
     status: by-design
     risk: low
+    tests:
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: back to the book currency keeps the book amount and drops the triple (E8)
   - id: E-BKG-47
     group: Multi-currency
     title: Booking on a foreign account
@@ -309,6 +324,9 @@ items:
       - a goal contribution, loan payment or trade booked there gets the CZK amount filled in from today's rate · the book amount stays the one handed over
     status: by-design
     risk: high
+    tests:
+      - file: test/features/booking/use_cases/save_booking_foreign_test.dart
+        name: a goal contribution on a foreign account carries the account currency, the book amount stays (E38)
   - id: E-BKG-48
     group: Multi-currency
     title: Transfer into a foreign account
@@ -318,6 +336,11 @@ items:
       - CZK → CZK needs one figure only · book-wide the transfer still counts 0
     status: by-design
     risk: high
+    tests:
+      - file: test/features/booking/use_cases/save_booking_foreign_test.dart
+        name: a transfer into a foreign account gets what arrived (D13)
+      - file: test/features/account/use_cases/foreign_account_levels_test.dart
+        name: transfers stay out of the book-wide flows in both directions
   - id: E-BKG-49
     group: Multi-currency
     title: Foreign account without a rate
@@ -327,6 +350,9 @@ items:
       - Home's total leaves it out · the card says *1 account without exchange rate*
     status: by-design
     risk: high
+    tests:
+      - file: test/features/account/use_cases/foreign_account_levels_test.dart
+        name: without a rate the foreign account is left out of the total and counted (A5)
   - id: E-BKG-50
     group: Multi-currency
     title: Quick add with a currency code
@@ -337,6 +363,15 @@ items:
       - Free: the code stays text
     status: by-design
     risk: medium
+    tests:
+      - file: test/features/quick_add/amount_extractor_currency_test.dart
+        name: an upper-case code before or after the number names the currency
+      - file: test/features/quick_add/amount_extractor_currency_test.dart
+        name: a lower-case English word is not a currency (pen 3, try sushi 12)
+      - file: test/features/quick_add/amount_extractor_currency_test.dart
+        name: KWD 1.500 is one and a half dinar, while 1.500 alone stays 1500
+      - file: test/features/quick_add/amount_extractor_currency_test.dart
+        name: without codes to read (Free), a typed code stays text
   - id: E-BKG-51
     group: Multi-currency
     title: Book currency change with foreign rows
@@ -351,14 +386,16 @@ items:
     then: the tile is greyed · saving anyway is refused with *The currency is fixed once the account has bookings*
     status: by-design
     risk: medium
+    tests:
+      - file: test/features/account/use_cases/save_account_use_case_test.dart
+        name: its currency cannot change once a booking points at it (A11)
   - id: E-BKG-53
     group: Multi-currency
-    title: Known gaps on the branch
-    when: multi-currency on the `multi-currency` branch, before release
+    title: Known gaps
+    when: multi-currency at release
     then: |
       - scanner review shows the book symbol on a trip · the saved bookings are right · by decision, not fixed
-      - bank files: *Originalbetrag* / *Amount (Foreign Currency)* not read as the original yet
-      - demo: no foreign subscription rule
+      - closed 2026-11-23 (D-BKG-49): bank files read the foreign amount (E-DATA-111) · the demo has a foreign subscription · a foreign purchase splits (E-BKG-94)
     status: known-issue
     risk: low
   - id: E-BKG-54
@@ -370,6 +407,9 @@ items:
       - fixed 2026-11-11 · before: every save re-valued it at today's rate, and with no rate it vanished from the ledger
     status: fixed
     risk: high
+    tests:
+      - file: test/features/account/use_cases/save_account_use_case_test.dart
+        name: a rename keeps the book value it was opened at, whatever today
   - id: E-BKG-55
     group: Multi-currency
     title: Currency with no feed rate and no booking
@@ -379,6 +419,9 @@ items:
       - from then on the account converts at that rate until a feed or a booking brings a newer one
     status: by-design
     risk: medium
+    tests:
+      - file: test/features/account/use_cases/save_account_use_case_test.dart
+        name: a rate typed on the form values the opening balance, even with no rate anywhere else
   - id: E-BKG-56
     group: Multi-currency
     title: Planned payment booked during a trip
@@ -393,6 +436,9 @@ items:
     then: keeps EUR 10 · CZK amount worked out from the rate · fixed 2026-11-11 (it became CZK 10)
     status: fixed
     risk: high
+    tests:
+      - file: test/features/booking/domain/booking_draft_currency_test.dart
+        name: keeping the book amount derives the foreign one from the rate (a saved booking moved to a CZK account)
   - id: E-BKG-58
     group: Multi-currency
     title: Balance check without a rate
@@ -400,6 +446,9 @@ items:
     then: Save stays off · the summary says *No exchange rate for …, so this count cannot be booked* · never silently left out
     status: fixed
     risk: medium
+    tests:
+      - file: test/features/reconciliation/reconciliation_math_test.dart
+        name: a correction on a foreign account without a rate blocks the count, never parity
   - id: E-BKG-59
     group: Multi-currency
     title: Quick add with a currency nobody has a rate for
@@ -776,3 +825,51 @@ items:
     then: "no line · only *left to assign* or *over the total* show, when something is off · fixed 2026-11-21 (Gerald)"
     status: fixed
     risk: low
+  - id: E-BKG-94
+    group: Multi-currency
+    title: Splitting a foreign purchase
+    when: CZK 250 at Tesco (EUR 10.31) split into 150 · 60 · 40
+    then: |
+      - parts are typed in CZK and add up to CZK 250 · every part carries the purchase's rate
+      - the EUR parts are 6.19 · 2.47 · 1.65: shared by size, the leftover cents to the largest remainders → exactly EUR 10.31
+      - a part too small for one cent still books one · merging back keeps CZK 250 on one booking
+    status: by-design
+    risk: high
+    tests:
+      - file: test/features/booking/use_cases/split_booking_use_case_test.dart
+        name: parts are booked in its currency at one rate and add up to the book total
+      - file: test/features/booking/use_cases/split_booking_use_case_test.dart
+        name: un-split keeps the foreign total on the row that stays
+      - file: test/features/booking/domain/split_allocation_test.dart
+        name: the cents rounding leaves over go to the largest remainders
+      - file: test/features/booking/domain/split_allocation_test.dart
+        name: a part too small for one unit still books one, taken from the largest
+  - id: E-BKG-95
+    group: Multi-currency
+    title: Bulk move onto an account in another currency
+    when: "select EUR bookings → *More* › *Account* → the CZK account"
+    then: |
+      - each keeps its EUR amount · its CZK amount is worked out at today's rate (D-BKG-47)
+      - a booking already in CZK moves unchanged · back onto a EUR account the CZK amount stays
+      - no CZK rate → those bookings stay · snackbar *Unchanged: 2 bookings without an exchange rate* · nothing moved at all → *No exchange rate for this currency*
+    status: by-design
+    risk: high
+    tests:
+      - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
+        name: a booking moved onto it keeps its book amount and gets the account currency at today
+      - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
+        name: a booking already in that currency moves as it is
+      - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
+        name: without a rate nothing that needs one moves, and the plan counts it
+      - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
+        name: back onto a book-currency account the foreign amount stays
+  - id: E-BKG-96
+    group: Multi-currency
+    title: "*Book again* on a foreign booking"
+    when: CZK 250 booked last month at 0.040 · *Book again* today at 0.050
+    then: CZK 250 stays · the copy is worth EUR 12.50 · no rate today → the old rate (D-BKG-48)
+    status: by-design
+    risk: medium
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a foreign copy keeps its foreign amount and is worth today

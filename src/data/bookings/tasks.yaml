@@ -1,13 +1,13 @@
 items:
   - id: T-BKG-01
-    title: Multi-currency · apply the parked server migration on dev
+    title: Multi-currency · apply the server migration
     owner: gerald
     detail: |
-      - written 2026-11-11, **not** in `migrations/`: `moneykoi-supabase/supabase/migrations_later/20261111120000_multi_currency.sql`
-      - the app branch `multi-currency` cannot push a booking, rule or account to a server without it (PGRST204) · dev first, before testing the branch
-      - to apply: move it into `supabase/migrations/` with a fresh timestamp later than the newest migration there · re-copy any function body its header lists that changed in between
-      - prod: with the December release, before the app build ships
-      - at move time: `BACKUP_FORMAT.md` §4 gains the optional columns (list in `MULTI_CURRENCY_AI_CONTEXT.md` §4)
+      - moved 2026-11-23 into `moneykoi-supabase/supabase/migrations/20261123130000_multi_currency.sql` · function bodies re-checked against every migration up to `20261123120000` · `BACKUP_FORMAT.md` §4 lists the columns
+      - **`main` needs it since 2026-11-23**: every build of `main` sends the new columns · against a server without the migration every booking, rule and account push fails (PGRST204)
+      - order: the server Gerald tests against first → then test the build · prod **before** the release build ships (released apps and the web keep working with it applied)
+      - local: `supabase migration up` · dev / prod: as every migration (CI pushes)
+      - until it is applied anywhere, a schema change edits this file (D-PLAT-36) · tell the agent once it is applied
   - id: T-BKG-02
     title: Multi-currency · web shows, the app enters (D-BKG-35)
     owner: ai
@@ -20,8 +20,8 @@ items:
       - import: `ImportField` learns `originalAmount`, `originalCurrency`, `fxRate` (shared `import_formats_schema.json`)
     prompt: |
       Build the web part of multi-currency in moneykoi-web (D-BKG-35, "web shows, the app enters"). Read
-      moneykoi-app/.agents/references/MULTI_CURRENCY_AI_CONTEXT.md §2, §4 and §6, and the parked server migration
-      moneykoi-supabase/supabase/migrations_later/20261111120000_multi_currency.sql for the columns and RPC outputs.
+      moneykoi-app/.agents/references/MULTI_CURRENCY_AI_CONTEXT.md §2, §4 and §6, and the server migration
+      moneykoi-supabase/supabase/migrations/20261123130000_multi_currency.sql for the columns and RPC outputs.
   - id: T-BKG-03
     title: Multi-currency · delete the built plan file
     owner: gerald
@@ -31,7 +31,9 @@ items:
   - id: T-BKG-04
     title: Multi-currency · renumber the local migration if split lands first
     owner: ai
+    status: done
     detail: |
+      - **done 2026-11-23** · landed on `main` as `migration_v29.sql`, DB 29 · it also adds `split_group_id` for a phone that ran a branch build · tests linked to E-BKG-44 … E-BKG-59
       - the branch takes `migration_v28.sql` · **split took v28 on 2026-11-14** → the branch's file becomes `migration_v29.sql`, `_databaseVersion` 29
       - server: `internal.rewind_columns` and `restore_book_apply` now carry `split_group_id` (T-BKG-05) → re-copy both
       - whichever merges second takes the next number and bumps `_databaseVersion` · the multi-currency file is plain re-runnable `ADD COLUMN`s

@@ -9,6 +9,9 @@
   title: Nov 22 → Nov 29
   goal: Free basics every budget app has
   items:
+    - ref: multi-currency
+      size: L
+      why: on `main` since Nov 23 · moved up from December (D-BKG-23) · needs the server migration first (T-BKG-01)
     - ref: ios-widgets
       why: iPhone gets what Android has
     - ref: T-MON-02
@@ -24,9 +27,6 @@
   title: Dec 6 → Dec 20
   goal: Pro content before the paywall
   items:
-    - ref: multi-currency
-      size: L
-      why: one release, no phases · bookings, recurring, foreign accounts, transfers (D-BKG-22, D-BKG-23)
     - ref: analytics-custom-range
       size: S
       why: small Pro add

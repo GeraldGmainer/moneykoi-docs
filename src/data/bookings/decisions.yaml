@@ -140,13 +140,14 @@ items:
     answer: |
       - **everything in one release** · no phases
       - foreign bookings · foreign recurring rules · foreign-currency accounts · cross-currency transfers
-      - built 2026-11-11 on branch `multi-currency` · app + server migration (parked, T-BKG-01) · web open (T-BKG-02)
+      - built 2026-11-11 on branch `multi-currency` · on `main` since 2026-11-23 · server migration written, Gerald applies it (T-BKG-01) · web T-BKG-02
   - id: D-BKG-23
     question: Multi-currency · when?
     status: decided
     date: 2026-11-10
     answer: |
-      - **December** · contract tracker + subscription check-up move to January
+      - **the week of 2026-11-23** (Gerald, 2026-11-23) · was December
+      - contract tracker + subscription check-up stay in January
   - id: D-BKG-24
     question: Multi-currency · what does a Free user see?
     status: decided
@@ -340,3 +341,28 @@ items:
       - real notifications from own bank apps + Android redaction + the iOS Wallet trigger → go / no-go
       - the build stays in *Later* until the go · `AUTO_CAPTURE_PLAN.md`
     related: [D-BKG-12, T-BKG-10]
+  - id: D-BKG-47
+    question: Multi-currency · bulk edit moves bookings onto an account in another currency?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **convert**, as the single edit does (E-BKG-57) · book amount stays · the account-currency amount follows today's rate
+      - a booking already in that currency moves as it is
+      - no rate → the bookings that need one stay and are counted
+    related: [E-BKG-95, R-BKG-59]
+  - id: D-BKG-48
+    question: Multi-currency · *Book again* on a foreign booking?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **today's rate** · the foreign amount is copied, its book value is recomputed
+      - no rate today → the old rate stays
+    related: [E-BKG-96, R-BKG-61]
+  - id: D-BKG-49
+    question: Multi-currency · which known gaps go into the release?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **all four** · split of a foreign purchase · the web part (T-BKG-02) · bank files' foreign-amount columns · a foreign subscription in the demo
+      - the scanner review screen keeps the book symbol on a trip (2026-11-11, not built)
+    related: [E-BKG-53, E-BKG-94, E-DATA-111]
