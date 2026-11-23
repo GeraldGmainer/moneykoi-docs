@@ -886,3 +886,15 @@ items:
     status: by-design
     risk: medium
     related: [D-BKG-29, T-BKG-02, C-BKG-068]
+  - id: E-BKG-98
+    group: Multi-currency
+    title: Quick entry with a currency that has no rate
+    when: quick entry reads a code (`taxi 90 SEK`) and the phone knows no rate for it — none from the feed, none used in this book yet
+    then: |
+      - Save stays off · the amount chip turns red on a save attempt
+      - the sheet says *No exchange rate for this currency* under the chips, as soon as the code is read
+      - way out: the full form, which takes the book amount or a rate by hand · after that booking, quick entry uses *last rate used*
+      - before 2026-11-23 the reason was a snackbar hidden behind the sheet
+    status: fixed
+    risk: medium
+    related: [C-BKG-067]

@@ -86,8 +86,8 @@ groups:
       - id: C-BKG-065
         text: "CZK booking › *Split across categories* → parts typed in CZK · *left to assign* in CZK · save → the parts' EUR amounts add up to the EUR total (E-BKG-94) · merge back → one booking, CZK total kept"
       - id: C-BKG-066
-        text: "Select EUR bookings → *More* › *Account* → CZK account → each keeps EUR and gains a CZK amount · *Undo* restores (E-BKG-95) · ⋮ › *Book again* on a CZK booking → CZK kept, EUR at today's rate (E-BKG-96)"
+        text: "Select EUR bookings → *More* › *Account* → CZK account → the sheet notes *Amounts in other currencies are converted to CZK at today's rate* → each keeps EUR and gains a CZK amount · *Undo* restores (E-BKG-95) · ⋮ › *Book again* on a CZK booking → CZK kept, EUR at today's rate (E-BKG-96)"
       - id: C-BKG-067
-        text: "Recurring rule in USD → next occurrence at the day's rate · quick entry `CZK 250 lunch` → CZK booking · trip with a currency → a new booking starts in it · Settings › Currency refuses while foreign rows exist"
+        text: "Recurring rule in USD → next occurrence at the day's rate · quick entry `CZK 250 lunch` → CZK booking · a code without a rate → *No exchange rate for this currency* in the sheet (E-BKG-98) · trip with a currency → a new booking starts in it · Settings › Currency refuses while foreign rows exist"
       - id: C-BKG-068
         text: "Web, after T-BKG-01 · a CZK booking from the app → ledger and detail show EUR with CZK and the rate under it · edit: amount and accounts locked, date / description / category save · *Accounts*: CZK balance + *≈* EUR, or *No exchange rate* · new booking: the CZK account is not offered, note *Foreign-currency entries are made in the app* · Home total equals the app's"
