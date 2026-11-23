@@ -437,6 +437,13 @@
   since: app 2.2.1 · Android
   web: app-only
   docs: data
+- id: import-guided-flow
+  name: Import that reads first and asks little
+  area: data
+  tier: free
+  status: planned
+  note: start → overview → Import instead of five steps · account found or asked, never preselected · no Columns screen when the file reads · one question per own account and marketplace · rest into one category · the marketplace default remembered with Pro (D-DATA-72…81) · app + web · `IMPORT_FLOW_PLAN.md`
+  docs: data
 - id: import-header-mail
   name: Send a bank file's column headers
   area: data

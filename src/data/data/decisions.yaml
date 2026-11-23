@@ -678,3 +678,89 @@ items:
     answer: |
       - **`.xlsx` read** · the first sheet, like a CSV · `.xls` stays unread
       - built 2026-11-22 (R-DATA-112) · open with and share an `.xlsx` too
+  - id: D-DATA-72
+    question: "CSV and bank import · five steps, too much text (Gerald's own test, 2026-11-23)?"
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **start → overview → Import** · the app reads the file and asks only what it cannot tell, one question at a time
+      - both entries get the flow (*Import bookings*, *Import bank file*) · the two modes and the three free imports stay
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-52, D-DATA-54, D-DATA-65]
+  - id: D-DATA-73
+    question: Import · may a booking come in without a category?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **no, category stays required** (Gerald, 2026-11-23)
+      - drafts or uncategorized bookings: not decided, not built
+    related: [D-DATA-72, D-DATA-15]
+  - id: D-DATA-74
+    question: Import · rows still without a category when *Import* is tapped?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **offer *rest into one category*** of the user's choice, suggested *Other* · declined → they stay out, as today
+      - teaches no payee rule
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-73]
+  - id: D-DATA-75
+    question: Import · Amazon and PayPal without a shop name ask again every month?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **ask once per marketplace, remember per book as a default** · single rows stay editable, a row edit never changes the default
+      - asking is free · remembering is **Pro**, like learned payees
+      - narrows D-DATA-44 · Galaxus, AliExpress and shops behind PayPal already learn like any payee
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-44, D-DATA-72]
+  - id: D-DATA-76
+    question: Import · which account does a bank file go into?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **found from the file** (saved format, IBAN, bookings already in the book, the bank's name) · otherwise **one question, nothing preselected**, *New account* offered
+      - a bank file never goes into a cash account by itself
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-72]
+  - id: D-DATA-77
+    question: Import · the Columns screen when the file was read?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **never shown**, a file without a header row included · the overview shows a few bookings as read, with a way to the columns
+      - a file that cannot be read asks only for the missing column
+      - narrows D-DATA-54
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-54, D-DATA-72]
+  - id: D-DATA-78
+    question: Import · a transfer to an own account the book does not have yet?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **the transfer question may create the account** · the one place of the import that creates outside the account question
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-45, D-DATA-72]
+  - id: D-DATA-79
+    question: Import · the row list with tick boxes (*Review*)?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **behind *View bookings*** · Import works without opening it · filters *New*, *Without a category*, *Already in the book*
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-53, D-DATA-72]
+  - id: D-DATA-80
+    question: Import · set a starting balance from the bank file's stated balance?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **no** (Gerald, 2026-11-23) · the balance compare and *Check balance* stay as they are
+    related: [D-DATA-69]
+  - id: D-DATA-81
+    question: Import · the new flow on the web?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **same pass as the app**, same flow · replaces D-DATA-55 (rows on *Categories*, read-only *Review*)
+      - not built · `IMPORT_FLOW_PLAN.md`
+    related: [D-DATA-55, D-DATA-72]

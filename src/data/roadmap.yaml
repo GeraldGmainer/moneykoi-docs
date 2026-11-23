@@ -76,6 +76,9 @@
   title: Later
   goal: Ideas without a plan
   items:
+    - ref: import-guided-flow
+      size: L
+      why: decided 2026-11-23 after Gerald's own test (D-DATA-72…81) · app + web in one pass · planned, no date yet
     - ref: offline-books-pro
       why: after the Nov 8 paywall release · no date yet (D-BOOK-6)
     - ref: voice-input
