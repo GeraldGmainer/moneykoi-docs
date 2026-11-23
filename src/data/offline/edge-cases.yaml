@@ -101,9 +101,15 @@ items:
     group: Peer timing
     title: Peer edits a row just pushed
     when: phone 1 pushes · phone 2 edits before phone 1 pulls
-    then: phone 1 may miss it until the row changes again · open (O4)
-    status: known-issue
+    then: |
+      - phone 1 gets the edit with its next pull (D-ACC-2, 2026-11-23): the app no longer asks the server to leave out its own pushes
+      - before, the server skipped the row and moved the cursor past it · reproduced 2026-11-23 (phone books, web edits the description)
+      - not checked on a device yet · app versions before this one keep the gap
+    status: fixed
     risk: medium
+    tests:
+      - file: test/core/offline_first/sync_manager/sync_manager_test.dart
+        name: "asks for every row past the cursor, its own pushes included"
     related: [D-ACC-2]
   - id: E-ACC-32
     group: Peer timing

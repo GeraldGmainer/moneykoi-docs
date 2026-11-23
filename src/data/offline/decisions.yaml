@@ -10,10 +10,12 @@ items:
     related: [E-ACC-32]
   - id: D-ACC-2
     question: Deliver a peer's edit of a just-pushed row? (O4)
-    status: open
+    status: decided
+    date: 2026-11-23
     answer: |
-      - needs `(id, updated_at)` pairs in the exclude list
-      - no decision yet
+      - **the app sends no exclude list any more** · its own pushes come down again once (same version, one extra refresh), a peer's edit with them
+      - no server change · `(id, updated_at)` pairs were the alternative, a new `sync_all` for the same result
+      - app versions before this one keep the gap
     related: [E-ACC-31]
   - id: D-OFF-1
     question: How does a user get rid of a change the server keeps refusing?

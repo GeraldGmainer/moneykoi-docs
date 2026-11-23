@@ -230,7 +230,7 @@ items:
     text: |
       - one bookmark per data type per book
       - pull asks: what changed since the bookmark
-      - your own pushes are not downloaded again
+      - your own pushes come down once more with the next pull (since 2026-11-23, D-ACC-2): leaving them out lost a peer's edit of the same row
     source: OFFLINE_FIRST §6
     tests:
       - file: test/core/offline_first/sync_manager/sync_manager_test.dart
@@ -238,7 +238,7 @@ items:
       - file: test/core/offline_first/sync_manager/sync_cursor_repo_test.dart
         name: tenant-scoped entities keep an independent cursor per workspace
       - file: test/core/offline_first/sync_manager/sync_manager_test.dart
-        name: collects synced ids for a valid cursor and forwards them
+        name: asks for every row past the cursor, its own pushes included
   - id: R-OFF-22
     group: Getting changes · the pull
     title: What starts a pull
