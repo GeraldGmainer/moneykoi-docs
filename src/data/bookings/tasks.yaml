@@ -5,6 +5,7 @@ items:
     detail: |
       - moved 2026-11-23 into `moneykoi-supabase/supabase/migrations/20261123130000_multi_currency.sql` · function bodies re-checked against every migration up to `20261123120000` · `BACKUP_FORMAT.md` §4 lists the columns
       - **`main` needs it since 2026-11-23**: every build of `main` sends the new columns · against a server without the migration every booking, rule and account push fails (PGRST204)
+      - **planned for 2026-11-29** (Gerald, 2026-11-23) · until then no build of `main` may run against a server without it, a hotfix release included
       - order: the server Gerald tests against first → then test the build · prod **before** the release build ships (released apps and the web keep working with it applied)
       - local: `supabase migration up` · dev / prod: as every migration (CI pushes)
       - until it is applied anywhere, a schema change edits this file (D-PLAT-36) · tell the agent once it is applied
