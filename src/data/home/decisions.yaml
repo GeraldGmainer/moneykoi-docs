@@ -183,6 +183,9 @@ items:
     date: 2026-11-23
     answer: |
       - **dropped when it does not fit at full size** (Gerald, 2026-11-23) · never shrunk, never cut
-      - measured: 360 dp → every English greeting, *Guten Morgen/Abend*, おはようございます dropped · 393 dp → *Good afternoon* and おはようございます · 412 dp → おはようございます only · one book (no avatar) has 48 dp more
+      - **gap before the eye 16 → 8 dp, start unchanged** (Gerald, 2026-11-23) · the greeting starts where every tab's title starts
+      - room with eye, bell and book avatar: 360 dp → 136 · 393 → 169 · 412 → 188 · one book (no avatar) has 48 dp more
+      - 360 dp drops every English greeting, *Guten Morgen* and おはようございます · from 393 dp only おはようございます · from 412 dp nothing
+      - gap options were: right side only · both sides (title 8 dp left of the other tabs) · keep 16
       - a) drop when too narrow · b) keep shrinking (F-53) · c) remove the greeting · d) move it into the header above the balance
     related: [D-PRIV-5, E-HOM-37]

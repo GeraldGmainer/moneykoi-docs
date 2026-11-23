@@ -335,7 +335,7 @@ items:
     group: Home
     title: "Greeting with a full app bar"
     when: "eye + bell + book avatar · small phone, Japanese morning, or a large text size"
-    then: "the greeting is left out, the bar shows only the icons · drawn at full size or not at all (D-HOM-20) · before 2026-11-23 it shrank to fit (E-PLAT-15)"
+    then: "the greeting is left out, the bar shows only the icons · drawn at full size or not at all · 8 dp gap before the eye (D-HOM-20) · before 2026-11-23 it shrank to fit (E-PLAT-15)"
     status: by-design
     risk: low
     tests:
@@ -343,4 +343,6 @@ items:
         name: on a 360 dp phone a greeting too wide for the bar at full size is dropped, not shrunk or cut
       - file: test/features/home/ui/screens/home_tab_test.dart
         name: a greeting that fits is drawn at full size, never shrunk
+      - file: test/features/home/ui/screens/home_tab_test.dart
+        name: the greeting starts where every tab title starts and may run to 8 dp before the eye
     related: [D-HOM-20]
