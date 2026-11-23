@@ -898,3 +898,16 @@ items:
     status: fixed
     risk: medium
     related: [C-BKG-067]
+  - id: E-BKG-99
+    group: Multi-currency
+    title: Currency switched before an amount is typed
+    when: new booking or recurring payment, amount still empty · the currency chip is changed first, then digits are typed
+    then: |
+      - the amount reads what was typed (`25`)
+      - before 2026-11-23 the keypad kept a `0` from the switch and showed `025` (seen on the tablet, where the keypad stays open) · the stored amount was right
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/bloc/calculator_cubit_test.dart
+        name: "a zero seed leaves no digit behind, so the next keys read 25, not 025"
+    related: [C-BKG-063]
