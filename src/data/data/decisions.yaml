@@ -399,7 +399,7 @@ items:
     status: decided
     date: 2026-11-22
     answer: |
-      - **a) yes** · Gerald confirmed the recommendation (2026-11-22) · the app already learns and uses them · the web keeps them untouched but neither learns nor uses them (E-DATA-109) · web: `IMPORT_SWITCH_PLAN.md` phase 6
+      - **a) yes** · Gerald confirmed the recommendation (2026-11-22) · the app already learns and uses them · the web keeps them untouched but neither learns nor uses them (E-DATA-109) · web: `IMPORT_FLOW_PLAN.md` phase 7a
       - today: own IBANs are known only from a file's header · ELBA has none → DKB rows into the ELBA account are not suggested (E-DATA-92)
       - a) **yes**: *Make it a transfer* to account X stores that row's IBAN (keyed hash + last 4, never the IBAN) for X · later rows arrive as transfers · recommended · needs the web too
       - b) no · keep the order *ELBA first, then DKB*
@@ -550,7 +550,7 @@ items:
       - **CSV labels only**: `text/csv`, `text/comma-separated-values`, `application/csv`
       - never *unknown file* (`application/octet-stream`) · Money Koi would show for every shared file
       - label *In Money Koi importieren* · Pro → bank import, Free → simple import, as D-DATA-52
-      - `IMPORT_FRICTION_PLAN.md` phase 1 · roadmap `nov`
+      - built for app 2.2.1 · the plan was folded into `IMPORT_FLOW_PLAN.md` (2026-11-23) · roadmap `nov`
     related: [D-DATA-52, T-DATA-11]
   - id: D-DATA-58
     question: Import · say more clearly that a full re-import is safe?
@@ -560,7 +560,7 @@ items:
       - **yes, result + file step** (Gerald, 2026-11-21) · app + web · free
       - result: *{n} already in the book, skipped* + *Next time, simply export the whole period again. Whatever is already in the book is skipped.*
       - file step: *Better to export too much than too little: duplicates are recognized*
-      - `IMPORT_FRICTION_PLAN.md` phase 2 · roadmap `nov`
+      - app built for 2.2.1 · web: `IMPORT_FLOW_PLAN.md` phase 7c · roadmap `nov`
   - id: D-DATA-59
     question: Import · a file read without confidence · how does Gerald learn its format?
     status: decided
@@ -571,7 +571,7 @@ items:
       - header line, delimiter, encoding, column count · no header row → only the column kinds
       - **no amounts, no names** · a header cell that reads as an IBAN, amount or date is dropped
       - on *Columns* only after a read without confidence, and on *no rows*
-      - `IMPORT_FRICTION_PLAN.md` phase 4
+      - `IMPORT_FLOW_PLAN.md` phase 3 (app), 7b (web)
     related: [D-DATA-54, T-DATA-10]
   - id: D-DATA-60
     question: Web import · drop anywhere, paste a table?
@@ -581,7 +581,7 @@ items:
       - **both** (Gerald, 2026-11-21) · free
       - a CSV dropped on any web page → the import with that file · held in memory, never the URL
       - *Paste a table* on the file step · rows copied from online banking · no preamble, so no balance compare
-      - `IMPORT_FRICTION_PLAN.md` phase 5 · roadmap `nov`
+      - `IMPORT_FLOW_PLAN.md` phase 7c · roadmap `nov`
   - id: D-DATA-61
     question: Import · an *Open bank app* button?
     status: decided

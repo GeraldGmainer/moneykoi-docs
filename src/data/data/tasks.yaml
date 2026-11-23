@@ -130,4 +130,4 @@ items:
     detail: |
       - one real export each · Money Manager, Wallet, Monefy, Spendee, Bluecoins, Finanzguru, YNAB, Zaim · own data or testers
       - into `moneykoi-imports/<app>/` + `.expect.json` (its README)
-      - unlocks: transfer pairing, opening rows and subcategories tuned on real files (`IMPORT_SWITCH_PLAN.md` phases 2–5)
+      - unlocks: transfer pairing, opening rows and subcategories tuned on real files (`BOOKING_IMPORT_AI_CONTEXT.md` §5, §7a, §8)

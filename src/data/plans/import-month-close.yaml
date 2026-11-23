@@ -1,5 +1,5 @@
 # Bank file → book in fewer steps, and the month close. All decided by Gerald on 2026-11-21.
-# Sources: moneykoi-app .agents/plans/IMPORT_FRICTION_PLAN.md, .agents/plan_later/MONTH_CLOSE_PLAN.md,
+# Sources: moneykoi-app .agents/plans/IMPORT_FLOW_PLAN.md (IMPORT_FRICTION_PLAN.md folded in 2026-11-23), .agents/plan_later/MONTH_CLOSE_PLAN.md,
 # .agents/plan_later/SMART_RECURRING_PLAN.md (the 2026-11-21 block), roadmap.yaml (nov, jan, feb-apr).
 title: "Import & month close"
 goal: "Bank file → book in fewer taps · close a month (Pro)"
@@ -14,14 +14,14 @@ gerald:
   - section: "Promise"
   - ref: T-PLAT-38
 agents:
-  - section: "App 2.2.1 · IMPORT_FRICTION phases 1–3"
+  - section: "App 2.2.1 · share, reassurance, checklist line"
   - text: "Android share target · CSV labels only (D-DATA-57)"
     done: 2026-11-21
   - text: "Result + file-step reassurance copy · app (D-DATA-58)"
     done: 2026-11-21
   - text: "Checklist: *Or import a bank file* under first entry (D-HOM-18)"
     done: 2026-11-21
-  - section: "Nov 22 → 29 · IMPORT_FRICTION phases 2 (web), 4, 5"
+  - section: "Nov 22 → 29 · IMPORT_FLOW phases 3 (header mail), 7b, 7c"
   - text: "Result + file-step reassurance copy · web (D-DATA-58)"
   - text: "*Send column headers* on Columns · app + web (D-DATA-59)"
   - text: "Web: drop anywhere + paste a table (D-DATA-60)"

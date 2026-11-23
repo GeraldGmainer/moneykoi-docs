@@ -163,7 +163,7 @@ items:
       - **a second line under *Add the first entry*** (Gerald, 2026-11-21) · *Or import a bank file*
       - not a sixth item · the 11-11 trim stays
       - opens the import by plan, as open-with · hidden for a member who may not import, and in demo
-      - `IMPORT_FRICTION_PLAN.md` phase 3 · roadmap `nov`
+      - built for app 2.2.1 · the plan was folded into `IMPORT_FLOW_PLAN.md` (2026-11-23) · roadmap `nov`
     related: [D-HOM-11]
 
   - id: D-HOM-19
