@@ -525,7 +525,7 @@ items:
       - *Account currency* on the account form · fixed once a booking, transfer or rule uses the account
       - every booking on it is in its currency · the chip is fixed
       - balance in its own currency + *≈ … at today's rate* · totals, net worth and forecast count it at today's rate
-      - no rate → shown in its currency, left out of totals, counted (*1 account without exchange rate*)
+      - no rate → shown in its currency, left out of totals, counted (*1 account without an exchange rate*)
       - the book currency cannot change while a foreign booking, rule or account exists
     source: MULTI_CURRENCY §1, §3
     related: [D-BKG-33, D-BKG-35, D-BKG-36, E-BKG-47, E-BKG-49, E-BKG-51, E-BKG-52]
@@ -555,7 +555,7 @@ items:
     text: |
       - the rule holds the foreign amount · each occurrence is booked at the rate of its day
       - no feed rate → the last rate used · none at all → the rule's own rate
-      - the rule form says so under the rate: *Each payment is booked at the exchange rate of its day*
+      - the rule form says so under the rate: *Each payment is booked at the exchange rate of its day, this rate only when none is known*
     source: MULTI_CURRENCY §1, RECURRING_BOOKINGS
     related: [D-BKG-30]
     tests:

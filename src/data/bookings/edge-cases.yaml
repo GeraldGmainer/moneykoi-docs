@@ -347,7 +347,7 @@ items:
     when: an account in a currency with no feed rate and no booking yet
     then: |
       - its balance shows in its own currency · *Not converted, no rate for …*
-      - Home's total leaves it out · the card says *1 account without exchange rate*
+      - Home's total leaves it out · the card says *1 account without an exchange rate*
     status: by-design
     risk: high
     tests:
@@ -383,7 +383,7 @@ items:
     group: Multi-currency
     title: Account currency after its first booking
     when: editing the currency of an account a booking, transfer or rule points at
-    then: the tile is greyed · saving anyway is refused with *The currency is fixed once the account has bookings*
+    then: the tile is greyed · saving anyway is refused with *The currency is fixed once a booking or recurring payment uses the account*
     status: by-design
     risk: medium
     tests:
@@ -453,7 +453,7 @@ items:
     group: Multi-currency
     title: Quick add with a currency nobody has a rate for
     when: "`AED 50 taxi` with no AED rate"
-    then: the amount chip is flagged before saving · *No exchange rate for this currency* · the full form takes a rate
+    then: the amount chip is flagged before saving · *No exchange rate for SEK* (the code read) · the full form takes a rate
     status: by-design
     risk: low
   - id: E-BKG-60
@@ -892,7 +892,7 @@ items:
     when: quick entry reads a code (`taxi 90 SEK`) and the phone knows no rate for it — none from the feed, none used in this book yet
     then: |
       - Save stays off · the amount chip turns red on a save attempt
-      - the sheet says *No exchange rate for this currency* under the chips, as soon as the code is read
+      - the sheet says *No exchange rate for SEK* under the chips, as soon as the code is read
       - way out: the full form, which takes the book amount or a rate by hand · after that booking, quick entry uses *last rate used*
       - before 2026-11-23 the reason was a snackbar hidden behind the sheet
     status: fixed
@@ -911,3 +911,42 @@ items:
       - file: test/shared/bloc/calculator_cubit_test.dart
         name: "a zero seed leaves no digit behind, so the next keys read 25, not 025"
     related: [C-BKG-063]
+  - id: E-BKG-100
+    group: Multi-currency
+    title: Bank file row that is an incoming transfer between two currencies
+    when: import · an income row is turned into a transfer from another account, and the two accounts differ in currency
+    then: |
+      - the row's figure is what arrived, in the file account's currency · the paying account's side is derived at today's rate
+      - CZK account file, +2,500, from a EUR account → 100 EUR left, 2,500 CZK arrived
+      - before 2026-11-23 the figure was read in the paying account's currency (2,500 EUR left, 62,500 CZK arrived)
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: "the figure of a foreign account file is what arrived there, the book account pays its value"
+      - file: test/features/data_import/domain/import_plan_builder_test.dart
+        name: "the figure of a book account file is the book amount, the foreign account pays in its own currency"
+    related: [C-BKG-066]
+  - id: E-BKG-101
+    group: Multi-currency
+    title: Saved split purchase moved to an account in another currency
+    when: edit of a split purchase · the account is changed to one with another currency
+    then: |
+      - the total converts, every part keeps its share of it · nothing is left over, Save works
+      - before 2026-11-23 the parts kept their old numbers and the remainder blocked Save until each was retyped
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: "moving it to an account in another currency keeps every part its share, so nothing is left over"
+    related: [C-BKG-066]
+  - id: E-BKG-102
+    group: Multi-currency
+    title: Recurring payment form after an account change that changes the currency
+    when: recurring payment form · the account (or its default, or the transfer mode) moves the entry into another currency
+    then: |
+      - the amount shown is the converted one that Save writes · the keypad offers the decimal key only where the currency has decimals, also while it is open
+      - before 2026-11-23 the old number stayed on screen while the converted one was saved, and a keypad already open kept the old currency's decimal key
+    status: fixed
+    risk: medium
+    related: [C-BKG-067]
