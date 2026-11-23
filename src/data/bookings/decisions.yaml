@@ -368,19 +368,30 @@ items:
     related: [E-BKG-53, E-BKG-94, E-DATA-111]
   - id: D-BKG-50
     question: Multi-currency on the web · link a goal or loan to a foreign account?
-    status: open
+    status: decided
+    date: 2026-11-23
     answer: |
-      - today: the link is allowed · only the linked booking is blocked on the web
-      - or: foreign accounts are not offered for the link at all
+      - **the link is allowed** · only the booking made from the web is blocked
+    related: [E-BKG-97]
   - id: D-BKG-51
     question: Multi-currency on the web · forecast planned items on a foreign account?
-    status: open
+    status: decided
+    date: 2026-11-23
     answer: |
-      - today: the forecast item form hides foreign accounts, like a booking form
-      - or: offered · a planned item is not a booking
+      - **hidden** · the forecast item form offers no foreign account, like every booking form
+    related: [E-BKG-97]
   - id: D-BKG-52
     question: Multi-currency on the web · a travel purchase on a book-currency account?
-    status: open
+    status: decided
+    date: 2026-11-23
     answer: |
-      - today: locked like every foreign row (amount and accounts read-only)
-      - or: its account stays changeable · the server allows the move
+      - **fully locked** · amount, currency and accounts read-only like every foreign row · changed in the app
+    related: [E-BKG-97]
+  - id: D-BKG-53
+    question: Multi-currency on the web · where is a foreign account's balance converted?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **once, when accounts are read** · the account's balance is its value at today's rate · every total adds it unchanged
+      - its own-currency balance is shown beside it · no rate → 0 in totals, counted
+    related: [E-BKG-97]

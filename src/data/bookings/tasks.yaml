@@ -14,7 +14,7 @@ items:
     status: done
     detail: |
       - **done 2026-11-23** · moneykoi-web `dc52a05` · tested against mocks only: no database has the migration yet (T-BKG-01) → C-BKG-068 after it
-      - works before the migration for books without foreign rows · open questions D-BKG-50 … D-BKG-52
+      - works before the migration for books without foreign rows · decided as built: D-BKG-50 … D-BKG-53
       - lists + detail: original amount and rate under the book amount
       - a foreign booking: book amount + currency read-only on the web
       - new booking / rule / transfer forms: no foreign account, no cross-currency pair · note *Foreign-currency entries are made in the app*
