@@ -89,6 +89,6 @@ groups:
       - id: C-HOM-037
         text: "Free → hold + → *Import bank file* on top with a lock → paywall · Pro → the bank import opens (R-HOM-15)"
       - id: C-HOM-039
-        text: "Small_Phone (360 dp) en/de/ja, two books → greeting whole or absent, never cut or small · Nothing 3a (412 dp), two books → *Good afternoon* and ja おはようございます shown, 8 dp before the eye · greeting starts in line with the other tabs' titles (D-HOM-20)"
+        text: "Small_Phone (360 dp), two books, default text size → *Morning* / *Afternoon* / *Evening*, *Morgen* / *Guten Tag* / *Guten Abend*, おはよう / こんにちは / こんばんは all shown whole (set the clock to 9, 14, 20) · larger text size → greeting whole or absent, never cut or small · starts in line with the other tabs' titles (D-HOM-20)"
       - id: C-HOM-038
         text: "Web 1.10.0 → *Customize* → wide two-pane dialog · drag a card into order · only cards not yet placed are offered · presets in the menu · the balance timeline ends today"

@@ -185,7 +185,9 @@ items:
       - **dropped when it does not fit at full size** (Gerald, 2026-11-23) · never shrunk, never cut
       - **gap before the eye 16 → 8 dp, start unchanged** (Gerald, 2026-11-23) · the greeting starts where every tab's title starts
       - room with eye, bell and book avatar: 360 dp → 136 · 393 → 169 · 412 → 188 · one book (no avatar) has 48 dp more
-      - 360 dp drops every English greeting, *Guten Morgen* and おはようございます · from 393 dp only おはようございます · from 412 dp nothing
+      - **short greetings** (Gerald, 2026-11-23): *Morning · Afternoon · Evening* · *Morgen · Guten Tag · Guten Abend* · おはよう · こんにちは · こんばんは
+      - every greeting fits from 360 dp at the default text size · *Guten Abend* is the widest (135.9 of 136) · a larger text size can still drop it
+      - before the short forms: 360 dp dropped every English greeting, *Guten Morgen* and おはようございます
       - gap options were: right side only · both sides (title 8 dp left of the other tabs) · keep 16
       - a) drop when too narrow · b) keep shrinking (F-53) · c) remove the greeting · d) move it into the header above the balance
     related: [D-PRIV-5, E-HOM-37]
