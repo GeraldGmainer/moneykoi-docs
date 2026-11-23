@@ -964,3 +964,16 @@ items:
       - file: test/features/account/use_cases/save_account_use_case_test.dart
         name: "without a rate an opening balance is refused, never saved at parity or without a book value"
     related: [D-BKG-55]
+  - id: E-BKG-104
+    group: Multi-currency
+    title: Trashed booking restored after a currency change
+    when: a booking is deleted · its account (or the book) changes currency, which the trash does not block · the booking is restored from the trash
+    then: |
+      - the restore is refused · *Not restorable: an account of this booking has changed its currency* · the entry stays in the trash
+      - before 2026-11-23 it was restored on the phone and the server refused it at sync
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/booking/use_cases/use_cases_test.dart
+        name: "a booking whose account has changed its currency since the delete is refused, nothing is written"
+    related: [D-BKG-58]
