@@ -25,9 +25,13 @@ groups:
     title: Hide amounts
     items:
       - id: C-PRIV-010
-        text: "*Always* → Home, Budget Book, analytics, widget hidden · booking form amount readable"
-      - id: C-PRIV-011
-        text: "*Tap to reveal* → tap → all visible briefly · background → hidden"
+        text: "Eye on → Home, Budget Book, analytics, widget hidden · booking form amount readable"
+      - id: C-PRIV-013
+        text: "Home → eye left of the bell · tap → every amount blurred, eye crossed out, widget masked · kill + reopen → still hidden · tap → back · Settings has no *Hide amounts* row · *Tips & features* › *Hide amounts* opens Home"
+      - id: C-PRIV-014
+        text: "Phone on *Tap to reveal* before the update → install over it → amounts hidden · tapping a figure opens its row"
+      - id: C-PRIV-015
+        text: "Web → eye in the header, right of the page's own buttons · click → blurred, *Show amounts* tooltip · reload → still hidden · *Settings* has no hide-amounts row"
       - id: C-PRIV-012
         text: TalkBack / VoiceOver read *hidden*, not the number
 

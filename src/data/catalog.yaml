@@ -615,7 +615,7 @@
   area: app
   tier: free
   web: parity
-  webNote: per browser
+  webNote: per browser · eye in the header
   docs: privacy
 - id: notifications
   name: Notifications, inbox

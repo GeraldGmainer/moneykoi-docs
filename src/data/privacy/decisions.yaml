@@ -27,10 +27,15 @@ items:
   - id: D-PRIV-5
     question: Quick toggle outside Settings?
     status: decided
-    date: 2026-09-14
+    date: 2026-11-23
     answer: |
-      - removed (Home eye button)
-      - comeback needs a "last mode" memo
+      - **an eye in the Home app bar, left of the bell** (Gerald, 2026-11-23) · the Settings row is gone
+      - two states, visible / hidden · *Tap to reveal* (10 s peek) removed
+      - a phone that stored *Tap to reveal* starts hidden
+      - web the same pass: an eye in the header, settings row and click-to-reveal gone
+      - the greeting gives way when the bar is full (D-HOM-20)
+      - before: 2026-09-14 the first Home eye was removed (it needed a "last mode" memo with three modes)
+    related: [D-HOM-20]
   - id: D-PRIV-6
     question: Re-ask consent when its text changes?
     status: decided

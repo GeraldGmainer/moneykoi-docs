@@ -174,7 +174,7 @@ items:
     when: German · 360 dp phone · Home and *Sicherung & Wiederherstellung*
     then: |
       - fixed 2026-11-11 · Home cash flow *EINNAHMEN* / *AUSGABEN* and *Gesamtsaldo* shrink to fit on one line · the backup title takes two lines
-      - fixed the same day · the Japanese greeting shrinks · the scan hint's action keeps its inset · the *Wiederkehrend machen* hint text uses the full bar · a chart prints only as many dates as fit
+      - fixed the same day · the Japanese greeting shrinks (since 2026-11-23 it is left out instead, E-HOM-37) · the scan hint's action keeps its inset · the *Wiederkehrend machen* hint text uses the full bar · a chart prints only as many dates as fit
       - was: *EINNAHME…*, *Gesamtsald/o*, *Sicherung & Wiederherstellu…*, 「おはようござ…」, the hint text at half width, the Home forecast dates running together
     status: fixed
     risk: low
@@ -184,7 +184,7 @@ items:
       - file: test/features/home/ui/widgets/total_balance_overview_test.dart
         name: a narrow phone keeps the label on one line beside the total
       - file: test/features/home/ui/screens/home_tab_test.dart
-        name: on a 360 dp phone a greeting too wide for the bar shrinks instead of being cut
+        name: on a 360 dp phone a greeting too wide for the bar at full size is dropped, not shrunk or cut
       - file: test/features/getting_started/ui/hints/hint_snackbar_test.dart
         name: a long action goes under the text, which keeps the whole width of the bar
       - file: test/features/getting_started/ui/hints/hint_chip_test.dart

@@ -54,16 +54,18 @@ items:
   - id: J-PRIV-10
     group: Hide amounts
     title: Hides amounts in public
-    from: Settings → App preferences → *Hide amounts*
+    from: Home → the eye left of the bell
     steps:
-      - "*Tap to reveal*"
-      - tap a figure → all visible briefly
-      - leave app → hidden again
+      - tap the eye → every amount blurred · eye crossed out
+      - stays hidden across restarts
+      - tap again → amounts back
     result: readable app, hidden money
     tests:
+      - file: test/features/home/ui/screens/home_tab_test.dart
+        name: a tap toggles the blur
       - file: test/features/amount_privacy/ui/widgets/amount_privacy_scope_test.dart
-        name: in tap-to-reveal, tapping a blurred amount peeks and stops the tap there
-    checks: [C-PRIV-010, C-PRIV-011]
+        name: the gate republishes the cubit as a scope and follows mode changes
+    checks: [C-PRIV-010, C-PRIV-013]
   - id: J-PRIV-20
     group: Usage statistics
     title: Is asked about usage statistics

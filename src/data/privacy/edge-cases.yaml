@@ -42,13 +42,14 @@ items:
   # Hide amounts
   - id: E-PRIV-10
     group: Hide amounts
-    title: Handed over mid-peek
-    when: peek → background → hand over
-    then: peek ended · all hidden
+    title: Handed over while hidden
+    when: amounts hidden · phone handed over · the other person taps a figure
+    then: nothing shows · only the eye brings amounts back · before 2026-11-23 a tap peeked for 10 s and leaving the app ended it (D-PRIV-5)
+    status: by-design
     risk: medium
     tests:
-      - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
-        name: ends when the app leaves the foreground
+      - file: test/features/amount_privacy/ui/private_amount_test.dart
+        name: never takes a tap, so a blurred row still opens
   - id: E-PRIV-11
     group: Hide amounts
     title: Width shows the size
@@ -58,10 +59,24 @@ items:
     risk: low
   - id: E-PRIV-12
     group: Hide amounts
-    title: "*Always* and row taps"
-    when: "*Always* · tap a row on its amount"
+    title: Row taps while hidden
+    when: amounts hidden · tap a row on its amount
     then: row opens · no tap handler on figures
+    status: by-design
     risk: low
+  - id: E-PRIV-13
+    group: Hide amounts
+    title: "*Tap to reveal* stored before the update"
+    when: "*Tap to reveal* or *Always* chosen before 2026-11-23 · update"
+    then: amounts start hidden, eye crossed out · first tap shows them · same in a browser
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
+        name: from a stored tap-to-reveal the first tap shows the amounts
+      - file: src/components/shared/amount-privacy-toggle.test.tsx
+        repo: web
+        name: as hidden
 
   # Usage statistics
   - id: E-PRIV-20

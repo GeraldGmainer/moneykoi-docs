@@ -176,3 +176,13 @@ items:
       - before: iOS AX5 broke titles letter by letter (*Cas h flo w*), the pills overflowed, the forecast footer overlapped (device test F4)
       - a) cap at 130 % · b) titles wrap by word, cards get taller · c) keep as is
     related: [E-HOM-36]
+
+  - id: D-HOM-20
+    question: The greeting beside the eye, the bell and the book avatar?
+    status: decided
+    date: 2026-11-23
+    answer: |
+      - **dropped when it does not fit at full size** (Gerald, 2026-11-23) · never shrunk, never cut
+      - measured: 360 dp → every English greeting, *Guten Morgen/Abend*, おはようございます dropped · 393 dp → *Good afternoon* and おはようございます · 412 dp → おはようございます only · one book (no avatar) has 48 dp more
+      - a) drop when too narrow · b) keep shrinking (F-53) · c) remove the greeting · d) move it into the header above the balance
+    related: [D-PRIV-5, E-HOM-37]

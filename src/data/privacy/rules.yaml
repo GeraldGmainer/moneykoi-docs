@@ -119,15 +119,23 @@ items:
   # Hide amounts
   - id: R-PRIV-10
     group: Hide amounts
-    title: Three modes, per device
+    title: One eye, two states, per device
     text: |
-      - *Off* · *Tap to reveal* · *Always*
-      - Settings → App preferences only
+      - the eye in the Home app bar, left of the bell · open = visible, crossed out = hidden · no Settings row (D-PRIV-5)
       - per phone, **not** synced · read before the first frame
+      - stored *Tap to reveal* or *Always* from before 2026-11-23 → hidden
+      - web: the eye in the header · per browser
     source: AMOUNT_PRIVACY §1, §6
     tests:
       - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
         name: is already hidden on the first frame when the pref says so
+      - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
+        name: a phone that stored tap-to-reveal or always-hidden starts hidden
+      - file: test/features/home/ui/screens/home_tab_test.dart
+        name: sits left of the bell and shows the open eye while amounts are visible
+      - file: src/lib/amount-privacy.test.tsx
+        repo: web
+        name: 'toggles on this device: hidden stores "hidden", visible clears the key'
   - id: R-PRIV-11
     group: Hide amounts
     title: Blur, not mask
@@ -143,16 +151,18 @@ items:
         name: a masked figure is a fixed-width stand-in that does not leak its magnitude
   - id: R-PRIV-12
     group: Hide amounts
-    title: Peek shows all, briefly
+    title: No peek
     text: |
-      - *Tap to reveal*: tap any figure → all visible a few seconds
-      - leave the app → peek ends
-    source: AMOUNT_PRIVACY §1, §7
+      - a blurred figure takes no tap → the row under it opens
+      - only the eye shows the amounts again
+      - *Tap to reveal* (a 10 s peek) removed 2026-11-23, app and web (D-PRIV-5)
+    source: AMOUNT_PRIVACY §1, §6
     tests:
-      - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
-        name: reveals in tapToReveal and expires on its own
-      - file: test/features/amount_privacy/bloc/amount_privacy_cubit_test.dart
-        name: ends when the app leaves the foreground
+      - file: test/features/amount_privacy/ui/private_amount_test.dart
+        name: never takes a tap, so a blurred row still opens
+      - file: src/lib/amount-privacy.test.tsx
+        repo: web
+        name: a click on a hidden figure reveals nothing
   - id: R-PRIV-13
     group: Hide amounts
     title: Never hidden
@@ -171,8 +181,8 @@ items:
     title: Screen readers + widgets hide too
     text: |
       - reads "hidden amount"
-      - widgets masked · always in *Tap to reveal*
-      - widgets refresh when the setting flips
+      - widgets masked while hidden
+      - widgets refresh on every tap of the eye
     source: AMOUNT_PRIVACY §2, §7
     tests:
       - file: test/features/amount_privacy/ui/widgets/amount_privacy_scope_test.dart

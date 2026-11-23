@@ -88,5 +88,7 @@ groups:
     items:
       - id: C-HOM-037
         text: "Free → hold + → *Import bank file* on top with a lock → paywall · Pro → the bank import opens (R-HOM-15)"
+      - id: C-HOM-039
+        text: "Small_Phone (360 dp) en/de/ja, two books → greeting whole or absent, never cut or small · Nothing 3a (412 dp) en → *Good afternoon* shown · ja morning → absent (D-HOM-20)"
       - id: C-HOM-038
         text: "Web 1.10.0 → *Customize* → wide two-pane dialog · drag a card into order · only cards not yet placed are offered · presets in the menu · the balance timeline ends today"
