@@ -330,10 +330,11 @@ items:
       - Sentry EU · in the browser only, the server reports nothing
       - only the published site (my.moneykoi.com) · never a local, preview or test build
       - no user, IP, cookies, headers, request bodies or query strings · the app's scrubbing · no replay, no screenshots, no tracing
-      - errors and session start/end · failed network requests are dropped
-      - Settings › Privacy › *Error reports* · on by default, per browser · off stops Sentry at once · survives a logout
+      - click trail: element path only · button labels removed (E-PRIV-54)
+      - errors and session start/end · language + time zone · failed network requests are dropped
+      - Settings › Privacy & Security › *Error reports* · on by default, per browser · off stops Sentry at once · survives a logout
       - the same switch as the app (Gerald, 2026-11-21)
-    source: moneykoi-web APP_SHELL §5a
+    source: moneykoi-web APP_SHELL §5a · site privacy policy §5
     tests:
       - file: src/lib/error-reports/error-reports.test.ts
         repo: web
@@ -344,7 +345,10 @@ items:
       - file: src/lib/error-reports/scrub.test.ts
         repo: web
         name: "keeps the stack, scrubs the message and drops the user, headers and query"
-    related: [R-PRIV-40, T-PLAT-33]
+      - file: src/lib/error-reports/scrub.test.ts
+        repo: web
+        name: "keeps a clicked element’s path and attribute names, never their values"
+    related: [R-PRIV-40, T-PLAT-33, E-PRIV-54]
   - id: R-PRIV-41
     group: What leaves the phone
     title: "Live prices: the only request"

@@ -312,3 +312,18 @@ items:
     tests:
       - file: test/features/amount_privacy/ui/private_amount_test.dart
         name: "at a larger system text size the blur covers the figure as drawn"
+  - id: E-PRIV-54
+    group: Web error reports
+    title: "Click trail named book data"
+    when: "web error report · a button clicked before the error"
+    then: "path kept, label values removed · fixed 2026-11-24, web `76b55b4` · never sent: no DSN yet"
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/lib/error-reports/scrub.test.ts
+        repo: web
+        name: "keeps a clicked element’s path and attribute names, never their values"
+      - file: src/lib/error-reports/scrub.test.ts
+        repo: web
+        name: "cuts a clicked element’s path at a value it cannot close"
+    related: [R-PRIV-43]
