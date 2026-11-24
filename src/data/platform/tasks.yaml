@@ -633,3 +633,11 @@ items:
       curl -X PUT "https://cwheprirreyscppmbybp.supabase.co/auth/v1/admin/users/<user-id>" \
         -H "apikey: $SERVICE_ROLE_KEY" -H "Authorization: Bearer $SERVICE_ROLE_KEY" -H "Content-Type: application/json" \
         -d '{"email": "google-review@moneykoi.com", "email_confirm": true}'
+  - id: T-PLAT-42
+    title: Cancel Seobility Premium by 2027-01-20
+    owner: gerald
+    detail: |
+      - Black Friday deal · Premium 60 days **free** from 2026-11-24
+      - free ends 2027-01-23 → paid monthly after
+      - cancel on 2027-01-20 · 3 days margin
+      - source: Seobility email, 2026-11-24
