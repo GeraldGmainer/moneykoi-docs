@@ -412,7 +412,7 @@
   feature: bookingImport
   note: three imports free, then Pro (D-DATA-65) · transfers in the file imported as transfers, new accounts with a starting balance, subcategories kept, Excel `.xlsx` read since 2026-11-22 (R-DATA-109…112) · the door in · re-import key, ±3-day duplicate check, pending rows unticked since 2026-11-10 · rows a recurring payment booked unticked since 2026-11-12 · possible duplicates in a closed group with the matched booking's category, recurring-booked rows in one of their own, since 2026-11-15
   web: parity
-  webNote: since 2026-11-11 · no three-import count (every web book is Cloud) · transfers in the file still skipped, no starting balances, subcategories flattened, no `.xlsx` on the web (R-DATA-109…112, `IMPORT_FLOW_PLAN.md` phase 7a) · no *Deleted earlier* (no trash on the web) · no usage event · the category guess has no keyword map (R-DATA-96) · rows ticked and edited on *Categories*, *Review* read-only, no payee lines (D-DATA-55, R-DATA-106; the app keeps both)
+  webNote: since 2026-11-11 · no three-import count (every web book is Cloud) · a file's transfers, starting balances, subcategories and `.xlsx` as in the app since 2026-11-24 (R-DATA-109…112) · no *Deleted earlier* (no trash on the web) · no usage event · the app's flow since 2026-11-24 · overview, questions, triage list, *View bookings* under the overview (D-DATA-81, R-DATA-106) · a file dropped on any page, a pasted table (R-DATA-119)
   docs: data
 - id: import-balance-compare
   name: Balance compare after an import
@@ -441,15 +441,17 @@
   name: Import that reads first and asks little
   area: data
   tier: free
-  status: planned
-  note: start → overview → Import instead of five steps · account found or asked, never preselected · no Columns screen when the file reads · one question per own account and marketplace · rest into one category · the marketplace default remembered with Pro (D-DATA-72…81) · app + web · `IMPORT_FLOW_PLAN.md`
+  note: start → overview → Import instead of five steps · account found or asked, never preselected · no Columns screen when the file reads · one question per own account and marketplace · rest into one category · the marketplace default kept with Pro (D-DATA-72…81, R-DATA-113…117) · built 2026-11-24
+  web: parity
+  webNote: the same flow since 2026-11-24 · *View bookings* under the overview, questions and default without a lock (R-DATA-106)
   docs: data
 - id: import-header-mail
   name: Send a bank file's column headers
   area: data
   tier: free
-  status: planned
-  note: the user's own mail app · column names only, no data (D-DATA-59) · app + web
+  note: the user's own mail app · column names only, no data (D-DATA-59, R-DATA-118) · built 2026-11-24
+  web: parity
+  webNote: a plain mail link since 2026-11-24
   docs: data
 - id: import-open-bank-app
   name: Open the bank app from the import
@@ -510,10 +512,10 @@
   name: Bank import with saved formats
   area: data
   feature: statementImport
-  note: saved formats → straight to Review · learned payees · row editing · transfer suggestion · import reminder · CSV only, CAMT.053 / MT940 stay parked
+  note: saved formats → recognized, straight to the overview · learned payees · the Amazon default · row editing · transfer questions and suggestion · import reminder · CSV and `.xlsx`, CAMT.053 / MT940 stay parked
   since: built 2026-11-10 on synthetic bank files
   web: parity
-  webNote: since 2026-11-11 · no paywall (every web book is Cloud) · no *Deleted earlier*, open-with, import reminder or usage event · managed in Settings › Data Management (R-DATA-95) · one import, no separate simple *Import bookings* (D-DATA-52, app only) · edit dialog with calendar and label suggestions since 2026-11-16 (R-DATA-107)
+  webNote: since 2026-11-11 · no paywall (every web book is Cloud) · no *Deleted earlier*, open-with, import reminder or usage event · managed in Settings › Data Management (R-DATA-95) · one import, no separate simple *Import bookings* (D-DATA-52, app only) · edit panel with calendar and label suggestions since 2026-11-16 (R-DATA-107) · transfer questions and the marketplace default always on, since 2026-11-24 (R-DATA-106)
   docs: data
 
 # Sync & sharing
@@ -589,8 +591,7 @@
   name: Drop or paste a bank file anywhere
   area: web
   tier: free
-  status: planned
-  note: a CSV dropped on any web page opens the import · a table pasted from online banking (D-DATA-60)
+  note: a file dropped on any web page opens the import · a table pasted from online banking (D-DATA-60, R-DATA-119) · built 2026-11-24
   web: web-only
   docs: data
 

@@ -1,13 +1,15 @@
 # Bank file → book in fewer steps, and the month close. All decided by Gerald on 2026-11-21.
-# Sources: moneykoi-app .agents/plans/IMPORT_FLOW_PLAN.md (IMPORT_FRICTION_PLAN.md folded in 2026-11-23), .agents/plan_later/MONTH_CLOSE_PLAN.md,
+# Sources: moneykoi-app BOOKING_IMPORT_AI_CONTEXT.md §16f (IMPORT_FLOW_PLAN.md built and deleted 2026-11-24), .agents/plan_later/MONTH_CLOSE_PLAN.md,
 # .agents/plan_later/SMART_RECURRING_PLAN.md (the 2026-11-21 block), roadmap.yaml (nov, jan, feb-apr).
 title: "Import & month close"
 goal: "Bank file → book in fewer taps · close a month (Pro)"
 gerald:
   - section: "Bank files"
   - ref: T-DATA-10
+  - ref: T-DATA-14
   - ref: T-PLAT-39
   - section: "Devices"
+  - ref: T-DATA-15
   - ref: T-DATA-11
   - ref: T-DATA-12
   - ref: T-BKG-10
@@ -21,10 +23,15 @@ agents:
     done: 2026-11-21
   - text: "Checklist: *Or import a bank file* under first entry (D-HOM-18)"
     done: 2026-11-21
-  - section: "Nov 22 → 29 · IMPORT_FLOW phases 3 (header mail), 7b, 7c"
+  - section: "Nov 24 · the import that reads first, app + web"
+  - text: "Start → overview → Import · account found or asked · questions, triage list, rest into one category · app + web (D-DATA-72…81)"
+    done: 2026-11-24
   - text: "Result + file-step reassurance copy · web (D-DATA-58)"
+    done: 2026-11-24
   - text: "*Send column headers* on Columns · app + web (D-DATA-59)"
+    done: 2026-11-24
   - text: "Web: drop anywhere + paste a table (D-DATA-60)"
+    done: 2026-11-24
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"

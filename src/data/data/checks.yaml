@@ -100,21 +100,29 @@ groups:
       - id: C-DATA-051
         text: "Web book export → 14 CSVs + README · member: no export"
       - id: C-DATA-052
-        text: "Same bank CSV, web vs app → same columns, accounts, duplicates · a guessed category may differ: the web shows *Choose a category* where the app guesses (R-DATA-96)"
+        text: "Same bank CSV, web vs app → the same account found or asked, the same overview lines with the same counts, the same duplicates, the same guessed categories (R-DATA-96, R-DATA-106)"
       - id: C-DATA-069
-        text: "Web, after the migration (T-DATA-07): first file of a bank → *Save this format* → the second file goes straight to *Review*, *Recognized: {name}*"
+        text: "Web, after the migration (T-DATA-07): first file of a bank → overview ⋮ › *Save this format* ticked → import → the second file opens on the overview with its account, nothing asked on the way"
       - id: C-DATA-070
-        text: "Web: the same file twice → every row under *n already imported* · nothing to import · app-imported file on the web → the same"
+        text: "Web: the same file twice → overview *{n} already in the book*, nothing new · *Import bookings (0)* off · *View bookings* › *Already in the book* lists them under *n already imported* · app-imported file on the web → the same"
       - id: C-DATA-071
         text: "Web, as a member: Settings › Data Management › *Learned payees* lists the rules · no change, no delete · *Saved import formats* still editable"
       - id: C-DATA-072
         text: "Format saved on the phone → the web recognizes that bank's next file · format saved on the web → the phone recognizes it · needs T-DATA-07"
+      - id: C-DATA-099
+        text: "Web: a bank CSV dragged from the desktop over the dashboard → *Drop the bank file here* → dropped: the import opens with the file read, nothing in the address bar · a dragged text selection shows nothing · on the import page the page's own drop zone takes it · as a member: the owner-or-admin note, nothing read · Chrome, Safari, Firefox (D-DATA-60)"
+      - id: C-DATA-100
+        text: "Web: rows copied in the online banking → import start › *Paste a table* → read like a file, the account asked · Ctrl/⌘ + V on the start screen does the same · one copied line → the error for a file without rows · the browser may ask for clipboard access (D-DATA-60)"
+      - id: C-DATA-101
+        text: "Web, the real DKB year file → the same line counts on the overview as the phone for that file · questions and the triage list (two columns at 1440) · *View bookings* closed under the card, *Import bookings* stays in view · 390 wide: one column, nothing cut · de + ja (D-DATA-81)"
+      - id: C-DATA-102
+        text: "Web: a sheet whose columns are not read → *Columns* opens by itself → *Send column headers to Money Koi* → the computer's mail program with the column names, no amounts, no names · ⋮ › *Check the columns* shows no such link (D-DATA-59)"
       - id: C-DATA-073
         text: "Web: file with a stated balance, one row unticked → *Bank: … · Book: …* → *Check balance* → count sheet, one field filled, *From the bank file* · no amount in the address bar"
       - id: C-DATA-074
         text: "Real DKB file → Amazon rows named *Amazon* · tap a row → order number on top → tap opens the order on amazon.de (browser or Amazon app) → back: the sheet still holds what was typed · copy button → number on the clipboard · Android + iPhone"
       - id: C-DATA-076
-        text: "Recurring payment *Netflix* 12.99 on the 5th, booked → bank file with Netflix 12.99 on the 7th → Review: *Recurring payment, already booked*, unticked, category *Streaming Service* · summary *1 booking is already in this book from a recurring payment* · tick it → the line goes · a deleted booking's date → row ticked, *not booked yet* · Android + iPhone + web"
+        text: "Recurring payment *Netflix* 12.99 on the 5th, booked → bank file with Netflix 12.99 on the 7th → overview counts it under *already in the book* · *View bookings* › *Already in the book*: under *1 booked by a recurring payment*, unticked, category *Streaming Service* · tick it → imported too · a deleted booking's date → the row is new, ticked, *Recurring payment, not booked yet* · Android + iPhone + web"
       - id: C-DATA-075
         text: "Amazon row → *Split* → part 1 shows the whole amount · part 2 amount on the app keypad, description, category → amber *more than the amount* → wand on part 1 → *Parts add up* → *Apply* → row lists both parts · import → two bookings · a split left short also applies and imports as typed · the same file again → row under *already imported*, no badge beside it · Amazon rows start without a category"
   - id: release-2-0-0
@@ -147,7 +155,7 @@ groups:
       - id: C-DATA-064
         text: "Review → tap a row → *Edit row* → amount on the app keypad · phone + tablet → *Apply* → the row shows the new amount · *Reset to the file* puts it back"
       - id: C-DATA-065
-        text: "Simulator *Free* → Review: *Save this format* locked → paywall *Bank import with saved formats* · row tap → paywall · tick boxes + category pill work · result shows the Pro hint line · a Free user meets these locks only when Pro lapsed during a bank import (R-DATA-74) · the entry lock is C-DATA-078"
+        text: "Simulator *Free* → overview ⋮ › *Save this format* wears the lock → paywall *Bank import with saved formats* · *View bookings*: row tap → paywall · tick boxes + category pill work · result shows the Pro hint line · a Free user meets these locks only when Pro lapsed during a bank import (R-DATA-74) · the entry lock is C-DATA-078"
       - id: C-DATA-066
         text: "After the migration: format + learned payee saved on phone A → phone B and the web recognize the next file, rows show *Learned*"
       - id: C-DATA-067
@@ -155,43 +163,57 @@ groups:
       - id: C-DATA-068
         text: "Backup & restore → *Saved import formats*: rename, delete · *Learned payees*: *Change category*, delete · a member reads only · simulator *Free* → both locked, entries kept"
       - id: C-DATA-077
-        text: "Bank file with a long payee (*Hausverwaltung Müller GmbH*) → Review and the saved booking say *Hausverwaltung* · same on the web (A5-1)"
+        text: "Bank file with a long payee (*Hausverwaltung Müller GmbH*) → the triage list, *View bookings* and the saved booking say *Hausverwaltung* · same on the web (A5-1)"
       - id: C-DATA-078
         text: "Simulator *Free* → Budget Book ⋮ › *Import bank file* wears the lock → paywall → buy Pro → the bank import opens · Settings › Backup & restore › *Import bookings* with Pro → no *Save this format*, no lock on the rows, no reminder switch on the result · a `.csv` from Files: Pro → *Recognized* for a saved bank, Free → the simple import (D-DATA-52)"
       - id: C-DATA-079
-        text: "Bank file with rows already typed by hand → Review lists only the new rows · three closed groups below: *n possible duplicates*, *n booked by recurring payments*, *n already imported* · open → each row unticked, a duplicate with the category of the booking it matched, a recurring row with its payment's · *Select all* leaves the groups alone · same on the web (D-DATA-53)"
+        text: "Bank file with rows already typed by hand → overview *{n} already in the book* · *View bookings* › *New* lists only the new rows · *Already in the book*: three groups under their headers *n possible duplicates*, *n booked by recurring payments*, *n already imported* · each row unticked, a duplicate with the category of the booking it matched, a recurring row with its payment's · ⋮ › *Tick all new* leaves the groups alone · same on the web (D-DATA-53, D-DATA-79)"
       - id: C-DATA-080
-        text: "Bank file without a category column (DKB, ELBA) → *Categories*: one line per payee, *SPAR* branches on one line · pick a category on a line → every row of it set · open a line → one row changed · *All expenses without a category* → the rest · *Review*: the picked rows ticked, a possible duplicate not · a row left without a category unticked · small phone and the web at 1280 / 1600 / wide (D-DATA-54)"
+        text: "Bank file without a category column (DKB, ELBA) → overview *{n} without a category* › *Sort*: one line per payee, most bookings first, *SPAR* branches on one line · a chip → every open row of it set, *Undo* in the toast · *Other category* → the picker · open a line → one row changed · *Rest into one category* pinned at the bottom → the rest · *Done* once nothing is left · *View bookings*: the sorted rows ticked, a possible duplicate not, a row left without a category unticked · small phone and the web at 1280 / 1600 / wide (D-DATA-54, D-DATA-72)"
       - id: C-DATA-082
-        text: "Pro, a book with one cash and one credit card account → DKB file: *Transfers, cash and card* above the payees · *Card settlement* → the credit card, *Suggested* · *Own account* (rows to the own name) → *Choose an account* → pick savings · *No transfer* → the rows show up under the payees · import → transfers, no expense in analytics · Mein ELBA: *Cash withdrawal* → the cash account · Free → the card is not there · web at 390 / 1440 (D-DATA-54)"
+        text: "Pro, a book with one cash and one credit card account → DKB file: overview *{n} transfers between own accounts · 1 question* · the card settlement already goes to the credit card, no question · *Answer* → *Which account is this?* (rows to the own name) → pick savings · *Not an own account* → the rows show up on the triage list · import → transfers, no expense in analytics · Mein ELBA: the cash withdrawals → the cash account, no question · Free → no transfer line, the rows are ordinary rows · web at 390 / 1440 (D-DATA-54, D-DATA-72)"
       - id: C-DATA-083
-        text: "Web import, a DKB file → pencil on an Amazon row: a panel from the right, nothing focused, no red · it clears the sidebar at 1280 and 1600, one column at 390 · category: the add page's picker, a parent opens its subcategories, the recent categories above it · the list's *Choose a category* pill the same · *Save this format* says *skips Columns and Accounts* · *Date* opens a calendar · labels suggest the book's labels, a new name only becomes a label at *Import* · *Split* → part 1 = the whole amount · part 2 = 20 → amber *more than the amount* → wand on part 1 → *Parts add up* · *Apply* → the row lists both parts · import → two bookings · a split left 5 short also imports, as typed · Amazon rows start on *Choose a category* · the duplicate and recurring groups show no badge beside the name · phone 390 (R-DATA-107)"
+        text: "Web import, a DKB file → *View bookings* → pencil on an Amazon row: a panel from the right, nothing focused, no red · it clears the sidebar at 1280 and 1600, one column at 390 · category: the add page's picker, a parent opens its subcategories, the recent categories above it · the *Choose a category* pill in *View bookings* the same · *Date* opens a calendar · labels suggest the book's labels, a new name only becomes a label at *Import* · *Split* → part 1 = the whole amount · part 2 = 20 → amber *more than the amount* → wand on part 1 → *Parts add up* · *Apply* → the row lists both parts · import → two bookings · a split left 5 short also imports, as typed · Amazon rows start on *Choose a category* · the duplicate and recurring groups show no badge beside the name · phone 390 (R-DATA-107)"
       - id: C-DATA-084
         text: "Web import → pencil on a row → change the amount → click beside the panel → *Discard changes?* · *Keep editing* → the panel, still with the new amount · Esc → asked again → *Discard* → the row unchanged · open it again, change nothing → a click beside closes at once · German: *Änderungen verwerfen?* · *Weiter bearbeiten* / *Verwerfen* (R-DATA-107)"
       - id: C-DATA-081
-        text: "DKB export → after *Choose a CSV file* the import opens on *Accounts* · *Columns* ticked, Back shows it · a Mein ELBA file (no header) or a sheet with *01/02/2026* opens on *Columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54)"
+        text: "DKB export → after *Choose a CSV or Excel file* the import opens on the overview (or on *Which account is this file from?*) · ⋮ › *Check the columns* shows the whole screen · a Mein ELBA file (no header) reads the same way since 2026-11-24 · a sheet with *01/02/2026* opens on *Columns* by itself, asking only for the date order · *Show all columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54, D-DATA-77)"
   - id: free-imports
     title: Three free imports · 2026-11-22
     setup: Free (simulator) · `import_free_used` removed in Debug › Prefs
     items:
       - id: C-DATA-090
-        text: "*Import bookings* → File step *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Import bank file* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → File step with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
+        text: "*Import bookings* → start screen *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Import bank file* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → the start screen with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
   - id: import-switch
     title: Moving over from another app · 2026-11-22
     setup: a fresh book · a CSV with two accounts, a transfer written as two rows (out of one, into the other) and an *Opening balance* row
     items:
       - id: C-DATA-091
-        text: "*Accounts* → card *Balance today* lists the new accounts only · leave one empty, type 1,000 on the other · a credit card asks for the amount owed → import → the typed account shows 1,000, the other the file's opening · the transfer is one booking between the two, no category · *Skipped* no longer lists the used opening row · Undo removes both accounts (D-DATA-68, D-DATA-69)"
+        text: "Overview › *{n} accounts · {m} new* → *Accounts in the file*: card *Balance today* lists the new accounts only · leave one empty, type 1,000 on the other · a credit card asks for the amount owed → import → the typed account shows 1,000, the other the file's opening · the transfer is one booking between the two, no category · *{n} rows could not be read* no longer counts the used opening row · Undo removes both accounts (D-DATA-68, D-DATA-69)"
       - id: C-DATA-092
-        text: "File with *Category* + *Subcategory* (Freizeit / Kino, Freizeit / Konzert, Essen & Trinken / Bäckerei) → *Categories*: *New subcategory of “Freizeit”* twice, *Bäckerei* under the book's *Essen & Trinken* · import → *Freizeit* once with both subs, a booking never on *Freizeit* itself · Undo → all three gone (D-DATA-70)"
+        text: "File with *Category* + *Subcategory* (Freizeit / Kino, Freizeit / Konzert, Essen & Trinken / Bäckerei) → overview › *{n} categories · {m} new*: *New subcategory of “Freizeit”* twice, *Bäckerei* under the book's *Essen & Trinken* · import → *Freizeit* once with both subs, a booking never on *Freizeit* itself · Undo → all three gone (D-DATA-70)"
       - id: C-DATA-093
         text: "Export a sheet from Excel or Numbers as `.xlsx` (dates, amounts with decimals, a Japanese category) → *Choose a CSV or Excel file* → the columns are detected as for the CSV, dates right, `23.40` not `23.399…`, no furigana in names · open the `.xlsx` from Files / Drive with Money Koi → the import, not the restore · an old `.xls` → *Save it in Excel as .xlsx or CSV first* · Android and iOS (D-DATA-71)"
+  - id: import-flow
+    title: Import that reads first (D-DATA-72…81)
+    setup: Gerald's phone · his real DKB and Raiffeisen files · a fresh Quick-start book, then the same book again
+    items:
+      - id: C-DATA-094
+        text: "First DKB year file into a fresh book, everything imported → count the taps: **≤ 25** · no screen with more than three lines of running text · same file in a hurry (*Import* at once → *Import all*) → **≤ 10 taps**, 0 rows left out"
+      - id: C-DATA-095
+        text: "Second month, same bank → file → overview *Everything is sorted* → *Import* = **3 taps** · no row of last month asked again · Amazon rows arrive with the default, marked *Default*"
+      - id: C-DATA-096
+        text: "Raiffeisen (Mein ELBA, no header) → no *Columns* screen · *Read like this* shows three right bookings · the account found or asked, **never** the DKB account or cash"
+      - id: C-DATA-097
+        text: "A transfer question → *New account* → name and *Balance today* → after the import both accounts show the right balance · *Undo import* removes the new account too"
+      - id: C-DATA-098
+        text: "The overview at the smallest phone width in de, en and ja: no cut text, every line's action on one line with it · TalkBack reads each status line with its action"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
       - id: C-DATA-087
-        text: "Import a file with *Household & Utilities* as category → *Categories* shows *Shortened to 20 characters* · new category's sheet → *Rename* → the bookings carry the new name · a name the book has → picks that one (D-DATA-56)"
+        text: "Import a file with *Household & Utilities* as category → overview › *{n} categories · {m} new* shows *Shortened to 20 characters* · new category's sheet → *Rename* → the bookings carry the new name · a name the book has → picks that one (D-DATA-56)"
       - id: C-DATA-088
-        text: "File where one payee holds every open row (*ATM withdrawal*, 36 rows) → *Categories* offers them once, no second line for the same rows (E-DATA-107)"
+        text: "File where one payee holds every open row (*ATM withdrawal*, 36 rows) → the triage list (*Sort*) offers them once, no second line for the same rows (E-DATA-107)"
       - id: C-DATA-089
-        text: "Web 1.10.0 › import → *Categories*: tick, untick, edit a row in the panel from the right (change → close → *Discard / Keep editing*) · split parts with own amounts, the wand fills the gap · *Review* read-only · marketplace row without a guessed category"
+        text: "Web › import → *View bookings*: tick, untick, edit a row in the panel from the right (change → close → *Discard / Keep editing*) · split parts with own amounts, the wand fills the gap · marketplace row without a guessed category"

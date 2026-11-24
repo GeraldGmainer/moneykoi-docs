@@ -257,11 +257,11 @@ items:
     text: |
       - same name, any case, hidden ones too
       - **never** fuzzy · "Giro" ≠ "Giro alt"
-      - no row names an account → *Into which account?* (2026-11-03) · preset = last used
+      - no row names an account → found from the file and the book (R-DATA-114) · else *Which account is this file from?*, **nothing preselected** (D-DATA-76, 2026-11-24) · was: preset = last used
     source: BOOKING_IMPORT §7
     tests:
       - file: test/features/data_import/ui/booking_import_page_test.dart
-        name: a file without an account column asks into which account
+        name: nothing is preselected, nothing is counted, and cash, investment and loan accounts stay folded away
   - id: R-DATA-32
     group: CSV import
     title: "Categories: exact → synonym → new"
@@ -290,8 +290,12 @@ items:
       - date cells come in as days · amounts as Excel shows them (15 digits) · Japanese furigana left out of names
       - an `.xls` (Excel 97–2003) → *Save it in Excel as .xlsx or CSV first* · a ZIP → *Unzip it first*
       - open with / share an `.xlsx` → the import · any other ZIP → the restore
-    source: BOOKING_IMPORT §3
+      - web: the same since 2026-11-24
+    source: BOOKING_IMPORT §3, IMPORT_WEB §4
     tests:
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: an old Excel file says what to do, told by its content and not by its name
       - file: test/features/data_import/domain/import_xlsx_reader_test.dart
         name: "the first sheet reads like a CSV: header, date cells as days, amounts as written, through to drafts"
       - file: test/features/data_import/domain/import_xlsx_reader_test.dart
@@ -309,8 +313,12 @@ items:
       - a category the book has is used where it is · never moved under another parent
       - the new sub takes its parent's colour · *Categories* says *New subcategory of “Freizeit”*
       - undo: subs first, then the parent · a parent stays while a sub keeps a booking made since
-    source: BOOKING_IMPORT §8
+      - web: the same since 2026-11-24
+    source: BOOKING_IMPORT §8, IMPORT_WEB §4
     tests:
+      - file: src/app/(main)/bookings/import/lib/file-transfers.test.ts
+        repo: web
+        name: a new leaf goes under a parent of the book that has subcategories, in its colour
       - file: test/features/data_import/domain/import_category_resolver_test.dart
         name: a parent the book lacks is created too, and two leaves under it share it
       - file: test/features/data_import/domain/import_category_resolver_test.dart
@@ -330,8 +338,15 @@ items:
       - not typed → the file's opening-balance row (type *opening balance* / *Anfangssaldo* / *開始残高*), the earliest per account · its minus = a debt
       - a used opening row is no longer listed as skipped · an account only an opening row names is created too, with no bookings
       - undo deletes the account with its start
-    source: BOOKING_IMPORT §7a
+      - web: the same since 2026-11-24
+    source: BOOKING_IMPORT §7a, IMPORT_WEB §4
     tests:
+      - file: src/app/(main)/bookings/import/lib/file-transfers.test.ts
+        repo: web
+        name: 'a balance for today: the opening holds it less the rows, dated the earliest row'
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a balance typed for today beats the opening row of the file, which is then listed as unread
       - file: test/features/data_import/domain/import_plan_builder_test.dart
         name: "a balance for today: the opening holds it less the rows, dated the earliest row"
       - file: test/features/data_import/domain/import_plan_builder_test.dart
@@ -351,8 +366,12 @@ items:
       - the receiving account shows on *Accounts* like any account · mapped or created
       - no category, never guessed · *No transfer* in the row's edit sheet → asks for a category
       - left over: a leg without its other row → skipped, *Transfer without the row of its other account*
-    source: BOOKING_IMPORT §5
+      - web: the same since 2026-11-24 · before, the web skipped a file's transfers, set no starting balance, flattened subcategories and read no `.xlsx`
+    source: BOOKING_IMPORT §5, IMPORT_WEB §4
     tests:
+      - file: src/app/(main)/bookings/import/lib/file-transfers.test.ts
+        repo: web
+        name: 'one row out, one row in, same day and amount: one transfer from the paying account'
       - file: test/features/data_import/domain/import_draft_builder_test.dart
         name: "one row out, one row in, same day and amount: one transfer from the paying account"
       - file: test/features/data_import/domain/import_draft_builder_test.dart
@@ -376,7 +395,8 @@ items:
       - payee column = *Empfänger/Auftraggeber*, *Payee*, *Merchant*, *支払先*, *取引先* …
       - the payee also **names the booking** since 2026-11-10 → R-DATA-75 · before: only a clue
       - Pro: a learned payee answers before the guess → R-DATA-85
-      - what the guess leaves open → *Categories* step, one pick per payee → R-DATA-103
+      - the first step answers only when the book booked that text under **one** category of the side (2026-11-24) · a landlord paid for rent and heating says nothing about the next row (F14)
+      - what the guess leaves open → the triage list, one tap per payee → R-DATA-103 · Amazon and shop-less PayPal → their question (R-DATA-116)
       - Review: the category is a pill, tap → change it · no guess → *Choose a category*, unticked, can't be ticked
       - nothing imports without a category
     source: BOOKING_IMPORT §4, §8a
@@ -392,10 +412,10 @@ items:
         name: "a guess stays on the row side: a salary word on an expense finds nothing"
       - file: test/features/data_import/domain/import_category_guesser_test.dart
         name: the tables are the shared vector file (moneykoi-web loads it)
-      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: without a guess it is never selected, by a tap or by Select all
-      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: a category picked in Review selects it and stays with the draft
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: rows still without a category leave the overview open, and nothing blocks Import
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: 'a pill gives one row its category and ticks it; "same category" ticks the named rows and keeps it on the drafts'
     related: [D-DATA-15, R-DATA-75, R-DATA-85, D-DATA-54, R-DATA-103]
   - id: R-DATA-34
     group: CSV import
@@ -473,7 +493,7 @@ items:
     text: |
       - result: *{n} rows imported earlier* for rows matched as *Already imported* or *Deleted earlier* · no longer counted in *not selected*
       - result ends with *The next export can cover the whole period again. Rows imported earlier are recognized and left out.* · not after Undo, not after a partial import
-      - File step: *Better to export too much than too little: duplicates are recognized*, always
+      - the start carries no hint line since 2026-11-24 (D-DATA-72) · the result says it
       - both imports, every plan: the re-import key and the ±3-day check never depend on the mode
       - since 2.2.1 · web: not yet, with D-DATA-60 (D-DATA-58)
     source: BOOKING_IMPORT §12
@@ -483,7 +503,7 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: no line for rows imported earlier when there are none
       - file: test/features/data_import/ui/booking_import_page_test.dart
-        name: the file step explains the feature and offers the picker
+        name: one text, one line of trust and the picker, under the title of the import
     related: [D-DATA-58, R-DATA-38]
   - id: R-DATA-39
     group: CSV import
@@ -515,25 +535,25 @@ items:
     title: Three free imports · monthly comfort is Pro
     text: |
       - **three imports free, then Pro** (D-DATA-65) · simple and bank import share them · a finished import counts · undo gives it back (D-DATA-66)
-      - File step: *2 of 3 free imports left* · result: the same, or *That was the last free import* · used up: the File step shows the lock and *See plans*, no file picker
+      - start: *2 of 3 free imports left* · result: the same, or *That was the last free import* · used up: the start shows the lock and *See plans*, no file picker
       - in every import: re-import key · ±3-day check · *Deleted earlier* · pending rows · balance compare · open-with
-      - **Pro**, and inside the three free imports (D-DATA-67): saved formats · learned payees · row editing · transfer suggestion · import reminder
+      - **Pro**, and inside the three free imports (D-DATA-67): saved formats · learned payees · row editing · transfer questions and suggestion · the marketplace default kept · import reminder
       - **two entries** (D-DATA-52): *Import bookings* = simple, Settings › Backup & restore and the book card ⋮ · *Import bank file* = Pro, Budget Book ⋮
-      - simple import: no Pro part, with Pro too · no lock, no Pro line
+      - simple import: no Pro part, with Pro too · no lock, no Pro line · the marketplace question is asked, never kept
       - *Import bank file* without Pro, free imports used up: the lock → paywall *Bank import with saved formats* → opens after buying
       - *Import bookings* used up: the lock → paywall *Unlimited import*
       - a `.csv` opened with Money Koi: Pro or free imports left → bank import · used up → simple import, on its lock
-      - Pro lapsed during a bank import: its Pro parts wear the lock · the result says *With Pro, the next file from this bank goes straight to Review*
+      - Pro lapsed during a bank import: its Pro parts wear the lock · the result says *With Pro, the next file from this bank is recognized right away*
     source: BOOKING_IMPORT §1, §9b, §16e, §17 · feature.dart `bookingImport`, `statementImport`
     tests:
       - file: test/features/monetization/service/feature_access_test.dart
         name: the two imports share three free uses, then lock
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: undo gives the free import back
+        name: a finished free import is counted and the result says how many are left; undo gives it back
       - file: test/features/data_import/ui/booking_import_page_test.dart
         name: a used-up import shows the lock instead of the picker
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: "with Pro too: no recognition, no learned payees, no format, no row edit, nothing learned"
+        name: 'with Pro too: no recognition, nothing learned, no default kept, no format'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
         name: "the simple import shows no Pro part: no Save this format, no lock, a row tap ticks"
       - file: test/features/budget_book/ui/screens/budget_book_tab_test.dart
@@ -541,7 +561,7 @@ items:
       - file: test/features/backup/ui/backup_open_listener_test.dart
         name: a CSV opens the bank import with Pro, the simple one without
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: no recognition, no learned payees, no format saved, no row edit
+        name: no recognition, no learned payees, no row edit, no transfer answer, no format, no default kept
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: a purchase made mid-wizard counts for the import
     related: [R-MON-21, R-MON-59, D-DATA-19, D-DATA-12, D-DATA-52]
@@ -552,7 +572,7 @@ items:
       - expense → the payee · income → the payer · cut to **20**
       - trailing legal form dropped · *REWE Markt GmbH* → *REWE Markt*
       - empty payee (fee, interest) → the purpose text
-      - purpose: a grey line in Review · not saved on the booking
+      - purpose: a grey line in *View bookings* · not saved on the booking
     source: BOOKING_IMPORT §5, §9
     tests:
       - file: test/features/data_import/domain/import_bank_row_test.dart
@@ -560,7 +580,7 @@ items:
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: a trailing legal form goes when something is left
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: 'every row says what it is: purpose, pending, learned, transfer; a possible duplicate by its group header'
+        name: 'every new row says what it is: purpose, pending, learned, transfer; the rows in the book wait under their own filter'
     related: [D-DATA-21, D-DATA-30, R-DATA-35]
   - id: R-DATA-76
     group: Bank import
@@ -605,14 +625,14 @@ items:
     group: Bank import
     title: Three duplicate states
     text: |
-      - *Already imported* · key in the book → closed group at the bottom, unticked, tickable
+      - *Already imported* · key in the book → unticked, tickable
       - *Deleted earlier* · key in this phone's trash, 30 days → same group
-      - *Possible duplicate* · ±3-day match → **closed group of its own** above it, unticked, tickable · since 2026-11-15, before: main list (D-DATA-53)
-      - plus *Recurring payment, already booked* · **closed group of its own** between the two · R-DATA-102
-      - the main list holds only new rows · all three groups closed by default · a group without rows has no header
-      - each header counts its rows · *{n} possible duplicates* · *{n} booked by recurring payments* · *{n} already imported · {n} deleted earlier*
-      - *Select all* never ticks a grouped row · before 2026-11-15 it ticked possible duplicates
-      - a grouped row carries no badge of its own: the header says it · *Deleted earlier* stays in the third group, which holds both kinds (app) · since 2026-11-16, before: the long *Recurring payment, already booked* squeezed the name away
+      - *Possible duplicate* · ±3-day match → a group of its own, unticked, tickable (D-DATA-53)
+      - plus *Recurring payment, already booked* · a group of its own between the two · R-DATA-102
+      - **checked before anything is asked** (D-DATA-72, 2026-11-24): such a row never asks for a category and is never counted *without a category* · was: a month file after the year file asked for 3 rows already in the book (F1)
+      - the overview counts them on one line *{n} already in the book* · *View bookings* › *Already in the book* lists the three groups, each under a header with its count · *New* lists only new rows
+      - *Tick all new* (⋮ of *View bookings*) never ticks a grouped row
+      - a grouped row carries no badge of its own: the header says it · *Deleted earlier* stays in the third group, which holds both kinds
     source: BOOKING_IMPORT §9, §9a
     tests:
       - file: test/features/data_import/ui/import_row_edit_test.dart
@@ -621,18 +641,18 @@ items:
         name: 'a row whose key is in the book is already imported: collapsed, unticked, still tickable'
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: 'a key in the trash: deleted earlier (D-BANK-28)'
-      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: Select all never ticks the rows that are or may be in the book (D-BANK-27)
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: '"Tick all new" never ticks the rows that are in the book (D-BANK-27)'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: possible duplicates, the rows a recurring payment booked and the rows already in the book sit in three closed groups below the new rows
+        name: 'already in the book: possible duplicates, recurring and imported each under a header that says what they are'
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: a hand-typed booking two days off is a possible duplicate, in its own group
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
-        name: possible duplicates wait in a closed group below the new rows, counted in its header (D-DATA-53)
+        name: only the new rows are under *New*; the rows in the book wait under their own filter, counted (D-DATA-53, D-DATA-79)
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
-        name: rows a recurring payment booked wait in a closed group of their own, below the possible duplicates
+        name: '*Already in the book* lists its groups with their headers, each row with the category it paired with, unticked'
     related: [D-DATA-34, D-DATA-53, R-DATA-34, R-DATA-79, R-DATA-102]
   - id: R-DATA-79
     group: Bank import
@@ -683,7 +703,7 @@ items:
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: 'a recurring transfer makes the row a transfer: to the other account, or from it on the receiving side'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: 'a row a recurring payment stands for says so: booked and unticked, or due and ticked'
+        name: 'a row a recurring payment stands for says so: due and ticked among the new rows, booked under its header'
       - file: src/app/(main)/bookings/import/lib/recurring.test.ts
         repo: web
         name: 'the same amount three days later: recurring, unticked, in a group of its own, still tickable'
@@ -710,18 +730,18 @@ items:
     text: |
       - **Pro** · the user's, not a book's · usable in any book
       - recognized by header names + delimiter + column count · no values
-      - recognized → *Review* with banner *Recognized: {name}* + account pill · a payee still without a category stops at *Categories* first (R-DATA-103)
-      - *Change* or back → every step again
+      - recognized → **the overview**, titled with the format's name, the account on its pill · nothing stops on the way, not even a payee without a category (it is a line there) · since 2026-11-24 (D-DATA-72)
+      - the second month: file → overview → *Import*, three taps · *Check the columns* in the overview's ⋮
     source: BOOKING_IMPORT §17
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: lands on Review with the saved mapping, the format and the file facts
+        name: its account found, it opens on the overview with the format and the facts; nothing is asked on the way
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: 'back and Change leave the shortcut: the earlier steps show in full again'
+        name: 'the second month: everything sorted, the overview is ready and Import is the third tap'
       - file: test/features/data_import/domain/import_format_test.dart
         name: 'next month hashes the same: the preamble values and the rows stay out'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: a recognized file names its format and its account on a pill; Change goes back to Columns
+        name: a recognized file's overview is titled with its format and names its account on the pill
     related: [D-DATA-20, D-DATA-35, R-DATA-82, R-DATA-83]
   - id: R-DATA-82
     group: Bank import
@@ -730,23 +750,23 @@ items:
       - file's IBAN → that account · no IBAN → the one used last
       - an IBAN no entry has → asked · **never** guessed
       - asked once per book, then remembered
-      - names never answered → their step, only *New in this file*, then Review
+      - names never answered → the overview lists *{n} accounts · {m} new* / *{n} categories · {m} new*, nothing stops (D-DATA-72) · was: their own step
     source: BOOKING_IMPORT §17
     tests:
       - file: test/features/data_import/domain/import_format_test.dart
         name: 'the account: the file IBAN decides, else the last used, else nothing (D-BANK-6, D-BANK-31)'
       - file: test/features/data_import/domain/import_format_test.dart
-        name: names answered last time are applied; unseen ones are reported (D-BANK-29)
+        name: names answered last time are applied; the rows without an account are left to the finder (D-BANK-29, D-DATA-76)
+      - file: test/features/data_import/domain/import_format_test.dart
+        name: 'category names: remembered ones are applied, the others stay as resolved'
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: names nobody answered for yet stop at their step, with only those (D-BANK-29)
-      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: the account pill sets the file account and runs the duplicate check again (D-BANK-31)
+        name: the account pill reads the book again for the new account, and the ticks go with the account (D-BANK-31)
     related: [D-DATA-20, D-DATA-35]
   - id: R-DATA-83
     group: Bank import
     title: Saving a format
     text: |
-      - *Save this format* above the Import button · ticked by default · name = the account's name
+      - *Save this format* in the overview's ⋮ (since 2026-11-24, D-DATA-72) · ticked by default · a sheet with the name = the account's name
       - other headers, same account → *Update "{name}"* · no second entry
       - at most **20** · the 21st asks, then replaces the least recently used
       - managed in Settings › Backup & restore › *Saved import formats* · rename, delete
@@ -755,7 +775,7 @@ items:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: the import hands the commit the format to keep current, ticked by default (D-BANK-15)
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: 'read with confidence, it skips only Columns; on Review the format is offered under the account name (D-BANK-38, D-DATA-54)'
+        name: the import hands the commit the format to keep current, ticked by default (D-BANK-15)
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
         name: 'the bank changed its export: the same entry gets the new fingerprint and columns (D-BANK-20)'
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
@@ -815,7 +835,7 @@ items:
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: an edit overrides date, amount, description, labels and category; a flipped side asks for a category
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: edits survive a trip back to an earlier step and are cleared by a new mapping
+        name: edits survive a look at the columns and are cleared by a new mapping
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: an edited row is written as edited, under the key of the file row
     related: [D-DATA-21, D-DATA-37]
@@ -916,7 +936,7 @@ items:
       - file: test/features/backup/ui/backup_open_listener_test.dart
         name: a file that is neither a backup nor a table says it cannot be opened
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: a file opened with Money Koi starts the wizard loaded, into the active book
+        name: starts the wizard loaded, into the active book
     related: [D-DATA-39, J-DATA-07]
   - id: R-DATA-92
     group: Bank import
@@ -1057,14 +1077,22 @@ items:
     source: DATA_EXPORT_WEB §7
   - id: R-DATA-72
     group: On the web
-    title: "Web CSV import: same wizard"
+    title: "Web CSV import: the app's flow"
     text: |
-      - Columns → Accounts → Categories → Review · *Columns* skipped for a file read with confidence (R-DATA-104)
+      - start → overview → *Import bookings*, as on the phone (R-DATA-113) · *Columns* and the account only when the file leaves them open (R-DATA-104, R-DATA-114) · was until 2026-11-24: Columns → Accounts → Categories → Review
       - writes straight to the server
       - duplicates: ±3 days since 2026-11-11 · before: the exact day
-      - bank layer → R-DATA-95
-    source: IMPORT_WEB §1, §4, §7
-    related: [R-DATA-95, R-DATA-96, R-DATA-97]
+      - a file's transfers, starting balances, subcategories and `.xlsx` as in the app since 2026-11-24 (R-DATA-109…112)
+      - where the web differs → R-DATA-106 · a dropped file, a pasted table → R-DATA-119 · bank layer → R-DATA-95
+    source: IMPORT_WEB §1, §4.22, §5, §7
+    tests:
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: a loaded file waits on the start screen, reading, until the chain says where it goes
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: an Excel file keeps its transfer, its starting balance and its subcategory
+    related: [R-DATA-95, R-DATA-96, R-DATA-97, R-DATA-106, R-DATA-113, R-DATA-119]
   - id: R-DATA-98
     group: Bank import
     title: Amazon and PayPal rows
@@ -1116,18 +1144,16 @@ items:
     related: [R-DATA-98, J-DATA-28, E-DATA-93]
   - id: R-DATA-103
     group: Bank import
-    title: One category per payee
+    title: "One tap per payee: the triage list"
     text: |
-      - *Categories* step, rows the file names no category for · **one line per payee and side** · *SPAR DANKT 3013* and *Spar Dankt 3616* are one line · a row without a payee groups by its text
-      - a line: name · *n bookings* · total · one purpose · *Learned* / *Suggested* · the pill *Choose a category* · *Choose for n bookings* while some rows have none · else the category
-      - a pick fills the line's rows **without a category** · once none is left, all of them · a guess on another row of the same payee stays (rent and heating from one landlord)
-      - a line opens to its rows · one pick per row
-      - **remaining:** *All expenses without a category (n)* · *All income without a category (n)* · one pick for every open row of that side · only while two or more payees have open rows (one payee: its own line does it, since 2.2.1)
-      - a pick **never ticks** a row · a possible duplicate stays unticked · a pick teaches the payee (Pro) like a pick in *Review* · Amazon one line, learns nothing (D-BANK-21)
-      - not on a line: a row with a file category, a transfer, a split
-      - a row still without a category: *Review* is reached anyway · the row stays unticked · nothing imports without a category
-      - **a recognized file stops at *Categories*** while a row has no category · *Only without a category* on · from *Accounts* too
-      - free · **app only since 2026-11-15** · the web dropped the payee lines for the rows themselves on *Categories* (D-DATA-55, R-DATA-106)
+      - **Sort** on the overview's line *{n} without a category* → only the payees that still have such a row, most first · rows already in the book never (F1) · since 2026-11-24 (D-DATA-72), was: the *Categories* step with every payee
+      - a payee: name · *n bookings* · total · one purpose · **up to three category chips** + *Other category* · the chips: what this import picked last, the book's favourites, the categories this file's sorted rows use most
+      - **one tap answers the payee** · it leaves the list · *Undo* on the message brings it back · the caret opens its bookings for a pick per row
+      - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
+      - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs
+      - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
+      - *Rest into one category* pinned at the bottom → R-DATA-117
+      - free · app + web the same (D-DATA-81)
     source: BOOKING_IMPORT §8b
     tests:
       - file: test/features/data_import/domain/import_payee_lines_test.dart
@@ -1135,61 +1161,62 @@ items:
       - file: test/features/data_import/domain/import_payee_lines_test.dart
         name: a row with a file category, a transfer or a split is no line row; a turned-off transfer is
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: a payee-line pick fills its rows without ticking them; Review gets no tick from it (D-DATA-54)
-      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: rows still without a category stop it at Categories, also on the way from Accounts (D-DATA-54)
+        name: a chip answers the open rows of a payee without ticking a row in the book, and undo opens them again
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: a row that is in the book already makes no line and is never open (F1)
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: a payee line opens the picker, and the pick goes to all of its open rows; the rest in one pick (D-DATA-54)
+        name: 'the triage list: a chip answers a payee with an undo, Other category asks the picker for that payee'
     checks: [C-DATA-080]
     related: [D-DATA-54, D-DATA-55, R-DATA-40, R-DATA-100, R-DATA-106, E-DATA-102, J-DATA-22, J-DATA-23]
   - id: R-DATA-104
     group: CSV import
-    title: A file read with confidence skips Columns
+    title: A file that reads never shows Columns
     text: |
-      - after *Choose a CSV file* the import opens on **Accounts** · *Columns* ticked in the stepper, one step back
-      - read with confidence: a header row · the date and the amount (or income + expense, type) named by their header · day or month first not in doubt · 95 % of the dates and amounts read
-      - stays on *Columns*: no header (Mein ELBA) · a column found only by its content · *01/02/2026* · a total line in a short sheet · app: a currency column naming another currency, its warning is there
-      - without a category column *Columns* shows one plain line: *Categories* sets one category per payee (web: *each row gets its category on the Categories step*, D-DATA-55) · was: a red box that read as an error
-      - free · simple and bank import · a saved format still goes straight to *Review* (Pro, R-DATA-81)
-      - app + web the same · the invented DKB, ING, N26, Revolut and Sparkasse files skip it
+      - after *Choose a CSV or Excel file* the import reads the file and opens on **the overview** · *Read like this* shows three bookings as read · ⋮ › *Check the columns* opens the whole screen (D-DATA-77, 2026-11-24)
+      - read with confidence: the date and the amount found · day or month first not in doubt · 95 % of the dates and amounts read · **with a header row** the date and the amount named by their header · **without one** (Mein ELBA) a signed amount, a text and **exactly one** column that can be the amount (a balance column beside it keeps Columns)
+      - not read → *Columns* opens by itself and asks **only** what it could not read (a missing column, or day/month first) · *Show all columns* · a mapping that reads no row shows the whole screen with *None of the rows can be read with these columns*
+      - another currency in a currency column no longer keeps *Columns*: a warning line on the overview
+      - free · simple and bank import · a saved format skips the check (Pro, R-DATA-81)
+      - app + web the same (shared cases) · the invented DKB, ING, N26, Revolut, Sparkasse and Mein ELBA files read
     source: BOOKING_IMPORT §4, IMPORT_WEB §5
     tests:
       - file: test/features/data_import/domain/import_column_detector_test.dart
         name: a bank export whose required columns are named and whose dates and amounts all read
       - file: test/features/data_import/domain/import_column_detector_test.dart
-        name: no header, an ambiguous date, a column found by content only or no amount keep the step
+        name: an ambiguous date, a column found by content only or no amount keep the step
       - file: test/features/data_import/domain/import_column_detector_test.dart
         name: 'more than one value in twenty that does not read keeps the step: a total line in a short file'
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: 'skips Columns: it opens on Accounts, and Back returns to Columns'
+        name: a file that reads and names its accounts opens on the overview, checked against the book, and nothing is written
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: a currency column naming another currency keeps it on Columns, where that is said
+        name: 'a currency column naming another currency no longer keeps the file on Columns: the overview says it'
       - file: test/features/data_import/fixtures/import_fixtures_test.dart
-        name: 'a file read with confidence skips Columns: the bank exports with a header, not headerless Mein ELBA or the hand-made sheets (D-DATA-54)'
+        name: 'a file read with confidence skips Columns: the bank exports, headerless Mein ELBA with its signed amounts included, not the hand-made sheets (D-DATA-54, D-DATA-77)'
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
-        name: a bank file read with confidence skips Columns, which stays one step back (D-DATA-54); Categories asks for the categories it cannot guess
+        name: a file the detector is unsure of shows Columns, then goes straight to the overview, checked against the book, and imports the ticked rows
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: a file the detector is unsure of stops on Columns with only what needs an answer; back leaves the file loaded
       - file: e2e/import.spec.ts
         repo: web
-        name: 'a bank file: a pick on a row is offered for the rest of its payee, branch numbers aside (D-DATA-54)'
+        name: 'a bank file without categories: the account is asked, the row sorted on the triage list, the stated balance handed to the balance check outside the URL'
     checks: [C-DATA-081]
     related: [D-DATA-54, R-DATA-40, R-DATA-103, J-DATA-22]
   - id: R-DATA-105
     group: Bank import
-    title: Transfers, cash and card as transfers
+    title: "Transfers, cash and card: a question each"
     text: |
-      - *Categories* step · card *Transfers, cash and card* above the payees · only when a row is one of them
-      - **own account:** the other side's name = the account holder's name in the file (the payer column on an expense, the payee column on an income) · word order and case don't matter · two words at least: *Erika* alone is not enough · or the other side's IBAN is an own account's in a saved format (R-DATA-89)
+      - **own account:** the other side's name = the account holder's name in the file (the payer column on an expense, the payee column on an income) · word order and case don't matter · two words at least · the own name followed by an address counts too (*Erika Mustermann Hauptplatz 3*, F14) · or the other side's IBAN is an own account's (R-DATA-89)
       - **cash withdrawal:** *SB-Behebung*, *Bargeldauszahlung*, *Bargeldabhebung*, *Geldautomat*, *GAA*, *ATM*, *Cash withdrawal*, *現金引出* … as a whole word · *Atmos Energie* is not
       - **card settlement:** *Kreditkartenabrechnung*, *Kreditkarte Abrechnung*, *Visa Abrechnung*, *Credit card payment* … · a card payment from the card's bank is not
-      - a line: kind · *Suggested* · *n bookings* · name · total · *To account* / *From account* · the account
-      - suggested: cash → the book's **only** cash account · card → the **only** credit card account · two of them, or none → *Choose an account* · an own transfer always asks
-      - the list: the book's accounts, never the file's own · last: *No transfer: book with a category* → the rows go back to the payee lines (R-DATA-103)
-      - a pick sets every row of the line · **never ticks** a row · a row without an account counts as open · a recognized file stops at *Categories* for it
-      - untouched: a row with a category from the file · a learned payee
+      - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash and card per kind and direction · cash → the book's only cash account and card → its only credit card account are answered without a question
+      - *Which account is this?* · *{n} bookings with {name} ··{last4}* · two of its rows · the book's accounts, never the file's own · *New account* (R-DATA-115) · *Not an own account* → the rows go back to the payees (R-DATA-103)
+      - a row still without its account stays out · it is never booked as an expense by a guess · rest into one category never takes it
+      - untouched: a row with a category from the file · a learned payee · a transfer the file itself writes
       - imported as a transfer between the two accounts · no category · no expense in analytics
       - app: Pro (bank import) · web: always · the words are one shared list
-    source: BOOKING_IMPORT §8c, IMPORT_WEB §4.4
+    source: BOOKING_IMPORT §8c, IMPORT_WEB §4.24, §5
     tests:
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'each shared case: own, cash, card or none'
@@ -1198,22 +1225,25 @@ items:
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: a pick sets the account for every row; null books them with a category, back on the payee lines
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: a transfer line sets the account of its rows or turns them into category rows, never ticking one; Pro only (D-DATA-54)
+        name: an own transfer answered with an account of the book books the rows as a transfer and goes on (Pro)
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: a transfer line offers the accounts but never the file's own, or a category instead (D-DATA-54)
+        name: 'a cash line asks for its account: never the file''s own, or not an own account at all'
       - file: test/features/data_import/fixtures/bank_fixtures_test.dart
         name: the row from and to the holder is an own transfer; a card payment from ISSUER is not (D-DATA-54)
       - file: test/features/data_import/fixtures/bank_fixtures_test.dart
         name: the ATM withdrawal is a cash row; nothing else is (D-DATA-54)
-      - file: src/app/(main)/bookings/import/components/transfer-lines.test.tsx
+      - file: src/app/(main)/bookings/import/components/questions-step.test.tsx
         repo: web
-        name: one account for the whole line, never the file's own; or no transfer, back to a category
+        name: 'the transfer question: one line for both directions of one IBAN'
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: an own transfer answered with an account of the book books the rows as a transfer and goes on
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: a cash or card row gets the book's only account of that kind; an own transfer waits for a pick
       - file: e2e/import.spec.ts
         repo: web
-        name: 'a bank file: the card settlement goes to the only credit card, a transfer to own name gets its account, both as transfers (D-DATA-54)'
+        name: 'a bank file: the card settlement goes to the only credit card, a transfer to own name is answered on its question, both as transfers (D-DATA-54)'
     checks: [C-DATA-082]
     related: [D-DATA-54, R-DATA-103, R-DATA-89, E-DATA-103, J-DATA-22]
   - id: R-DATA-100
@@ -1228,8 +1258,8 @@ items:
     tests:
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: 'same category: the other open rows of the payee, same side only; a payee that learns a rule too (D-DATA-54)'
-      - file: test/features/data_import/bloc/import_wizard_rows_test.dart
-        name: the shortcut gives the named rows the same category, ticks them and keeps it on the drafts
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: 'a pill gives one row its category and ticks it; "same category" ticks the named rows and keeps it on the drafts'
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: one tap clears the description, and an empty one is a valid edit
     related: [R-DATA-98, J-DATA-28]
@@ -1238,11 +1268,12 @@ items:
     title: "Web bank import: same engine, no paywall"
     text: |
       - built 2026-11-11 · saved formats, learned payees, row editing, transfers, balance compare
-      - **no** lock · every web book is Cloud, Cloud includes Pro
+      - **no** lock · every web book is Cloud, Cloud includes Pro · so the transfer questions and the marketplace default are always on (phone: Pro)
       - same re-import key as the app · shared vector files, a test fails on drift
-      - states: *Already imported* (collapsed card) · *Possible duplicate* (±3 days) and *Recurring payment* (R-DATA-102) in a closed card each (D-DATA-53) · *Pending at the bank* (unticked) · transfer legs count
+      - states: *Already imported* · *Possible duplicate* (±3 days) · *Recurring payment* (R-DATA-102) · counted on the overview's line *{n} already in the book*, listed in three groups under *View bookings* › *Already in the book* (R-DATA-78) · *Pending at the bank* (unticked) · transfer legs count
+      - a recognized file opens on the overview with its account · nothing asked on the way
       - not on the web: *Deleted earlier* · open-with · import reminder · usage event
-    source: IMPORT_WEB §1, §4, §7, §9
+    source: IMPORT_WEB §1, §4, §5, §7, §9
     tests:
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
@@ -1252,7 +1283,7 @@ items:
         name: 'both legs of a transfer count: out of this account for an expense row, into it for an income row'
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
-        name: a recognized file stops at Categories only for its rows without a category, with its account, its already imported rows collapsed, and Change back to Columns
+        name: a recognized file opens on the overview with its account, nothing asked on the way; the menu shows the whole Columns screen
     related: [R-DATA-74, R-DATA-77, R-DATA-78, E-DATA-84, D-DATA-25]
   - id: R-DATA-96
     group: On the web
@@ -1263,9 +1294,9 @@ items:
       - category column optional on the web too · a row without a category can't be ticked
     source: IMPORT_WEB §4.4
     tests:
-      - file: src/app/(main)/bookings/import/page.test.tsx
+      - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
-        name: a bank file read with confidence skips Columns, which stays one step back (D-DATA-54); Categories asks for the categories it cannot guess
+        name: a row the booking answered is not asked; a row sorted by a guess is
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: a row without a category cannot be selected, whatever the selection says
@@ -1277,10 +1308,11 @@ items:
     group: On the web
     title: "Web: editing, managing, balance, undo"
     text: |
-      - row editing in a dialog · existing items + what the import creates · a transfer booked once, on the paying account
+      - row editing in a panel (R-DATA-107) · existing items + what the import creates · a transfer booked once, on the paying account
       - Settings › Data Management: *Saved import formats* (every role, own) · *Learned payees* (members read)
       - *Check balance* → `/balance-check/new` · the bank's figure via sessionStorage, **never** the URL · *From the bank file* until edited
-      - Undo: bookings + format + learned payees + a moved opening
+      - result: *Matches the bank* / *Differs from the bank* above the bank's and the book's figure · *{n} rows imported earlier*, apart from the rows not selected · *The next export can cover the whole period again…* after a finished import (D-DATA-58, 2026-11-24)
+      - Undo: bookings + created accounts (one a transfer question made included), categories, tags + format + learned payees and marketplace defaults + a moved opening
     source: IMPORT_WEB §4.7–§4.9, §4.12, §6
     tests:
       - file: src/app/(main)/bookings/import/page.test.tsx
@@ -1292,46 +1324,76 @@ items:
       - file: src/app/(main)/bookings/import/services/import.service.test.ts
         repo: web
         name: 'takes everything back: a new format, a created and a changed rule, a moved opening (D-BANK-30)'
-    related: [R-DATA-86, R-DATA-89, R-DATA-90, R-DATA-88, E-DATA-91]
+      - file: src/app/(main)/bookings/import/components/result-step.test.tsx
+        repo: web
+        name: names the rows imported earlier, once and apart from the rows not selected (D-DATA-58)
+      - file: src/app/(main)/bookings/import/components/result-step.test.tsx
+        repo: web
+        name: says the next export may cover the whole period again, after a finished import only
+      - file: src/app/(main)/bookings/import/services/import.service.test.ts
+        repo: web
+        name: an account a transfer question created is written before the bookings, and the transfer points at it (D-DATA-78)
+    related: [R-DATA-86, R-DATA-89, R-DATA-90, R-DATA-88, E-DATA-91, D-DATA-58]
   - id: R-DATA-106
     group: On the web
-    title: "Web import: rows on Categories, Review read-only"
+    title: "Web import: the app's flow, and where it differs"
     text: |
-      - since 2026-11-15 (D-DATA-55) · the app still has payee lines and an editable *Review*
-      - *Categories*: the file's names · *Transfers, cash and card* · then **every row**, checked against the book on the way in: tick, *Choose a category* per row, the pencil, filters *All · Without a category · Selected · Skipped*, a search, the closed groups (R-DATA-78)
-      - no payee lines, no *remaining* pick · a pick on a row offers *Apply to all* for the rest of that payee (same payee key, same side) · *Apply to all* never ticks · a possible duplicate stays unticked
-      - *Next* needs a ticked row · a recognized file stops here while a row is open, the list on *Without a category* · one whose rows are all in the book stops here too
-      - *Review*: read-only · *n bookings to import* · dates, new accounts / categories / labels, rows not selected · one line per booking, a split row one per part (*Part 1 of 2*) · *Save this format* · *Import bookings (n)*
-      - *Save this format* says the next file **skips Columns and Accounts** · it stops at *Categories* while a row is open · was: "goes straight to Review", wrong on the web since D-DATA-55 (Gerald, 2026-11-16) · Settings › Import formats says the same
-    source: IMPORT_WEB §4.4, §5, §6
+      - since 2026-11-24 (D-DATA-81) · the phone's start → overview → *Import bookings*: the account found or asked (R-DATA-114) · the questions one at a time (R-DATA-115, R-DATA-116) · the triage list, three chips per payee, *Done* once nothing is left (R-DATA-103) · *Rest into one category* (R-DATA-117) · *Send column headers* (R-DATA-118) · the same overview lines, counted the same way (shared cases)
+      - was 2026-11-15 → 11-24 (D-DATA-55): every row on *Categories*, a read-only *Review* · both gone
+      - **different on the web:**
+      - *View bookings* is a closed section under the overview, full width · *Import bookings* stays on the page · phone: a screen of its own
+      - the overview, the account question and a question at form width, centred · the triage list in two columns on a wide screen
+      - the transfer questions and the marketplace default are always on · no lock anywhere · phone: Pro
+      - no line for another currency on the overview
+      - *Send column headers* is a plain mail link · a browser cannot tell that no mail program is set up
+      - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
+      - *Apply to all* after a pick on a row never ticks a row · phone: ticks the rows it names · open: D-DATA-82
+      - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
+    source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
-      - file: src/app/(main)/bookings/import/components/review-step.test.tsx
+      - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
-        name: 'lists read-only the bookings Import writes: the ticked rows, never the unticked ones'
-      - file: src/app/(main)/bookings/import/components/review-step.test.tsx
+        name: View bookings is a closed section under the overview, with the New, Without a category and Already in the book filters (D-DATA-79)
+      - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
-        name: a split row is one line per part, each with its own description, category and amount
+        name: 'a fresh file: sorted, in the book, transfers with their question, a marketplace, without a category, rows that could not be read'
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: the rows are checked against the book before the overview; an answer rebuilds the review in place; nothing ticked and nothing open, nothing to import
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: a recognized file whose rows are all in the book already lands on the overview with nothing to import (F1)
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: 'rows without an account and nothing that names one: the account is asked, and no review is built while it is open (D-DATA-76)'
+      - file: src/app/(main)/bookings/import/components/questions-step.test.tsx
+        repo: web
+        name: 'the marketplace question: one category for all its open rows, kept as the default; or one by one (D-DATA-75)'
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: rest into one category takes every open row of a side but no transfer, and teaches nothing (D-DATA-74)
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: the triage list offers Done once nothing is left to sort
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: 'the same pick offered for the rest of a payee never ticks a possible duplicate: only a pick on the row itself does'
-      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
-        repo: web
-        name: the rows are checked against the book on the way into Categories, which needs a ticked row to go on; Review only shows them
-      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
-        repo: web
-        name: a recognized file whose rows are all in the book already stops at Categories instead of an empty Review
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
-        name: the rows without a category are a filter of their own, and the summary line opens it
+        name: the rows without a category are a filter of their own
+      - file: src/app/(main)/bookings/import/lib/header-report.test.ts
+        repo: web
+        name: a header cell that holds an IBAN is left out
       - file: e2e/import.spec.ts
         repo: web
-        name: 'a bank file: a pick on a row is offered for the rest of its payee, branch numbers aside (D-DATA-54)'
-    related: [D-DATA-55, R-DATA-103, R-DATA-78, R-DATA-95, J-DATA-22, J-DATA-23]
+        name: 'a bank file: one pick on the triage list sorts a payee across branch numbers (D-DATA-72)'
+    checks: [C-DATA-101, C-DATA-102]
+    related: [D-DATA-81, D-DATA-55, D-DATA-82, R-DATA-113, R-DATA-103, R-DATA-78, R-DATA-95, R-DATA-119, J-DATA-22, J-DATA-23]
   - id: R-DATA-107
     group: On the web
     title: "Web import: the edit panel and its split"
     text: |
-      - since 2026-11-16 · the pencil on a row of *Categories* · the app keeps its sheet (R-DATA-99)
+      - since 2026-11-16 · the pencil on a row of *View bookings* (until 2026-11-24: of *Categories*) · the app keeps its sheet (R-DATA-99)
       - a **panel from the right**, full height, as wide as the sidebar leaves (up to 1024 px) · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
       - left: the bank's text and the order · description · category · *Split* (or the parts) · right column: date · amount · *Income or expense* · account · *Make it a transfer* · labels · one column on a phone
       - category: **the add page's picker** (parents open their subcategories, search, icons) with the recent and favourite categories above it · the list's *Choose a category* pill uses it too · was: one long flat list
@@ -1385,9 +1447,158 @@ items:
         name: says what the parts leave of the row, and the wand fills one part with exactly that
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
-        name: opened, the group shows its rows with the category of the booking each one paired with
+        name: '*Already in the book* lists its groups with their headers, each row with the category it paired with, unticked'
     checks: [C-DATA-083]
     related: [R-DATA-99, R-DATA-106, R-DATA-40, R-DATA-78, E-DATA-91, E-DATA-104]
+  - id: R-DATA-113
+    group: CSV import
+    title: The import reads first, then asks a little
+    text: |
+      - **start → (reading) → overview → *Import*** · both entries, every plan (D-DATA-72, 2026-11-24) · was: File → Columns → Accounts → Categories → Review, ~150 taps for a first year file
+      - start: one sentence, *Nothing is saved before Import, and an import can be undone*, the button · while the file is read the koi and *Reading the file…*
+      - asked on the way only when needed: *Columns* (R-DATA-104) · the file's account (R-DATA-114)
+      - the overview: the file, its period and bookings · the account pill · *Read like this* · one line per fact with at most one action: *sorted automatically* · *already in the book* · transfers with their questions · one line per marketplace (refunds: *… · Income*) · *without a category* · rows that could not be read · another currency · *Everything is sorted* · the lines add up to the file's bookings
+      - the questions one at a time (R-DATA-115) · the triage list (R-DATA-103) · *View bookings* (R-DATA-78, D-DATA-79) · Import works without opening any of them
+      - ⋮ on the overview: *Check the columns* · *View file* · *Save this format* (bank import)
+      - *Import* with rows still open → R-DATA-117 · a category that needs its subcategory or a taken account name blocks it in red
+    source: BOOKING_IMPORT §1, §9, §12
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: a file that reads and names its accounts opens on the overview, checked against the book, and nothing is written
+      - file: test/features/data_import/domain/import_review_bank_test.dart
+        name: 'the month file after the year file: only the rows new to the book are asked, and the counts add up (F1)'
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: Answer starts the questions at the line
+    related: [D-DATA-72, D-DATA-79, R-DATA-78, R-DATA-103, R-DATA-104, R-DATA-114, R-DATA-115, R-DATA-117]
+  - id: R-DATA-114
+    group: CSV import
+    title: Which account a file is from
+    text: |
+      - only for a file that names no account in a column (D-DATA-76, 2026-11-24)
+      - found, first that answers: the saved format's account · the file's own IBAN (an own IBAN learned earlier, Pro) · **3 or more** of the file's bookings already in the book on one account, and 3 times as many as on any other · the bank's word in the file name or above the header, matching exactly one account
+      - never by itself into a **cash, investment or loan** account, a hidden or a foreign one
+      - not found → *Which account is this file from?* · *Account ending in 1234* when the file states its IBAN · the accounts as tiles with their own icon · **nothing preselected**, no booking count · cash, investment and loan under *Other accounts* · a tap answers and the overview opens
+      - *New account* → name, type, *Balance today* · *An account with this name already exists* only once a taken name was typed (F3)
+      - the overview's account pill opens the same list · a change checks the duplicates again
+    source: BOOKING_IMPORT §7
+    tests:
+      - file: test/features/data_import/domain/import_account_finder_test.dart
+        name: 'each shared case: the signal that answers, or none'
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: 'rows without an account and nothing that names one: the account is asked, and the review waits for the answer (D-DATA-76)'
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: nothing is preselected, nothing is counted, and cash, investment and loan accounts stay folded away
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: New account opens a form without an error
+    related: [D-DATA-76, R-DATA-31, R-DATA-82, E-DATA-112, E-DATA-113]
+  - id: R-DATA-115
+    group: Bank import
+    title: The questions, one at a time
+    text: |
+      - order: a category that needs its subcategory · own transfers, cash, card · the marketplaces (D-DATA-72)
+      - *Question 2 of 3* in the title · *Skip* · a tap on an answer goes to the next · the last returns to the overview · back goes one question back
+      - a line's *Answer* starts at its own question
+      - an own transfer may be answered with **New account**: created with the import, with its *Balance today*, undone with it (D-DATA-78) · only while a row points at it
+      - transfer questions: Pro (bank import) · marketplace and subcategory questions: everyone
+    source: BOOKING_IMPORT §8c, §12
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: own transfers first, then the marketplaces
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: '"New account" from a transfer question creates the account with the import, and only while a row points at it (D-DATA-78)'
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: a transfer answered with a new account carries its type and balance (D-DATA-78)
+    related: [D-DATA-78, R-DATA-105, R-DATA-116]
+  - id: R-DATA-116
+    group: Bank import
+    title: "Amazon and PayPal · one question, a default with Pro"
+    text: |
+      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one* (→ the triage list, opened on its rows)
+      - the answer sorts every open row of it · single rows can still be changed and never change the default
+      - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default* · no question then (D-DATA-75, 2026-11-24)
+      - a default is weaker than anything a row knows itself: a category in the file, a learned payee, a pick, an edit, a paired duplicate or recurring payment
+      - learned only from this question · never from a pill, a chip or the rest · undone with the import · shown and editable in Settings › *Learned payees*
+      - Galaxus, AliExpress, a shop behind PayPal: ordinary payees that learn as always
+    source: BOOKING_IMPORT §8a, §18
+    tests:
+      - file: test/features/data_import/domain/import_marketplace_default_test.dart
+        name: a default is applied per side, marked as the default and never as learned or picked
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: a marketplace answer sorts its open rows, goes on, and with Pro reaches the commit as a default (D-DATA-75)
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: 'a marketplace default is learned from its question only: written under the alias key, per side (D-DATA-75)'
+    related: [D-DATA-75, D-DATA-44, R-DATA-98, R-DATA-85]
+  - id: R-DATA-117
+    group: CSV import
+    title: Rest into one category
+    text: |
+      - *Import* with bookings still without a category → *{n} bookings have no category* · *Without a category they are left out. The same file brings them again next time.* (D-DATA-74, 2026-11-24)
+      - one pill per side: *Expenses into* · *Income into* · preset: the book's *Other* · else required
+      - *Import all* · *Import without them* · *Sort now* (→ the triage list) · from the triage list: *Apply*
+      - a transfer still without its account stays out, counted on its own line
+      - teaches nothing: no payee, no default · the result names *{n} bookings left out without a category* apart from the unticked rows
+    source: BOOKING_IMPORT §8b, §12
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: 'rest into one category takes every open row of a side but no transfer, and teaches nothing (D-DATA-74)'
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: 'Import with rows left open asks first: all into one category, without them, or sort now (D-DATA-74)'
+    related: [D-DATA-74, D-DATA-73, R-DATA-103]
+  - id: R-DATA-118
+    group: CSV import
+    title: Send column headers
+    text: |
+      - *Columns* opened by itself (a file that did not read): *Send column headers to Money Koi* · *Only column names, delimiter and encoding · no amounts, no names* (D-DATA-59, free, 2026-11-24)
+      - opens the phone's own mail app to support · subject *Money Koi · bank file format* · body: *Bank:* (to fill in) · delimiter · encoding · column count · the header as read, a cell that holds an IBAN, an amount or a date left out · without a header the kind of each column · app version · platform
+      - never a cell value · nothing reaches a server · no mail app → *No mail app to send it with*
+      - not offered when *Columns* was opened from the overview's ⋮
+      - web: the same since 2026-11-24 · a plain mail link, so no *No mail app* line (R-DATA-106)
+    source: BOOKING_IMPORT §4, IMPORT_WEB §6
+    tests:
+      - file: test/features/data_import/domain/import_header_report_test.dart
+        name: a header cell that holds an IBAN is left out
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: opened by itself it offers to mail the column names
+      - file: src/app/(main)/bookings/import/lib/header-report.test.ts
+        repo: web
+        name: 'a file without a header row: the kind of each column, never a value'
+    related: [D-DATA-59, R-DATA-104, R-DATA-106]
+  - id: R-DATA-119
+    group: On the web
+    title: "Web: drop a file anywhere, paste a table"
+    text: |
+      - built 2026-11-24 (D-DATA-60) · free · web only
+      - a file dragged over **any** page → *Drop the bank file here* · dropped → the import opens with the file read · held in memory, never in the address bar or the browser's storage
+      - text or an image dragged over the page → nothing · a drop on an open dialog is the dialog's · on the import page its own drop zone takes the file
+      - a member of the book → the owner-or-admin note, nothing read
+      - start screen › *Paste a table* · or Ctrl/⌘ + V outside a text field · rows copied from the online banking, at least two lines with tabs or `;` → read like a file named `pasted.tsv`
+      - one line, or text that is no table → *no rows* error
+      - a pasted table has nothing above its rows: no IBAN, no stated balance → the account by the bookings already in the book or asked (R-DATA-114) · no balance compare
+    source: IMPORT_WEB §1, §5
+    tests:
+      - file: src/app/(main)/bookings/import/components/drop-anywhere.test.tsx
+        repo: web
+        name: a file dragged over another page shows the drop target; dropped, the import opens with it, held in memory only
+      - file: src/app/(main)/bookings/import/components/drop-anywhere.test.tsx
+        repo: web
+        name: 'text dragged over the page is no file: nothing shows, nothing opens'
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a file dropped on another page is taken on arrival, as if the picker had fired (D-DATA-60)
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a member gets the owner-or-admin note for a dropped file, and nothing is read
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a pasted table of three rows is read like a file named pasted.tsv (D-DATA-60)
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a paste on the start screen reads the table too; one line is no table and says so
+      - file: e2e/import-drop.spec.ts
+        repo: web
+        name: a file dropped on the dashboard lands on the import with the file read
+    checks: [C-DATA-099, C-DATA-100]
+    related: [D-DATA-60, R-DATA-72, R-DATA-114]
   - id: R-DATA-73
     group: On the web
     title: "Web booking export: ledger CSV"

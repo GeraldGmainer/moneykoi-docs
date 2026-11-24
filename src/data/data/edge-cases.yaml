@@ -248,7 +248,7 @@ items:
     risk: low
     tests:
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
-        name: a member demoted while the wizard was open is told, and nothing moves on
+        name: a member demoted meanwhile, a closed import or any other failure keeps the overview to try again
   - id: E-DATA-37
     group: CSV import
     title: First and last day of the file
@@ -394,8 +394,8 @@ items:
     status: handled
     risk: low
     tests:
-      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: a saved mapping that reads no row stays on Columns with the no-rows error
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: a mapping that reads no row shows the whole Columns screen and says so
     related: [R-DATA-81]
   - id: E-DATA-80
     group: Bank import
@@ -408,7 +408,7 @@ items:
     risk: medium
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: no recognition, no learned payees, no format saved, no row edit
+        name: no recognition, no learned payees, no row edit, no transfer answer, no format, no default kept
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
         name: rename and delete; all of it refused without Pro
     related: [R-DATA-74, R-DATA-89]
@@ -421,7 +421,7 @@ items:
     risk: low
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: a member who opens a file gets the owner-or-admin state, and nothing is read
+        name: a member gets the owner-or-admin state, and nothing is read
     related: [R-DATA-91, R-DATA-89]
   - id: E-DATA-82
     group: Bank import
@@ -823,7 +823,7 @@ items:
       - fixed 2026-11-15 (D-DATA-54 step 2) · app + web · the *Categories* step lists one line per payee · one pick fills its rows · *All expenses without a category* takes the rest in one pick (R-DATA-103)
       - was: a category picked in *Review* filled only that row · *SPAR* ×31 = 31 picks · a 771-row DKB file ≈ 700 picks · only a general store (Amazon) offered *same category for the other rows*
       - now: about 25 picks for the DKB year · *same category for the other rows* in *Review* for every payee
-      - web since 2026-11-15 (D-DATA-55): no payee lines · a pick on a row offers *Apply to all* for the rest of the payee, by payee key (*Spar Dankt 3013* = *3616*) · about one pick per payee too
+      - web 2026-11-15 → 11-24 (D-DATA-55): no payee lines · a pick on a row offered *Apply to all* for the rest of the payee · since 2026-11-24 the phone's triage list, one chip per payee (D-DATA-81, R-DATA-106)
     status: fixed
     risk: high
     related: [D-DATA-54, D-DATA-55, R-DATA-40, R-DATA-103, R-DATA-106]
@@ -859,8 +859,8 @@ items:
     status: fixed
     risk: low
     tests:
-      - file: test/features/data_import/ui/booking_import_page_test.dart
-        name: "one payee holding every open row gets no second row for the same bookings (A-U5)"
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: the triage list holds only payees with an open row, most open rows first
   - id: E-DATA-108
     group: CSV import
     title: "Import progress trailed the database by a chunk"
@@ -876,7 +876,7 @@ items:
     title: "A web import erased the app's learned own IBANs"
     when: "the app learned an own account's IBAN from a row made a transfer (D-DATA-45) · then the web saves a format (an import, or a rename or delete under Settings › Import formats)"
     then: |
-      - fixed 2026-11-22 in web 1.10.0 · the web writes the app's `ownIbans` back untouched · it still neither learns nor uses them
+      - fixed 2026-11-22 in web 1.10.0 · the web writes the app's `ownIbans` back untouched · since 2026-11-24 it learns and uses them too (D-DATA-45)
       - was: the web rewrote `profile_setting.import_formats` without the key · later rows to that account arrived as ordinary bookings again on the phone · bookings untouched
       - the vector test that compares the schema with the app's copy runs only beside the app repo, so CI never saw the gap
     status: fixed
@@ -918,3 +918,83 @@ items:
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: a figure without a currency is no original
     related: [D-BKG-49, E-BKG-53]
+  - id: E-DATA-112
+    group: Bank import
+    title: Rows already imported asked for a category
+    when: "the month file after the year file · 21 rows, 14 of them in the book"
+    then: "the duplicate check runs before anything is asked · only the 7 new rows can be *without a category* · 3 sorted + 4 open + 14 in the book = 21 · fixed 2026-11-24 (F1) · before: 3 Amazon rows already in the book were asked on *Categories*"
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/data_import/domain/import_review_bank_test.dart
+        name: 'the month file after the year file: only the rows new to the book are asked, and the counts add up (F1)'
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: a row that is in the book already makes no line and is never open (F1)
+    related: [R-DATA-78, R-DATA-113, D-DATA-72]
+  - id: E-DATA-113
+    group: Bank import
+    title: A second bank landed in the first bank's account, or in cash
+    when: "a bank file without an account column · the book's last-used account is another bank's or the cash account"
+    then: "nothing is preselected any more · the account is found from the file and the book (never a cash, investment or loan account), else asked · fixed 2026-11-24 (F2, D-DATA-76) · before: the last used account was preset, on Gerald's emulator *Bargeld* for a DKB file"
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/data_import/domain/import_account_finder_test.dart
+        name: 'each shared case: the signal that answers, or none'
+      - file: test/features/data_import/domain/import_account_resolver_test.dart
+        name: rows without an account share one choice, and nobody answers it here (D-DATA-76)
+    related: [R-DATA-114, D-DATA-76]
+  - id: E-DATA-114
+    group: Bank import
+    title: The account sheet opened with an error
+    when: "*New account* for the rows without an account"
+    then: "the form opens clean · *An account with this name already exists* only once a taken name was typed · the type is a picker, so the type *Savings* no longer reads like an account *Savings* · fixed 2026-11-24 (F3)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: New account opens a form without an error
+    related: [R-DATA-114]
+  - id: E-DATA-115
+    group: Bank import
+    title: One person, three transfer lines
+    when: "own transfers to *Erika Mustermann*, *MUSTERMANN ERIKA* and *Erika Mustermann Hauptplatz 3*, both directions"
+    then: "one question per counterparty IBAN, else per person, both directions in one · the name with an address counts as the own name · fixed 2026-11-24 (F8, F14)"
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: an own transfer is grouped by the counterparty IBAN before the name, and its key never carries the IBAN
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: the shared grouping cases (import_flow_cases.json)
+    related: [R-DATA-105]
+  - id: E-DATA-116
+    group: Bank import
+    title: The bank's balance in another number format
+    when: "a file states *Kontostand 798,14 €*, the app runs in English"
+    then: "the result shows the bank's and the book's figure the way every other amount is shown, hide-amounts included · fixed 2026-11-24 (F13)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: a balance that matches is one line, without a button
+    related: [R-DATA-90]
+  - id: E-DATA-117
+    group: Bank import
+    title: A landlord's heating guessed as rent
+    when: "the book holds bookings from *Raiffeisenbank Steyr* as *Rent* and as *Heating* · the next file brings another"
+    then: "a text the book booked under two categories of a side guesses nothing from that text · the purpose and the other steps go on · fixed 2026-11-24 (F14) · Generali car insurance: the bank tables guess nothing for it (pinned in the shared cases)"
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/shared/categorization/booking_history_index_test.dart
+        name: a text the book booked under two categories of a side answers no unique match
+    related: [R-DATA-40]
+  - id: E-DATA-118
+    group: Bank import
+    title: "DKB card rows *SM STEYR …* of €400"
+    when: "a DKB card row *SM STEYR …*, round amounts like €400"
+    then: "probably a cash withdrawal, but no word in a real file says so · stays an ordinary payee · no cash word added without knowing what the rows are (T-DATA-14)"
+    status: known-issue
+    risk: low
+    related: [R-DATA-105, T-DATA-14]

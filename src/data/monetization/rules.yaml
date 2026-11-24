@@ -200,7 +200,7 @@ items:
     source: feature.dart · en.json `paywall.detail.statementImport.*` · BOOKING_IMPORT §1
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: no recognition, no learned payees, no format saved, no row edit
+        name: no recognition, no learned payees, no row edit, no transfer answer, no format, no default kept
     related: [R-DATA-74, R-MON-21, D-DATA-19]
   # Store & purchases
   - id: R-MON-30

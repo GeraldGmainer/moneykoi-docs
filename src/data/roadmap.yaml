@@ -16,12 +16,6 @@
       why: iPhone gets what Android has
     - ref: T-MON-02
       why: Apple products · iOS sells from its first release
-    - ref: import-header-mail
-      size: S
-      why: unread bank files reach Gerald · no data leaves (D-DATA-59)
-    - ref: web-import-drop-paste
-      size: S–M
-      why: a CSV dropped anywhere · a table pasted from online banking (D-DATA-60)
 
 - id: dec
   title: Dec 6 → Dec 20
@@ -76,9 +70,6 @@
   title: Later
   goal: Ideas without a plan
   items:
-    - ref: import-guided-flow
-      size: L
-      why: decided 2026-11-23 after Gerald's own test (D-DATA-72…81) · app + web in one pass · planned, no date yet
     - ref: offline-books-pro
       why: after the Nov 8 paywall release · no date yet (D-BOOK-6)
     - ref: voice-input

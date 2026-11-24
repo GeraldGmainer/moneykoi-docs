@@ -324,7 +324,7 @@ items:
     answer: |
       - date = **booking day** (*Buchungstag*) · the Columns step can switch it
       - **owner and admin only**, unchanged
-      - edit sheet: **existing** categories and accounts only, nothing created there
+      - edit sheet: **existing** categories and accounts only, nothing created there · narrowed by D-DATA-78 (2026-11-23): a transfer question may create the account
       - a payee rule remembers **the category only**
       - Review row: payee + a **grey purpose line**
       - record: `BOOKING_IMPORT_AI_CONTEXT.md` §16a D-BANK-32…35, 37
@@ -393,13 +393,14 @@ items:
       - built: **no learning** for Amazon and for PayPal without a shop · the pick is for that row · *Apply to all* covers the rest of the file
       - a) **keep it** · what is bought there changes every time · recommended
       - b) learn like any payee · next month every Amazon row arrives with the last category
-    related: [R-DATA-98, R-DATA-100]
+      - **narrowed by D-DATA-75** (Gerald, 2026-11-23): still no learning per row · instead one question per marketplace and side, its answer kept as the book's default with Pro · built 2026-11-24 (R-DATA-116)
+    related: [R-DATA-98, R-DATA-100, D-DATA-75, R-DATA-116]
   - id: D-DATA-45
     question: "Bank import · remember an own account's IBAN from a row made a transfer?"
     status: decided
     date: 2026-11-22
     answer: |
-      - **a) yes** · Gerald confirmed the recommendation (2026-11-22) · the app already learns and uses them · the web keeps them untouched but neither learns nor uses them (E-DATA-109) · web: `IMPORT_FLOW_PLAN.md` phase 7a
+      - **a) yes** · Gerald confirmed the recommendation (2026-11-22) · the app already learns and uses them · the web learns and uses them too since 2026-11-24 (before: kept untouched, E-DATA-109)
       - today: own IBANs are known only from a file's header · ELBA has none → DKB rows into the ELBA account are not suggested (E-DATA-92)
       - a) **yes**: *Make it a transfer* to account X stores that row's IBAN (keyed hash + last 4, never the IBAN) for X · later rows arrive as transfers · recommended · needs the web too
       - b) no · keep the order *ELBA first, then DKB*
@@ -515,6 +516,7 @@ items:
         - DKB opens on *Accounts* · Mein ELBA has no header row, so it still shows *Columns*
       - defaults taken: a row still without a category stays unticked (no automatic *Sonstiges*) · Amazon learns nothing · transfer lines Pro (web: always) · skipping Columns free
       - replaces D-DATA-33 (web guess without the tables)
+      - **narrowed by D-DATA-72 and D-DATA-77** (2026-11-23, built 2026-11-24): the payee lines became the triage list behind the overview, the *remaining* pick and the stop at *Categories* are gone, and a headerless file that reads skips *Columns* too (R-DATA-103, R-DATA-104)
     related: [D-DATA-15, D-DATA-33, R-DATA-40, R-DATA-96, R-DATA-103, R-DATA-104, R-DATA-105, E-DATA-101, E-DATA-102, E-DATA-103]
   - id: D-DATA-55
     question: "CSV and bank import · the payee lines on *Categories* and the editable *Review* — where are rows picked, ticked and checked?"
@@ -528,7 +530,8 @@ items:
       - *Review* is never reached without a ticked row · a recognized file whose rows are all in the book stops at *Categories*
       - **app: not built yet** · Gerald asked for a similar workflow there; the port was stopped before any app file changed — the app still has the payee lines and the editable *Review*
       - replaces step 2 of D-DATA-54 on the web (R-DATA-103 stays the app's)
-    related: [D-DATA-53, D-DATA-54, R-DATA-103, R-DATA-106, R-DATA-78, J-DATA-22, J-DATA-23]
+      - **replaced by D-DATA-81** (2026-11-23): the web gets the app's new flow, overview and triage list included · built 2026-11-24 (R-DATA-106)
+    related: [D-DATA-81, D-DATA-53, D-DATA-54, R-DATA-103, R-DATA-106, R-DATA-78, J-DATA-22, J-DATA-23]
   - id: D-DATA-56
     question: Import · a category or account name over 20 characters, cut hard or at a word?
     status: decided
@@ -550,7 +553,7 @@ items:
       - **CSV labels only**: `text/csv`, `text/comma-separated-values`, `application/csv`
       - never *unknown file* (`application/octet-stream`) · Money Koi would show for every shared file
       - label *In Money Koi importieren* · Pro → bank import, Free → simple import, as D-DATA-52
-      - built for app 2.2.1 · the plan was folded into `IMPORT_FLOW_PLAN.md` (2026-11-23) · roadmap `nov`
+      - built for app 2.2.1
     related: [D-DATA-52, T-DATA-11]
   - id: D-DATA-58
     question: Import · say more clearly that a full re-import is safe?
@@ -560,7 +563,7 @@ items:
       - **yes, result + file step** (Gerald, 2026-11-21) · app + web · free
       - result: *{n} already in the book, skipped* + *Next time, simply export the whole period again. Whatever is already in the book is skipped.*
       - file step: *Better to export too much than too little: duplicates are recognized*
-      - app built for 2.2.1 · web: `IMPORT_FLOW_PLAN.md` phase 7c · roadmap `nov`
+      - app built for 2.2.1 · web built 2026-11-24 (R-DATA-97)
   - id: D-DATA-59
     question: Import · a file read without confidence · how does Gerald learn its format?
     status: decided
@@ -571,8 +574,8 @@ items:
       - header line, delimiter, encoding, column count · no header row → only the column kinds
       - **no amounts, no names** · a header cell that reads as an IBAN, amount or date is dropped
       - on *Columns* only after a read without confidence, and on *no rows*
-      - `IMPORT_FLOW_PLAN.md` phase 3 (app), 7b (web)
-    related: [D-DATA-54, T-DATA-10]
+      - app + web built 2026-11-24 · R-DATA-118 · the web opens a plain mail link
+    related: [D-DATA-54, T-DATA-10, R-DATA-118]
   - id: D-DATA-60
     question: Web import · drop anywhere, paste a table?
     status: decided
@@ -581,7 +584,8 @@ items:
       - **both** (Gerald, 2026-11-21) · free
       - a CSV dropped on any web page → the import with that file · held in memory, never the URL
       - *Paste a table* on the file step · rows copied from online banking · no preamble, so no balance compare
-      - `IMPORT_FLOW_PLAN.md` phase 7c · roadmap `nov`
+      - built 2026-11-24 · R-DATA-119 · checks C-DATA-099, C-DATA-100
+    related: [R-DATA-119]
   - id: D-DATA-61
     question: Import · an *Open bank app* button?
     status: decided
@@ -685,7 +689,7 @@ items:
     answer: |
       - **start → overview → Import** · the app reads the file and asks only what it cannot tell, one question at a time
       - both entries get the flow (*Import bookings*, *Import bank file*) · the two modes and the three free imports stay
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-113
     related: [D-DATA-52, D-DATA-54, D-DATA-65]
   - id: D-DATA-73
     question: Import · may a booking come in without a category?
@@ -702,7 +706,7 @@ items:
     answer: |
       - **offer *rest into one category*** of the user's choice, suggested *Other* · declined → they stay out, as today
       - teaches no payee rule
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-117
     related: [D-DATA-73]
   - id: D-DATA-75
     question: Import · Amazon and PayPal without a shop name ask again every month?
@@ -712,7 +716,7 @@ items:
       - **ask once per marketplace, remember per book as a default** · single rows stay editable, a row edit never changes the default
       - asking is free · remembering is **Pro**, like learned payees
       - narrows D-DATA-44 · Galaxus, AliExpress and shops behind PayPal already learn like any payee
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-116
     related: [D-DATA-44, D-DATA-72]
   - id: D-DATA-76
     question: Import · which account does a bank file go into?
@@ -721,7 +725,7 @@ items:
     answer: |
       - **found from the file** (saved format, IBAN, bookings already in the book, the bank's name) · otherwise **one question, nothing preselected**, *New account* offered
       - a bank file never goes into a cash account by itself
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-114
     related: [D-DATA-72]
   - id: D-DATA-77
     question: Import · the Columns screen when the file was read?
@@ -731,7 +735,7 @@ items:
       - **never shown**, a file without a header row included · the overview shows a few bookings as read, with a way to the columns
       - a file that cannot be read asks only for the missing column
       - narrows D-DATA-54
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-104
     related: [D-DATA-54, D-DATA-72]
   - id: D-DATA-78
     question: Import · a transfer to an own account the book does not have yet?
@@ -739,7 +743,7 @@ items:
     date: 2026-11-23
     answer: |
       - **the transfer question may create the account** · the one place of the import that creates outside the account question
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-115
     related: [D-DATA-45, D-DATA-72]
   - id: D-DATA-79
     question: Import · the row list with tick boxes (*Review*)?
@@ -747,7 +751,7 @@ items:
     date: 2026-11-23
     answer: |
       - **behind *View bookings*** · Import works without opening it · filters *New*, *Without a category*, *Already in the book*
-      - not built · `IMPORT_FLOW_PLAN.md`
+      - built 2026-11-24 · R-DATA-78
     related: [D-DATA-53, D-DATA-72]
   - id: D-DATA-80
     question: Import · set a starting balance from the bank file's stated balance?
@@ -762,5 +766,16 @@ items:
     date: 2026-11-23
     answer: |
       - **same pass as the app**, same flow · replaces D-DATA-55 (rows on *Categories*, read-only *Review*)
-      - not built · `IMPORT_FLOW_PLAN.md`
-    related: [D-DATA-55, D-DATA-72]
+      - built 2026-11-24 · web `eff76fb` · what the web does differently: R-DATA-106
+    related: [D-DATA-55, D-DATA-72, R-DATA-106]
+  - id: D-DATA-82
+    question: "Import · *Apply to all* after a pick on a row: tick the other rows too?"
+    status: open
+    answer: |
+      - today the phone and the web disagree · found while porting the flow (2026-11-24) · neither side was changed
+      - phone: the other rows of the payee get the category **and** a tick
+      - web: they get the category, their tick stays as it was (D-DATA-55: *never ticks*)
+      - seen only on a row unticked by hand or one that is in the book already · a new row ticks itself once it has a category
+      - a) the web's rule on both: a tick only ever from a tap on that row · recommended
+      - b) the phone's rule on both
+    related: [D-DATA-55, R-DATA-106]
