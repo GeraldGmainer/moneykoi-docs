@@ -500,6 +500,8 @@ items:
     detail: |
       - **prio high · publish this week** (by Sun 2026-11-22) · the build is done (T-PLAT-32)
       - Sentry, the existing EU org → new project `moneykoi-web`, platform *Browser JavaScript* (the web uses `@sentry/browser`, not the Next.js SDK)
+      - org slug `money-koi` (the Flutter project's org) · token: Settings › Developer Settings › *Organization Tokens*, carries the EU region
+      - 2026-11-24: local `main` 6 commits past 1.10.0 · deploy with Actions › Deploy › *Run workflow* · that builds GitHub's `main`, no push
       - GitHub `moneykoi-web` › Settings › Secrets and variables › Actions
         - variables: `NEXT_PUBLIC_SENTRY_DSN` (public by design) · `SENTRY_ORG` · `SENTRY_PROJECT` = `moneykoi-web`
         - secret: `SENTRY_AUTH_TOKEN` (org token with source-map upload) · without it the deploy runs, stacks stay minified

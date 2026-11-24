@@ -11,10 +11,12 @@ gerald:
     done: 2026-11-20
   - section: "Android · Sun Nov 22"
   - text: "`./publish.sh internal` → device pass on the internal build"
+    done: 2026-11-22
   - text: "Internal build: share pass C-DATA-085, checklist line C-HOM-036"
   - ref: T-DATA-11
     note: "the share target is in this build · bank apps that list Money Koi"
   - text: "`./publish.sh promote` → production"
+    done: 2026-11-22
   - section: "Web 1.10.0 · same day"
   - ref: T-PLAT-33
     note: "Sentry project, GitHub variables, privacy policy · before the deploy"
