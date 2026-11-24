@@ -992,9 +992,15 @@ items:
     related: [R-DATA-40]
   - id: E-DATA-118
     group: Bank import
-    title: "DKB card rows *SM STEYR …* of €400"
-    when: "a DKB card row *SM STEYR …*, round amounts like €400"
-    then: "probably a cash withdrawal, but no word in a real file says so · stays an ordinary payee · no cash word added without knowing what the rows are (T-DATA-14)"
-    status: known-issue
+    title: "DKB card rows *SM.STEYR.…* of €400"
+    when: "a DKB card row whose payee reads *SM.STEYR.LEO.WERNLSTR.2/STEYR*, round amounts like €400"
+    then: |
+      - fixed 2026-11-24 · cash from a machine (Gerald, T-DATA-14) · a card payee that starts with `SM.` is a cash withdrawal: with Pro a transfer to the cash account, no expense (R-DATA-105)
+      - was: an ordinary payee *SM STEYR LEO WERNLSTR 2* on the triage list, booked as spending · 7 rows in the real year file
+      - only with the dot at the very start · *SM Mode GmbH* stays a shop · app + web, one shared list
+    status: fixed
     risk: low
+    tests:
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: 'each shared case: own, cash, card or none'
     related: [R-DATA-105, T-DATA-14]

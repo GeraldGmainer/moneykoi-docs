@@ -104,7 +104,7 @@ groups:
       - id: C-DATA-069
         text: "Web, after the migration (T-DATA-07): first file of a bank → overview ⋮ › *Save this format* ticked → import → the second file opens on the overview with its account, nothing asked on the way"
       - id: C-DATA-070
-        text: "Web: the same file twice → overview *{n} already in the book*, nothing new · *Import bookings (0)* off · *View bookings* › *Already in the book* lists them under *n already imported* · app-imported file on the web → the same"
+        text: "Web: the same file twice → overview *Nothing new in this file* above *{n} already in the book* · the button reads *Done* and goes to the bookings list, no *Leave?* question · *View bookings* › *Already in the book* lists them under *n already imported* · app-imported file on the web → the same"
       - id: C-DATA-071
         text: "Web, as a member: Settings › Data Management › *Learned payees* lists the rules · no change, no delete · *Saved import formats* still editable"
       - id: C-DATA-072
@@ -117,6 +117,8 @@ groups:
         text: "Web, the real DKB year file → the same line counts on the overview as the phone for that file · questions and the triage list (two columns at 1440) · *View bookings* closed under the card, *Import bookings* stays in view · 390 wide: one column, nothing cut · de + ja (D-DATA-81)"
       - id: C-DATA-102
         text: "Web: a sheet whose columns are not read → *Columns* opens by itself → *Send column headers to Money Koi* → the computer's mail program with the column names, no amounts, no names · ⋮ › *Check the columns* shows no such link (D-DATA-59)"
+      - id: C-DATA-106
+        text: "Web: a file whose currency column says *USD* into a EUR book → a warning line on the overview naming the column, *USD* and *EUR* · *Import bookings* still works, the amounts arrive as written · a file in the book's currency → no line (D-DATA-85)"
       - id: C-DATA-073
         text: "Web: file with a stated balance, one row unticked → *Bank: … · Book: …* → *Check balance* → count sheet, one field filled, *From the bank file* · no amount in the address bar"
       - id: C-DATA-074
@@ -208,6 +210,12 @@ groups:
         text: "A transfer question → *New account* → name and *Balance today* → after the import both accounts show the right balance · *Undo import* removes the new account too"
       - id: C-DATA-098
         text: "The overview at the smallest phone width in de, en and ja: no cut text, every line's action on one line with it · TalkBack reads each status line with its action"
+      - id: C-DATA-103
+        text: "The same file a second time → overview *Nothing new in this file* above *{n} already in the book* · the button reads *Done* and closes the import · open it again, back → leaves without a question · *View bookings* › *Already in the book* → tick one row → *Import bookings (1)* (D-DATA-83)"
+      - id: C-DATA-104
+        text: "DKB year file, a book with one cash account, Pro → the seven *SM.STEYR…* card rows count on the transfers line, no question · after the import they are transfers to the cash account, no expense in analytics · a book with two cash accounts → one question *Which account is this?* (T-DATA-14)"
+      - id: C-DATA-105
+        text: "Pro, the Amazon question answered → result *1 default kept* on its own line, *payees learned* without it · a file that names two accounts and one new category → *2 accounts · 1 new*, *1 category · 1 new* (D-DATA-84)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

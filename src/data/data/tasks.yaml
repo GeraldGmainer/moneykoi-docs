@@ -134,14 +134,15 @@ items:
   - id: T-DATA-14
     title: "What are the DKB card rows *SM STEYR …*?"
     owner: gerald
+    status: done
     detail: |
-      - DKB card rows *SM STEYR …*, round amounts like €400 · probably cash from a machine
-      - say what they are · then an agent adds the word, from the real file (E-DATA-118)
+      - **done 2026-11-24**: cash from a machine (Gerald) · a card payee starting with `SM.` is a cash withdrawal, app `87346a2cf` (E-DATA-118, R-DATA-105)
+      - was: DKB card rows *SM STEYR …*, round amounts like €400 · probably cash from a machine
   - id: T-DATA-15
     title: Device pass of the new import flow
     owner: gerald
     detail: |
-      - on the phone with the real files · checks C-DATA-094 … 098
+      - on the phone with the real files · checks C-DATA-094 … 098, C-DATA-103 … 105
       - the agent's emulator run (2026-11-24, English, real files): first DKB year **15 taps**, in a hurry **10 taps**, 0 rows left out · a month file already in the book asked nothing · Mein ELBA without *Columns*
       - not run there: a genuinely new month with the Amazon default kept · German and Japanese · the smallest width · light theme · TalkBack
-      - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-052
+      - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052

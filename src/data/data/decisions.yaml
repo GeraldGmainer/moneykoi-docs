@@ -388,8 +388,10 @@ items:
     related: [R-DATA-93, R-DATA-20, D-DATA-13]
   - id: D-DATA-44
     question: "Bank import · should Amazon and PayPal never learn a category?"
-    status: open
+    status: decided
+    date: 2026-11-24
     answer: |
+      - **a) keep it, closed as built** (Gerald, 2026-11-24) · a pick on a single row teaches nothing · the default comes only from the question *One category for all Amazon bookings?* (D-DATA-75, R-DATA-116)
       - built: **no learning** for Amazon and for PayPal without a shop · the pick is for that row · *Apply to all* covers the rest of the file
       - a) **keep it** · what is bought there changes every time · recommended
       - b) learn like any payee · next month every Amazon row arrives with the last category
@@ -770,12 +772,42 @@ items:
     related: [D-DATA-55, D-DATA-72, R-DATA-106]
   - id: D-DATA-82
     question: "Import · *Apply to all* after a pick on a row: tick the other rows too?"
-    status: open
+    status: decided
+    date: 2026-11-24
     answer: |
-      - today the phone and the web disagree · found while porting the flow (2026-11-24) · neither side was changed
+      - **a) never tick, on both** (Gerald, 2026-11-24) · the phone changed (`87346a2cf`) · the web was already so · R-DATA-100
+      - before: the phone and the web disagreed · found while porting the flow (2026-11-24)
       - phone: the other rows of the payee get the category **and** a tick
       - web: they get the category, their tick stays as it was (D-DATA-55: *never ticks*)
       - seen only on a row unticked by hand or one that is in the book already · a new row ticks itself once it has a category
       - a) the web's rule on both: a tick only ever from a tap on that row · recommended
       - b) the phone's rule on both
-    related: [D-DATA-55, R-DATA-106]
+    related: [D-DATA-55, R-DATA-100, R-DATA-106]
+  - id: D-DATA-83
+    question: "Import · a file whose rows are all in the book already: what does the overview show?"
+    status: decided
+    date: 2026-11-24
+    answer: |
+      - **its own line and *Done*** (Gerald, 2026-11-24) · *Nothing new in this file* above *{n} already in the book* · the button reads *Done* and closes the import · back leaves without a question
+      - a row ticked again under *View bookings* brings *Import bookings (n)* back
+      - turned down: keep *Everything is sorted* with *Import bookings (0)* greyed out · skip the overview and show a result of 0
+      - app `87346a2cf` + web `153fdc5`, built 2026-11-24 · R-DATA-113 · the web's *Done* goes to the bookings list
+    related: [R-DATA-113, D-DATA-72]
+  - id: D-DATA-84
+    question: "Import result · how is a kept Amazon / PayPal default named?"
+    status: decided
+    date: 2026-11-24
+    answer: |
+      - **its own line** (Gerald, 2026-11-24) · *{n} defaults kept* · *payees learned* counts real payees only
+      - turned down: inside *payees learned* (as built first) · not on the result at all
+      - app `87346a2cf` + web `153fdc5`, built 2026-11-24 · R-DATA-116
+    related: [R-DATA-116, D-DATA-75]
+  - id: D-DATA-85
+    question: "Web import · a file in another currency than the book's: warn on the overview?"
+    status: decided
+    date: 2026-11-24
+    answer: |
+      - **yes, the phone's line** (Gerald, 2026-11-24) · *Column “…” says USD: amounts are imported as written, as EUR* · the rows are still imported
+      - turned down: keep the web silent · untick such rows on both
+      - web `153fdc5`, built 2026-11-24 · R-DATA-106
+    related: [R-DATA-106, R-DATA-36]
