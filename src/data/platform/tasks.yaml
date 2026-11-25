@@ -496,23 +496,22 @@ items:
   - id: T-PLAT-33
     title: Sentry project + deploy for the web
     owner: gerald
+    status: done
     waitsFor: [T-PLAT-32]
     detail: |
-      - **prio high · publish this week** (by Sun 2026-11-22) · the build is done (T-PLAT-32)
-      - Sentry, the existing EU org → new project `moneykoi-web`, platform *Browser JavaScript* (the web uses `@sentry/browser`, not the Next.js SDK)
-      - org slug `money-koi` (the Flutter project's org) · token: Settings › Developer Settings › *Organization Tokens*, carries the EU region
-      - ✓ 2026-11-24: project `moneykoi-web` created · DSN on `ingest.de.sentry.io`
-      - web 1.10.0 is live since 2026-11-22 (Deploy #22, `957179b`) · sends nothing without the DSN
-      - **2026-11-24: Sentry goes live with the next push of web `main`**, not with *Run workflow*
-        - GitHub's `main` lacks web `76b55b4`: a click trail kept button labels with book data (E-PRIV-54)
-        - order: push `moneykoi-site` first (privacy §5, site `1cb60f0`) → then push web `main`
-        - the variables can be set now · nothing sends until that push
-      - GitHub `moneykoi-web` › Settings › Secrets and variables › Actions
-        - variables: `NEXT_PUBLIC_SENTRY_DSN` (public by design) · `SENTRY_ORG` · `SENTRY_PROJECT` = `moneykoi-web`
-        - secret: `SENTRY_AUTH_TOKEN` (org token with source-map upload) · without it the deploy runs, stacks stay minified
-      - never in `.env.production` or `.env.development`: those build locally, and prod-only means only the deploy sends
-      - privacy policy (`moneykoi-site`, en + de): ✓ written 2026-11-24, site `1cb60f0` · §5, §10, §11 · status 24.11.2026 · waits for the site push
-      - publish: merge to `main` → `deploy.yml` deploys · then open `my.moneykoi.com`, trigger a test error from the browser console (`setTimeout(() => { throw new Error('sentry test') })`), check it lands in `moneykoi-web` with a readable stack and no personal data · switch *Error reports* off, reload, repeat → nothing arrives
+      - **done 2026-11-25** · reports arrive in Sentry `moneykoi-web` (Gerald) · live from web `5ac7914`
+      - Sentry org `money-koi`, EU · project `moneykoi-web`, *Browser JavaScript*, error monitoring only
+        - not the Next.js SDK: it wraps the Cloudflare Worker (10 ms CPU)
+        - no logs, replay or tracing (R-PRIV-43)
+      - GitHub `moneykoi-web` › Secrets and variables › Actions
+        - **Variables**: `NEXT_PUBLIC_SENTRY_DSN` · `SENTRY_ORG` · `SENTRY_PROJECT`
+        - **Secret**: `SENTRY_AUTH_TOKEN` only · an org token, carries the EU region
+        - as secrets the three built an empty DSN · `deploy.yml` reads `vars.*`
+        - the DSN variable carries a leading space · harmless: the web trims it since `5ac7914`
+      - privacy policy §5, §10, §11 · live, status 24.11.2026 (site `1cb60f0`)
+      - before going live: click trail stripped of button labels (E-PRIV-54, web `76b55b4`)
+      - live build checked 2026-11-25: DSN in, debug ids in all chunks, `.map` files 404
+      - still open: *Prevent Storing of IP Addresses* + DPA → T-PRIV-04
   - id: T-PLAT-34
     title: App Review rejection 2026-11-20 · answer it
     owner: gerald

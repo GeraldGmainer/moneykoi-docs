@@ -113,7 +113,7 @@ items:
     area: privacy
     what: |
       - Sentry EU, prod only, scrubbed · Settings › Privacy & Security › *Error reports* per browser, survives a logout
-      - sends nothing until T-PLAT-33 sets the DSN in GitHub · privacy policy names Sentry for the web first
+      - sends since 2026-11-25 (T-PLAT-33) · privacy policy §5 names it · click trail without button labels (E-PRIV-54)
     checks: [C-PRIV-043]
     related: [R-PRIV-43, T-PLAT-33]
     screens: [settings privacy]
