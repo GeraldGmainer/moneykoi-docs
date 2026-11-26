@@ -493,7 +493,7 @@ items:
     text: |
       - result: *{n} rows imported earlier* for rows matched as *Already imported* or *Deleted earlier* · no longer counted in *not selected*
       - result ends with *The next export can cover the whole period again. Rows imported earlier are recognized and left out.* · not after Undo, not after a partial import
-      - the start carries no hint line since 2026-11-24 (D-DATA-72) · the result says it
+      - the start says *Rows imported earlier are recognized and left out* since 2026-11-26 (D-DATA-86) · none 2026-11-24 → 11-26 (D-DATA-72)
       - both imports, every plan: the re-import key and the ±3-day check never depend on the mode
       - since 2.2.1 · web: not yet, with D-DATA-60 (D-DATA-58)
     source: BOOKING_IMPORT §12
@@ -503,8 +503,8 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: no line for rows imported earlier when there are none
       - file: test/features/data_import/ui/booking_import_page_test.dart
-        name: one text, one line of trust and the picker, under the title of the import
-    related: [D-DATA-58, R-DATA-38]
+        name: the koi, three steps to a file and what keeps the book safe, under the title of the import
+    related: [D-DATA-58, D-DATA-86, R-DATA-38]
   - id: R-DATA-39
     group: CSV import
     title: Insert or skip, never update
@@ -1172,7 +1172,7 @@ items:
     group: CSV import
     title: A file that reads never shows Columns
     text: |
-      - after *Choose a CSV or Excel file* the import reads the file and opens on **the overview** · *Read like this* shows three bookings as read · ⋮ › *Check the columns* opens the whole screen (D-DATA-77, 2026-11-24)
+      - after *Choose a CSV or Excel file* the import reads the file and opens on **the overview** · ⋮ › *Check the columns* opens the whole screen (D-DATA-77, 2026-11-24) · the three bookings *as read* on the overview were dropped on 2026-11-26 (D-DATA-87)
       - read with confidence: the date and the amount found · day or month first not in doubt · 95 % of the dates and amounts read · **with a header row** the date and the amount named by their header · **without one** (Mein ELBA) a signed amount, a text and **exactly one** column that can be the amount (a balance column beside it keeps Columns)
       - not read → *Columns* opens by itself and asks **only** what it could not read (a missing column, or day/month first) · *Show all columns* · a mapping that reads no row shows the whole screen with *None of the rows can be read with these columns*
       - another currency in a currency column no longer keeps *Columns*: a warning line on the overview
@@ -1354,6 +1354,7 @@ items:
       - *Send column headers* is a plain mail link · a browser cannot tell that no mail program is set up
       - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
       - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
+      - **not yet on the web** (2026-11-26): the phone's new start screen and swimming koi (D-DATA-86) and the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button (D-DATA-87) · the web keeps one sentence on the start, *Read like this* and one line per fact
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
       - file: src/app/(main)/bookings/import/page.test.tsx
@@ -1466,10 +1467,16 @@ items:
     title: The import reads first, then asks a little
     text: |
       - **start → (reading) → overview → *Import*** · both entries, every plan (D-DATA-72, 2026-11-24) · was: File → Columns → Accounts → Categories → Review, ~150 taps for a first year file
-      - start: one sentence, *Nothing is saved before Import, and an import can be undone*, the button · while the file is read the koi and *Reading the file…*
+      - start (2026-11-26, D-DATA-86): the koi over *Read in the bank's bookings* (simple: *Read in bookings from a file*) and *The app sorts the file and asks only what it can't tell* · a card of three steps: *Export the bookings from online banking as CSV or Excel* (simple: from the other app or spreadsheet) · *Choose that file here* · *Check, then import* with *Nothing is saved before Import* · under it *An import can be undone* · *Rows imported earlier are recognized and left out* · the free-imports line · the button · was: one sentence and a trust line over an empty screen
+      - while the file is read the koi bobs on the water, a ripple under it and bubbles rising, over *Reading the file…* · still when the phone reduces motion · was: a still koi
       - asked on the way only when needed: *Columns* (R-DATA-104) · the file's account (R-DATA-114)
-      - the overview: the file, its period and bookings · the account pill · *Read like this* · one line per fact with at most one action: *sorted automatically* · *already in the book* · transfers with their questions · one line per marketplace (refunds: *… · Income*) · *without a category* · rows that could not be read · another currency · *Everything is sorted* · the lines add up to the file's bookings
-      - every row already in the book → ***Nothing new in this file*** first, no *Everything is sorted* · the button reads **Done** and closes the import · back leaves without *Leave the import?* · a row ticked again under *View bookings* brings *Import bookings (n)* back (D-DATA-83, 2026-11-24) · was: *Import bookings (0)* greyed out
+      - the overview (2026-11-26, D-DATA-87): the file, its period and bookings · the account pill · notes only when something needs attention: a subcategory or a taken account name (red, Import waits), rows that could not be read, another currency · then **Ready** · **Open** · **Left out**, each with its total, splitting the file's bookings once:
+      - **Ready** = what Import writes, the number on the button: *Sorted automatically* (*Sorted* once a row was answered by hand) · *Transfers between own accounts* (settled ones, a suggestion included)
+      - **Open**: *Transfers between own accounts* still waiting for their account · one part per marketplace (refunds: *Amazon · Income*) · *Without a category* · a part that asks says *{n} questions* in orange · a tap leads to its question or the triage list
+      - **Left out**: *Already in the book* · *Unticked* (rows unticked under *View bookings*) · a group with one part names it under its title
+      - while a question is open the button is ***Answer {n} questions*** (→ the first one) and *Import {n} now* sits under it · no question left → *Import bookings (n)*
+      - was until 2026-11-26: *Read like this* (three bookings as read, taken for "only three are readable") and one line per fact · settled transfers counted next to their open questions, so *166 sorted automatically* stood above *Import bookings (185)*
+      - every row already in the book → ***Nothing new in this file*** first · the button reads **Done** and closes the import · back leaves without *Leave the import?* · a row ticked again under *View bookings* brings *Import bookings (n)* back (D-DATA-83, 2026-11-24) · was: *Import bookings (0)* greyed out
       - *{n} accounts · {m} new* and *{n} categories · {m} new* count one as one (*1 category*)
       - the questions one at a time (R-DATA-115) · the triage list (R-DATA-103) · *View bookings* (R-DATA-78, D-DATA-79) · Import works without opening any of them
       - ⋮ on the overview: *Check the columns* · *View file* · *Save this format* (bank import)
@@ -1481,7 +1488,13 @@ items:
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: 'the month file after the year file: only the rows new to the book are asked, and the counts add up (F1)'
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: Answer starts the questions at the line
+        name: the main button starts the first question, an open part its own one or the triage list, View bookings the rows
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: 'a fresh file: what it is, then its rows split once into ready, open and left out, adding up to the file'
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: the koi, three steps to a file and what keeps the book safe, under the title of the import
+      - file: test/shared/ui/common/koi_loader_test.dart
+        name: with reduced motion the koi keeps still and nothing ticks
       - file: test/features/data_import/ui/booking_import_page_test.dart
         name: a file with nothing new says so and ends with Done; back leaves without a question
       - file: test/features/data_import/ui/booking_import_page_test.dart
@@ -1494,8 +1507,8 @@ items:
       - file: e2e/import.spec.ts
         repo: web
         name: 'the same file again is recognized and adds nothing: the overview says nothing is new and ends with Done'
-    checks: [C-DATA-103]
-    related: [D-DATA-72, D-DATA-79, D-DATA-83, R-DATA-78, R-DATA-103, R-DATA-104, R-DATA-114, R-DATA-115, R-DATA-117]
+    checks: [C-DATA-103, C-DATA-107, C-DATA-108]
+    related: [D-DATA-72, D-DATA-79, D-DATA-83, D-DATA-86, D-DATA-87, R-DATA-78, R-DATA-103, R-DATA-104, R-DATA-114, R-DATA-115, R-DATA-117]
   - id: R-DATA-114
     group: CSV import
     title: Which account a file is from

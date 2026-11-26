@@ -170,7 +170,7 @@ items:
       - "Settings › Backup & restore › *Import bookings* (or the book card ⋮)"
       - "*Choose a CSV or Excel file* → *Reading the file…* → the overview · *Columns* or the account only when the file does not say (R-DATA-113)"
       - "no category column → categories guessed · *Sort* for the rest, one tap per payee"
-      - "*Import bookings (n)* · rows still open → *Import all* into one category, or without them"
+      - "*Answer {n} questions* while any is open · then *Import bookings (n)*, or *Import {n} now* under the answer button · rows still open → *Import all* into one category, or without them"
       - "*Undo* while on the result"
     result: bookings in · skipped rows listed
     tests:
@@ -186,8 +186,8 @@ items:
     steps:
       - "Budget Book ⋮ › *Import bank file* → *Choose a CSV or Excel file*"
       - "the account found, or *Which account is this file from?* (R-DATA-114)"
-      - "overview → *Answer*: own transfers, cash, card and Amazon one question each (R-DATA-115, R-DATA-116)"
-      - "*Sort*: one tap per payee (R-DATA-103)"
+      - "overview *Ready* · *Open* · *Left out* → ***Answer {n} questions***: own transfers, cash, card and Amazon one question each (R-DATA-115, R-DATA-116)"
+      - "*Open* › *Without a category*: one tap per payee (R-DATA-103)"
       - "*Save this format* in ⋮, on by default"
       - "*Import bookings (n)*"
     result: "bookings in · *Format saved: {name}*"
@@ -207,8 +207,8 @@ items:
     from: Pro, a saved format
     steps:
       - "choose the new file"
-      - "the overview, titled with the format's name · *Everything is sorted*, or a line for what is new"
-      - "*n already in the book* counted on one line · *View bookings* › *Already in the book* lists them"
+      - "the overview, titled with the format's name · everything under *Ready*, or *Open* for what is new"
+      - "*Left out* › *Already in the book* counts them · *View bookings* › *Already in the book* lists them"
       - "*Import bookings (n)*"
     result: "*Matches the bank* with the bank's figure · or the bank's and the book's figure and *Check balance*"
     note: "three taps when nothing is new (J-DATA-30)"
@@ -321,9 +321,9 @@ items:
     steps:
       - "*Choose a CSV or Excel file* → the year's export"
       - "*Reading the file…* → *Which account is this file from?* → *New account*: name, *Balance today* → save"
-      - "overview: *sorted automatically* · *transfers between own accounts · 2 questions* · *433 from Amazon* · *without a category*"
-      - "*Answer* → *Which account is this?* → *New account* for the savings account → next question: *One category for all Amazon bookings?* → a chip"
-      - "*Sort* → one tap per payee"
+      - "overview: *Ready* (*Sorted automatically*, settled transfers) · *Open*: *Transfers between own accounts* *2 questions* · *Amazon* *1 question* · *Without a category* · *Left out*: *Already in the book*"
+      - "*Answer 3 questions* → *Which account is this?* → *New account* for the savings account → next question: *One category for all Amazon bookings?* → a chip"
+      - "back on the overview: *Open* › *Without a category* → one tap per payee"
       - "*Import bookings (n)* → *Import all* into *Other* for the rest"
     result: "every row booked or left out on purpose · the format, the payees and the Amazon default kept (Pro)"
     tests:
@@ -337,7 +337,7 @@ items:
     from: Pro, a saved format
     steps:
       - "*Choose a CSV or Excel file* → the month's export"
-      - "the overview opens ready: *Everything is sorted* · Amazon by its default"
+      - "the overview opens with everything under *Ready* · Amazon by its default"
       - "*Import bookings (n)*"
     result: "three taps · rows from last month's file are recognized and left out"
     tests:

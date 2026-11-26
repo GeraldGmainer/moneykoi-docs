@@ -734,7 +734,7 @@ items:
     status: decided
     date: 2026-11-23
     answer: |
-      - **never shown**, a file without a header row included · the overview shows a few bookings as read, with a way to the columns
+      - **never shown**, a file without a header row included · ~~the overview shows a few bookings as read~~ (dropped 2026-11-26, D-DATA-87) · a way to the columns in ⋮
       - a file that cannot be read asks only for the missing column
       - narrows D-DATA-54
       - built 2026-11-24 · R-DATA-104
@@ -811,3 +811,25 @@ items:
       - turned down: keep the web silent · untick such rows on both
       - web `153fdc5`, built 2026-11-24 · R-DATA-106
     related: [R-DATA-106, R-DATA-36]
+  - id: D-DATA-86
+    question: "Import · the start screen (one sentence over an empty screen) and the still koi while reading?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **the koi, three steps to the file, the trust lines** (Gerald, 2026-11-26) · step one says where the file comes from: online banking (bank import) or the other app or spreadsheet (simple)
+      - while reading: **the koi swims** · bobbing, a ripple, bubbles · still when the phone reduces motion
+      - turned down: a centred koi empty state (says nothing about getting the file) · the steps plus the saved formats and the last import date
+      - app only so far · R-DATA-113, R-DATA-106
+    related: [D-DATA-72, R-DATA-113]
+  - id: D-DATA-87
+    question: "Import overview · the questions were not obvious, and *Import bookings (185)* stood under *166 sorted automatically*: what does it show?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **Ready · Open · Left out, and the questions as the main button** (Gerald, 2026-11-26) · each group with its total, the three add up to the file · Ready = the number Import writes
+      - while a question is open: *Answer {n} questions* is the button, *Import {n} now* a text button under it · importing without answering still works
+      - the three bookings *as read* go (Gerald: read as "only three are readable")
+      - the 185: 166 sorted + 19 transfers already settled, counted inside *43 transfers · 3 questions*
+      - turned down: a questions card on top with its own button · the old list with a header *Open · 5 questions*
+      - app only so far · R-DATA-113, R-DATA-106
+    related: [D-DATA-72, D-DATA-77, R-DATA-113]

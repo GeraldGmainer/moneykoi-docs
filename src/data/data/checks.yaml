@@ -203,9 +203,9 @@ groups:
       - id: C-DATA-094
         text: "First DKB year file into a fresh book, everything imported → count the taps: **≤ 25** · no screen with more than three lines of running text · same file in a hurry (*Import* at once → *Import all*) → **≤ 10 taps**, 0 rows left out"
       - id: C-DATA-095
-        text: "Second month, same bank → file → overview *Everything is sorted* → *Import* = **3 taps** · no row of last month asked again · Amazon rows arrive with the default, marked *Default*"
+        text: "Second month, same bank → file → overview with everything under *Ready* → *Import* = **3 taps** · no row of last month asked again · Amazon rows arrive with the default, marked *Default*"
       - id: C-DATA-096
-        text: "Raiffeisen (Mein ELBA, no header) → no *Columns* screen · *Read like this* shows three right bookings · the account found or asked, **never** the DKB account or cash"
+        text: "Raiffeisen (Mein ELBA, no header) → no *Columns* screen · *View bookings* shows the right bookings · the account found or asked, **never** the DKB account or cash"
       - id: C-DATA-097
         text: "A transfer question → *New account* → name and *Balance today* → after the import both accounts show the right balance · *Undo import* removes the new account too"
       - id: C-DATA-098
@@ -216,6 +216,10 @@ groups:
         text: "DKB year file, a book with one cash account, Pro → the seven *SM.STEYR…* card rows count on the transfers line, no question · after the import they are transfers to the cash account, no expense in analytics · a book with two cash accounts → one question *Which account is this?* (T-DATA-14)"
       - id: C-DATA-105
         text: "Pro, the Amazon question answered → result *1 default kept* on its own line, *payees learned* without it · a file that names two accounts and one new category → *2 accounts · 1 new*, *1 category · 1 new* (D-DATA-84)"
+      - id: C-DATA-107
+        text: "*Import bank file* and *Import bookings* → the koi, the headline and three steps (online banking vs. the other app) · the undo and *recognized* lines · free: the imports-left line · pick the DKB year file → the koi bobs, ripples and bubbles while reading · Settings › Accessibility › *Remove animations* → the koi keeps still · de, en, ja at the smallest width (D-DATA-86)"
+      - id: C-DATA-108
+        text: "DKB year file → overview *Ready* + *Open* + *Left out* = the file's bookings · *Ready* = the number on *Import {n} now* · open parts that ask say *{n} questions* · *Answer {n} questions* starts the first one · after the last, back on the overview: the button is *Import bookings (n)* · unticking a row under *View bookings* moves it to *Left out* › *Unticked* (D-DATA-87)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
