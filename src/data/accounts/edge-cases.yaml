@@ -484,3 +484,16 @@ items:
     then: "the keypad sheet reads *Cash · starting balance* (*… · amount owed* for a card) in both places · fixed 2026-11-21 · before, four tiles opened four identical *Starting balance* sheets, the Home dialog only *Bank* (device test E-U8)"
     status: fixed
     risk: low
+  - id: E-ACC-89
+    group: Local books
+    title: "Screens loading while the local data is deleted"
+    when: "no account · Settings › Profile › *Delete local data*, or leaving the demo · Home reloads while the rows go"
+    then: "the book's currency lookup stops as *no open book*, a warning · the app goes to Welcome · fixed 2026-11-26 · before, it logged *Profile not found* to Sentry (MONEYKOI-APP-4D, 2.2.1)"
+    status: fixed
+    risk: low
+    related: [E-ACC-86]
+    tests:
+      - file: test/features/currency/service/currency_query_service_test.dart
+        name: emptying the tables of the book without an account, still named, is no open book
+      - file: test/core/offline_first/wiper_test.dart
+        name: reports itself wiping from the first table emptied until the identity is forgotten, and not after
