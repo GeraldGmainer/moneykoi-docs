@@ -1,0 +1,106 @@
+---
+title: Store accounts
+description: Play and App Store developer accounts — account type, the closed test, moving an app, what Google shows publicly.
+sidebar:
+  order: 5
+---
+
+- route: D-PLAT-37 · work list: [Organization accounts](/plans/org-accounts/) · the move: T-PLAT-43
+- checked 2026-11-26 · Google's help pages + Play support's email of 2026-11-19 (T-PLAT-31)
+
+## Where it stands · 2026-11-26
+
+| | |
+|---|---|
+| **Play, now** | personal account *Koi Software* · MoneyKoi in production |
+| **Play, planned** | new **organization** account · D-U-N-S `303269065` |
+| **App Store** | individual · stays · a sole proprietor joins as one |
+| **Store fee** | Play 15 % since 2026-11-14 (T-MON-28) · Apple Small Business Program (T-MON-02) |
+
+## The closed test · Play
+
+| Account | New app → production |
+|---|---|
+| personal, created after 2023-11-13 | closed test · **12** testers · **14** days in a row |
+| personal, converted to organization | **still** the test · tied to the creation type |
+| new organization account | **no** test |
+
+- production access is **per app**, not per account
+- source: support email 2026-11-19 · help page names only personal accounts
+- first app on the new account: no 12-tester task on its dashboard → confirmed
+
+## New organization account · what Google wants
+
+| Item | Note |
+|---|---|
+| Fee | $25 · one-time |
+| D-U-N-S | required · `303269065` |
+| Payments profile | Organization · name + address **exactly** as on the D&B record |
+| ID | your ID + an organization document |
+| Website | `moneykoi.com` · maybe verified via Search Console |
+| Emails | developer + contact · **no** personal or generic address |
+| Phones | only after ID + website are verified · one-time codes |
+| Business phone | from D&B or the website · **not** shown |
+| Payment method | check takes up to 5 days |
+| Trader status | shown in the EEA |
+| Device check | personal accounts only · **not** needed |
+| Google login | own login · guides: one login owns one account · Google silent |
+
+## Public on Play · organization
+
+- legal name · D-U-N-S · legal address
+- developer email · developer phone
+- developer name: free choice · **never** identical to another account's
+- reuse *Koi Software* → rename the old account first
+- Google reviews every rename before it shows
+
+## Moving an app
+
+| Moves | Stays behind |
+|---|---|
+| users · installs | earnings, payout, sales + bulk export reports |
+| ratings + reviews | orders before the move · refunds there |
+| store listing · content ratings | promotions · issued promo codes keep working |
+| subscriptions | test tracks + testers |
+| "all statistics" · impressions, vitals not named | links: Firebase · Cloud · Analytics |
+
+- request: `play.google.com/console/developers/app-transfer` · both registration transaction IDs
+- receiving owner accepts → support answers in ≤ 2 business days
+- other default currency + in-app products → app **unpublished** until republished
+- package name: **never** change · a new id = "a completely different app"
+- RevenueCat: new service credentials · same SDK key · no app update
+- subscribers don't buy again · RevenueCat keeps their history
+- steps: T-PLAT-43
+
+## Account Group · 15 % fee
+
+- same owner → **one** Account Group · Google's FAQ
+- add an account: Manage account › Account details › *Associated developer accounts*
+- programs the group joined apply to the added account · no new sign-up
+- move between two groups → the app's earnings count in **both** that year
+
+## Old account after a move
+
+- keep it · refunds of earlier orders happen there
+- Google closes an inactive account when **all** hold:
+  - created over 1 year ago
+  - under 1,000 lifetime installs
+  - phone + contact email not verified
+  - no Play Console use in 180 days
+- → keep phone + email verified · log in at least every 180 days
+- close it via support → $25 refunded
+
+## Sources
+
+| | |
+|---|---|
+| Closed test | support email 2026-11-19 (T-PLAT-31) · help `14151465` |
+| Account type, setup | help `13634885` · `13628312` · `10841920` · `13205715` |
+| Developer name | help `13634081` |
+| Moving an app | help `6230247` · RevenueCat docs *Update after developer account transfer* |
+| Account Group | help `10627869` · `10632485` |
+| Inactive accounts | help `11605267` |
+| $25 refund | help `2543765` · `6230247` |
+| Application ID | developer.android.com › *Configure the app module* |
+
+- help page = `support.google.com/googleplay/android-developer/answer/<number>`

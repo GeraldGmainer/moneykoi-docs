@@ -377,3 +377,14 @@ items:
       - a follow-up change that week edits the feature's own file · while it is unreleased (app) or not applied (server)
       - released or applied → frozen · new file
       - in `CLAUDE.md` of app and supabase
+  - id: D-PLAT-37
+    question: Play · new apps without the 12-tester test?
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **new organization account** (Gerald, 2026-11-26) · new apps go there
+      - MoneyKoi moves once that account is fully set up (T-PLAT-43)
+      - not converting the personal account · keeps the test · Play support, 2026-11-19
+      - not 12 testers per new app on the personal account
+      - facts → [Store accounts](/platform/store-accounts/) · steps → plan *Organization accounts*
+    related: [T-PLAT-31, T-PLAT-43]

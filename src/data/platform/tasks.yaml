@@ -649,8 +649,7 @@ items:
     owner: gerald
     detail: |
       - after Jan 16 (launch price) · the organization account fully set up first
-      - moves: users · installs · statistics · ratings + reviews · listing · subscriptions
-      - stays behind: reports · earlier orders · promotions · test tracks + testers · service links
+      - what moves, what stays behind → [Store accounts](/platform/store-accounts/) · D-PLAT-37
       - `com.psyren.moneykoi` stays · **never** change it · a new id = a new app
       - same default currency on both accounts · else Play unpublishes until you republish
       - before: download earnings, payout + bulk export reports from the old account
