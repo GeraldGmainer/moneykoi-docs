@@ -388,3 +388,25 @@ items:
       - not 12 testers per new app on the personal account
       - facts → [Store accounts](/platform/store-accounts/) · steps → plan *Organization accounts*
     related: [T-PLAT-31, T-PLAT-43]
+  - id: D-PLAT-38
+    question: Agents · do every request as asked?
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **no · validate first** (Gerald, 2026-11-26) · best app over Gerald's liking
+      - request holds up → built, no questions
+      - a real cost (bug, data loss, UX, speed, store, legal, a cheaper way) → stops before any change · cost + evidence · 3 options, fewest trade-offs first, Gerald's own among them
+      - no ranking · users, product, monetization, Gerald's goals balanced · **Gerald decides**
+      - floors never traded: data loss, security, store policy, law, git and migration rules
+      - no evidence → no objection · never a silent deviation
+      - one rule for every repo: `moneykoi/CLAUDE.md` · loads in each repo and worktree (tested 2026-11-26)
+  - id: D-PLAT-39
+    question: Agent instruction files · slim down?
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **yes · slim down + hooks** (Gerald, 2026-11-26) · not started
+      - `CLAUDE.md` keeps the hard rules + pointers · details and history move to the context docs
+      - mechanical rules become hooks or checks · e.g. the git-write blocklist, i18n key parity
+      - why: app `CLAUDE.md` 40 KB in every session, supabase 774 lines · long always-on text is followed less
+    related: [D-PLAT-38]
