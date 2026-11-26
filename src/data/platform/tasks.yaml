@@ -458,17 +458,16 @@ items:
   - id: T-PLAT-31
     title: Ask Play support about the closed test for new apps
     owner: gerald
+    status: done
     detail: |
-      - **2026-11-14 · Play's AI answered before the ticket** · not a human · "may make mistakes"
-      - AI: 1 · closed test per new app · 2 · a converted account is free of it · 3 · products, subscriptions, merchant account, payouts, 15 % tier unaffected · new payments profile · 72 h before a new app
-      - next: *No, create support ticket* → a human confirms 2 + 3 in writing · the switch has no way back
-      - waiting for the human answer · paste it to an agent when it comes
-      - the answer decides plan *Organization accounts* · goal: new apps without the 12-tester closed test
-      - Play Console › Help › Contact support · paste the text below
-      - no closed test for a new app on this account → no organization account · close the plan
-      - closed test needed, but a converted account is free of it → convert after Jan 16 (launch price)
-      - needed either way → decide: a second organization account, or 12 testers per new app
-      - Google's pages say only "personal accounts created after 2023-11-13" · converted accounts not mentioned
+      - **done · Play support answered 2026-11-19** · a human, by email · pasted 2026-11-26
+      - 1 · production access is **per app** · every new app here needs 12 testers · 14 days
+      - 2 · converting to organization does **not** remove it · tied to the creation type
+      - 2 · a **brand-new** organization account publishes new apps without it
+      - 3 · a conversion keeps products, subscriptions, payouts + 15 % tier · the transfer was not asked
+      - → plan *Organization accounts*: new account · new apps there · MoneyKoi moves later (T-PLAT-43)
+      - the email names this account *Koi Software*
+      - 2026-11-14 · Play's AI had said a converted account is free of it → **wrong**
     command: |
       Hello,
 
@@ -645,3 +644,22 @@ items:
       - free ends 2027-01-23 → paid monthly after
       - cancel on 2027-01-20 · 3 days margin
       - source: Seobility email, 2026-11-24
+  - id: T-PLAT-43
+    title: Move MoneyKoi to the organization account
+    owner: gerald
+    detail: |
+      - after Jan 16 (launch price) · the organization account fully set up first
+      - moves: users · installs · statistics · ratings + reviews · listing · subscriptions
+      - stays behind: reports · earlier orders · promotions · test tracks + testers · service links
+      - `com.psyren.moneykoi` stays · **never** change it · a new id = a new app
+      - same default currency on both accounts · else Play unpublishes until you republish
+      - before: download earnings, payout + bulk export reports from the old account
+      - before: both registration transaction IDs · *developer registration fee* email · no `0.G.` prefix
+      - submit at `play.google.com/console/developers/app-transfer` → accept in the new account
+      - Google support answers in ≤ 2 business days
+      - after: Users and permissions › add RevenueCat + fastlane service accounts again
+      - after: link Cloud project `money-koi` · Monetization setup › topic `Play-Store-Notifications`
+      - after: RevenueCat › new credentials · run its checks · up to 36 h
+      - after: internal test track + license testers again · 15 % tier (T-MON-28)
+      - keep the old account open · refunds of earlier orders happen there
+      - sources: support.google.com/googleplay/android-developer/answer/6230247 · RevenueCat docs *Update after developer account transfer*

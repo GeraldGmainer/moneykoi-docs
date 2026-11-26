@@ -4,7 +4,11 @@
 # 2026-11-14: rechecked 16260648 (path, no way back, 72 h) + 14151465 (closed test) · Gerald: goal = new apps
 # without the closed test · Apple stays individual · no GmbH soon.
 # "not verified" = from the other AI or third-party guides only.
-# 2026-11-18: tax side checked in gerald-tax · sole proprietor = individual for the US → W-8BEN, not W-8BEN-E.
+# 2026-11-18: tax side checked in tax-gerald · sole proprietor = individual for the US → W-8BEN, not W-8BEN-E.
+# 2026-11-26: Play support email of 2026-11-19 (T-PLAT-31) · conversion keeps the closed test, a brand-new
+# organization account skips it → route: new account, then move MoneyKoi (T-PLAT-43). Checked against
+# answer/6230247 (transfer), 13628312 (required info), 13634885 (account types), 10841920 (verification),
+# 13205715 (website), 2543765 (developer name).
 title: "Organization accounts"
 goal: "New Play apps without the 12-tester closed test · D-U-N-S"
 gerald:
@@ -15,19 +19,25 @@ gerald:
   - text: "Use the record's address everywhere: `Am Platzl 3/Wohnhaus, Tür 3 · 4451 Garsten`"
   - section: "Ask first"
   - ref: T-PLAT-31
-    note: "AI pre-answer 2026-11-14: switch works · waiting for a human to confirm"
+    note: "Answered 11-19 · conversion keeps the test · a new organization account skips it"
   - text: "Apple stays individual · a sole proprietor must join as one"
     done: 2026-11-14
   - text: "No GmbH soon · it would bring a new D-U-N-S and another switch"
     done: 2026-11-14
-  - section: "Google Play · only if T-PLAT-31 says convert"
-  - text: "Phone number for Play · shown publicly · receives Google's SMS code"
-  - text: "Verify `moneykoi.com` in Play Console · needs Search Console access"
-  - text: "Manage account › Account details › About you › *Change account type*"
-  - text: "New payments profile · Organization · Company/business · enter the D-U-N-S"
+  - section: "Google Play · new organization account"
+  - text: "Own Google login for it · two accounts on one login unconfirmed"
+  - text: "Register · Organization · $25 · D-U-N-S `303269065`"
   - text: "Legal name + address exactly as on the D-U-N-S record"
-  - text: "Tax info again on the new profile: W-8BEN · VAT field → gerald-tax"
-  - text: "Wait for Google's verification · then 72 h before a new app"
-  - text: "After: check products · launch price (T-MON-09) · payouts · RevenueCat · 15 % tier (T-MON-28)"
+  - text: "Developer name ≠ *Koi Software* · to reuse it, rename the old account first"
+  - text: "Verify `moneykoi.com` in Play Console · needs Search Console access"
+  - text: "Business phone from D&B or the website · for checks, not shown"
+  - text: "Developer email + phone · shown on Play · SMS codes"
+  - text: "ID document · payment method check ≤ 5 days · trader declaration"
+  - text: "New payments profile · Organization · Company/business · enter the D-U-N-S"
+  - text: "Tax info again on the new profile: W-8BEN · VAT field → tax-gerald"
+  - text: "15 % tier for the new account · see T-MON-28"
+  - text: "First new app: no 12-tester task on its dashboard → confirmed"
+  - section: "Move MoneyKoi · after Jan 16"
+  - ref: T-PLAT-43
 agents:
-  - text: "After the switch: Play account type in `STORE_LISTING_AI_CONTEXT.md` + platform docs"
+  - text: "After the move: Play account in `STORE_LISTING_AI_CONTEXT.md` + service accounts in `MONETIZATION_AI_CONTEXT.md`"
