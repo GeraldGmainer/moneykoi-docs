@@ -1004,3 +1004,13 @@ items:
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'each shared case: own, cash, card or none'
     related: [R-DATA-105, T-DATA-14]
+  - id: E-DATA-119
+    group: CSV import
+    title: "Start screen stayed after a file was chosen"
+    when: "*Choose a CSV or Excel file* → a file picked"
+    then: "*Reading the file…* with the swimming koi as soon as the picker closes · fixed 2026-11-26 · before, the start screen with a spinning button stayed ~0.5 s while the file was read"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: the koi swims as soon as a file is chosen, not first when its table is read
