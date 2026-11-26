@@ -8,7 +8,7 @@
 # 2026-11-26: Play support email of 2026-11-19 (T-PLAT-31) · conversion keeps the closed test, a brand-new
 # organization account skips it → route: new account, then move MoneyKoi (T-PLAT-43). Checked against
 # answer/6230247 (transfer), 13628312 (required info), 13634885 (account types), 10841920 (verification),
-# 13205715 (website), 2543765 (developer name).
+# 13205715 (website), 13634081 (developer name), 10627869 + 10632485 (Account Group), 11605267 (inactive accounts).
 title: "Organization accounts"
 goal: "New Play apps without the 12-tester closed test · D-U-N-S"
 gerald:
@@ -25,17 +25,19 @@ gerald:
   - text: "No GmbH soon · it would bring a new D-U-N-S and another switch"
     done: 2026-11-14
   - section: "Google Play · new organization account"
-  - text: "Own Google login for it · two accounts on one login unconfirmed"
+  - text: "Own Google login for it · guides: one login owns one account"
   - text: "Register · Organization · $25 · D-U-N-S `303269065`"
-  - text: "Legal name + address exactly as on the D-U-N-S record"
-  - text: "Developer name ≠ *Koi Software* · to reuse it, rename the old account first"
-  - text: "Verify `moneykoi.com` in Play Console · needs Search Console access"
-  - text: "Business phone from D&B or the website · for checks, not shown"
-  - text: "Developer email + phone · shown on Play · SMS codes"
-  - text: "ID document · payment method check ≤ 5 days · trader declaration"
   - text: "New payments profile · Organization · Company/business · enter the D-U-N-S"
+  - text: "Legal name + address exactly as on the D-U-N-S record"
   - text: "Tax info again on the new profile: W-8BEN · VAT field → tax-gerald"
-  - text: "15 % tier for the new account · see T-MON-28"
+  - text: "Public on Play: legal name · D-U-N-S · address · developer email + phone"
+  - text: "Developer name ≠ *Koi Software* · to reuse it, rename the old account first"
+  - text: "Emails on `moneykoi.com` · Google: no personal or generic address"
+  - text: "Verify `moneykoi.com` in Play Console · needs Search Console access"
+  - text: "Then phones · business phone from D&B or the website, not shown"
+  - text: "Your ID + an organization document · payment method check ≤ 5 days"
+  - text: "Trader status · shown in the EEA"
+  - text: "Join your Account Group · Associated developer accounts · 15 % carries over"
   - text: "First new app: no 12-tester task on its dashboard → confirmed"
   - section: "Move MoneyKoi · after Jan 16"
   - ref: T-PLAT-43

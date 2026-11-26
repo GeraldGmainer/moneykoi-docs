@@ -660,6 +660,9 @@ items:
       - after: Users and permissions › add RevenueCat + fastlane service accounts again
       - after: link Cloud project `money-koi` · Monetization setup › topic `Play-Store-Notifications`
       - after: RevenueCat › new credentials · run its checks · up to 36 h
-      - after: internal test track + license testers again · 15 % tier (T-MON-28)
+      - after: internal test track + license testers again
+      - both accounts in one Account Group first · 15 % stays · earnings not counted twice (T-MON-28)
       - keep the old account open · refunds of earlier orders happen there
-      - sources: support.google.com/googleplay/android-developer/answer/6230247 · RevenueCat docs *Update after developer account transfer*
+      - meanwhile: open its Play Console every < 180 days · Google closes inactive accounts
+      - later: close it via support → Google refunds its $25
+      - sources: support.google.com/googleplay/android-developer/answer/6230247 + 10627869 + 11605267 · RevenueCat docs *Update after developer account transfer*
