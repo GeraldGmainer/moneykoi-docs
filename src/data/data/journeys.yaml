@@ -186,7 +186,7 @@ items:
     steps:
       - "Budget Book ⋮ › *Import bank file* → *Choose a CSV or Excel file*"
       - "the account found, or *Which account is this file from?* (R-DATA-114)"
-      - "overview *Ready* · *Open* · *Left out* → ***Answer {n} questions***: own transfers, cash, card and Amazon one question each (R-DATA-115, R-DATA-116)"
+      - "overview *Ready* · *Open* · *Left out* → ***Answer {n} questions***: own transfers, cash and Amazon one question each (R-DATA-115, R-DATA-116)"
       - "*Open* › *Without a category*: one tap per payee (R-DATA-103)"
       - "*Save this format* in ⋮, on by default"
       - "*Import bookings (n)*"
@@ -304,12 +304,13 @@ items:
       - "just a category: the pill → pick → *Apply to all* for the other Amazon rows"
       - "or tap the row → the order number on top → tap: the order on amazon.de"
       - "back in the app: description · category"
-      - "several items: *Split* → part 1 holds the whole amount · part 2: amount, description, category · the wand on part 1 → what part 2 leaves"
+      - "several items: the *Split* pill on the row (or *Split across categories* in the editor or at the end of the picker) → part 1 holds the whole amount"
+      - "tap part 1 → its amount · *Add part* starts with what is left: category, description · *Apply* on the part"
       - "*Apply* → the row lists its parts"
-    result: "one booking per part · next month's file knows the row"
+    result: "one booking per part, one split booking in the ledger · next month's file knows the row"
     tests:
       - file: test/features/data_import/ui/import_row_edit_test.dart
-        name: a split in three, each part with its own text
+        name: a new part starts with what is left to assign, and each part has its own text
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: a split row lists its parts under the payee and keeps its total
     checks: [C-DATA-074, C-DATA-075]

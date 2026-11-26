@@ -780,7 +780,7 @@ items:
     title: Split parts that do not add up
     when: a split row's parts add up to more or less than the bank's amount (a fee, a refund, a typo)
     then: |
-      - amber line under the parts · *{n} not in a part yet* / *Parts are {n} more than the amount* · the wand fills one part with the difference
+      - a line under the parts · app: *{n} left to assign* / *{n} over the total*, the booking form's words (2026-11-26) · web: *{n} not in a part yet* / *Parts are {n} more than the amount*, with the wand that fills one part
       - not a block (Gerald, 2026-11-16) · *Apply* and *Import* book the parts as typed · app and web
       - the account then ends that much off the bank's figure · the balance compare on the result shows it
       - next month's file still finds the row by its key: the amounts do not matter there
@@ -796,19 +796,20 @@ items:
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: parts that do not add up are booked as typed, and a transfer is never split
       - file: test/features/data_import/ui/import_row_edit_test.dart
-        name: 'parts that do not add up only warn: Apply books them as typed'
+        name: 'a split like the booking form: part one starts with the whole amount, Add part opens a part sheet, the hint says what is off'
     related: [R-DATA-99, R-DATA-107, E-DATA-93]
   - id: E-DATA-103
     group: Bank import
     title: Own transfers, cash and card settlements counted as spending
     when: a bank file with money moved to the own savings, an ATM withdrawal or the monthly credit card bill
     then: |
-      - fixed 2026-11-15 (D-DATA-54 step 3) · app Pro, web always · the *Categories* step books them as transfers between own accounts (R-DATA-105)
-      - was: every such row needed an expense category · the card bill counted twice (each card payment, then the bill) · on Gerald's files: DKB 24 rows to the own name + 12 card bills, ELBA 13 ATM withdrawals
+      - fixed 2026-11-15 (D-DATA-54 step 3) · app Pro, web always · own transfers and cash withdrawals are booked as transfers between own accounts (R-DATA-105)
+      - **the card bill is an expense again since 2026-11-26, on purpose** (D-DATA-88, Gerald): to sort or to split into what the card paid for · a book that also imports the card's own file turns the bill into a transfer by hand, or it counts twice (D-DATA-93, open)
+      - was: every such row needed an expense category · on Gerald's files: DKB 24 rows to the own name + 12 card bills, ELBA 13 ATM withdrawals
       - a one-word name (*Erika*) or a card payment from the card's own bank stays a normal row
     status: fixed
     risk: high
-    related: [D-DATA-54, R-DATA-105]
+    related: [D-DATA-54, D-DATA-88, R-DATA-105]
     tests:
       - file: test/features/data_import/fixtures/bank_fixtures_test.dart
         name: the row from and to the holder is an own transfer; a card payment from ISSUER is not (D-DATA-54)
@@ -1002,7 +1003,7 @@ items:
     risk: low
     tests:
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
-        name: 'each shared case: own, cash, card or none'
+        name: 'each shared case: own, cash or none, and a card bill is never a transfer'
     related: [R-DATA-105, T-DATA-14]
   - id: E-DATA-119
     group: CSV import
@@ -1014,3 +1015,60 @@ items:
     tests:
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
         name: the koi swims as soon as a file is chosen, not first when its table is read
+  - id: E-DATA-120
+    group: Bank import
+    title: "One payee line held several kinds of payment"
+    when: "a landlord paid for rent, service charges, parking and heating · one person sending a birthday gift and the family allowance"
+    then: |
+      - fixed 2026-11-26 (D-DATA-89) · a line is a payee **and** a kind of payment: the first three words of the bank's text, numbers and dates ignored (R-DATA-103)
+      - was: one line per payee · one chip put all 57 landlord rows into one category · *Apply to all* did the same from a single row
+      - Amazon and shop-less PayPal stay one line · a learned payee is still one category per payee (D-DATA-92, open)
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: the shared grouping cases (import_flow_cases.json)
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: a line shows the text of its own rows, and the same category goes to its kind only
+    related: [D-DATA-89, R-DATA-103, R-DATA-100]
+  - id: E-DATA-121
+    group: Bank import
+    title: "The same three category chips under every payee"
+    when: "the triage list of a year file · Amazon, a landlord and an insurer all offered *Markt · Kfz-Versicherung · Restaurant*"
+    then: |
+      - fixed 2026-11-26 (D-DATA-90) · a line's chips start with what is known about that line: its own sorted rows, the book's earlier bookings of that text, category names in the text, the payee's other rows (R-DATA-103)
+      - was: this import's last picks, the favourites, the most used · the same for every line
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/import_category_suggestions_test.dart
+        name: what the book and the text say about the row comes before this import
+    related: [D-DATA-90, R-DATA-103]
+  - id: E-DATA-122
+    group: Bank import
+    title: "A booking that waits for a category could not be split"
+    when: "*View bookings* or the triage list · a tap on a row without a category opened only the category picker"
+    then: |
+      - fixed 2026-11-26 (D-DATA-91) · the *Split* pill on the row, the picker's last row *Split across categories*, a split button on a triage booking → the row editor on its parts (R-DATA-99)
+      - was: *Split* lived only in the row editor, which a row opened only once it had a category
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
+    related: [D-DATA-91, R-DATA-99]
+  - id: E-DATA-123
+    group: Bank import
+    title: "A row vanished from *Without a category* the moment it got one"
+    when: "*View bookings* › *Without a category* · a category picked on a row"
+    then: |
+      - fixed 2026-11-26 · the row stays a moment with its new category, then folds away · the count on the filter slides to its new value · gone at once when the phone reduces motion
+      - was: the row disappeared with the tap, and the count changed unnoticed
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: a row that gets its category there stays a moment with it, then folds away; the count is the new one at once
+    related: [R-DATA-103]

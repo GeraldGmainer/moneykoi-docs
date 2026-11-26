@@ -143,6 +143,7 @@ items:
     owner: gerald
     detail: |
       - on the phone with the real files · checks C-DATA-094 … 098, C-DATA-103 … 105
+      - added 2026-11-26, the second look: C-DATA-109 … 113 (card bill, lines per kind of payment, chips, split, the folding row)
       - the agent's emulator run (2026-11-24, English, real files): first DKB year **15 taps**, in a hurry **10 taps**, 0 rows left out · a month file already in the book asked nothing · Mein ELBA without *Columns*
       - not run there: a genuinely new month with the Amazon default kept · German and Japanese · the smallest width · light theme · TalkBack
       - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052

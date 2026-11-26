@@ -833,3 +833,79 @@ items:
       - turned down: a questions card on top with its own button · the old list with a header *Open · 5 questions*
       - app only so far · R-DATA-113, R-DATA-106
     related: [D-DATA-72, D-DATA-77, R-DATA-113]
+  - id: D-DATA-88
+    question: "Bank import · a credit card's bill (*Kreditkartenabrechnung*) arrives as a transfer to the credit card account: right?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **no, never detected as a transfer** (Gerald, 2026-11-26) · it is an expense to sort, or to split into what the card paid for · the word and others like it (*Kartenabrechnung*, *Visa-/Mastercard-Abrechnung*, *Credit card statement* …) take the row out of the transfer detection
+      - the words win over everything that detects: the own name as the other side, an own account's IBAN
+      - derived: no guess and no learned payee for such a row, like Amazon · what the card paid for changes every month
+      - replaces the *card* kind of D-DATA-54 (a transfer to the book's only credit card account)
+      - still possible by hand: *Make it a transfer* in the row editor · a file that writes the row as a transfer · a recurring transfer it matches
+      - app + web · R-DATA-105
+    related: [D-DATA-54, R-DATA-105, E-DATA-103, D-DATA-93]
+  - id: D-DATA-89
+    question: "Triage list · one payee held bookings of different kinds (a landlord: rent, heating, parking; a person: a birthday gift and the family allowance): how are the lines grouped?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **a line per payee and kind of payment** (Gerald, 2026-11-26: *consider the CSV description as well*) · the kind = the first three words of the bank's text · numbers, dates, month names and a bank's standing notice ignored
+      - three words: rent and heating differ at the start, a text the bank cuts differently each month only at the end · measured on the real DKB year: 67 lines → 77 · the landlord 5 lines, the insurer 3
+      - Amazon and shop-less PayPal stay one line (order numbers)
+      - *Same category for the rest* follows the line, not the payee
+      - turned down: every word of the text (the insurer fell into 5 lines) · similar texts merged (*Gerald …* and *Fam …* would be one line)
+      - app + web, one shared list of cases · R-DATA-103
+    related: [D-DATA-54, R-DATA-103, R-DATA-100, E-DATA-120, D-DATA-92]
+  - id: D-DATA-90
+    question: "Triage list · the same three category chips stood under every payee: which categories does a line offer?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **what is known about that line first** (Gerald, 2026-11-26: *make sure it has a good logic*) · 1. the category its own sorted rows carry · 2. what the book booked this text under before, then categories whose name stands in the text, a part of a compound word included, then the bank table · 3. what the payee's other rows in the file carry
+      - only then the order of D-DATA-72: this import's last two picks · the favourites · the most used in this file
+      - a chip is an offer, never booked by itself · a marketplace question keeps the general chips
+      - app + web · R-DATA-103
+    related: [D-DATA-72, R-DATA-103, E-DATA-121]
+  - id: D-DATA-91
+    question: "Bank import · a booking that still waits for a category could not be split (one Amazon order, one card bill, several categories): where does Split start, and how does it look?"
+    status: decided
+    date: 2026-11-26
+    answer: |
+      - **from every row that waits for a category, laid out like the booking form's split** (Gerald, 2026-11-26) · the *Split* pill on the row in *View bookings* · the last row of a single booking's category picker · a split button on a booking of an opened triage line · the row editor as before
+      - the parts as tiles with a sheet per part, *left to assign*, *Add part*, *Merge* · the wand is gone
+      - kept from 2026-11-16: parts that do not add up only warn
+      - bank import only, as the row editor · app only so far, the web keeps its edit panel · R-DATA-99
+    related: [R-DATA-99, R-DATA-107, E-DATA-122]
+  - id: D-DATA-92
+    question: "Learned payees · a line is now a payee and a kind of payment, a learned payee still one category per payee: what does the next file do with a landlord's rent and heating?"
+    status: open
+    answer: |
+      - asked 2026-11-26 · nothing built
+      - **a) learn per payee and kind of payment** · the rule's key gets the three words · rent and heating each arrive sorted next month · old rules keep working for payees with one kind · app + web + the learned payees page
+      - **b) leave it per payee** (today) · the last pick wins: both rows arrive with one category, marked *Learned*, one of them wrong
+      - **c) per payee, but no rule once its lines got different categories** · such a payee is asked again every month
+      - recommended: a
+    related: [D-DATA-89, R-DATA-103]
+  - id: D-DATA-93
+    question: "A book that keeps the credit card as an account · the card's bill is no transfer any more (D-DATA-88): remember *Make it a transfer*?"
+    status: open
+    answer: |
+      - asked 2026-11-26 · nothing built
+      - **a) no** (today) · each bill is turned into a transfer by hand in the row editor · 12 a year
+      - **b) yes, per book** · once a bill was made a transfer by hand, the next bills with that IBAN arrive as transfers again
+      - **c) ask once** · the card question comes back as *Is the card an account of this book?*
+      - recommended: b
+    related: [D-DATA-88, R-DATA-105]
+  - id: D-DATA-94
+    question: "Category guess · a payee the book already booked under two categories (a landlord: rent ×2, heating ×1): the next file's heating row is still guessed as rent, by a word of the earlier bookings. Keep that last step?"
+    status: open
+    answer: |
+      - asked 2026-11-26 · nothing built · found while porting D-DATA-89, checked in the app: such a row arrives sorted as the most used category and never reaches the triage list or its chips
+      - the rule of 2026-11-24 (a text booked two ways is no answer, F14) covers the whole text only, not its words
+      - **a) a tie is no answer** · the word step answers only when one category matches more words than any other · the row stays open, both categories as its first chips · a shop booked once under another category is asked again too, unless the bank table knows it
+      - **b) only a clear majority answers** · e.g. 80 % of that payee's bookings in one category
+      - **c) leave it** (today)
+      - recommended: a
+      - app + web
+    related: [D-DATA-89, D-DATA-90, D-DATA-92, R-DATA-40]

@@ -38,6 +38,13 @@ agents:
   - text: "Overview Ready · Open · Left out, Answer as the button · app (D-DATA-87)"
     done: 2026-11-26
   - text: "Web: the same start screen and overview groups (D-DATA-86, D-DATA-87)"
+  - section: "Nov 26 · sorting a year file, after Gerald's second look"
+  - text: "Card bill no transfer · lines per kind · line-aware chips · app + web (D-DATA-88…90)"
+    done: 2026-11-26
+  - text: "Split from any open row, like the booking form · folding row · app (D-DATA-91)"
+    done: 2026-11-26
+  - text: "Learned payees per kind of payment · waits for D-DATA-92"
+  - text: "Guess from history words, payee booked two ways · waits for D-DATA-94"
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"

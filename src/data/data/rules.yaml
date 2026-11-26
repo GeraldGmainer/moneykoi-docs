@@ -1117,13 +1117,14 @@ items:
     group: Bank import
     title: One row, several bookings
     text: |
-      - Pro · edit sheet › *Split* → *Add part*
-      - part 1 starts with the row's **whole amount** · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
-      - parts that do not add up: *{n} not in a part yet* / *Parts are {n} more than the amount* · a warning, **never a block** · *Import* books the parts as typed → E-DATA-104
-      - the **wand** on a part fills it with what the others leave · only where that is above zero
-      - each part = its own booking · same date, account, tags
+      - Pro · **laid out like the booking form's split** (D-DATA-91, 2026-11-26): *Split* with the merge button · a tile per part (category, its text, its amount) → the part's own sheet: amount, category, description, remove · *{n} left to assign* / *{n} over the total* · *Add part*
+      - **where it starts:** row editor › *Split across categories* · *View bookings*: the *Split* pill beside *Choose a category* on a row that still waits for one · the last row of the category picker of a single row · the split button on a booking of an opened triage line · was: only inside the row editor, which a row without a category could not open
+      - part 1 starts with the row's **whole amount**, its text and category · *Add part* starts with what is left to assign · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
+      - parts that do not add up: a warning, **never a block** (Gerald, 2026-11-16) · *Import* books the parts as typed → E-DATA-104 · the booking form itself insists on the exact sum
+      - the wand and *Parts add up to …* went with the old layout (2026-11-26)
+      - each part = its own booking · same date, account, tags · the parts are one split booking in the ledger
       - a part without a category → the row stays unticked · no category pill on a split row
-      - *Remove part* on any part, part 1 too · down to one → a normal row again
+      - remove any part in its sheet, part 1 too · down to one, or *Merge into one booking* → a normal row again
       - next month's file: the row counts as imported once · the parts never show as duplicates
       - a transfer cannot be split · a split row learns no payee
       - the *Import n bookings* button counts the parts
@@ -1135,26 +1136,34 @@ items:
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: next month the file row is in the book once, whatever happened to the other parts
       - file: test/features/data_import/ui/import_row_edit_test.dart
-        name: 'a split in two: part one starts with the whole amount, the wand fills it with what part two leaves'
+        name: 'a split like the booking form: part one starts with the whole amount, Add part opens a part sheet, the hint says what is off'
       - file: test/features/data_import/ui/import_row_edit_test.dart
-        name: 'parts that do not add up only warn: Apply books them as typed'
+        name: a new part starts with what is left to assign, and each part has its own text
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: removing a part down to one, or Merge, gives the unsplit form back with part one intact
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: 'the Import button counts bookings: a split row once per part'
-    checks: [C-DATA-075]
-    related: [R-DATA-98, J-DATA-28, E-DATA-93]
+    checks: [C-DATA-075, C-DATA-112]
+    related: [R-DATA-98, R-DATA-103, D-DATA-91, J-DATA-28, E-DATA-93, E-DATA-122]
   - id: R-DATA-103
     group: Bank import
     title: "One tap per payee: the triage list"
     text: |
       - **Sort** on the overview's line *{n} without a category* → only the payees that still have such a row, most first · rows already in the book never (F1) · since 2026-11-24 (D-DATA-72), was: the *Categories* step with every payee
-      - a payee: name · *n bookings* · total · one purpose · **up to three category chips** + *Other category* · the chips: what this import picked last, the book's favourites, the categories this file's sorted rows use most
-      - **one tap answers the payee** · it leaves the list · *Undo* on the message brings it back · the caret opens its bookings for a pick per row
+      - **a card per line** (2026-11-26) · a line: name · *n bookings* · total · its text · **up to three category chips** + *Other category*
+      - **a line = one payee and one kind of payment** (D-DATA-89, 2026-11-26) · the kind is the first three words of the bank's text, numbers, dates and month names ignored · one landlord → *Miete*, *Betriebskosten*, *Heizkosten*, each its own card · a person's *Geburtstag* and *Familienbeihilfe* apart · was: one line per payee, 57 rows of five kinds under one name
+      - Amazon and shop-less PayPal stay one line · their texts are order numbers
+      - **the chips know the line** (D-DATA-90, 2026-11-26) · first what its own sorted rows carry · then what the book booked this text under before and the categories named in the text (*Versicherung* → every insurance category) · then what the payee's other rows carry · only then: this import's last picks, the favourites, the most used · was: the same three chips under every payee
+      - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · the caret opens its bookings for a pick per row
+      - an opened booking, bank import: its picker ends in *Split across categories*, and a split button stands beside its amount → the row editor on its parts (R-DATA-99)
       - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
       - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
       - *Rest into one category* pinned at the bottom → R-DATA-117
-      - free · app + web the same (D-DATA-81)
-    source: BOOKING_IMPORT §8b
+      - free · app + web the same (D-DATA-81) · the lines and the chips on the web since 2026-11-26 · a card per line and *Split* from a booking: phone only (R-DATA-106)
+    source: BOOKING_IMPORT §8a, §8b, IMPORT_WEB §4.28, §4.29
     tests:
       - file: test/features/data_import/domain/import_payee_lines_test.dart
         name: a pick goes to the rows without a category, or to every row once none is left
@@ -1166,8 +1175,26 @@ items:
         name: a row that is in the book already makes no line and is never open (F1)
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: 'the triage list: a chip answers a payee with an undo, Other category asks the picker for that payee'
-    checks: [C-DATA-080]
-    related: [D-DATA-54, D-DATA-55, R-DATA-40, R-DATA-100, R-DATA-106, E-DATA-102, J-DATA-22, J-DATA-23]
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: 'the purpose key: the lists are the vector file, and each shared case'
+      - file: test/features/data_import/domain/import_payee_lines_test.dart
+        name: the shared grouping cases (import_flow_cases.json)
+      - file: test/features/data_import/ui/import_category_suggestions_test.dart
+        name: what the book and the text say about the row comes before this import
+      - file: test/features/data_import/ui/import_category_suggestions_test.dart
+        name: a hint more open rows carry comes first; a hint of the other side is never offered
+      - file: test/features/data_import/use_cases/prepare_import_use_case_test.dart
+        name: a row without a guess carries what it could be
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: one line per kind of payment of a payee; its chips start with what the line itself says, and a chip answers its rows only (D-DATA-89, D-DATA-90)
+      - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
+        repo: web
+        name: a hint more open rows carry comes first; a hint of the other side is never offered
+    checks: [C-DATA-080, C-DATA-110, C-DATA-111]
+    related: [D-DATA-54, D-DATA-55, D-DATA-89, D-DATA-90, R-DATA-40, R-DATA-100, R-DATA-106, E-DATA-102, E-DATA-120, E-DATA-121, J-DATA-22, J-DATA-23]
   - id: R-DATA-104
     group: CSV import
     title: A file that reads never shows Columns
@@ -1205,13 +1232,14 @@ items:
     related: [D-DATA-54, R-DATA-40, R-DATA-103, J-DATA-22]
   - id: R-DATA-105
     group: Bank import
-    title: "Transfers, cash and card: a question each"
+    title: "Own transfers and cash: a question each · a card bill is an expense"
     text: |
       - **own account:** the other side's name = the account holder's name in the file (the payer column on an expense, the payee column on an income) · word order and case don't matter · two words at least · the own name followed by an address counts too (*Erika Mustermann Hauptplatz 3*, F14) · or the other side's IBAN is an own account's (R-DATA-89)
       - **cash withdrawal:** *SB-Behebung*, *Bargeldauszahlung*, *Bargeldabhebung*, *Geldautomat*, *GAA*, *ATM*, *Cash withdrawal*, *現金引出* … as a whole word · *Atmos Energie* is not
       - also cash: a card row whose payee **starts with `SM.`** · a cash machine on a DKB card statement, *SM.STEYR.…/STEYR* (T-DATA-14, Gerald 2026-11-24) · only with the dot at the very start: *SM Mode GmbH* is a shop
-      - **card settlement:** *Kreditkartenabrechnung*, *Kreditkarte Abrechnung*, *Visa Abrechnung*, *Credit card payment* … · a card payment from the card's bank is not
-      - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash and card per kind and direction · cash → the book's only cash account and card → its only credit card account are answered without a question
+      - **a credit card's bill is never a transfer** (D-DATA-88, Gerald 2026-11-26) · *Kreditkartenabrechnung*, *Kartenabrechnung*, *Visa-Abrechnung*, *Mastercard-Abrechnung*, *Credit card statement* … · an ordinary row on the triage list, to sort or to split (R-DATA-99) · also when the other side is the own name or its IBAN an own account's · no guess and no learned payee: what the card paid for changes every month · was until 2026-11-26: a transfer to the book's only credit card account
+      - a book that keeps the card as an account: *Make it a transfer* in the row editor, per bill
+      - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash per direction · cash → the book's only cash account is answered without a question
       - *Which account is this?* · *{n} bookings with {name} ··{last4}* · two of its rows · the book's accounts, never the file's own · *New account* (R-DATA-115) · *Not an own account* → the rows go back to the payees (R-DATA-103)
       - a row still without its account stays out · it is never booked as an expense by a guess · rest into one category never takes it
       - untouched: a row with a category from the file · a learned payee · a transfer the file itself writes
@@ -1220,9 +1248,11 @@ items:
     source: BOOKING_IMPORT §8c, IMPORT_WEB §4.24, §5
     tests:
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
-        name: 'each shared case: own, cash, card or none'
+        name: 'each shared case: own, cash or none, and a card bill is never a transfer'
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
-        name: a cash or card row gets the book's only account of that kind; an own transfer waits for a pick
+        name: only cash account; an own transfer waits for a pick; a card bill is no transfer
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: 'a card bill is never a transfer: not to the own name, and not by an own IBAN (D-DATA-88)'
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: a pick sets the account for every row; null books them with a category, back on the payee lines
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
@@ -1241,21 +1271,24 @@ items:
         name: an own transfer answered with an account of the book books the rows as a transfer and goes on
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
-        name: a cash or card row gets the book's only account of that kind; an own transfer waits for a pick
+        name: only cash account; an own transfer waits for a pick; a card bill is no transfer
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: 'a card bill is never a transfer: not to the own name, and not by an own IBAN (D-DATA-88)'
       - file: e2e/import.spec.ts
         repo: web
-        name: 'a bank file: the card settlement goes to the only credit card, a transfer to own name is answered on its question, both as transfers (D-DATA-54)'
+        name: 'a bank file: a transfer to own name is answered on its question; the card bill is an expense to sort, never a transfer (D-DATA-54, D-DATA-88)'
       - file: src/app/(main)/bookings/import/lib/shared-vectors.test.ts
         repo: web
-        name: the word lists and the cash machine prefixes are the vector file (T-DATA-14)
-    checks: [C-DATA-082, C-DATA-104]
-    related: [D-DATA-54, R-DATA-103, R-DATA-89, E-DATA-103, E-DATA-118, J-DATA-22]
+        name: the word lists and the cash machine prefixes are the vector file (T-DATA-14, D-DATA-88)
+    checks: [C-DATA-082, C-DATA-104, C-DATA-109]
+    related: [D-DATA-54, D-DATA-88, R-DATA-103, R-DATA-89, E-DATA-103, E-DATA-118, J-DATA-22]
   - id: R-DATA-100
     group: Bank import
     title: Same category for the rest
     text: |
       - category pill on a row → message *n more bookings from {payee} need a category* · *Apply to all* · every payee since 2026-11-15 (D-DATA-54) · before: only Amazon, PayPal and other general stores
-      - only the rows of that name and side still without a category · never split rows, transfers, rows already in the book
+      - only the rows of that **line** still without a category: the same payee, side and kind of payment (R-DATA-103, D-DATA-89, 2026-11-26) · was: every row of the payee · never split rows, transfers, rows already in the book
       - never by itself · only on the tap
       - gives the category, **never a tick** (D-DATA-82, 2026-11-24, phone and web the same) · a new row ticks itself once it has a category · a row unticked by hand stays unticked · was on the phone: ticked every row it named
       - edit sheet: description first, with a one-tap clear · empty = booking without description
@@ -1355,6 +1388,7 @@ items:
       - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
       - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
       - **not yet on the web** (2026-11-26): the phone's new start screen and swimming koi (D-DATA-86) and the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button (D-DATA-87) · the web keeps one sentence on the start, *Read like this* and one line per fact
+      - **phone only** (2026-11-26): *Split* from a row that waits for a category and from the triage list, the split laid out like the booking form (D-DATA-91) · a row folding away once it has its category · the web keeps its edit panel with the wand (R-DATA-107)
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
       - file: src/app/(main)/bookings/import/page.test.tsx
@@ -1535,7 +1569,7 @@ items:
     group: Bank import
     title: The questions, one at a time
     text: |
-      - order: a category that needs its subcategory · own transfers, cash, card · the marketplaces (D-DATA-72)
+      - order: a category that needs its subcategory · own transfers, cash · the marketplaces (D-DATA-72) · a card's bill is no question (D-DATA-88)
       - *Question 2 of 3* in the title · *Skip* · a tap on an answer goes to the next · the last returns to the overview · back goes one question back
       - a line's *Answer* starts at its own question
       - an own transfer may be answered with **New account**: created with the import, with its *Balance today*, undone with it (D-DATA-78) · only while a row points at it
