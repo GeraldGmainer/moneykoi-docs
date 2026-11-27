@@ -2,11 +2,8 @@
 
 Human-facing docs for MoneyKoi: features, tiers, business rules, journeys, edge cases, what to test, open work. Astro + Starlight, run locally. Gerald reads the **site**, never the YAML.
 
-## 💬 Replies
-Same as `moneykoi-app/CLAUDE.md`: keyword-style bullets, answer first, `file:line` instead of prose.
-
-## 🔀 Git
-`moneykoi-app/CLAUDE.md` › Git is the rule for every repo (decided 2026-11-14): commit your own finished work, `git add <paths>` + `git -c gc.auto=0 commit -m "<area>: <what changed>" -- <paths>`, every path named, only files you changed, never another session's. Here "finished" means `npm run check` passes. `add` and `commit` are the only git writes: no push, pull, fetch, branch, checkout, restore, reset, stash, rebase, amend or history rewrite. Read-only git is fine.
+## 🔀 Workspace rules
+Validate first, replies, decisions, git: `../CLAUDE.md`, loaded automatically under `moneykoi/`. Here "finished" means `npm run check` passes (Node 24). The one docs exception to "only your own files" is under *Plans* › Git. Checked out alone without it: the only git writes are `git add <paths>` + `git -c gc.auto=0 commit -m "area: what" -- <paths>`, never a push, no attribution trailer.
 
 ## Where things live
 | What | Where | Rule |
