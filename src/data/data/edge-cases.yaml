@@ -1049,22 +1049,22 @@ items:
     title: "A booking that waits for a category could not be split"
     when: "*View bookings* or the triage list · a tap on a row without a category opened only the category picker"
     then: |
-      - fixed 2026-11-26 (D-DATA-91) · the split icon on the row, the picker's last row *Split across categories*, the split icon on a triage booking → the row editor on its parts (R-DATA-99)
-      - web since 2026-11-27 · the split icon beside the picker, a *Split* button on a triage booking → the edit panel on its parts · before: only the pencil, and nothing on the triage list
+      - fixed 2026-11-26 (D-DATA-91), the entries reworked 2026-11-27 · a pencil on the row and on a triage booking opens the row editor, *Split across categories* there makes the parts · the picker's last row *Split across categories* opens it on its parts (R-DATA-99)
+      - web since 2026-11-27 · the pencil on a triage booking as on a row of *View bookings* → the edit panel, *Split* there · before: nothing on the triage list
       - was: *Split* lived only in the row editor, which a row opened only once it had a category
     status: fixed
     risk: medium
     tests:
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
+        name: 'a row that waits for a category has the pencil beside its category pill: the row editor opens as the row is, and Split there turns it into parts'
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
-        name: 'a row waiting for its category can be split from its category cell: the icon opens the panel on its parts and does not tick the row (D-DATA-91)'
+        name: 'a row waiting for its category is edited and split through its pencil: the panel opens as the row is, Split there makes the parts, and the row is not ticked (D-DATA-91)'
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
         repo: web
-        name: Split on a booking of an opened line opens the edit panel on its parts, and Apply hands the split to the edit callback (D-DATA-91)
+        name: the pencil on a booking of an opened line opens the edit panel as the row is; split there, Apply hands the split to the edit callback (D-DATA-91)
     related: [D-DATA-91, R-DATA-99]
   - id: E-DATA-123
     group: Bank import
@@ -1089,13 +1089,14 @@ items:
     when: "*View bookings* · a row that waits for a category · a phone narrower than about 400 dp (German: the two pills need about 294 dp, a 360 dp phone leaves about 240)"
     then: |
       - fixed 2026-11-27 · *Split* beside *Choose a category* is the icon alone, so both stay on one line in English, German and Japanese · its name is the tooltip and what a screen reader says
-      - the booking of an opened triage card: the same icon beside its amount (E-DATA-132)
+      - the booking of an opened triage card: a small pencil beside its amount (E-DATA-132)
+      - the same day the icon became a pencil: it opens the row editor, not a split (E-DATA-133)
       - was (one day, 2026-11-26): a labelled *Split* pill, which dropped under *Choose a category* and made every open row a third taller
     status: fixed
     risk: low
     tests:
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
+        name: 'a row that waits for a category has the pencil beside its category pill: the row editor opens as the row is, and Split there turns it into parts'
     related: [D-DATA-91, R-DATA-99]
   - id: E-DATA-125
     group: Bank import
@@ -1208,7 +1209,7 @@ items:
     title: "An opened triage card: bookings indented, the Split pill pressed against the amount"
     when: "the triage list · a card opened on its bookings (Amazon, three orders) · seen on the phone, 2026-11-27"
     then: |
-      - fixed 2026-11-27 · the bookings start on the card's own left edge under a hairline · text and date on the left, the amount and the split icon on the right, one compact row each
+      - fixed 2026-11-27 · the bookings start on the card's own left edge under a hairline · text and date on the left, the amount and a small pencil on the right, one compact row each (first try that day: a split icon pill, 44 dp wide and the wrong sign for what it opens)
       - the side tabs *Expenses · Income* are as wide as the cards under them
       - was: the bookings sat 24 dp further in than the card's name and chips · the labelled *Split* pill had a line of its own, 4 dp under the amount and 17 dp over the next booking · the tabs stood 4 dp out on each side
     status: fixed
@@ -1219,3 +1220,24 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
     related: [D-DATA-91, R-DATA-106, E-DATA-124]
+  - id: E-DATA-133
+    group: Bank import
+    title: "A split icon that opened an edit sheet, already on its parts and with a red category"
+    when: "a row that waits for a category · the icon on the row · seen on the phone, 2026-11-27"
+    then: |
+      - fixed 2026-11-27 · the icon is a pencil and opens the row editor as the row is · *Split across categories* there turns it into parts, only then *Add part* shows
+      - a part that waits for its category reads *Choose a category* in grey, not red
+      - the *Income or expense* switch is gone from a bank row · it stays on a row whose file gives no direction (R-DATA-86)
+      - web the same: pencil on a triage booking, the panel opens unsplit, the switch only without a direction
+      - was: the sheet opened with *Split*, one part whose *Category* stood in red, and *Add part*, before anything was asked for
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: 'a row that waits for a category has the pencil beside its category pill: the row editor opens as the row is, and Split there turns it into parts'
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: a row whose file says which way the money went has no side to choose
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: 'opens as the row is: no parts before Split was asked for, and a row whose file gives the direction has no side to choose'
+    related: [D-DATA-91, R-DATA-86, R-DATA-99, E-DATA-132]

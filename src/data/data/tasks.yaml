@@ -149,4 +149,4 @@ items:
       - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052 · added 2026-11-27: C-DATA-114 (split from the lists, the folding row; Chromium only so far)
       - added 2026-11-27, the decisions of that day: C-DATA-115 … 117 (a learned payee per kind, a tie is no guess, the remembered card bill) · they need two month files and a book with earlier bookings
       - added 2026-11-27: C-DATA-118, the move from screen to screen and from question to question · only a phone shows whether it feels right
-      - added 2026-11-27, the third look on the phone: the triage card with the text under the name, the split icon beside *Choose a category* on a 360 dp phone — part of C-DATA-110 and C-DATA-112
+      - added 2026-11-27, the third look on the phone: the triage card with the text under the name, the pencil beside *Choose a category* on a 360 dp phone, the row editor without the *Income or expense* switch — part of C-DATA-110 and C-DATA-112

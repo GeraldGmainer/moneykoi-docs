@@ -304,7 +304,7 @@ items:
       - "just a category: the pill → pick → *Apply to all* for the other Amazon rows"
       - "or tap the row → the order number on top → tap: the order on amazon.de"
       - "back in the app: description · category"
-      - "several items: the split icon on the row (or *Split across categories* in the editor or at the end of the picker) → part 1 holds the whole amount"
+      - "several items: the pencil on the row → *Split across categories* in the editor (or the same row at the end of the category picker) → part 1 holds the whole amount"
       - "tap part 1 → its amount · *Add part* starts with what is left: category, description · *Apply* on the part"
       - "*Apply* → the row lists its parts"
     result: "one booking per part, one split booking in the ledger · next month's file knows the row"

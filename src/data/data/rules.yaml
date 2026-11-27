@@ -836,7 +836,9 @@ items:
     group: Bank import
     title: Editing a row in Review
     text: |
-      - **Pro** · row tap → *Edit row* · amount · side · date · description · account · category · labels · *Make it a transfer*
+      - **Pro** · row tap → *Edit row* · amount · date · description · account · category · labels · *Make it a transfer*
+      - *Income or expense* only on a row whose file gives no direction (2026-11-27, Gerald: *I don't know why that switch is there*) · a bank row's sign is the bank's · was: on every row, one stray tap flipped it
+      - a row that still waits for its category: the pencil beside *Choose a category* (*View bookings*) or beside its amount (an opened triage card) opens the editor · a tap on such a row picks its category
       - pickers: the book's items + what this import creates · nothing created in the sheet
       - Free: the tap opens the paywall · tick box + category pill keep working
       - edits survive a step back · gone with a new column mapping
@@ -1130,7 +1132,8 @@ items:
     title: One row, several bookings
     text: |
       - Pro · **laid out like the booking form's split** (D-DATA-91, 2026-11-26): *Split* with the merge button · a tile per part (category, its text, its amount) → the part's own sheet: amount, category, description, remove · *{n} left to assign* / *{n} over the total* · *Add part*
-      - **where it starts:** row editor › *Split across categories* · *View bookings*: the split icon beside *Choose a category* on a row that still waits for one (an icon since 2026-11-27, E-DATA-124) · the last row of the category picker of a single row · the same icon beside the amount of a booking in an opened triage line · was: only inside the row editor, which a row without a category could not open
+      - **where it starts** (2026-11-27, Gerald from the phone): **in the row editor**, by *Split across categories* under the category · only then the parts and *Add part* show · the editor opens from a row that waits for a category by its pencil (R-DATA-86) · the last row of the category picker of a single row opens it on its parts · was for a day: a split icon on the row that opened the editor already on its parts · was before: only inside the editor, which a row without a category could not open
+      - a part that still waits for its category reads *Choose a category* in grey · red only said something was wrong before anything was done
       - part 1 starts with the row's **whole amount**, its text and category · *Add part* starts with what is left to assign · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
       - parts that do not add up: a warning, **never a block** (Gerald, 2026-11-16) · *Import* books the parts as typed → E-DATA-104 · the booking form itself insists on the exact sum
       - the wand and *Parts add up to …* went with the old layout (2026-11-26)
@@ -1154,7 +1157,7 @@ items:
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: removing a part down to one, or Merge, gives the unsplit form back with part one intact
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
+        name: 'a row that waits for a category has the pencil beside its category pill: the row editor opens as the row is, and Split there turns it into parts'
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: 'the Import button counts bookings: a split row once per part'
     checks: [C-DATA-075, C-DATA-112]
@@ -1169,7 +1172,7 @@ items:
       - Amazon and shop-less PayPal stay one line · their texts are order numbers
       - **the chips know the line** (D-DATA-90, 2026-11-26) · first what its own sorted rows carry · then what the book booked this text under before and the categories named in the text (*Versicherung* → every insurance category) · then what the payee's other rows carry · only then: this import's last picks, the favourites, the most used · was: the same three chips under every payee
       - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · *{n} bookings ⌄* opens its bookings for a pick per row (count and caret are one tap target since 2026-11-27, was a lone caret at the end of the row)
-      - an opened booking, bank import: its picker ends in *Split across categories*, and the split icon stands beside its amount → the row editor on its parts (R-DATA-99) · the opened bookings start on the card's own edge under a hairline, text and date left, amount and icon right (2026-11-27)
+      - an opened booking, bank import: its picker ends in *Split across categories*, and a small pencil stands beside its amount → the row editor (R-DATA-86), where it can be split (R-DATA-99) · the opened bookings start on the card's own edge under a hairline, text and date left, amount and icon right (2026-11-27)
       - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
       - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs, *Expenses* · *Income* (was *Expense categories* · *Income categories* until 2026-11-27)
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
@@ -1404,7 +1407,7 @@ items:
       - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
       - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
       - **not yet on the web** (2026-11-26): the phone's new start screen and swimming koi (D-DATA-86) and the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button (D-DATA-87) · the web keeps one sentence on the start, *Read like this* and one line per fact
-      - **on the web since 2026-11-27**: *Split* from a row that waits for a category · the split icon beside the picker in *View bookings*, a *Split* button on a booking of an opened triage card → the edit panel on its parts (D-DATA-91) · a row folding out of *Without a category* once it has its category, the filter's count rising to its new number (E-DATA-123)
+      - **on the web since 2026-11-27**: the pencil on a booking of an opened triage card, as on every row of *View bookings* → the edit panel as the row is, *Split* there (D-DATA-91) · a row folding out of *Without a category* once it has its category, the filter's count rising to its new number (E-DATA-123)
       - **the web's own**: the split stays the edit panel's cards with the wand and the sum line, not the phone's part sheets (R-DATA-107) · no *Split across categories* row at the end of the category picker
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
@@ -1458,13 +1461,13 @@ items:
     text: |
       - since 2026-11-16 · the pencil on a row of *View bookings* (until 2026-11-24: of *Categories*) · the app keeps its sheet (R-DATA-99)
       - a **panel from the right**, full height, as wide as the sidebar leaves (up to 1024 px) · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
-      - left: the bank's text and the order · description · category · *Split* (or the parts) · right column: date · amount · *Income or expense* · account · *Make it a transfer* · labels · one column on a phone
+      - left: the bank's text and the order · description · category · *Split* (or the parts) · right column: date · amount · *Income or expense* (only on a row whose file gives no direction, 2026-11-27) · account · *Make it a transfer* · labels · one column on a phone
       - category: **the add page's picker** (parents open their subcategories, search, icons) with the recent and favourite categories above it · the list's *Choose a category* pill uses it too · was: one long flat list
       - nothing focused on open · a missing amount, category or transfer account shows red only after *Apply*
       - **closing never applies** · with a change, *Cancel*, the ×, Esc or a click beside the panel asks *Discard changes?* (*Keep editing* / *Discard*) · nothing changed, or changed back → closes at once · as the app's sheet · was: a click beside it threw the change away (Gerald, 2026-11-16)
       - date: the calendar, opened by a click on the field · amount: the user's money format
       - labels: chips · the book's labels and those of this file suggested while typing · Enter takes one, a comma takes the typed name · a new name becomes a label at *Import*, not before
-      - **opened on its parts** by *Split* on a row of *View bookings* or of the triage list (since 2026-11-27, D-DATA-91) · closed untouched, it asks nothing
+      - always opens as the row is · the parts only after *Split* (2026-11-27)
       - **Split** under the category · the rule as in the app (R-DATA-99): part 1 the whole amount, every part its own, a warning when they do not add up, never a block · each part a card: amount with the wand, description, category
       - Amazon and shop-less PayPal get no guess (R-DATA-40) · group rows without their badge (R-DATA-78) · both as in the app
       - the app keeps its own sheet: keypad, date tile, tag picker sheet, errors shown at once
