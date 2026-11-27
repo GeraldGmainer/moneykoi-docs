@@ -837,6 +837,7 @@ items:
     title: Editing a row in Review
     text: |
       - **Pro** · row tap → *Edit row* · amount · date · description · account · category · labels · *Make it a transfer*
+      - the date row is the booking form's (2026-11-27): ‹ › move it by a day, a tap opens the calendar with *Today* · *Yesterday* · *2 days ago* on top · was: the calendar only
       - *Income or expense* only on a row whose file gives no direction (2026-11-27, Gerald: *I don't know why that switch is there*) · a bank row's sign is the bank's · was: on every row, one stray tap flipped it
       - a row that still waits for its category: the pencil beside *Choose a category* (*View bookings*) or beside its amount (an opened triage card) opens the editor · a tap on such a row picks its category
       - pickers: the book's items + what this import creates · nothing created in the sheet

@@ -1241,3 +1241,19 @@ items:
         repo: web
         name: 'opens as the row is: no parts before Split was asked for, and a row whose file gives the direction has no side to choose'
     related: [D-DATA-91, R-DATA-86, R-DATA-99, E-DATA-132]
+  - id: E-DATA-134
+    group: Bank import
+    title: "Row editor: the ✕ of the description stood further in than the chevrons, and the date had no day steppers"
+    when: "*Edit row* of a bank row · seen on the phone, 2026-11-27"
+    then: |
+      - fixed 2026-11-27 · the copy button, the description's ✕, the chevrons, the date's ‹ › and the transfer switch end on one edge · the ✕ is the plain one, not an ✕ in a circle
+      - *Make it a transfer* starts its title where the other rows do, with an icon of its own
+      - the date row is the booking form's: ‹ › move it by a day (R-DATA-86)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: 'what ends a row stands on one edge: the copy button, the plain ✕ of the description, the chevrons and the switch'
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: 'the date row is the one of the booking form: its chevrons move the row by a day'
+    related: [R-DATA-86, E-DATA-133]
