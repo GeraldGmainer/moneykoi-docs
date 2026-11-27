@@ -50,13 +50,19 @@ items:
     group: Home cards
     title: One quick-entry row
     text: |
-      - your actions: scan, quick booking, search, shopping, add investment
+      - your actions: scan, bank import, quick booking, search, shopping, add investment
       - then category tiles: favorites · most used · hand-picked
-      - Pro ones wear the lock
+      - default row: Free → *Scan receipt* + favorites · Pro / Cloud → *Scan receipt*, *Bank import*, favorites (Gerald, 2026-11-27)
+      - the three free imports do not add the tile · buying Pro adds it at once · a lapse takes it out of the default row again
+      - a row edited in *Customize* keeps its actions whatever the plan · Pro ones wear the lock
     source: HOME_CARDS §8, MONETIZATION §3a
     tests:
       - file: test/features/home/ui/widgets/quick_actions_test.dart
         name: wears the lock; the free ones do not
+      - file: test/features/home/ui/widgets/quick_actions_test.dart
+        name: a purchase adds bank import without leaving Home
+      - file: test/features/home/domain/quick_actions_config_test.dart
+        name: without bank import in the plan the default row is scan alone
 
   # Bottom bar & drawer
   - id: R-HOM-10

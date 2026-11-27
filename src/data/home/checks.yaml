@@ -15,6 +15,8 @@ groups:
         text: Existing account on a wiped phone → no checklist, no hints · Debug → *Re-arm new-user guidance* brings them back
       - id: C-HOM-036
         text: "2.2.1 · fresh setup → *Add the first entry* → *Or import a bank file* under *Add entry* → Pro: bank import · Free: simple import · a member of a shared book: no line · German and Japanese not clipped on a small phone (D-HOM-18)"
+      - id: C-HOM-040
+        text: "Free, Home never customized → *Quick entry*: *Scan receipt*, then favorites · buy Pro → *Bank import* second, without leaving Home · tap → the bank import · *Customize* → drag *Bank import* first, remove it, add it back from *More actions* · German *Bankimport* and Japanese 銀行インポート on two lines, not cut (R-HOM-06)"
       - id: C-HOM-012
         text: One booking → no trend, no timeline, no *Upcoming* · second day booked → trend + timeline appear · first rule → *Upcoming* appears
       - id: C-HOM-013
