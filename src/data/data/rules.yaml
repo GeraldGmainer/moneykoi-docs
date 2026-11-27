@@ -1118,7 +1118,7 @@ items:
     title: One row, several bookings
     text: |
       - Pro · **laid out like the booking form's split** (D-DATA-91, 2026-11-26): *Split* with the merge button · a tile per part (category, its text, its amount) → the part's own sheet: amount, category, description, remove · *{n} left to assign* / *{n} over the total* · *Add part*
-      - **where it starts:** row editor › *Split across categories* · *View bookings*: the *Split* pill beside *Choose a category* on a row that still waits for one · the last row of the category picker of a single row · the split button on a booking of an opened triage line · was: only inside the row editor, which a row without a category could not open
+      - **where it starts:** row editor › *Split across categories* · *View bookings*: the split icon beside *Choose a category* on a row that still waits for one (an icon since 2026-11-27, E-DATA-124) · the last row of the category picker of a single row · the *Split* pill on a booking of an opened triage line · was: only inside the row editor, which a row without a category could not open
       - part 1 starts with the row's **whole amount**, its text and category · *Add part* starts with what is left to assign · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
       - parts that do not add up: a warning, **never a block** (Gerald, 2026-11-16) · *Import* books the parts as typed → E-DATA-104 · the booking form itself insists on the exact sum
       - the wand and *Parts add up to …* went with the old layout (2026-11-26)
@@ -1152,17 +1152,17 @@ items:
     title: "One tap per payee: the triage list"
     text: |
       - **Sort** on the overview's line *{n} without a category* → only the payees that still have such a row, most first · rows already in the book never (F1) · since 2026-11-24 (D-DATA-72), was: the *Categories* step with every payee
-      - **a card per line** (2026-11-26) · a line: name · *n bookings* · total · its text · **up to three category chips** + *Other category*
+      - **a card per line** (2026-11-26) · a card: name and total · **the bank's text right under the name** (two cards of one payee differ only there; 2026-11-27, was below the count) · *{n} bookings ⌄* · **up to three category chips** + *Other category*
       - **a line = one payee and one kind of payment** (D-DATA-89, 2026-11-26) · the kind is the first three words of the bank's text, numbers, dates and month names ignored · one landlord → *Miete*, *Betriebskosten*, *Heizkosten*, each its own card · a person's *Geburtstag* and *Familienbeihilfe* apart · was: one line per payee, 57 rows of five kinds under one name
       - Amazon and shop-less PayPal stay one line · their texts are order numbers
       - **the chips know the line** (D-DATA-90, 2026-11-26) · first what its own sorted rows carry · then what the book booked this text under before and the categories named in the text (*Versicherung* → every insurance category) · then what the payee's other rows carry · only then: this import's last picks, the favourites, the most used · was: the same three chips under every payee
-      - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · the caret opens its bookings for a pick per row
-      - an opened booking, bank import: its picker ends in *Split across categories*, and a split button stands beside its amount → the row editor on its parts (R-DATA-99)
+      - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · *{n} bookings ⌄* opens its bookings for a pick per row (count and caret are one tap target since 2026-11-27, was a lone caret at the end of the row)
+      - an opened booking, bank import: its picker ends in *Split across categories*, and a *Split* pill stands under its amount → the row editor on its parts (R-DATA-99)
       - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
-      - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs
+      - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs, *Expenses* · *Income* (was *Expense categories* · *Income categories* until 2026-11-27)
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
       - *Rest into one category* pinned at the bottom → R-DATA-117
-      - free · app + web the same (D-DATA-81) · the lines and the chips on the web since 2026-11-26 · a card per line and *Split* from a booking: phone only (R-DATA-106)
+      - free · app + web the same (D-DATA-81) · the lines and the chips on the web since 2026-11-26 · the card's order, the tabs' names and *Split* on a booking since 2026-11-27 · the web lists the cards in two columns from a wide window and shows *Choose a category* on each opened booking, where the phone takes a tap on the booking
     source: BOOKING_IMPORT §8a, §8b, IMPORT_WEB §4.28, §4.29
     tests:
       - file: test/features/data_import/domain/import_payee_lines_test.dart
@@ -1388,7 +1388,8 @@ items:
       - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
       - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
       - **not yet on the web** (2026-11-26): the phone's new start screen and swimming koi (D-DATA-86) and the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button (D-DATA-87) · the web keeps one sentence on the start, *Read like this* and one line per fact
-      - **phone only** (2026-11-26): *Split* from a row that waits for a category and from the triage list, the split laid out like the booking form (D-DATA-91) · a row folding away once it has its category · the web keeps its edit panel with the wand (R-DATA-107)
+      - **on the web since 2026-11-27**: *Split* from a row that waits for a category · the split icon beside the picker in *View bookings*, a *Split* button on a booking of an opened triage card → the edit panel on its parts (D-DATA-91) · a row folding out of *Without a category* once it has its category, the filter's count rising to its new number (E-DATA-123)
+      - **the web's own**: the split stays the edit panel's cards with the wand and the sum line, not the phone's part sheets (R-DATA-107) · no *Split across categories* row at the end of the category picker
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
       - file: src/app/(main)/bookings/import/page.test.tsx
@@ -1447,6 +1448,7 @@ items:
       - **closing never applies** · with a change, *Cancel*, the ×, Esc or a click beside the panel asks *Discard changes?* (*Keep editing* / *Discard*) · nothing changed, or changed back → closes at once · as the app's sheet · was: a click beside it threw the change away (Gerald, 2026-11-16)
       - date: the calendar, opened by a click on the field · amount: the user's money format
       - labels: chips · the book's labels and those of this file suggested while typing · Enter takes one, a comma takes the typed name · a new name becomes a label at *Import*, not before
+      - **opened on its parts** by *Split* on a row of *View bookings* or of the triage list (since 2026-11-27, D-DATA-91) · closed untouched, it asks nothing
       - **Split** under the category · the rule as in the app (R-DATA-99): part 1 the whole amount, every part its own, a warning when they do not add up, never a block · each part a card: amount with the wand, description, category
       - Amazon and shop-less PayPal get no guess (R-DATA-40) · group rows without their badge (R-DATA-78) · both as in the app
       - the app keeps its own sheet: keypad, date tile, tag picker sheet, errors shown at once

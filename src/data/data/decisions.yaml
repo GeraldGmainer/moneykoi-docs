@@ -872,7 +872,7 @@ items:
     status: decided
     date: 2026-11-26
     answer: |
-      - **from every row that waits for a category, laid out like the booking form's split** (Gerald, 2026-11-26) · the *Split* pill on the row in *View bookings* · the last row of a single booking's category picker · a split button on a booking of an opened triage line · the row editor as before
+      - **from every row that waits for a category, laid out like the booking form's split** (Gerald, 2026-11-26) · the split icon beside the category pill on the row in *View bookings* (labelled until 2026-11-27, E-DATA-124) · the last row of a single booking's category picker · a *Split* pill on a booking of an opened triage line · the row editor as before
       - the parts as tiles with a sheet per part, *left to assign*, *Add part*, *Merge* · the wand is gone
       - kept from 2026-11-16: parts that do not add up only warn
       - bank import only, as the row editor · app only so far, the web keeps its edit panel · R-DATA-99

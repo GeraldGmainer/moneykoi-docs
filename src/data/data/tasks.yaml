@@ -146,4 +146,5 @@ items:
       - added 2026-11-26, the second look: C-DATA-109 … 113 (card bill, lines per kind of payment, chips, split, the folding row)
       - the agent's emulator run (2026-11-24, English, real files): first DKB year **15 taps**, in a hurry **10 taps**, 0 rows left out · a month file already in the book asked nothing · Mein ELBA without *Columns*
       - not run there: a genuinely new month with the Amazon default kept · German and Japanese · the smallest width · light theme · TalkBack
-      - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052
+      - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052 · added 2026-11-27: C-DATA-114 (split from the lists, the folding row; Chromium only so far)
+      - added 2026-11-27, the third look on the phone: the triage card with the text under the name, the split icon beside *Choose a category* on a 360 dp phone — part of C-DATA-110 and C-DATA-112

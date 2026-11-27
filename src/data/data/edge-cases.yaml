@@ -1049,7 +1049,8 @@ items:
     title: "A booking that waits for a category could not be split"
     when: "*View bookings* or the triage list · a tap on a row without a category opened only the category picker"
     then: |
-      - fixed 2026-11-26 (D-DATA-91) · the *Split* pill on the row, the picker's last row *Split across categories*, a split button on a triage booking → the row editor on its parts (R-DATA-99)
+      - fixed 2026-11-26 (D-DATA-91) · the split icon on the row, the picker's last row *Split across categories*, a *Split* pill on a triage booking → the row editor on its parts (R-DATA-99)
+      - web since 2026-11-27 · the split icon beside the picker, a *Split* button on a triage booking → the edit panel on its parts · before: only the pencil, and nothing on the triage list
       - was: *Split* lived only in the row editor, which a row opened only once it had a category
     status: fixed
     risk: medium
@@ -1058,6 +1059,12 @@ items:
         name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: 'a row waiting for its category can be split from its category cell: the icon opens the panel on its parts and does not tick the row (D-DATA-91)'
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: Split on a booking of an opened line opens the edit panel on its parts, and Apply hands the split to the edit callback (D-DATA-91)
     related: [D-DATA-91, R-DATA-99]
   - id: E-DATA-123
     group: Bank import
@@ -1065,10 +1072,58 @@ items:
     when: "*View bookings* › *Without a category* · a category picked on a row"
     then: |
       - fixed 2026-11-26 · the row stays a moment with its new category, then folds away · the count on the filter slides to its new value · gone at once when the phone reduces motion
+      - web since 2026-11-27, the same half second and fold in the rows table · a row scrolled out of view is gone on time
       - was: the row disappeared with the tap, and the count changed unnoticed
     status: fixed
     risk: low
     tests:
       - file: test/features/data_import/ui/booking_import_page_test.dart
         name: a row that gets its category there stays a moment with it, then folds away; the count is the new one at once
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: stays where it was with its category for the hold, not clickable and not counted, then folds and is gone
     related: [R-DATA-103]
+  - id: E-DATA-124
+    group: Bank import
+    title: "Two pills on every open row wrapped to two lines on most phones"
+    when: "*View bookings* · a row that waits for a category · a phone narrower than about 400 dp (German: the two pills need about 294 dp, a 360 dp phone leaves about 240)"
+    then: |
+      - fixed 2026-11-27 · *Split* beside *Choose a category* is the icon alone, so both stay on one line in English, German and Japanese · its name is the tooltip and what a screen reader says
+      - the booking of an opened triage card keeps the labelled *Split* pill: it has the line to itself
+      - was (one day, 2026-11-26): a labelled *Split* pill, which dropped under *Choose a category* and made every open row a third taller
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: 'a row that waits for a category offers Split beside the category pill: the edit sheet opens on its parts'
+    related: [D-DATA-91, R-DATA-99]
+  - id: E-DATA-125
+    group: Bank import
+    title: "Two cards of one payee read the same at a glance"
+    when: "the triage list · one payee with several kinds of payment (a landlord's rent and heating) · since D-DATA-89 each is a card of its own"
+    then: |
+      - fixed 2026-11-27 · the bank's text stands right under the name, the count below it · *{n} bookings ⌄* is one tap target
+      - was: name → count → text, so the one line that differs came last, in grey, and the caret stood alone at the far end of the row
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: only the payees with open rows, most first, each with its chips; a marketplace waits for its question
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: a card reads name, the bank text right under it, then the count and its caret as one button that opens the bookings
+    related: [D-DATA-89, R-DATA-106]
+  - id: E-DATA-126
+    group: Bank import
+    title: "Web: a marketplace's purchases and refunds were one entry to the overview list"
+    when: "web import · a file with Amazon purchases and an Amazon refund · the overview shows one line per side"
+    then: |
+      - fixed 2026-11-27 · each line is its own entry (kind, name and side)
+      - was: both lines carried the same list key, so the browser could keep a stale line or drop one after an answer · seen as a warning in the tests, not reported from a real import
+    status: fixed
+    risk: low
+    tests:
+      - file: src/app/(main)/bookings/import/components/overview-step.test.tsx
+        repo: web
+        name: a marketplace with purchases and refunds has a line per side, each its own row of the list
+    related: [R-DATA-116]
