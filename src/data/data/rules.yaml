@@ -1047,6 +1047,7 @@ items:
       - a transfer comes back as a transfer since 2026-11-22 · an opening balance starts the account a fresh book creates (R-DATA-110)
       - text starting `=` `+` `-` `@`, tab or CR → leading `'` · import strips it · amounts stay bare
       - `currency` = ISO code (`USD`) since 2026-11-03 · older files with `$` still import (D-DATA-14)
+      - `order_number` since 2026-11-27 (D-DATA-96): the Amazon order number of an imported booking, empty otherwise · behind `to_amount` · read back in, the column is ignored and no order link comes back (R-DATA-98)
       - last row ends with a line break
     source: BOOKING_EXPORT §1, DATA_PORTABILITY §1a
     tests:
@@ -1060,7 +1061,11 @@ items:
         name: no booking id is written, in the header or in a row
       - file: test/features/booking_export/booking_export_round_trip_test.dart
         name: reads back as written, amounts untouched
-    related: [E-PRIV-43, D-DATA-14]
+      - file: test/features/budget_book/service/booking_csv_builder_test.dart
+        name: an imported booking carries its shop order as the bare number, as text; no order and an unreadable one leave the cell empty (D-DATA-96)
+      - file: test/features/data_import/fixtures/moneykoi_export_test.dart
+        name: 'the order_number column is export only: read back in it is mapped to nothing and brings no order link (D-DATA-96)'
+    related: [E-PRIV-43, D-DATA-14, D-DATA-96, R-DATA-98]
   - id: R-DATA-53
     group: Booking export (CSV)
     title: "Filters: OR within, AND across"
@@ -1082,15 +1087,27 @@ items:
       - browser download · no `settings.json`
       - photos once, no retry queue
       - a booking's shop order is in the file since 2026-11-27 (R-DATA-98), also on a server that does not have the column yet (left out there)
-      - **missing from a file made on the web**: the re-import key, what holds a split purchase together, the learned payees (E-DATA-139, open: T-DATA-17)
-    source: BACKUP_RESTORE_WEB §7, Known issues
+      - complete since 2026-11-27: the re-import key, what holds a split purchase together and the learned payees are in a file made on the web, and a phone-made file keeps them through a web restore or *set back* (E-DATA-139) · a file made on the web before that day lacks them → make a new backup
+    source: BACKUP_RESTORE_WEB §4.13–§4.15, §7
     tests:
+      - file: src/app/(main)/backup/services/backup.service.test.ts
+        repo: web
+        name: carries booking.import_ref and booking.split_group_id on every booking row, null included
+      - file: src/app/(main)/backup/services/backup.service.test.ts
+        repo: web
+        name: reads the learned payees as the file rows of entity 23
+      - file: src/lib/backup/backup-remapper.test.ts
+        repo: web
+        name: the parts of a split purchase stay one group under a new id
+      - file: e2e/backup.spec.ts
+        repo: web
+        name: a backup carries the re-import keys, a split and the learned payees into the restored book
       - file: src/app/(main)/backup/services/backup.service.test.ts
         repo: web
         name: carries booking.order_ref on every booking row, null included, as the server stores it
       - file: src/app/(main)/backup/services/backup.service.test.ts
         repo: web
-        name: keeps the multi-currency columns of a server that lacks only booking.order_ref
+        name: keeps every older column of a server that lacks only booking.order_ref
     related: [E-DATA-139, T-DATA-17]
   - id: R-DATA-71
     group: On the web
@@ -1129,7 +1146,7 @@ items:
       - the link is `amazon.de/your-orders/order-details` with the order number and nothing else · no tracking or session parameter (2026-11-27, was the older `gp/your-account` address)
       - found without asking Amazon anything: the number `123-1234567-1234567` (digital orders `D01-…`) is read from the bank's text, also when it stands in the payee cell or the row belongs to a card line that only names *Amazon.de* · other country sites can be added, today every order opens on amazon.de
       - **the booking keeps the order** (D-DATA-95, 2026-11-27) · the booking form shows the same order row under the tags · same tap, same copy button · phone and web · every plan, like any data already in the book
-      - kept as shop, site and number · synced, in the backup and in *Download all data* (the JSON half) · never editable · never the bank's whole text
+      - kept as shop, site and number · synced, in the backup and in *Download all data* (the JSON half) · the bookings CSV has the bare number in `order_number` (D-DATA-96, R-DATA-52) · never editable · never the bank's whole text
       - a split: every part carries it, also a part added later in the booking form · a transfer never carries it · *Book again* does not copy it (another purchase)
       - only what the import writes from now on · a booking imported before 2026-11-27 has no order (E-DATA-136)
       - the stored site is never trusted: the link is built from the app's own shop table (E-DATA-137)
@@ -1747,5 +1764,12 @@ items:
   - id: R-DATA-73
     group: On the web
     title: "Web booking export: ledger CSV"
-    text: current ledger filter → `bookings.csv` · no export page, no PDF
-    source: DATA_EXPORT_WEB §7, catalog
+    text: |
+      - current ledger filter → `bookings.csv` · no export page, no PDF
+      - `order_number` since 2026-11-27, as in the app (R-DATA-52, D-DATA-96) · also in the `bookings.csv` of the book export (R-DATA-71)
+    source: DATA_EXPORT_WEB §4.12a, §7, catalog
+    tests:
+      - file: src/app/(main)/bookings/import/lib/moneykoi-export.test.ts
+        repo: web
+        name: 'the order_number column is export only: read back in it is mapped to nothing and brings no order link'
+    related: [R-DATA-52, D-DATA-96]

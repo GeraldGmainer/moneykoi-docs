@@ -151,6 +151,7 @@ items:
       - added 2026-11-27: C-DATA-118, the move from screen to screen and from question to question · only a phone shows whether it feels right
       - added 2026-11-27, the third look on the phone: the triage card with the text under the name, the pencil beside *Choose a category* on a 360 dp phone, the row editor without the *Income or expense* switch — part of C-DATA-110 and C-DATA-112
       - added 2026-11-27: C-DATA-119 (the Amazon order on the booking) · only after T-DATA-16 · web C-DATA-120
+      - added 2026-11-27: C-DATA-121 (web backup with a split, imported bookings and learned payees, after a web deploy) · C-DATA-122 (the order number in the bookings CSV, phone and web)
   - id: T-DATA-16
     title: Order number on the booking · apply the server migration
     owner: gerald
@@ -168,9 +169,10 @@ items:
   - id: T-DATA-17
     title: Web backup · carry the re-import key, the split group and the learned payees
     owner: ai
+    status: done
     detail: |
-      - E-DATA-139 · `moneykoi-web/src/lib/backup/backup-entity.ts`: `booking.import_ref` and `booking.split_group_id` are in no column list, `import_payee_rule` (entity 23 of `BACKUP_FORMAT.md` §4) is no entity
-      - the columns as optional lists in deploy order, before the multi-currency one · the split group regenerated on a restore into a new book, as the app does · the learned payees as an entity
-      - check first which of `20261110160000_bank_import.sql` and `20261114100000_booking_split_group.sql` are applied on prod: a required column the server lacks breaks every web backup
-      - also check what the web passes on from a phone-made file (restore and rewind)
+      - **done 2026-11-27** · moneykoi-web `2a697d7` · E-DATA-139 (Gerald: fix it next)
+      - both columns are read when the server has them, oldest migration first · the split group is renewed on a restore into a new book · the learned payees are an entity of the file
+      - both migrations are on prod (T-DATA-07, T-BKG-05) · the local stack may lack them: a web backup there fails until `supabase migration up`
+      - left for a browser after the next web deploy: C-DATA-121
     related: [E-DATA-139, R-DATA-70]

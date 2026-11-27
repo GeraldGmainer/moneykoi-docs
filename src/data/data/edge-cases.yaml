@@ -1319,15 +1319,27 @@ items:
     related: [R-DATA-93, R-DATA-98, T-DATA-16]
   - id: E-DATA-139
     group: On the web
-    title: "A backup made on the web loses the re-import key, split purchases and learned payees"
-    when: "Backup created in the browser · restored anywhere, or used to set a book back"
+    title: "A backup on the web lost the re-import key, split purchases and learned payees"
+    when: "Backup created in the browser, or a phone-made file restored or used to set a book back in the browser · before 2026-11-27"
     then: |
-      - found 2026-11-27 while the shop order was added · not fixed yet (T-DATA-17)
-      - the file has no re-import key → next month's bank file no longer knows those bookings as *already imported* · the ±3-day check still lists them as possible duplicates
-      - the file has no split group → a split purchase comes back as separate bookings
-      - the file has no learned payees → they are gone after a restore
-      - a backup made on the phone is complete · a phone-made file restored on the web: not checked what the web passes on
-      - seen in the code (`moneykoi-web/src/lib/backup/backup-entity.ts`, the booking columns and the list of tables) · not reproduced with a real restore
-    status: known-issue
+      - **fixed 2026-11-27** · web `2a697d7` · found while the shop order was added
+      - a file made on the web had no re-import key, no split group and no learned payees → after a restore the next bank file no longer knew those bookings (only the ±3-day check), a split purchase was separate bookings, the learned payees were gone
+      - a phone-made file restored on the web into a new book: the learned payees were dropped without a word · a split kept the group id of the source book
+      - a phone-made file used on the web to set a book back: **every learned payee of the book went to the trash**, because the file named them and the web sent none · the changes list showed every imported or split booking as edited
+      - now: all three are written, restored and compared · a split gets one new group id per purchase in a new book and keeps its id when a book is set back
+      - a file made on the web before that day still lacks the three → make a new backup · phone backups were always complete
+      - needs the learned-payee table on the server (T-DATA-07, done) · a server without it fails every web backup, on purpose: an empty list would delete the payees at the next *set back*
+      - tests and the code only · not tried with a real restore (C-DATA-121)
+    status: fixed
     risk: medium
-    related: [R-DATA-70, R-DATA-93, T-DATA-17]
+    tests:
+      - file: src/app/(main)/backup/services/backup.service.test.ts
+        repo: web
+        name: 'a file with a bank import: the re-import key as is, a split under one new group id, the learned payees with their category'
+      - file: src/app/(main)/backup/services/backup.service.test.ts
+        repo: web
+        name: a file without learned payees declares none and stages none
+      - file: e2e/backup.spec.ts
+        repo: web
+        name: a backup carries the re-import keys, a split and the learned payees into the restored book
+    related: [R-DATA-70, R-DATA-93, T-DATA-17, C-DATA-121]

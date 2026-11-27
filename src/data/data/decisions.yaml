@@ -925,14 +925,18 @@ items:
       - **b) keep the order number on the booking** · a new field on every booking, synced · a migration on the phone and on the server · the booking form shows the order row on phone and web · backup and export carry it
       - **c) keep the bank's whole text on the booking** · the same migrations · the order link, and whatever else the text says, can be read later · more personal text stored and synced
       - recommended: a
-      - built 2026-11-27 · app `043e5da4b` · web `b24ad68` · server `4ca891b`, not applied (T-DATA-16) · the backup and the JSON of *Download all data* carry it · the bookings CSV does not (D-DATA-96)
+      - built 2026-11-27 · app `043e5da4b` · web `b24ad68` · server `4ca891b`, not applied (T-DATA-16) · the backup and the JSON of *Download all data* carry it · the bookings CSV has the number in a column of its own (D-DATA-96)
     related: [R-DATA-98, T-DATA-16, D-DATA-96]
   - id: D-DATA-96
     question: "Amazon order on the booking · should the bookings CSV get a column for the order number?"
-    status: open
+    status: decided
     date: 2026-11-27
     answer: |
-      - today: the order is in the backup and in the JSON of *Download all data* · the bookings CSV (export, Budget Book, the ZIP's `bookings.csv`) has no column for it
+      - **b) one more column `order_number`** (Gerald, 2026-11-27) · the bare order number, behind `to_amount` · empty for a booking without an order · the booking id stays the last column where it is written
+      - in every bookings CSV: the export, the Budget Book's, the `bookings.csv` of *Download all data* · app `bd63a4c7a` · web `7adb3a8` (bookings list, label page, category page, book export) · device check C-DATA-122
+      - export only: a Money Koi CSV read back in ignores the column, no order link comes back
+      - the import's stored sample files did not have to change: they stand for older files, which still import
+      - was: the order is in the backup and in the JSON of *Download all data* · the bookings CSV (export, Budget Book, the ZIP's `bookings.csv`) has no column for it
       - the CSV's header is frozen (`BOOKING_EXPORT_AI_CONTEXT.md` §7) · a column was added once before, for the foreign amounts (2026-11-11)
       - **a) leave the CSV as it is** · nothing to build · a spreadsheet does not see the order number
       - **b) one more column `order_number`** · app + web export, the frozen samples of the import change · a spreadsheet can be matched with Amazon's order list · importing that file again does not bring the link back

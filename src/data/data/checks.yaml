@@ -244,6 +244,10 @@ groups:
         text: "After T-DATA-16 · bank import of a real file with an Amazon row → import → open that booking in the book: the order row under the tags, the same as in the import · tap → number on the clipboard, the order opens at Amazon · copy button → check mark · change the category, save, reopen → the row is still there · split it in the form → each part shows the row · ⋮ › *Book again* → the copy has no order row · second phone on the same book → the row is there after a sync · a booking from an import before 2026-11-27 → no row"
       - id: C-DATA-120
         text: "Web, after T-DATA-16 and a deploy · import a file with an Amazon row → open the booking → the order row as in the import's panel · tap copies and opens the order in a new tab · a booking imported on the phone shows it too · backup on the web → restore into a new book → the order row is still there"
+      - id: C-DATA-121
+        text: "Web, after a deploy · a book with imported bookings, one split purchase and learned payees → *Create backup* → restore the file into a new book → the split is still one purchase · Settings › *Learned payees* lists them · import the same bank file → every row *already in the book* · then, in the first book: forget one learned payee, *set back* with that file → it is back, the others untouched"
+      - id: C-DATA-122
+        text: "After T-DATA-16 · phone: export the bookings of a month that holds an imported Amazon booking → open the CSV in a spreadsheet → column `order_number` behind `to_amount` holds the order number as text (the leading zero stays), empty in every other row · web: the same from the bookings list · import that CSV into another book → imports as before, no order row on the booking"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
