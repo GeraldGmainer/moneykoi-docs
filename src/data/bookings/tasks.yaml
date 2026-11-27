@@ -9,6 +9,7 @@ items:
       - order: the server Gerald tests against first → then test the build · prod **before** the release build ships (released apps and the web keep working with it applied)
       - local: `supabase migration up` · dev / prod: as every migration (CI pushes)
       - until it is applied anywhere, a schema change edits this file (D-PLAT-36) · tell the agent once it is applied
+      - since 2026-11-27 `20261127120000_booking_order_ref.sql` (T-DATA-16) copies `rewind_columns` and `restore_book_apply` from this file · a change of either here has to be repeated there, or the later file puts the older body back
   - id: T-BKG-02
     title: Multi-currency · web shows, the app enters (D-BKG-35)
     owner: ai

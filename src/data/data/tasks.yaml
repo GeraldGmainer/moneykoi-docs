@@ -150,3 +150,27 @@ items:
       - added 2026-11-27, the decisions of that day: C-DATA-115 … 117 (a learned payee per kind, a tie is no guess, the remembered card bill) · they need two month files and a book with earlier bookings
       - added 2026-11-27: C-DATA-118, the move from screen to screen and from question to question · only a phone shows whether it feels right
       - added 2026-11-27, the third look on the phone: the triage card with the text under the name, the pencil beside *Choose a category* on a 360 dp phone, the row editor without the *Income or expense* switch — part of C-DATA-110 and C-DATA-112
+      - added 2026-11-27: C-DATA-119 (the Amazon order on the booking) · only after T-DATA-16 · web C-DATA-120
+  - id: T-DATA-16
+    title: Order number on the booking · apply the server migration
+    owner: gerald
+    detail: |
+      - `moneykoi-supabase/supabase/migrations/20261127120000_booking_order_ref.sql` · commit `4ca891b` on `develop` · adds `booking.order_ref` (text, empty or 3–120 characters) and lets restore and rewind carry it (D-DATA-95)
+      - **`main` needs it since 2026-11-27** (app `043e5da4b`): every build of `main` names the column in every booking pull and push · against a server without it no booking syncs · the web the same once it is deployed
+      - **after** `20261123130000_multi_currency.sql` (T-BKG-01): the file stops with a message when that one is missing · one run applies both in order
+      - local: `cd ~/Projects/moneykoi/moneykoi-supabase && supabase migration up` · dev / prod: as every migration (CI pushes) · prod **before** an app or web build with the field ships (released apps keep working with it applied)
+      - afterwards: the read-only SELECTs at the end of the file
+      - the two functions it re-creates are copies of the multi-currency file's, checked by script: 4 lines differ, each only gains the column
+      - not verified, no database was touched: that it applies on the real Postgres, the length check on real rows, a restore and a rewind carrying an order, a second run of the file
+      - web `b24ad68`: before the migration only an import that holds a row with a shop order fails (that batch of bookings is refused → partial import with *Undo*) · every other import, the booking page, saving and bulk edit work · a web backup leaves the column out until then
+      - a test phone that ran an earlier build keeps working: the phone's own column comes with database version 30 on the next start
+    related: [T-BKG-01, R-DATA-98, D-DATA-95, C-DATA-119, C-DATA-120]
+  - id: T-DATA-17
+    title: Web backup · carry the re-import key, the split group and the learned payees
+    owner: ai
+    detail: |
+      - E-DATA-139 · `moneykoi-web/src/lib/backup/backup-entity.ts`: `booking.import_ref` and `booking.split_group_id` are in no column list, `import_payee_rule` (entity 23 of `BACKUP_FORMAT.md` §4) is no entity
+      - the columns as optional lists in deploy order, before the multi-currency one · the split group regenerated on a restore into a new book, as the app does · the learned payees as an entity
+      - check first which of `20261110160000_bank_import.sql` and `20261114100000_booking_split_group.sql` are applied on prod: a required column the server lacks breaks every web backup
+      - also check what the web passes on from a phone-made file (restore and rewind)
+    related: [E-DATA-139, R-DATA-70]

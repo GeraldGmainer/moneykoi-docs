@@ -240,6 +240,10 @@ groups:
         text: "A book with a credit card account, Pro → a *Kreditkartenabrechnung* row › row editor › *Make it a transfer* → the card → import · next month's file: the bill arrives as a transfer to the card, nothing asked · *Not a transfer* on it → the month after it is an ordinary row again · a book that never made a bill a transfer still gets it as an expense (D-DATA-93)"
       - id: C-DATA-118
         text: "Bank import on the phone → pick a file: the start gives way to the swimming koi, then to the account question or the overview, each coming in from the right · *Answer questions*: every answered question leaves to the left and the next comes from the right, the last one brings the overview back from the left · back (button and gesture) is the mirror · a tap during the move does nothing wrong · system setting *Remove animations* → screens swap at once · does it feel right, or should the slide be longer (D-DATA-72)"
+      - id: C-DATA-119
+        text: "After T-DATA-16 · bank import of a real file with an Amazon row → import → open that booking in the book: the order row under the tags, the same as in the import · tap → number on the clipboard, the order opens at Amazon · copy button → check mark · change the category, save, reopen → the row is still there · split it in the form → each part shows the row · ⋮ › *Book again* → the copy has no order row · second phone on the same book → the row is there after a sync · a booking from an import before 2026-11-27 → no row"
+      - id: C-DATA-120
+        text: "Web, after T-DATA-16 and a deploy · import a file with an Amazon row → open the booking → the order row as in the import's panel · tap copies and opens the order in a new tab · a booking imported on the phone shows it too · backup on the web → restore into a new book → the order row is still there"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

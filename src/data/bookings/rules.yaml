@@ -388,7 +388,7 @@ items:
     title: Editing, merging, deleting a split
     text: |
       - splitting an existing booking keeps it as part one → its goal or loan link, its rule and its history stay
-      - only that part belongs to the recurring rule · new parts never do
+      - only that part belongs to the recurring rule · new parts never do · an imported booking's shop order goes onto every part (R-DATA-98)
       - a part's sheet: bin icon removes it · down to one part = one booking again
       - merge icon → *Merge into one booking*: one booking with the total
       - *Delete* → *Delete split booking?* → every part to the trash · *Undo* brings all back
@@ -474,7 +474,7 @@ items:
     text: |
       - an existing booking → ⋮ › *Book again* · or select exactly one booking → *Book again* in the bar
       - opens a **new** booking, dated today · amount, category, account, description, tags copied
-      - receipt, recurring link and creator are not copied · the original stays as it is
+      - receipt, recurring link, creator and an imported booking's shop order (R-DATA-98) are not copied · the original stays as it is
       - a split purchase is copied whole, as a new purchase
       - unsaved changes on the open form → *Discard / Keep editing* first
       - not on a balance correction or an opening balance · not for read-only members
@@ -482,7 +482,7 @@ items:
     related: [R-BKG-57]
     tests:
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
-        name: a copy is a new booking dated today, without the receipt or the recurring slot of the original
+        name: a copy is a new booking dated today, without the receipt, the shop order or the recurring slot of the original
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
         name: a split purchase repeats whole, as new parts in a new group
       - file: test/features/booking_bulk/ui/transaction_list_selection_test.dart

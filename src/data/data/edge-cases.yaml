@@ -1274,3 +1274,60 @@ items:
         repo: web
         name: 'shows the order behind an Amazon row: a link that copies the number and opens the order page in a new tab, and a copy button'
     related: [R-DATA-98, D-DATA-95]
+  - id: E-DATA-136
+    group: Bank import
+    title: "An Amazon booking imported before 2026-11-27 has no order link"
+    when: "A booking from an earlier bank import · its form is opened"
+    then: |
+      - no order row · the order number was not stored before the field existed (D-DATA-95)
+      - importing the same file again adds nothing: the row counts as *already in the book* and no booking is touched
+      - the number is still on the import row while that file is open
+      - nothing fills old bookings in · a way to do that would be new work
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a booking without an order, or with one this build cannot read, shows no order row
+    related: [R-DATA-98, D-DATA-95]
+  - id: E-DATA-137
+    group: Bank import
+    title: "A stored order link naming another site must never open it"
+    when: "A shared book, or a hand-edited backup · a booking's stored order names a site or a number the app did not write"
+    then: |
+      - fixed by design 2026-11-27 · the link is built from the app's own shop table, the stored site only picks one of the sites that table lists · anything else opens the shop's home site
+      - the number has to fit the shop's pattern as a whole · a number with anything attached, a shop the app does not know, a value in another shape → no order row
+      - such a value is left in the booking as it is · a save neither repairs nor removes it
+      - same on the web (shared cases, a test fails on drift)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/domain/import_bank_row_test.dart
+        name: what a booking keeps of an order reads back as its link, and a value nobody knows as nothing (the shared cases)
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a booking without an order, or with one this build cannot read, shows no order row
+    related: [R-DATA-98, D-DATA-95]
+  - id: E-DATA-138
+    group: Backup files
+    title: "A hand-edited backup with a broken order value fails the restore"
+    when: "A `.moneykoi` file edited by hand · a booking's order value is empty text or longer than 120 characters · restore into a Cloud book"
+    then: |
+      - the server refuses the whole restore, nothing is written · a rewind reports a conflict
+      - the app and the web never write such a value: no order is `null`, an order is about 40 characters
+      - a file from an older version has no order value at all → restores as before, without order links
+    status: by-design
+    risk: low
+    related: [R-DATA-93, R-DATA-98, T-DATA-16]
+  - id: E-DATA-139
+    group: On the web
+    title: "A backup made on the web loses the re-import key, split purchases and learned payees"
+    when: "Backup created in the browser · restored anywhere, or used to set a book back"
+    then: |
+      - found 2026-11-27 while the shop order was added · not fixed yet (T-DATA-17)
+      - the file has no re-import key → next month's bank file no longer knows those bookings as *already imported* · the ±3-day check still lists them as possible duplicates
+      - the file has no split group → a split purchase comes back as separate bookings
+      - the file has no learned payees → they are gone after a restore
+      - a backup made on the phone is complete · a phone-made file restored on the web: not checked what the web passes on
+      - seen in the code (`moneykoi-web/src/lib/backup/backup-entity.ts`, the booking columns and the list of tables) · not reproduced with a real restore
+    status: known-issue
+    risk: medium
+    related: [R-DATA-70, R-DATA-93, T-DATA-17]
