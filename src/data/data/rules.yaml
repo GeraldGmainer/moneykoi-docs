@@ -1522,6 +1522,7 @@ items:
       - start (2026-11-26, D-DATA-86): the koi over *Read in the bank's bookings* (simple: *Read in bookings from a file*) and *The app sorts the file and asks only what it can't tell* · a card of three steps: *Export the bookings from online banking as CSV or Excel* (simple: from the other app or spreadsheet) · *Choose that file here* · *Check, then import* with *Nothing is saved before Import* · under it *An import can be undone* · *Rows imported earlier are recognized and left out* · the free-imports line · the button · was: one sentence and a trust line over an empty screen
       - while the file is read the koi bobs on the water, a ripple under it and bubbles rising, over *Reading the file…* · still when the phone reduces motion · was: a still koi
       - asked on the way only when needed: *Columns* (R-DATA-104) · the file's account (R-DATA-114)
+      - **from screen to screen the page moves** (2026-11-27, phone): the next screen comes in from the right with a short fade, back from the left · start → reading → account → overview → each question → the lists → the result · the same move as between the bottom tabs · none when the phone reduces motion · was: the screen simply swapped, also from one question to the next
       - the overview (2026-11-26, D-DATA-87): the file, its period and bookings · the account (› opens the list) · notes only when something needs attention: a subcategory or a taken account name (red, Import waits), rows that could not be read, another currency · then **Ready** · **Open** · **Left out**, each with its total, splitting the file's bookings once:
       - **Ready** = what Import writes, the number on the button: *Sorted automatically* (*Sorted* once a row was answered by hand) · *Transfers between own accounts* (settled ones, a suggestion included)
       - **Open**: *Transfers between own accounts* still waiting for their account · one part per marketplace (refunds: *Amazon · Income*) · *Without a category* · a part that asks says *{n} questions* in orange · a tap leads to its question or the triage list
@@ -1536,6 +1537,10 @@ items:
       - *Import* with rows still open → R-DATA-117 · a category that needs its subcategory or a taken account name blocks it in red
     source: BOOKING_IMPORT §1, §9, §12
     tests:
+      - file: test/features/data_import/ui/import_step_switcher_test.dart
+        name: deeper comes in from the right while the old screen leaves to the left; back is the mirror
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: 'from one question to the next, and back to the overview, the page moves: both screens share it for the length of the move'
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
         name: a file that reads and names its accounts opens on the overview, checked against the book, and nothing is written
       - file: test/features/data_import/domain/import_review_bank_test.dart

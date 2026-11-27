@@ -238,6 +238,8 @@ groups:
         text: "A book that holds one payee under two categories, no learned payee → the next file's row of that payee is not guessed: it is on the triage list, both categories as its first chips · a payee the book holds under one category is still guessed (D-DATA-94)"
       - id: C-DATA-117
         text: "A book with a credit card account, Pro → a *Kreditkartenabrechnung* row › row editor › *Make it a transfer* → the card → import · next month's file: the bill arrives as a transfer to the card, nothing asked · *Not a transfer* on it → the month after it is an ordinary row again · a book that never made a bill a transfer still gets it as an expense (D-DATA-93)"
+      - id: C-DATA-118
+        text: "Bank import on the phone → pick a file: the start gives way to the swimming koi, then to the account question or the overview, each coming in from the right · *Answer questions*: every answered question leaves to the left and the next comes from the right, the last one brings the overview back from the left · back (button and gesture) is the mirror · a tap during the move does nothing wrong · system setting *Remove animations* → screens swap at once · does it feel right, or should the slide be longer (D-DATA-72)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
