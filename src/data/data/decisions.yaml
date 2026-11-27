@@ -879,9 +879,11 @@ items:
     related: [R-DATA-99, R-DATA-107, E-DATA-122]
   - id: D-DATA-92
     question: "Learned payees · a line is now a payee and a kind of payment, a learned payee still one category per payee: what does the next file do with a landlord's rent and heating?"
-    status: open
+    status: decided
+    date: 2026-11-27
     answer: |
-      - asked 2026-11-26 · nothing built
+      - **a) per payee and kind of payment** (Gerald, 2026-11-27) · asked 2026-11-26 · built the same day (R-DATA-85)
+      - no new table or column: the kind's rule is kept beside the payee's in the same field · a new kind of a learned payee is asked once (E-DATA-129)
       - **a) learn per payee and kind of payment** · the rule's key gets the three words · rent and heating each arrive sorted next month · old rules keep working for payees with one kind · app + web + the learned payees page
       - **b) leave it per payee** (today) · the last pick wins: both rows arrive with one category, marked *Learned*, one of them wrong
       - **c) per payee, but no rule once its lines got different categories** · such a payee is asked again every month
@@ -889,9 +891,11 @@ items:
     related: [D-DATA-89, R-DATA-103]
   - id: D-DATA-93
     question: "A book that keeps the credit card as an account · the card's bill is no transfer any more (D-DATA-88): remember *Make it a transfer*?"
-    status: open
+    status: decided
+    date: 2026-11-27
     answer: |
-      - asked 2026-11-26 · nothing built
+      - **b) remembered per book** (Gerald, 2026-11-27) · asked 2026-11-26 · built the same day (R-DATA-105, E-DATA-131)
+      - only a bill made a transfer by hand teaches it · the card's own file never does, so a book that sorts its bills is untouched
       - **a) no** (today) · each bill is turned into a transfer by hand in the row editor · 12 a year
       - **b) yes, per book** · once a bill was made a transfer by hand, the next bills with that IBAN arrive as transfers again
       - **c) ask once** · the card question comes back as *Is the card an account of this book?*
@@ -899,9 +903,10 @@ items:
     related: [D-DATA-88, R-DATA-105]
   - id: D-DATA-94
     question: "Category guess · a payee the book already booked under two categories (a landlord: rent ×2, heating ×1): the next file's heating row is still guessed as rent, by a word of the earlier bookings. Keep that last step?"
-    status: open
+    status: decided
+    date: 2026-11-27
     answer: |
-      - asked 2026-11-26 · nothing built · found while porting D-DATA-89, checked in the app: such a row arrives sorted as the most used category and never reaches the triage list or its chips
+      - **a) a tie is no answer** (Gerald, 2026-11-27) · built the same day (R-DATA-40, E-DATA-128, E-DATA-130) · asked 2026-11-26 · found while porting D-DATA-89, checked in the app: such a row arrives sorted as the most used category and never reaches the triage list or its chips
       - the rule of 2026-11-24 (a text booked two ways is no answer, F14) covers the whole text only, not its words
       - **a) a tie is no answer** · the word step answers only when one category matches more words than any other · the row stays open, both categories as its first chips · a shop booked once under another category is asked again too, unless the bank table knows it
       - **b) only a clear majority answers** · e.g. 80 % of that payee's bookings in one category

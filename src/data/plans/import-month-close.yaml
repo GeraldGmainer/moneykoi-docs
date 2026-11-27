@@ -43,8 +43,14 @@ agents:
     done: 2026-11-26
   - text: "Split from any open row, like the booking form · folding row · app (D-DATA-91)"
     done: 2026-11-26
-  - text: "Learned payees per kind of payment · waits for D-DATA-92"
-  - text: "Guess from history words, payee booked two ways · waits for D-DATA-94"
+  - text: "Web: split from the lists, the folding row, the triage card (D-DATA-91)"
+    done: 2026-11-27
+  - text: "Learned payees per kind of payment (D-DATA-92)"
+    done: 2026-11-27
+  - text: "A tie of words is no guess, payee booked two ways (D-DATA-94)"
+    done: 2026-11-27
+  - text: "A card bill made a transfer by hand is remembered (D-DATA-93)"
+    done: 2026-11-27
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"

@@ -388,7 +388,7 @@ items:
         - a booking of the book with exactly this payee or purpose
         - a category name of the book as whole words · *Miete November* → *Miete*
         - the bank tables · chains and providers (*SPAR*, *OMV*, *ORF*, *LIWEST* …) · then category words (*Miete*, *Gehalt*, *Kindergarten*) · whole words only
-        - a word of an earlier booking
+        - a word of an earlier booking · **only when one category has more of the row's words than any other** (D-DATA-94, 2026-11-27) · a tie is no answer: the row stays open, the tied categories as its first chips (R-DATA-103) · app + web · was: the most used one won, so a landlord booked as rent twice and heating once put *Miete* on the next heating row
       - never part of a word (*SPAR* is not *Sparen*) · never the quick-booking keyword map · Amazon guesses nothing
       - app and web guess the same (shared vector file)
       - Amazon and shop-less PayPal get **no guess at all** since 2026-11-16, not from earlier bookings either · before: a book with one *Amazon → Other* put *Other* on every order · a paired duplicate or recurring payment still brings its category
@@ -416,7 +416,9 @@ items:
         name: rows still without a category leave the overview open, and nothing blocks Import
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: 'a pill gives one row its category and ticks it; "same category" for the other rows of the payee never ticks (D-DATA-82)'
-    related: [D-DATA-15, R-DATA-75, R-DATA-85, D-DATA-54, R-DATA-103]
+      - file: test/features/data_import/use_cases/prepare_import_use_case_test.dart
+        name: 'a tie is no answer (D-DATA-94): a payee whose words the book booked two ways stays open with both as its hints, and a weaker clue does not decide'
+    related: [D-DATA-15, R-DATA-75, R-DATA-85, D-DATA-54, D-DATA-94, R-DATA-103]
   - id: R-DATA-34
     group: CSV import
     title: Duplicates start unticked
@@ -804,8 +806,12 @@ items:
     group: Bank import
     title: Learned payees
     text: |
-      - **Pro** · payee → category · per book · synced
+      - **Pro** · payee and kind of payment → category · per book · synced
       - taught only by a category **picked or changed** in the import · never an accepted guess
+      - **per kind of payment since 2026-11-27** (D-DATA-92) · the kind is the triage line's: the first three words of the bank's text (R-DATA-103) · a landlord's *Miete* and *Heizkosten* are two rules, each arrives sorted next month · a text that names no kind teaches the payee as a whole · was: one category per payee, the last pick, and both rows arrived *Learned* with it
+      - a new kind of a learned payee is asked once (E-DATA-129) · a rule from before keeps answering every row of its payee until one of its kinds is sorted differently · then each kind seen in that file gets its own rule and a new one is asked
+      - Settings › *Learned payees*: the payee, under it the kind before the category · web: the kind before the side, the category in the picker beside it
+      - app + web the same, one shared case file (keys, which rule answers, what an import writes)
       - next file: the rule beats the category the file names → *Learned*
       - read by the import only · remembers the category only
       - `REWE MARKT 4711` = `REWE Markt GmbH` · a refund is its own rule
@@ -819,7 +825,13 @@ items:
         name: a rule answers before the file category, for the normalized payee and the row side only
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: the key folds case, umlauts, digits and punctuation, and is cut to 64
-    related: [D-DATA-24, D-DATA-31, R-DATA-89]
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: a pick teaches its kind of payment, the payee only when the text names none (D-DATA-92, the shared cases)
+      - file: test/features/data_import/domain/import_payee_rules_test.dart
+        name: which rule answers a row (the shared cases)
+      - file: test/features/data_import/ui/import_management_pages_test.dart
+        name: 'a payee learned per kind of payment is a row per kind: the payee as its title, the kind before the category (D-DATA-92)'
+    related: [D-DATA-24, D-DATA-31, D-DATA-92, R-DATA-89, R-DATA-103]
   - id: R-DATA-86
     group: Bank import
     title: Editing a row in Review
@@ -1238,7 +1250,7 @@ items:
       - **cash withdrawal:** *SB-Behebung*, *Bargeldauszahlung*, *Bargeldabhebung*, *Geldautomat*, *GAA*, *ATM*, *Cash withdrawal*, *現金引出* … as a whole word · *Atmos Energie* is not
       - also cash: a card row whose payee **starts with `SM.`** · a cash machine on a DKB card statement, *SM.STEYR.…/STEYR* (T-DATA-14, Gerald 2026-11-24) · only with the dot at the very start: *SM Mode GmbH* is a shop
       - **a credit card's bill is never a transfer** (D-DATA-88, Gerald 2026-11-26) · *Kreditkartenabrechnung*, *Kartenabrechnung*, *Visa-Abrechnung*, *Mastercard-Abrechnung*, *Credit card statement* … · an ordinary row on the triage list, to sort or to split (R-DATA-99) · also when the other side is the own name or its IBAN an own account's · no guess and no learned payee: what the card paid for changes every month · was until 2026-11-26: a transfer to the book's only credit card account
-      - a book that keeps the card as an account: *Make it a transfer* in the row editor, per bill
+      - a book that keeps the card as an account: *Make it a transfer* in the row editor **once** · remembered per book since 2026-11-27 (D-DATA-93): the next bills with that IBAN arrive as transfers to that account, nothing asked · *Not a transfer* on such a bill forgets it · only a bill teaches this, never the card's own file or another row to the card · a bill without an IBAN in the file stays by hand · app + web, the phone and the browser read the same remembered entry · was: by hand per bill, 12 a year
       - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash per direction · cash → the book's only cash account is answered without a question
       - *Which account is this?* · *{n} bookings with {name} ··{last4}* · two of its rows · the book's accounts, never the file's own · *New account* (R-DATA-115) · *Not an own account* → the rows go back to the payees (R-DATA-103)
       - a row still without its account stays out · it is never booked as an expense by a guess · rest into one category never takes it
@@ -1253,6 +1265,10 @@ items:
         name: only cash account; an own transfer waits for a pick; a card bill is no transfer
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'a card bill is never a transfer: not to the own name, and not by an own IBAN (D-DATA-88)'
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: 'a bill once made a transfer by hand is one again, to that account: only what a bill taught counts (D-DATA-93)'
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: a bill that arrived as a transfer and was turned off is an ordinary row again next time
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: a pick sets the account for every row; null books them with a category, back on the payee lines
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
@@ -1282,7 +1298,7 @@ items:
         repo: web
         name: the word lists and the cash machine prefixes are the vector file (T-DATA-14, D-DATA-88)
     checks: [C-DATA-082, C-DATA-104, C-DATA-109]
-    related: [D-DATA-54, D-DATA-88, R-DATA-103, R-DATA-89, E-DATA-103, E-DATA-118, J-DATA-22]
+    related: [D-DATA-54, D-DATA-88, R-DATA-103, R-DATA-89, E-DATA-103, E-DATA-118, J-DATA-22, D-DATA-93, E-DATA-131]
   - id: R-DATA-100
     group: Bank import
     title: Same category for the rest

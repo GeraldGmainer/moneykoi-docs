@@ -232,6 +232,12 @@ groups:
         text: "*View bookings* › *Without a category* → pick a category on a row: the row shows it for a moment, then folds away · the number on *Without a category* slides down by one, *New* stays · *Apply to all* → the named rows fold away together · system setting *Remove animations* → the row is gone at once"
       - id: C-DATA-114
         text: "Web › import, a bank file → *Sort*: two cards of one payee differ in the line under the name · *{n} bookings ⌄* opens the bookings · *Split* on a booking → the panel on its parts, part 1 the whole amount · close it untouched → no *Discard?* · fill both parts → *Apply* → the booking leaves the card · *View bookings* › *Without a category*: the split icon beside *Choose a category* → the same panel · pick a category → the row stays half a second with it, folds away, the count on the tab rises to the new number · the system's *Reduce motion* → gone at once · Safari and Firefox, German and Japanese, a 390 px window (D-DATA-91, E-DATA-123)"
+      - id: C-DATA-115
+        text: "Bank import, Pro, two month files of one landlord → file 1: *Miete* on the rent card, *Heizung* on the heating card → import · Settings › *Learned payees*: the landlord twice, each row with its kind before the category · file 2: both rows arrive *Learned* with their own category · a text not seen before from that payee (*Betriebskosten*) is on the triage list, not learned · a payee learned before 2026-11-27 still arrives as before (D-DATA-92)"
+      - id: C-DATA-116
+        text: "A book that holds one payee under two categories, no learned payee → the next file's row of that payee is not guessed: it is on the triage list, both categories as its first chips · a payee the book holds under one category is still guessed (D-DATA-94)"
+      - id: C-DATA-117
+        text: "A book with a credit card account, Pro → a *Kreditkartenabrechnung* row › row editor › *Make it a transfer* → the card → import · next month's file: the bill arrives as a transfer to the card, nothing asked · *Not a transfer* on it → the month after it is an ordinary row again · a book that never made a bill a transfer still gets it as an expense (D-DATA-93)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

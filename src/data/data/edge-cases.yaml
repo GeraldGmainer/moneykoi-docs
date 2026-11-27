@@ -804,7 +804,7 @@ items:
     when: a bank file with money moved to the own savings, an ATM withdrawal or the monthly credit card bill
     then: |
       - fixed 2026-11-15 (D-DATA-54 step 3) · app Pro, web always · own transfers and cash withdrawals are booked as transfers between own accounts (R-DATA-105)
-      - **the card bill is an expense again since 2026-11-26, on purpose** (D-DATA-88, Gerald): to sort or to split into what the card paid for · a book that also imports the card's own file turns the bill into a transfer by hand, or it counts twice (D-DATA-93, open)
+      - **the card bill is an expense again since 2026-11-26, on purpose** (D-DATA-88, Gerald): to sort or to split into what the card paid for · a book that also imports the card's own file turns the bill into a transfer by hand, or it counts twice · once is enough since 2026-11-27: the book remembers it (D-DATA-93, E-DATA-131)
       - was: every such row needed an expense category · on Gerald's files: DKB 24 rows to the own name + 12 card bills, ELBA 13 ATM withdrawals
       - a one-word name (*Erika*) or a card payment from the card's own bank stays a normal row
     status: fixed
@@ -1022,7 +1022,7 @@ items:
     then: |
       - fixed 2026-11-26 (D-DATA-89) · a line is a payee **and** a kind of payment: the first three words of the bank's text, numbers and dates ignored (R-DATA-103)
       - was: one line per payee · one chip put all 57 landlord rows into one category · *Apply to all* did the same from a single row
-      - Amazon and shop-less PayPal stay one line · a learned payee is still one category per payee (D-DATA-92, open)
+      - Amazon and shop-less PayPal stay one line · a learned payee is kept per kind too since 2026-11-27 (D-DATA-92, E-DATA-127)
     status: fixed
     risk: medium
     tests:
@@ -1127,3 +1127,79 @@ items:
         repo: web
         name: a marketplace with purchases and refunds has a line per side, each its own row of the list
     related: [R-DATA-116]
+  - id: E-DATA-127
+    group: Bank import
+    title: "A learned landlord put the rent's category on the heating row"
+    when: "Pro · one payee paid for two things · both sorted in one import · the next month's file"
+    then: |
+      - fixed 2026-11-27 (D-DATA-92) · a pick teaches the payee's kind of payment · rent and heating are two rules and each arrives *Learned* with its own category (R-DATA-85)
+      - was: one rule per payee, the last pick · both rows arrived *Learned* with it, one of them wrong and easy to miss
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: a pick teaches its kind of payment, the payee only when the text names none (D-DATA-92, the shared cases)
+      - file: test/features/data_import/domain/import_payee_rules_test.dart
+        name: which rule answers a row (the shared cases)
+      - file: src/app/(main)/bookings/import/lib/shared-vectors.test.ts
+        repo: web
+        name: the constants are the vector file, and a key of a kind fills the server column exactly
+    related: [D-DATA-92, R-DATA-85, E-DATA-120]
+  - id: E-DATA-128
+    group: Bank import
+    title: "A payee the book booked two ways was guessed as the more used one"
+    when: "no learned payee · the book holds a landlord as rent twice and heating once · the next file's heating row"
+    then: |
+      - fixed 2026-11-27 (D-DATA-94) · a tie of words is no answer · the row stays on the triage list with both categories as its first chips (R-DATA-40)
+      - was: guessed *Miete*, ticked, never asked
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/use_cases/prepare_import_use_case_test.dart
+        name: 'a tie is no answer (D-DATA-94): a payee whose words the book booked two ways stays open with both as its hints, and a weaker clue does not decide'
+      - file: test/shared/categorization/booking_history_index_test.dart
+        name: the categories a word was booked under, the one with the most words first; clear only when one has more words than any other (D-DATA-94)
+      - file: src/lib/categorization/booking-history-index.test.ts
+        repo: web
+        name: the categories a word was booked under, the one with the most words first; clear only when one has more words than any other (D-DATA-94)
+    related: [D-DATA-94, R-DATA-40, R-DATA-103]
+  - id: E-DATA-129
+    group: Bank import
+    title: "A new kind of payment of a learned payee is asked"
+    when: "Pro · a payee with a rule per kind · a file with a text the book has not seen from that payee (the landlord's yearly *Betriebskosten*, a shop whose text starts with other words)"
+    then: |
+      - by design (D-DATA-92) · the row is on the triage list once, its pick is the rule of that kind
+      - the other way would put the last pick on it, marked *Learned*
+      - a payee whose rule is older than 2026-11-27 keeps one category for every row until one of its kinds is sorted differently
+    status: by-design
+    risk: low
+    related: [D-DATA-92, R-DATA-85]
+  - id: E-DATA-130
+    group: Bank import
+    title: "A shop the book once booked under another category is asked again"
+    when: "no learned payee, not a chain the bank table knows · the book holds the shop under two categories, however uneven (20 × groceries, 1 × household)"
+    then: |
+      - by design (D-DATA-94) · a tie of words is no answer, and how often a category was used does not break it · the row is on the triage list, the more used category as its first chip
+      - with Pro one pick there teaches the payee's kind and the question is gone
+    status: by-design
+    risk: low
+    related: [D-DATA-94, R-DATA-40]
+  - id: E-DATA-131
+    group: Bank import
+    title: "A card bill had to be made a transfer every month"
+    when: "Pro · a book that keeps the credit card as an account · since D-DATA-88 the bill is an expense row"
+    then: |
+      - fixed 2026-11-27 (D-DATA-93) · *Make it a transfer* once · the next bills with that IBAN arrive as transfers to that account (R-DATA-105)
+      - only a bill teaches it · the card's own file and other rows to the card never turn a bill into a transfer · a book that sorts or splits its bills sees no change
+      - a bill without an IBAN in the file cannot be remembered
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: 'a bill once made a transfer by hand is one again, to that account: only what a bill taught counts (D-DATA-93)'
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: 'an IBAN a file header gave still takes the bill: the header never says the bill is a transfer; undo forgets it'
+      - file: src/app/(main)/bookings/import/lib/own-ibans.test.ts
+        repo: web
+        name: 'a bill once made a transfer by hand is one again, to that account: only what a bill taught counts (D-DATA-93)'
+    related: [D-DATA-93, D-DATA-88, R-DATA-105]
