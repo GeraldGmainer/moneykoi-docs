@@ -414,9 +414,11 @@ items:
     related: [D-PLAT-38, R-PLAT-38, R-PLAT-22]
   - id: D-PLAT-40
     question: "Fonts · most text is drawn in the phone's system font, only list rows and chips in Inter: make Inter the one font?"
-    status: open
+    status: decided
+    date: 2026-11-27
     answer: |
-      - asked 2026-11-27 · nothing built · found while checking the import screens
+      - **a) Inter everywhere, as its own pass** (Gerald, 2026-11-27) · built the same day (R-PLAT-39, E-PLAT-29) · found while checking the import screens
+      - measured: the whole test suite with the real fonts loaded, before and after · no test newly failing, no row overflowing · the import screens rendered at 360 dp in English, German and Japanese · the phone look is T-PLAT-44
       - the theme asks for Inter (`fontFamily: 'Inter'`) and then hands over a text theme that still names the platform's font, which wins · measured from `createTheme()`: body, label and title styles → Roboto on Android, the system font on iPhone · list row titles, their subtitles, chips and snackbars → Inter · app bar titles → no family, the system font
       - seen as: a pill or a button beside a list row is set in another font than the row
       - **a) Inter everywhere, as its own pass** · one change in `lib/app/ui/theme.dart` · Inter runs wider than Roboto, so tight rows can wrap or cut · the whole test suite, the key screens rendered at 360 dp in three languages, then a phone check

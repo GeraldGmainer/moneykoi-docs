@@ -324,3 +324,17 @@ items:
       - file: test/features/min_version/ui/min_version_gate_test.dart
         name: below the floor the block replaces the shell, with update and save-all-data
     related: [R-PLAT-37, T-PLAT-40]
+  - id: E-PLAT-29
+    group: Screen & layout
+    title: Most text was drawn in the phone's own font
+    when: "every screen · a button, a pill, a tab, an app bar title or a bottom bar label beside a list row"
+    then: |
+      - fixed 2026-11-27 (D-PLAT-40) · Inter everywhere (R-PLAT-39)
+      - was: the theme asked for Inter, but the text styles it was built from still named the platform's font, which won · list rows, chips and messages named Inter themselves and were the exception
+      - Inter runs a little wider than Roboto · no row overflowed in the test suite run with the real fonts · tight rows on the smallest phone are the phone check C-PLAT-040
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/app/ui/theme_fonts_test.dart
+        name: 'a style the theme builds from scratch names the font too: it replaces the ambient style'
+    related: [D-PLAT-40, R-PLAT-39]

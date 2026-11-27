@@ -241,3 +241,16 @@ items:
       - file: test/features/min_version/ui/min_version_gate_test.dart
         name: below the floor the block replaces the shell, with update and save-all-data
     related: [D-PLAT-35, T-PLAT-40, C-PLAT-038, E-PLAT-27, E-PLAT-28]
+  - id: R-PLAT-39
+    group: Screen & layout
+    title: One text font
+    text: |
+      - **Inter** for every text · **Poppins** only where a headline, a section title or a balance figure asks for it (D-PLAT-40, 2026-11-27)
+      - Android and iPhone read the same · Japanese falls back to the system's glyphs, Inter has none
+      - was: only list rows, chips and messages were Inter · app bar titles, bottom bar labels, buttons, pills, tabs, fields and chart tooltips were drawn in the phone's own font (Roboto, San Francisco)
+      - code: a style built from scratch names the font itself (a bar title, a tab, painted chart text) · `THEME_AI_CONTEXT.md` §6
+    source: THEME §6
+    tests:
+      - file: test/app/ui/theme_fonts_test.dart
+        name: 'on screen: a bar title, buttons, a segment, a tab, a field, a pill, a chip, a list row and plain text are all Inter'
+    related: [D-PLAT-40, E-PLAT-29, C-PLAT-040]
