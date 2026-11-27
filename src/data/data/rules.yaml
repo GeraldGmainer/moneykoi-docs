@@ -1130,7 +1130,7 @@ items:
     title: One row, several bookings
     text: |
       - Pro · **laid out like the booking form's split** (D-DATA-91, 2026-11-26): *Split* with the merge button · a tile per part (category, its text, its amount) → the part's own sheet: amount, category, description, remove · *{n} left to assign* / *{n} over the total* · *Add part*
-      - **where it starts:** row editor › *Split across categories* · *View bookings*: the split icon beside *Choose a category* on a row that still waits for one (an icon since 2026-11-27, E-DATA-124) · the last row of the category picker of a single row · the *Split* pill on a booking of an opened triage line · was: only inside the row editor, which a row without a category could not open
+      - **where it starts:** row editor › *Split across categories* · *View bookings*: the split icon beside *Choose a category* on a row that still waits for one (an icon since 2026-11-27, E-DATA-124) · the last row of the category picker of a single row · the same icon beside the amount of a booking in an opened triage line · was: only inside the row editor, which a row without a category could not open
       - part 1 starts with the row's **whole amount**, its text and category · *Add part* starts with what is left to assign · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
       - parts that do not add up: a warning, **never a block** (Gerald, 2026-11-16) · *Import* books the parts as typed → E-DATA-104 · the booking form itself insists on the exact sum
       - the wand and *Parts add up to …* went with the old layout (2026-11-26)
@@ -1169,7 +1169,7 @@ items:
       - Amazon and shop-less PayPal stay one line · their texts are order numbers
       - **the chips know the line** (D-DATA-90, 2026-11-26) · first what its own sorted rows carry · then what the book booked this text under before and the categories named in the text (*Versicherung* → every insurance category) · then what the payee's other rows carry · only then: this import's last picks, the favourites, the most used · was: the same three chips under every payee
       - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · *{n} bookings ⌄* opens its bookings for a pick per row (count and caret are one tap target since 2026-11-27, was a lone caret at the end of the row)
-      - an opened booking, bank import: its picker ends in *Split across categories*, and a *Split* pill stands under its amount → the row editor on its parts (R-DATA-99)
+      - an opened booking, bank import: its picker ends in *Split across categories*, and the split icon stands beside its amount → the row editor on its parts (R-DATA-99) · the opened bookings start on the card's own edge under a hairline, text and date left, amount and icon right (2026-11-27)
       - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
       - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text · both sides open → two tabs, *Expenses* · *Income* (was *Expense categories* · *Income categories* until 2026-11-27)
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here

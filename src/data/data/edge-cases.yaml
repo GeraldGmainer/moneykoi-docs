@@ -1049,7 +1049,7 @@ items:
     title: "A booking that waits for a category could not be split"
     when: "*View bookings* or the triage list · a tap on a row without a category opened only the category picker"
     then: |
-      - fixed 2026-11-26 (D-DATA-91) · the split icon on the row, the picker's last row *Split across categories*, a *Split* pill on a triage booking → the row editor on its parts (R-DATA-99)
+      - fixed 2026-11-26 (D-DATA-91) · the split icon on the row, the picker's last row *Split across categories*, the split icon on a triage booking → the row editor on its parts (R-DATA-99)
       - web since 2026-11-27 · the split icon beside the picker, a *Split* button on a triage booking → the edit panel on its parts · before: only the pencil, and nothing on the triage list
       - was: *Split* lived only in the row editor, which a row opened only once it had a category
     status: fixed
@@ -1089,7 +1089,7 @@ items:
     when: "*View bookings* · a row that waits for a category · a phone narrower than about 400 dp (German: the two pills need about 294 dp, a 360 dp phone leaves about 240)"
     then: |
       - fixed 2026-11-27 · *Split* beside *Choose a category* is the icon alone, so both stay on one line in English, German and Japanese · its name is the tooltip and what a screen reader says
-      - the booking of an opened triage card keeps the labelled *Split* pill: it has the line to itself
+      - the booking of an opened triage card: the same icon beside its amount (E-DATA-132)
       - was (one day, 2026-11-26): a labelled *Split* pill, which dropped under *Choose a category* and made every open row a third taller
     status: fixed
     risk: low
@@ -1203,3 +1203,19 @@ items:
         repo: web
         name: 'a bill once made a transfer by hand is one again, to that account: only what a bill taught counts (D-DATA-93)'
     related: [D-DATA-93, D-DATA-88, R-DATA-105]
+  - id: E-DATA-132
+    group: Bank import
+    title: "An opened triage card: bookings indented, the Split pill pressed against the amount"
+    when: "the triage list · a card opened on its bookings (Amazon, three orders) · seen on the phone, 2026-11-27"
+    then: |
+      - fixed 2026-11-27 · the bookings start on the card's own left edge under a hairline · text and date on the left, the amount and the split icon on the right, one compact row each
+      - the side tabs *Expenses · Income* are as wide as the cards under them
+      - was: the bookings sat 24 dp further in than the card's name and chips · the labelled *Split* pill had a line of its own, 4 dp under the amount and 17 dp over the next booking · the tabs stood 4 dp out on each side
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: both sides open get their tabs; Sort one by one brings the marketplace, opened on its rows
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: 'the triage list: every payee is a card of its own, and an opened one splits a single booking'
+    related: [D-DATA-91, R-DATA-106, E-DATA-124]
