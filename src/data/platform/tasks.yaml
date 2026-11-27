@@ -665,6 +665,18 @@ items:
       - meanwhile: open its Play Console every < 180 days · Google closes inactive accounts
       - later: close it via support → Google refunds its $25
       - sources: support.google.com/googleplay/android-developer/answer/6230247 + 10627869 + 11605267 · RevenueCat docs *Update after developer account transfer*
+  - id: T-PLAT-46
+    title: Review the four Austrian posts and the new hero, then push the site
+    owner: gerald
+    detail: |
+      - 2026-11-27 · site commits `027a9ff` (hero) + `7196895` (posts) · nothing pushed · a push to main deploys
+      - hero: the title is the D-PLAT-31 line · /de *Das Haushaltsbuch für alle, die ihre Daten nicht hergeben.* · /en *The budget book for people who keep their data to themselves.* · checked at 1440, 390 and 320 px
+      - posts go live on their date: 13./14. Gehalt 2026-12-13 · ORF-Beitrag 12-20 · Arbeitnehmerveranlagung 2027-01-10 · Betriebskosten 01-17 · change a `date:` to move one
+      - every figure is from BMF Steuerbuch 2026, RIS (§ 67 EStG, § 21 MRG, ORF-Beitrags-Gesetz), oesterreich.gv.at or AK · no ORF state levy amounts and no exemption income limits (only guide sites had them)
+      - read the figures once: €620 per year · 6 % · €2,615 · €15.30 frozen to 2029 · €132 · Pendlereuro €2 → €6 from 2026 · Familienbonus €2,000.16 · Kirchenbeitrag €600 · 30 June + second rent date
+      - covers: drawn fallback with a koi each · rendered covers still open (blog-cover skill)
+    command: |
+      cd moneykoi-site && git log --oneline -3 && git push
   - id: T-PLAT-45
     title: Upload the Play description with the positioning line
     owner: gerald

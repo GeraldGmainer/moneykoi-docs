@@ -60,9 +60,13 @@ agents:
   - section: "Site & store"
   - text: "Positioning line: Play long description (D-PLAT-31) · upload T-PLAT-45"
     done: 2026-11-27
-  - text: "Positioning line: /de, /en hero (D-PLAT-31)"
-  - text: "Posts de + en: 13th / 14th salary · ORF fee (D-PLAT-33)"
-  - text: "Posts de + en: operating costs · employee tax return (D-PLAT-33)"
+  - text: "Positioning line: /de, /en hero title (D-PLAT-31) · push T-PLAT-46"
+    done: 2026-11-27
+  - text: "Posts de + en: 13th / 14th salary · ORF fee (D-PLAT-33) · review + push T-PLAT-46"
+    done: 2026-11-27
+  - text: "Posts de + en: operating costs · employee tax return (D-PLAT-33) · review + push T-PLAT-46"
+    done: 2026-11-27
+  - text: "Rendered covers for the four Austrian posts (blog-cover)"
   - text: "A bank export guide per bank once its file is in (T-DATA-10)"
   - text: "*In 3 Minuten startklar* only after T-PLAT-38 passes (D-PLAT-32)"
   - section: "Later"
