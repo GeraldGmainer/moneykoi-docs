@@ -122,7 +122,7 @@ groups:
       - id: C-DATA-073
         text: "Web: file with a stated balance, one row unticked → *Bank: … · Book: …* → *Check balance* → count sheet, one field filled, *From the bank file* · no amount in the address bar"
       - id: C-DATA-074
-        text: "Real DKB file → Amazon rows named *Amazon* · tap a row → order number on top → tap opens the order on amazon.de (browser or Amazon app) → back: the sheet still holds what was typed · copy button → number on the clipboard · Android + iPhone"
+        text: "Real DKB file → Amazon rows named *Amazon* · tap a row → order number on top → tap opens the order on amazon.de (browser or Amazon app) → does it land on that order, signed in and signed out? · the number is on the clipboard already (paste it into Amazon's search when it lands on the list) → back: the sheet still holds what was typed · copy button → number on the clipboard · Android + iPhone"
       - id: C-DATA-076
         text: "Recurring payment *Netflix* 12.99 on the 5th, booked → bank file with Netflix 12.99 on the 7th → overview counts it under *already in the book* · *View bookings* › *Already in the book*: under *1 booked by a recurring payment*, unticked, category *Streaming Service* · tick it → imported too · a deleted booking's date → the row is new, ticked, *Recurring payment, not booked yet* · Android + iPhone + web"
       - id: C-DATA-075

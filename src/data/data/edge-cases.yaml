@@ -1257,3 +1257,20 @@ items:
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: 'the date row is the one of the booking form: its chevrons move the row by a day'
     related: [R-DATA-86, E-DATA-133]
+  - id: E-DATA-135
+    group: Bank import
+    title: "The Amazon order link could land on a sign-in page or the list of all orders"
+    when: "*Edit row* of an Amazon row · tap on the order number · not signed in at Amazon, or the app opens its order list"
+    then: |
+      - eased 2026-11-27 · the tap puts the order number on the clipboard before Amazon opens: one paste into Amazon's search finds the order
+      - the link is the plain order page (`amazon.de/your-orders/order-details`) with the number and no tracking parameter
+      - the app never signs in at Amazon and never asks it anything: where the link lands is Amazon's to decide (C-DATA-074 on a phone)
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: 'an Amazon row links its order: a tap copies the number and opens the order page, the button copies the number'
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: 'shows the order behind an Amazon row: a link that copies the number and opens the order page in a new tab, and a copy button'
+    related: [R-DATA-98, D-DATA-95]

@@ -914,3 +914,13 @@ items:
       - recommended: a
       - app + web
     related: [D-DATA-89, D-DATA-90, D-DATA-92, R-DATA-40]
+  - id: D-DATA-95
+    question: "Amazon order · the import row shows the order and links to it: should the booking still know it after the import?"
+    status: open
+    answer: |
+      - asked 2026-11-27 · nothing built · today a booking keeps its name and its re-import key, not the bank's text and not the order number
+      - **a) no, the import row only** (today) · nothing more is stored · the link is there while the file is sorted
+      - **b) keep the order number on the booking** · a new field on every booking, synced · a migration on the phone and on the server · the booking form shows the order row on phone and web · backup and export carry it
+      - **c) keep the bank's whole text on the booking** · the same migrations · the order link, and whatever else the text says, can be read later · more personal text stored and synced
+      - recommended: a
+    related: [R-DATA-98]

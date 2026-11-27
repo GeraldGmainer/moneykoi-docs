@@ -302,7 +302,7 @@ items:
     from: Pro, Review of a DKB file
     steps:
       - "just a category: the pill → pick → *Apply to all* for the other Amazon rows"
-      - "or tap the row → the order number on top → tap: the order on amazon.de"
+      - "or the pencil on the row → the order number on top → tap: the number is copied and the order opens on amazon.de"
       - "back in the app: description · category"
       - "several items: the pencil on the row → *Split across categories* in the editor (or the same row at the end of the category picker) → part 1 holds the whole amount"
       - "tap part 1 → its amount · *Add part* starts with what is left: category, description · *Apply* on the part"

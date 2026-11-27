@@ -1112,10 +1112,13 @@ items:
     group: Bank import
     title: Amazon and PayPal rows
     text: |
-      - `AMAZON PAYMENTS EUROPE S.C.A.`, `AMAZON EU S.A R.L., …` → **Amazon** · the order number stays on the grey line
+      - `AMAZON PAYMENTS EUROPE S.C.A.`, `AMAZON EU S.A R.L., …` → **Amazon** · a card statement's *AMZN Mktp DE* too (2026-11-27) · the order number stays on the grey line
       - PayPal → the shop after *Ihr Einkauf bei* (`Galaxus Deutschland`) · no shop → **PayPal**
       - Amazon and shop-less PayPal **learn no payee** · a category picked there is for that row only · a PayPal shop learns
-      - edit sheet: the order number on top · tap → the order page on amazon.de · button → copy
+      - edit sheet: the order number on top · tap → **the number is copied, then** the order page on amazon.de opens (browser or the Amazon app) · button → copy, with a short *copied*
+      - the link is `amazon.de/your-orders/order-details` with the order number and nothing else · no tracking or session parameter (2026-11-27, was the older `gp/your-account` address)
+      - found without asking Amazon anything: the number `123-1234567-1234567` (digital orders `D01-…`) is read from the bank's text, also when it stands in the payee cell or the row belongs to a card line that only names *Amazon.de* · other country sites can be added, today every order opens on amazon.de
+      - the order is shown on the import row only · a booking does not keep it after the import (open: D-DATA-95)
       - also cleaned: card payee `Spar.Dankt.3771/Steyr` → `Spar Dankt 3771` · an address behind `AG` / `GmbH` goes
       - decided 2026-11-24 (D-DATA-44): stays so · the default comes only from the question (R-DATA-116)
     source: BOOKING_IMPORT §20, §18
@@ -1125,7 +1128,7 @@ items:
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: 'each shared row: the name a booking gets, whether it teaches a rule, and its order'
       - file: test/features/data_import/ui/import_row_edit_test.dart
-        name: 'an Amazon row links its order: a tap opens it, the button copies the number'
+        name: 'an Amazon row links its order: a tap copies the number and opens the order page, the button copies the number'
     checks: [C-DATA-074]
     related: [R-DATA-76, R-DATA-99, R-DATA-100, J-DATA-28, D-DATA-44]
   - id: R-DATA-99
