@@ -130,7 +130,7 @@ items:
     title: Hold + → the create menu
     text: |
       - tap **+** → the full booking form, as before
-      - hold **+** → a card above it, page dimmed, + turns into × · top to bottom: *Import bank file* (Pro, lock on Free → paywall, since 2.2.1) · *New booking* · *Add receipt* (typed by hand) · *Scan receipt* · *Quick entry*
+      - hold **+** → a card above it, page dimmed, + turns into × · top to bottom: *Bank import* (*Import bank file* until 2026-11-27: the longest row of the menu, now the paywall's own word) (Pro, lock on Free → paywall, since 2.2.1) · *New booking* · *Add receipt* (typed by hand) · *Scan receipt* · *Quick entry*
       - *Quick entry* nearest the thumb · it was what holding + did before
       - hold, slide onto a row, lift → opens it · lift elsewhere → the menu stays for a tap
       - tap the dimmed page, the × or Android back → closes, nothing opens

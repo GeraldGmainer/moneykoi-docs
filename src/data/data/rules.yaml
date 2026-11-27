@@ -540,9 +540,9 @@ items:
       - start: *2 of 3 free imports left* · result: the same, or *That was the last free import* · used up: the start shows the lock and *See plans*, no file picker
       - in every import: re-import key · ±3-day check · *Deleted earlier* · pending rows · balance compare · open-with
       - **Pro**, and inside the three free imports (D-DATA-67): saved formats · learned payees · row editing · transfer questions and suggestion · the marketplace default kept · import reminder
-      - **two entries** (D-DATA-52): *Import bookings* = simple, Settings › Backup & restore and the book card ⋮ · *Import bank file* = Pro, Budget Book ⋮
+      - **two entries** (D-DATA-52): *Import bookings* = simple, Settings › Backup & restore and the book card ⋮ · *Bank import* = Pro, Budget Book ⋮
       - simple import: no Pro part, with Pro too · no lock, no Pro line · the marketplace question is asked, never kept
-      - *Import bank file* without Pro, free imports used up: the lock → paywall *Bank import with saved formats* → opens after buying
+      - *Bank import* without Pro, free imports used up: the lock → paywall *Bank import with saved formats* → opens after buying
       - *Import bookings* used up: the lock → paywall *Unlimited import*
       - a `.csv` opened with Money Koi: Pro or free imports left → bank import · used up → simple import, on its lock
       - Pro lapsed during a bank import: its Pro parts wear the lock · the result says *With Pro, the next file from this bank is recognized right away*

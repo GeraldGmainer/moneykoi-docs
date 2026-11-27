@@ -167,7 +167,7 @@ groups:
       - id: C-DATA-077
         text: "Bank file with a long payee (*Hausverwaltung Müller GmbH*) → the triage list, *View bookings* and the saved booking say *Hausverwaltung* · same on the web (A5-1)"
       - id: C-DATA-078
-        text: "Simulator *Free* → Budget Book ⋮ › *Import bank file* wears the lock → paywall → buy Pro → the bank import opens · Settings › Backup & restore › *Import bookings* with Pro → no *Save this format*, no lock on the rows, no reminder switch on the result · a `.csv` from Files: Pro → *Recognized* for a saved bank, Free → the simple import (D-DATA-52)"
+        text: "Simulator *Free* → Budget Book ⋮ › *Bank import* wears the lock → paywall → buy Pro → the bank import opens · Settings › Backup & restore › *Import bookings* with Pro → no *Save this format*, no lock on the rows, no reminder switch on the result · a `.csv` from Files: Pro → *Recognized* for a saved bank, Free → the simple import (D-DATA-52)"
       - id: C-DATA-079
         text: "Bank file with rows already typed by hand → overview *{n} already in the book* · *View bookings* › *New* lists only the new rows · *Already in the book*: three groups under their headers *n possible duplicates*, *n booked by recurring payments*, *n already imported* · each row unticked, a duplicate with the category of the booking it matched, a recurring row with its payment's · ⋮ › *Tick all new* leaves the groups alone · same on the web (D-DATA-53, D-DATA-79)"
       - id: C-DATA-080
@@ -185,7 +185,7 @@ groups:
     setup: Free (simulator) · `import_free_used` removed in Debug › Prefs
     items:
       - id: C-DATA-090
-        text: "*Import bookings* → start screen *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Import bank file* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → the start screen with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
+        text: "*Import bookings* → start screen *3 of 3 free imports left* → import → result *2 of 3 free imports left* · *Undo* → open again → *3 of 3* · three imports → result *That was the last free import…* · *Import bookings* and *Bank import* wear the lock → paywall *Unlimited import* / *Bank import with saved formats* · a shared `.csv` → the start screen with the lock · Pro → no count, no line · German and Japanese (D-DATA-65…67)"
   - id: import-switch
     title: Moving over from another app · 2026-11-22
     setup: a fresh book · a CSV with two accounts, a transfer written as two rows (out of one, into the other) and an *Opening balance* row
@@ -217,7 +217,7 @@ groups:
       - id: C-DATA-105
         text: "Pro, the Amazon question answered → result *1 default kept* on its own line, *payees learned* without it · a file that names two accounts and one new category → *2 accounts · 1 new*, *1 category · 1 new* (D-DATA-84)"
       - id: C-DATA-107
-        text: "*Import bank file* and *Import bookings* → the koi, the headline and three steps (online banking vs. the other app) · the undo and *recognized* lines · free: the imports-left line · pick the DKB year file → the koi bobs, ripples and bubbles while reading · Settings › Accessibility › *Remove animations* → the koi keeps still · de, en, ja at the smallest width (D-DATA-86)"
+        text: "*Bank import* and *Import bookings* → the koi, the headline and three steps (online banking vs. the other app) · the undo and *recognized* lines · free: the imports-left line · pick the DKB year file → the koi bobs, ripples and bubbles while reading · Settings › Accessibility › *Remove animations* → the koi keeps still · de, en, ja at the smallest width (D-DATA-86)"
       - id: C-DATA-108
         text: "DKB year file → overview *Ready* + *Open* + *Left out* = the file's bookings · *Ready* = the number on *Import {n} now* · open parts that ask say *{n} questions* · *Answer {n} questions* starts the first one · after the last, back on the overview: the button is *Import bookings (n)* · unticking a row under *View bookings* moves it to *Left out* › *Unticked* (D-DATA-87)"
       - id: C-DATA-109

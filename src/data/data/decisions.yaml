@@ -478,7 +478,7 @@ items:
       - **two entries, one engine** (Gerald): *Import bookings* = the simple import, free · *Import bank file* = the bank import, Pro, reads any CSV too
       - simple import: Settings › Backup & restore and the book card ⋮ · **always simple, with Pro too** · no saved formats, learned payees, row editing, transfer suggestion or reminder · no lock, no Pro line
       - safety stays in both: re-import key · ±3-day check · *Deleted earlier* · pending rows · balance compare
-      - bank import: Budget Book ⋮ › *Import bank file* · without Pro the lock → paywall *Bank import with saved formats* → after buying it opens
+      - bank import: Budget Book ⋮ › *Import bank file* (the entry reads *Bank import* since 2026-11-27, in the + menu and as the page's title too) · without Pro the lock → paywall *Bank import with saved formats* → after buying it opens
       - a `.csv` opened with Money Koi: **by plan** · Pro → bank import · Free → simple import
       - the import reminder opens the bank import
       - web: **app now, web later** · the web keeps one import with every Pro part (every web book is Cloud)

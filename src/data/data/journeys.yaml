@@ -184,14 +184,14 @@ items:
     title: First file of a bank
     from: Pro, owner or admin
     steps:
-      - "Budget Book ⋮ › *Import bank file* → *Choose a CSV or Excel file*"
+      - "Budget Book ⋮ › *Bank import* → *Choose a CSV or Excel file*"
       - "the account found, or *Which account is this file from?* (R-DATA-114)"
       - "overview *Ready* · *Open* · *Left out* → ***Answer {n} questions***: own transfers, cash and Amazon one question each (R-DATA-115, R-DATA-116)"
       - "*Open* › *Without a category*: one tap per payee (R-DATA-103)"
       - "*Save this format* in ⋮, on by default"
       - "*Import bookings (n)*"
     result: "bookings in · *Format saved: {name}*"
-    note: "Free: *Import bank file* wears the lock → paywall · *Import bookings* takes the same steps without saving a format · a full walk-through: J-DATA-29"
+    note: "Free: *Bank import* wears the lock → paywall · *Import bookings* takes the same steps without saving a format · a full walk-through: J-DATA-29"
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: the import hands the commit the format to keep current, ticked by default (D-BANK-15)
@@ -318,7 +318,7 @@ items:
   - id: J-DATA-29
     group: Bank import
     title: A first bank file, a year long
-    from: Pro or a free import, a fresh book, *Import bank file*
+    from: Pro or a free import, a fresh book, *Bank import*
     steps:
       - "*Choose a CSV or Excel file* → the year's export"
       - "*Reading the file…* → *Which account is this file from?* → *New account*: name, *Balance today* → save"

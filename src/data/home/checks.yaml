@@ -87,7 +87,7 @@ groups:
     title: 2.2.1 · 2026-11-21
     items:
       - id: C-HOM-037
-        text: "Free → hold + → *Import bank file* on top with a lock → paywall · Pro → the bank import opens (R-HOM-15)"
+        text: "Free → hold + → *Bank import* on top with a lock → paywall · Pro → the bank import opens (R-HOM-15)"
       - id: C-HOM-039
         text: "Small_Phone (360 dp), two books, default text size → *Morning* / *Afternoon* / *Evening*, *Morgen* / *Guten Tag* / *Guten Abend*, おはよう / こんにちは / こんばんは all shown whole (set the clock to 9, 14, 20) · larger text size → greeting whole or absent, never cut or small · starts in line with the other tabs' titles (D-HOM-20)"
       - id: C-HOM-038

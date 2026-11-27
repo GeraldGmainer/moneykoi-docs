@@ -28,7 +28,7 @@ items:
     steps:
       - card above the + · page dimmed · + turns into ×
       - slide onto *Scan receipt* and lift · or lift, then tap a row
-    result: the scanner opens · *Import bank file*, *New booking*, *Add receipt*, *Quick entry* open theirs the same way
+    result: the scanner opens · *Bank import*, *New booking*, *Add receipt*, *Quick entry* open theirs the same way
     note: |
       - a plain tap on + still opens the full form
       - tap the dimmed page, the × or back → nothing opens
