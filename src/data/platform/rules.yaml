@@ -38,14 +38,19 @@ items:
   - id: R-PLAT-22
     group: Code rules enforced by CI
     title: Every key in three languages
-    text: en = de = ja · same placeholders · JA plurals `one` + `other`
-    source: app CLAUDE.md
+    text: en = de = ja · same placeholders · JA plurals `one` + `other` · a test since 2026-11-26
+    source: app UX_COPY_AI_CONTEXT.md §4
+    tests:
+      - file: test/app/i18n/key_parity_test.dart
+        name: has exactly the keys of en
+      - file: test/app/i18n/key_parity_test.dart
+        name: keeps every placeholder of en
   - id: R-PLAT-23
     group: Code rules enforced by CI
     title: Migrations append-only
     text: |
       - never edit an applied one
-      - local `migration_vN.sql` bumps DB version (24)
+      - local `migration_vN.sql` bumps DB version (29)
       - Gerald runs every CLI step · **never** `supabase db reset`
     source: app CLAUDE.md
   - id: R-PLAT-24
@@ -75,7 +80,7 @@ items:
     text: |
       - `prepare-release`: web too? · `pubspec.yaml` · store notes en/de/ja
       - one migration with `changelog` rows
-      - commits are Gerald's, one per feature
+      - agents commit, one per feature · pushing and tagging are Gerald's
     source: skills/prepare-release, skills/split-commits
   - id: R-PLAT-31
     group: Releases
@@ -204,6 +209,16 @@ items:
       - file: test/shared/ui/common/tablet_column_test.dart
       - file: test/features/budget_goals/ui/screens/budget_goals_tab_test.dart
     related: [C-PLAT-021, D-PLAT-11]
+  - id: R-PLAT-38
+    group: Agents
+    title: Validate first, commit, never push
+    text: |
+      - every request checked first · a real cost → stop + 3 options (D-PLAT-38)
+      - rules for every repo in `moneykoi/CLAUDE.md` · each repo adds its own
+      - a hook blocks git writes but add + commit, an attribution trailer, mutating `supabase` commands, `dart format` on a folder
+      - the hook lives in `~/.claude-personal/settings.json` → `moneykoi/.claude/hooks/guard_bash.py`
+    source: workspace CLAUDE.md · `.claude/hooks/guard_bash.py`
+    related: [D-PLAT-38, D-PLAT-39]
   - id: R-PLAT-37
     group: App start
     title: Minimum app version · *New version needed*

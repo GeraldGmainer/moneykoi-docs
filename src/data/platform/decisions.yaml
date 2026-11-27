@@ -290,7 +290,7 @@ items:
       - English had 48 *transaction* strings beside 210 *booking*, German 15 *Transaktion*: the Budget Book tab, counts, empty states, search, Analytics → all moved in 2.2.1 (device test D-U8)
       - only an investment trade (a buy or sell) stays a *transaction* / *Transaktion*
       - considered: *booking* for income and expense, *transaction* once transfers are in · dropped: invisible to a reader, and *New booking* opens a form with a Transfer tab
-      - the rule lives in `moneykoi-app/CLAUDE.md` › Patterns & terminology
+      - the rule lives in `moneykoi-app/.agents/references/UX_COPY_AI_CONTEXT.md` §3
   - id: D-PLAT-27
     question: Button labels in upper or sentence case?
     status: decided
@@ -405,8 +405,10 @@ items:
     status: decided
     date: 2026-11-26
     answer: |
-      - **yes · slim down + hooks** (Gerald, 2026-11-26) · not started
-      - `CLAUDE.md` keeps the hard rules + pointers · details and history move to the context docs
-      - mechanical rules become hooks or checks · e.g. the git-write blocklist, i18n key parity
-      - why: app `CLAUDE.md` 40 KB in every session, supabase 774 lines · long always-on text is followed less
-    related: [D-PLAT-38]
+      - **yes · slim down + hooks, all at once** (Gerald, 2026-11-26) · done 2026-11-27
+      - shared rules (validate first, replies, decisions, git, docs) → `moneykoi/CLAUDE.md` · every repo points there
+      - app `CLAUDE.md` 40 → 15 KB · copy rules → `UX_COPY_AI_CONTEXT.md`, padding → `04_COMPONENT_REFERENCE.md` §6
+      - supabase `CLAUDE.md` 774 → 169 lines · §1–§12 → `BACKEND_AI_CONTEXT.md`, numbers kept for old citations
+      - checks: Bash guard hook (R-PLAT-38) · translation key parity test (R-PLAT-22)
+      - why: long always-on text is followed less
+    related: [D-PLAT-38, R-PLAT-38, R-PLAT-22]
