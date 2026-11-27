@@ -665,6 +665,15 @@ items:
       - meanwhile: open its Play Console every < 180 days · Google closes inactive accounts
       - later: close it via support → Google refunds its $25
       - sources: support.google.com/googleplay/android-developer/answer/6230247 + 10627869 + 11605267 · RevenueCat docs *Update after developer account transfer*
+  - id: T-PLAT-45
+    title: Upload the Play description with the positioning line
+    owner: gerald
+    detail: |
+      - 2026-11-27 · de and en `full_description.txt` open with the D-PLAT-31 line (app `store listing:` commit) · ja unchanged
+      - de 3,992 / en 3,971 of 4,000 characters · de dropped *Labels und Suche* and *auch im Flugmodus* for the room
+      - *ohne Bankzugang* / *offline* now sit at ~240 characters, after the line
+    command: |
+      ./publish.sh metadata
   - id: T-PLAT-44
     title: Look at the app after the one-font change
     owner: gerald

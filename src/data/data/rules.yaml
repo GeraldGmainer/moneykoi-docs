@@ -1461,7 +1461,7 @@ items:
       - *Send column headers* is a plain mail link · a browser cannot tell that no mail program is set up
       - the account finder compares the file's bookings with the book's bookings of the file's days ±3 · phone: the whole book
       - ⋮ on the overview: *Check the columns* · *View file* (the first 500 rows) · *Save this format* (ticked) · *Format name*
-      - **not yet on the web** (2026-11-26): the phone's new start screen and swimming koi (D-DATA-86) and the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button (D-DATA-87) · the web keeps one sentence on the start, *Read like this* and one line per fact
+      - **on the web since 2026-11-27**: the start screen with the koi, three steps and the trust lines, the koi swimming while the file is read (D-DATA-86; one step one for both kinds of file, the drop zone under the steps, no free-imports line) · the overview in *Ready* · *Open* · *Left out* with *Answer {n} questions* as the button and *Import {n} now* beside it (D-DATA-87) · the triage list goes back to the overview on its last answer
       - **on the web since 2026-11-27**: the pencil on a booking of an opened triage card, as on every row of *View bookings* → the edit panel as the row is, *Split* there (D-DATA-91) · a row folding out of *Without a category* once it has its category, the filter's count rising to its new number (E-DATA-123)
       - **the web's own**: the split stays the edit panel's cards with the wand and the sum line, not the phone's part sheets (R-DATA-107) · no *Split across categories* row at the end of the category picker
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
@@ -1489,7 +1489,7 @@ items:
         name: rest into one category takes every open row of a side but no transfer, and teaches nothing (D-DATA-74)
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
-        name: the triage list offers Done once nothing is left to sort
+        name: the last answer on the triage list goes back to the overview by itself
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: 'the same pick offered for the rest of a payee never ticks a possible duplicate: only a pick on the row itself does'
@@ -1507,7 +1507,7 @@ items:
         name: a file with nothing new ends with Done instead of an empty Import, without the leave guard; a row ticked again brings Import back
       - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
-        name: a currency column naming another currency is a warning after the unread line; it blocks nothing and keeps the ready line
+        name: a currency column naming another currency is a warning after the unread line; it blocks nothing
     checks: [C-DATA-101, C-DATA-102, C-DATA-106]
     related: [D-DATA-81, D-DATA-55, D-DATA-82, D-DATA-83, D-DATA-85, R-DATA-113, R-DATA-103, R-DATA-78, R-DATA-95, R-DATA-119, J-DATA-22, J-DATA-23]
   - id: R-DATA-107
@@ -1619,7 +1619,7 @@ items:
         name: one category is counted as one, in the real copy
       - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
-        name: a file with nothing new says so first and never says everything is sorted
+        name: a file with nothing new says so first
       - file: e2e/import.spec.ts
         repo: web
         name: 'the same file again is recognized and adds nothing: the overview says nothing is new and ends with Done'

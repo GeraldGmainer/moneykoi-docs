@@ -819,7 +819,7 @@ items:
       - **the koi, three steps to the file, the trust lines** (Gerald, 2026-11-26) · step one says where the file comes from: online banking (bank import) or the other app or spreadsheet (simple)
       - while reading: **the koi swims** · bobbing, a ripple, bubbles · still when the phone reduces motion
       - turned down: a centred koi empty state (says nothing about getting the file) · the steps plus the saved formats and the last import date
-      - app only so far · R-DATA-113, R-DATA-106
+      - app 2026-11-26 · web 2026-11-27 (`ac56df5`: one step one for both modes, the drop zone under the steps, no free-imports line) · R-DATA-113, R-DATA-106
     related: [D-DATA-72, R-DATA-113]
   - id: D-DATA-87
     question: "Import overview · the questions were not obvious, and *Import bookings (185)* stood under *166 sorted automatically*: what does it show?"
@@ -831,7 +831,7 @@ items:
       - the three bookings *as read* go (Gerald: read as "only three are readable")
       - the 185: 166 sorted + 19 transfers already settled, counted inside *43 transfers · 3 questions*
       - turned down: a questions card on top with its own button · the old list with a header *Open · 5 questions*
-      - app only so far · R-DATA-113, R-DATA-106
+      - app 2026-11-26 · web 2026-11-27 (`ac56df5`) · R-DATA-113, R-DATA-106
     related: [D-DATA-72, D-DATA-77, R-DATA-113]
   - id: D-DATA-88
     question: "Bank import · a credit card's bill (*Kreditkartenabrechnung*) arrives as a transfer to the credit card account: right?"

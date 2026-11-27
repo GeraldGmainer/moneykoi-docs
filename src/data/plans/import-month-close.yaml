@@ -38,6 +38,9 @@ agents:
   - text: "Overview Ready · Open · Left out, Answer as the button · app (D-DATA-87)"
     done: 2026-11-26
   - text: "Web: the same start screen and overview groups (D-DATA-86, D-DATA-87)"
+    done: 2026-11-27
+  - text: "The triage list goes back to the overview on its last answer · app + web"
+    done: 2026-11-27
   - section: "Nov 26 · sorting a year file, after Gerald's second look"
   - text: "Card bill no transfer · lines per kind · line-aware chips · app + web (D-DATA-88…90)"
     done: 2026-11-26
@@ -55,7 +58,9 @@ agents:
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"
   - section: "Site & store"
-  - text: "Positioning line: Play long description + /de, /en hero (D-PLAT-31)"
+  - text: "Positioning line: Play long description (D-PLAT-31) · upload T-PLAT-45"
+    done: 2026-11-27
+  - text: "Positioning line: /de, /en hero (D-PLAT-31)"
   - text: "Posts de + en: 13th / 14th salary · ORF fee (D-PLAT-33)"
   - text: "Posts de + en: operating costs · employee tax return (D-PLAT-33)"
   - text: "A bank export guide per bank once its file is in (T-DATA-10)"
