@@ -42,7 +42,9 @@ groups:
     setup: HOME_WIDGET §12 · what only a person can judge
     items:
       - id: C-HOM-003
-        text: All 8 widgets place + configure · long-press edit reopens config (API 31+)
+        text: All 9 widgets place + configure · long-press edit reopens config (API 31+)
+      - id: C-HOM-041
+        text: "Widget list → *Bank import* shows the file badge, not the app icon · place it 1×1 and wide → label *Bank import* / *Bankimport* / 銀行インポート · tap cold, warm and deep in a page → the bank import · Free with no free import left → paywall · buy Pro there → the import opens (R-HOM-20)"
       - id: C-HOM-004
         text: Pale + dark category color on light + dark wallpaper
       - id: C-HOM-005
@@ -79,6 +81,8 @@ groups:
         text: "Light, dark and tinted (iOS 18) → readable · quick booking and scan glyphs not blank"
       - id: C-HOM-032
         text: "Quick booking tapped with the app closed, in the background, deep in a page → quick entry with keyboard each time · scan → scanner · balance → Home"
+      - id: C-HOM-042
+        text: "Add *Bank import* from the widget gallery → file badge, not blank, light + dark + tinted · tap with the app closed and in the background → the bank import · Free with no free import left → paywall · en, de, ja (R-HOM-20)"
       - id: C-HOM-033
         text: "Tap, then background and resume without tapping → nothing opens again · tap while signed out → app opens normally, nothing else"
       - id: C-HOM-034

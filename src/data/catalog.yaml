@@ -635,7 +635,7 @@
   name: Android widgets
   area: app
   tier: free
-  note: shopping widget's picker is Pro
+  note: shopping widget's picker is Pro · bank import widget's tap needs Pro after the three free imports
   web: app-only
   docs: home
 - id: ios-widgets
@@ -643,7 +643,7 @@
   area: app
   tier: free
   status: planned
-  note: built on main 2026-11-20 · total balance (small, medium) · quick booking (small + lock screen) · scan receipt (small) · iOS 17+ · ships with the first iOS version after 2.2.0 · budget, goal, shopping and category widgets not scheduled
+  note: built on main 2026-11-20 · total balance (small, medium) · quick booking (small + lock screen) · scan receipt (small) · bank import (small, 2026-11-27) · iOS 17+ · ships with the first iOS version after 2.2.0 · budget, goal, shopping and category widgets not scheduled
 - id: languages
   name: Languages
   area: app

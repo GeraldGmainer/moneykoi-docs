@@ -156,12 +156,13 @@ items:
   # Android widgets
   - id: R-HOM-20
     group: Android widgets
-    title: Eight Android widgets
+    title: Nine Android widgets
     text: |
-      - category booking · new booking · quick booking · scan
+      - category booking · new booking · quick booking · scan · bank import (2026-11-27)
       - total balance · budget · goal/loan · shopping list
-      - iOS planned
-    source: HOME_WIDGET §13
+      - iOS: total balance · quick booking · scan · bank import
+      - bank import places on any plan · a tap without Pro (and no free import left) opens the paywall
+    source: HOME_WIDGET §13, §17
   - id: R-HOM-21
     group: Android widgets
     title: Tap opens the app
@@ -177,6 +178,7 @@ items:
       - hide amounts → masked
       - signed out → *Open Money Koi to sign in*
       - shopping widget read-only after the plan
+      - bank import widget stays after the plan · its tap opens the paywall
     source: AMOUNT_PRIVACY §4, MONETIZATION §9a, HOME_WIDGET §13
     related: [R-PRIV-14]
 
