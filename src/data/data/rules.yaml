@@ -1668,7 +1668,7 @@ items:
     group: Bank import
     title: "Amazon and PayPal · one question, a default with Pro"
     text: |
-      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one* (→ the triage list, opened on its rows)
+      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
       - the answer sorts every open row of it · single rows can still be changed and never change the default
       - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default* · no question then (D-DATA-75, 2026-11-24)
       - a default is weaker than anything a row knows itself: a category in the file, a learned payee, a pick, an edit, a paired duplicate or recurring payment
