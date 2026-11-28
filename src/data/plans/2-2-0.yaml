@@ -47,7 +47,10 @@ gerald:
   - ref: T-OFF-06
     note: "now · App Review's setup failed on 43 (FLUTTER-4A) · prod SQL, no new build"
   - text: "Rejected 11-28, 2.3.2 · ASC: delete the promotional image on all 5 products (D21)"
-  - text: "Reply in App Review · resubmit 2.2.0 (43) with all 5 products, no new build"
+    note: "locked while in review: remove each product from review first, then delete"
+    done: 2026-11-29
+  - text: "Cancel the rejected submission · one new draft: 2.2.0 (43) + all 5 products · submit"
+    note: "products added from their list land in a draft of their own · removing the version from its draft and adding it again merged them (7 items)"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
   - ref: T-PLAT-35
