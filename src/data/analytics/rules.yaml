@@ -252,3 +252,22 @@ items:
     tests:
       - file: test/features/analytics/domain/service/official_food_inflation_test.dart
         name: the picked country reads the newest month of the bundled series
+  - id: R-ANL-44
+    group: Numbers
+    title: Month labels on long charts carry the year
+    text: |
+      - a chart over more than 12 months → every month label with its year · *Sep ’24* · *24年9月* in Japanese
+      - 12 months or fewer → month only (*Apr Aug Dez*), also across New Year
+      - fewer labels then: about 5 on a small phone, 6 on a medium, 7 on a large one · they never run together
+      - every chart with month labels: Home balance history, net worth, investments, forecast, category activity, Analytics line cards, income vs expense and fixed vs variable bars
+      - day labels (*14.3.*) never carry a year · the tooltip names the full date
+      - decided by Gerald 2026-11-28 over the year only on January and a second line for the year
+    source: ANALYTICS › Shared chart primitives
+    checks: [C-ANL-019]
+    tests:
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: past twelve months every month name carries its year, and fewer fit
+      - file: test/features/analytics/ui/widgets/income_expense_chart_card_test.dart
+        name: a series past twelve months puts the year on its month labels
+      - file: test/shared/ui/chart/chart_x_labels_test.dart
+        name: labels with a year thin out to what fits the width

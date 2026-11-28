@@ -25,6 +25,8 @@ groups:
         text: Salary booked on the 1st of last month and this month · on the 2nd → *This month* income shows no change (not +1000 %) · *Last month* compares the whole month before · month start 25 → periods run 25 → 24 on both sides
       - id: C-ANL-013
         text: "iPhone: Analytics → switch to *Spending* → the first drag scrolls the tab, not only the second (IOS-15-4)"
+      - id: C-ANL-019
+        text: "Book with 2+ years of bookings → Home *Balance history* on *All* → labels read *Aug ’23 · Apr ’24 …*, none run together on a small phone · *1 year* → *Apr Aug Dez*, no year · Analytics income vs expense over 2 years → bars labelled with the year too · Japanese → *24年12月*"
   - id: price-changes
     title: Price changes (built 2026-11-14)
     items:
