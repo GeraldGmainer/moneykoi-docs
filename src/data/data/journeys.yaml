@@ -322,7 +322,7 @@ items:
     steps:
       - "*Choose a CSV or Excel file* → the year's export"
       - "*Reading the file…* → *Which account is this file from?* → *New account*: name, *Balance today* → save"
-      - "overview: *Ready* (*Sorted automatically*, settled transfers) · *Open*: *Transfers between own accounts* *2 questions* · *Amazon* *1 question* · *Without a category* · *Left out*: *Already in the book*"
+      - "overview: *Ready* (*Sorted automatically*, settled transfers) · *Open*: *Transfers* *2 questions* · *Amazon* *1 question* · *Without a category* · *Left out*: *Already in the book*"
       - "*Answer 3 questions* → *Which account is this?* → *New account* for the savings account → next question: *One category for all Amazon bookings?* → a chip"
       - "back on the overview: *Open* › *Without a category* → one tap per payee"
       - "*Import bookings (n)* → *Import all* into *Other* for the rest"

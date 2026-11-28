@@ -1582,10 +1582,10 @@ items:
       - asked on the way only when needed: *Columns* (R-DATA-104) · the file's account (R-DATA-114)
       - **from screen to screen the page moves** (2026-11-27, phone): the next screen comes in from the right with a short fade, back from the left · start → reading → account → overview → each question → the lists → the result · the same move as between the bottom tabs · none when the phone reduces motion · was: the screen simply swapped, also from one question to the next
       - the overview (2026-11-26, D-DATA-87): the file, its period and bookings · the account (› opens the list) · notes only when something needs attention: a subcategory or a taken account name (red, Import waits), rows that could not be read, another currency · then **Ready** · **Open** · **Left out**, each with its total, splitting the file's bookings once:
-      - **Ready** = what Import writes, the number on the button: *Sorted automatically* (*Sorted* once a row was answered by hand) · *Transfers between own accounts* (settled ones, a suggestion included)
-      - **Open**: *Transfers between own accounts* still waiting for their account · one part per marketplace (refunds: *Amazon · Income*) · *Without a category* · a part that asks says *{n} questions* in orange · a tap leads to its question or the triage list
+      - **Ready** = what Import writes, the number on the button: *Sorted automatically* (*Sorted* once a row was answered by hand) · *Transfers* (settled ones, a suggestion included; was *Transfers between own accounts*, which wrapped on a phone, until 2026-11-28)
+      - **Open**: *Transfers* still waiting for their account · one part per marketplace (refunds: *Amazon · Income*) · *Without a category* · a part that asks says *{n} questions* in orange · a tap leads to its question or the triage list
       - only a group's title carries a number · each part below it is a full row with its count in words (*3 bookings · 2 questions*) and › when it leads somewhere · was: small indented rows with their own number next to the group's (*Open 14* over *3 ›*, *3 ›*, *8 ›*) and a ⌄ on the account
-      - **Left out**: *Already in the book* · *Unticked* (rows unticked under *View bookings*) · a group with one part names it under its title
+      - **Left out**: *Already in the book* · *Unticked* (rows unticked under *View bookings*) · a group with one part names it under its title, unless that part leads somewhere: a lone *Unticked* keeps its own row with › (2026-11-28; it had lost its tap)
       - while a question is open the button is ***Answer {n} questions*** (→ the first one) and *Import {n} now* sits under it · no question left → *Import bookings (n)*
       - was until 2026-11-26: *Read like this* (three bookings as read, taken for "only three are readable") and one line per fact · settled transfers counted next to their open questions, so *166 sorted automatically* stood above *Import bookings (185)*
       - every row already in the book → ***Nothing new in this file*** first · the button reads **Done** and closes the import · back leaves without *Leave the import?* · a row ticked again under *View bookings* brings *Import bookings (n)* back (D-DATA-83, 2026-11-24) · was: *Import bookings (0)* greyed out
@@ -1668,7 +1668,7 @@ items:
     group: Bank import
     title: "Amazon and PayPal · one question, a default with Pro"
     text: |
-      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
+      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* (refunds: *One category for all Amazon income?*, 2026-11-28) · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
       - the answer sorts every open row of it · single rows can still be changed and never change the default
       - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default* · no question then (D-DATA-75, 2026-11-24)
       - a default is weaker than anything a row knows itself: a category in the file, a learned payee, a pick, an edit, a paired duplicate or recurring payment
@@ -1694,9 +1694,9 @@ items:
     group: CSV import
     title: Rest into one category
     text: |
-      - *Import* with bookings still without a category → *{n} bookings have no category* · *Without a category they are left out. The same file brings them again next time.* (D-DATA-74, 2026-11-24)
-      - one pill per side: *Expenses into* · *Income into* · preset: the book's *Other* · else required
-      - *Import all* · *Import without them* · *Sort now* (→ the triage list) · from the triage list: *Apply*
+      - *Import* with bookings still without a category → *{n} bookings have no category* · *Without a category they are left out. The same file brings them again next time.* (one booking: *it is left out*, 2026-11-28) (D-DATA-74, 2026-11-24)
+      - one pill per side: *For expenses* · *For income* (was *Expenses into*, 2026-11-28) · preset: the book's *Other* · else required
+      - *Import all* · *Import without them* (one: *Import without it*) · *Sort now* (→ the triage list) · from the triage list: *Apply*
       - a transfer still without its account stays out, counted on its own line
       - teaches nothing: no payee, no default · the result names *{n} bookings left out without a category* apart from the unticked rows
     source: BOOKING_IMPORT §8b, §12
