@@ -32,6 +32,22 @@ gerald:
   - text: "`./publish.sh ios promote` → version 2.2.1 · reviewer notes by hand · *Submit for Review*"
   - section: "After"
   - text: "Tag `v2.2.1` on the build commit · push app, docs, supabase"
+  - section: "2.3.0 · next release (added 2026-11-29)"
+  - ref: T-BKG-01
+    note: "multi_currency first, then order_ref (T-DATA-16) · prod before the 2.3.0 build ships"
+  - ref: T-DATA-16
+  - text: "Multi-currency on a dev build against a migrated server"
+  - ref: T-PLAT-44
+    note: "agent emulator pre-pass 2026-11-29 clean: de, ja, 360 dp, 130 %, light · the phone look stays yours"
+  - ref: T-DATA-15
+    note: "German, Japanese, 360 dp, 130 %, light: agent emulator 2026-11-29 · TalkBack and the phone left"
+  - text: "Check the 2.2.1 changelog row is on prod (push not ticked above)"
+  - text: "iOS: App Group + signing (T-PLAT-37) before the 2.3.0 archive"
+  - ref: T-PLAT-40
+    note: "floors only once 2.3.0 is fully rolled out on Play and live on the App Store"
+  - text: "Tag `v2.3.0` on the build commit · push app, docs, supabase"
+  - ref: T-BKG-03
+    note: "after the release"
 agents:
   - section: "Candidates · Gerald picks"
   - text: "Fix E-ACC-85 · password sign-in overflows with the keyboard up"
@@ -128,3 +144,20 @@ agents:
   - text: "prepare-release: `2.2.1` bump, release notes en/de/ja, changelog migration, docs test plan"
     done: 2026-11-22
   - text: "Full app suite + analyze on the release tree"
+  - section: "2.3.0 · checks before the release"
+  - text: "Full app suite on main · one midnight-flaky investments test fixed"
+    done: 2026-11-29
+    sub:
+      - text: "16,165 passed · 42 skipped · 1 failed, a test date bug (fixed) · analyze: 1 old info"
+        done: 2026-11-29
+  - text: "Changelog freezed file regenerated and committed"
+    done: 2026-11-29
+  - text: "Emulator pass at 360 dp: German, Japanese, 130 %, light, real bank files"
+    done: 2026-11-29
+  - text: "German percent keeps a no-break space (E-PLAT-30)"
+    done: 2026-11-29
+  - text: "Missing-rate hint no longer addresses the user in en and ja"
+    done: 2026-11-29
+  - text: "HICP refresh: no new Eurostat month, rerun in prepare-release"
+    done: 2026-11-29
+  - text: "prepare-release: `2.3.0` bump, release notes, changelog migration, docs test plan"

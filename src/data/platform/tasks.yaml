@@ -693,3 +693,4 @@ items:
       - 2026-11-27 · Inter replaced the phone's own font on buttons, pills, tabs, titles and bottom bar labels (D-PLAT-40)
       - check C-PLAT-040 on the Android phone before the next release · iPhone with the next iOS build
       - what the agent could prove: no test newly failing and no overflow with the real fonts loaded · the import screens at 360 dp in three languages · not the other screens on a real phone
+      - agent emulator pass 2026-11-29 (360 dp, German and Japanese, 100 % and 130 %, light): Home tiles, a Budget Book row, the booking form, Settings, a chart tooltip, the import · nothing cut · German *Lebensmittel* tile shrinks to fit · one German `%` split across lines, fixed (E-PLAT-30)

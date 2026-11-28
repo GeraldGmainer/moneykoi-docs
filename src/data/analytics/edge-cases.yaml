@@ -364,3 +364,10 @@ items:
     then: "the figures end at the bar's right edge · fixed 2026-11-20 · before, a Flexible and a Spacer split the free space (device test C5)"
     status: fixed
     risk: low
+  - id: E-ANL-38
+    group: Numbers
+    title: "Savings rate far below −100 %"
+    when: "Analytics › Overview › *Savings rate* · a month with almost no income · e.g. 4.44 € in, 1,527 € out"
+    then: "shows −34,301 % · correct arithmetic, unreadable figure · since August, not new in 2.3.0 · found on the agent emulator pass 2026-11-29 · Gerald: after 2.3.0"
+    status: known-issue
+    risk: low

@@ -146,6 +146,7 @@ items:
       - added 2026-11-26, the second look: C-DATA-109 … 113 (card bill, lines per kind of payment, chips, split, the folding row)
       - the agent's emulator run (2026-11-24, English, real files): first DKB year **15 taps**, in a hurry **10 taps**, 0 rows left out · a month file already in the book asked nothing · Mein ELBA without *Columns*
       - not run there: a genuinely new month with the Amazon default kept · German and Japanese · the smallest width · light theme · TalkBack
+      - agent emulator pass 2026-11-29, 360 dp: German DKB year file **13 taps** incl. a new account, 771 imported, 0 left out · Japanese ELBA file to the overview and the uncategorized list, also at 130 % · light theme seen · TalkBack and the phone still open
       - web: the same flow since 2026-11-24, tests only · in a browser after the next web deploy: C-DATA-099 … 102, C-DATA-106, C-DATA-070, C-DATA-052 · added 2026-11-27: C-DATA-114 (split from the lists, the folding row; Chromium only so far)
       - added 2026-11-27, the decisions of that day: C-DATA-115 … 117 (a learned payee per kind, a tie is no guess, the remembered card bill) · they need two month files and a book with earlier bookings
       - added 2026-11-27: C-DATA-118, the move from screen to screen and from question to question · only a phone shows whether it feels right
