@@ -131,6 +131,7 @@ items:
       - "open it → ⋮ › *Book again*"
       - "or: hold the row → *Book again* in the bar"
       - the form opens filled in, dated today, keypad closed
-      - change what differs → *Save*
+      - title *Book again*
+      - change what differs → *Book again*
     result: a second booking · the first unchanged
     checks: [C-BKG-059]

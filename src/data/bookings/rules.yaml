@@ -474,6 +474,7 @@ items:
     text: |
       - an existing booking → ⋮ › *Book again* · or select exactly one booking → *Book again* in the bar
       - opens a **new** booking, dated today · amount, category, account, description, tags copied
+      - title and save button read *Book again* / *Erneut buchen* / *もう一度記録* instead of *New expense* / *Save* (since 2026-11-28)
       - receipt, recurring link, creator and an imported booking's shop order (R-DATA-98) are not copied · the original stays as it is
       - a split purchase is copied whole, as a new purchase
       - unsaved changes on the open form → *Discard / Keep editing* first
@@ -487,6 +488,8 @@ items:
         name: a split purchase repeats whole, as new parts in a new group
       - file: test/features/booking_bulk/ui/transaction_list_selection_test.dart
         name: Book again is in the bar only while one booking is selected
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: booking again says so in the title and on the save button
   - id: R-BKG-62
     group: Multi-currency
     title: One book currency, any purchase currency
