@@ -46,6 +46,8 @@ gerald:
     note: "1.19.0 review canceled · 2.2.0 (43) *Waiting for Review* · `./publish.sh ios promote` (pubspec build) · until 2026-11-20 16:20 it uploaded no text: the metadata path pointed at an empty `ios/metadata` · reviewer notes: paste `ios/fastlane/review_notes.txt` by hand · tick the 5 products · reply · Submit for Review"
   - ref: T-OFF-06
     note: "now · App Review's setup failed on 43 (FLUTTER-4A) · prod SQL, no new build"
+  - text: "Rejected 11-28, 2.3.2 · ASC: delete the promotional image on all 5 products (D21)"
+  - text: "Reply in App Review · resubmit 2.2.0 (43) with all 5 products, no new build"
   - text: "Apple approves → *Release this version* (manual release)"
   - section: "After"
   - ref: T-PLAT-35

@@ -252,3 +252,13 @@ items:
       - price: cheaper on the web, since no store fee? · check whether a lower web price is allowed
       - needs: a payment provider, VAT, invoices, refunds, and the purchase reaching RevenueCat so the app unlocks (`MONETIZATION_AI_CONTEXT.md` §11)
       - source: Gerald 2026-11-17
+  - id: D21
+    question: Promote in-app purchases on the App Store?
+    status: decided
+    date: 2026-11-28
+    answer: |
+      - **no** · delete the promotional image on all 5 products (2.2.0 plan) · Gerald 2026-11-28
+      - App Review rejected 2.2.0 (43) on 2026-11-28, guideline 2.3.2: the same promotional image on more than one product
+      - the app can't finish a promoted purchase yet: a tap on the product in the App Store opens the app and buys nothing
+      - to promote later: a distinct image per product + the app opening the paywall for it (`MONETIZATION_AI_CONTEXT.md` §11 step 2), in one build
+    related: [T-PLAT-34]
