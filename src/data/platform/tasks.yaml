@@ -669,7 +669,7 @@ items:
     title: Review the four Austrian posts and the new hero, then push the site
     owner: gerald
     detail: |
-      - 2026-11-27 · site commits `027a9ff` (hero) + `7196895` (posts) · nothing pushed · a push to main deploys
+      - 2026-11-27 · site commits `027a9ff` (hero) + `7196895` (posts) + `19a1d08` (iOS without a date in 36 post footers, FAQ and facts) · nothing pushed · a push to main deploys
       - hero: the title is the D-PLAT-31 line · /de *Das Haushaltsbuch für alle, die ihre Daten nicht hergeben.* · /en *The budget book for people who keep their data to themselves.* · checked at 1440, 390 and 320 px
       - posts go live on their date: 13./14. Gehalt 2026-12-13 · ORF-Beitrag 12-20 · Arbeitnehmerveranlagung 2027-01-10 · Betriebskosten 01-17 · change a `date:` to move one
       - every figure is from BMF Steuerbuch 2026, RIS (§ 67 EStG, § 21 MRG, ORF-Beitrags-Gesetz), oesterreich.gv.at or AK · no ORF state levy amounts and no exemption income limits (only guide sites had them)
