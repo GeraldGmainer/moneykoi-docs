@@ -719,10 +719,13 @@ items:
     text: |
       - status *Vorgemerkt*, *pending*, *ausstehend*, *未確定* → *Pending at the bank*
       - unticked whatever else it is · can be ticked
+      - **left out, never open** (2026-11-28, Gerald): one without a category sits under *Left out* › *Unticked*, gets no question, no triage card and no rest sheet · a file whose only new row is one of them ends in *Done* · was: counted under *Open*, so a re-import showed *Import bookings (0)* whose *Import all* sorted it and imported nothing
     source: BOOKING_IMPORT §9, §20
     tests:
       - file: test/features/data_import/domain/import_review_bank_test.dart
         name: a pending row starts unticked and can be ticked (D-BANK-13)
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: "a pending row without a category is left out, not open: only it new ends in Done, not a dead Import (0)"
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: a pending row is a draft that says so (D-BANK-13)
     related: [D-DATA-21]
@@ -1588,7 +1591,7 @@ items:
       - **Left out**: *Already in the book* · *Unticked* (rows unticked under *View bookings*) · a group with one part names it under its title, unless that part leads somewhere: a lone *Unticked* keeps its own row with › (2026-11-28; it had lost its tap)
       - while a question is open the button is ***Answer {n} questions*** (→ the first one) and *Import {n} now* sits under it · no question left → *Import bookings (n)*
       - was until 2026-11-26: *Read like this* (three bookings as read, taken for "only three are readable") and one line per fact · settled transfers counted next to their open questions, so *166 sorted automatically* stood above *Import bookings (185)*
-      - every row already in the book → ***Nothing new in this file*** first · the button reads **Done** and closes the import · back leaves without *Leave the import?* · a row ticked again under *View bookings* brings *Import bookings (n)* back (D-DATA-83, 2026-11-24) · was: *Import bookings (0)* greyed out
+      - every row already in the book → ***Nothing new in this file*** first · the button reads **Done** (also when the only new rows stay unticked, a pending one, 2026-11-28) and closes the import · back leaves without *Leave the import?* · a row ticked again under *View bookings* brings *Import bookings (n)* back (D-DATA-83, 2026-11-24) · was: *Import bookings (0)* greyed out
       - *{n} accounts · {m} new* and *{n} categories · {m} new* count one as one (*1 category*)
       - the questions one at a time (R-DATA-115) · the triage list (R-DATA-103) · *View bookings* (R-DATA-78, D-DATA-79) · Import works without opening any of them
       - ⋮ on the overview: *Check the columns* · *View file* · *Save this format* (bank import)
