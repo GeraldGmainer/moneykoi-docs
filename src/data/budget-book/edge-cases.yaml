@@ -144,13 +144,13 @@ items:
     group: Export
     title: Export counts disagreed
     when: Budget Book ⋮ *Export* · a period holding starting balances or transfers
-    then: the period line and *All matches* count the rows the file writes, starting balances and transfers included · *All matches* shows only when a match lies outside the period · fixed 2026-11-13 (I5-1) · before, *November · 1 row* beside *all time · 3 rows* in a book with one booking
+    then: the period card counts the rows the file writes, starting balances and transfers included · fixed 2026-11-13 (I5-1) · before, *November · 1 row* beside *all time · 3 rows* in a book with one booking · *All matches* removed 2026-11-28
     status: fixed
     risk: low
     related: [R-BB-20]
     tests:
       - file: test/features/budget_book/ui/widgets/budget_book_export_options_test.dart
-        name: the period line counts the rows its file holds, opening balances included, as the all-time line does (I5-1)
+        name: the period line counts the rows its file holds, opening balances included (I5-1)
   - id: E-BB-17
     group: Periods
     title: "Tab switched during the first load"

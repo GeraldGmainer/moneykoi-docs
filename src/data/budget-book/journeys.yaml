@@ -36,6 +36,8 @@ items:
     title: Exports a period
     from: Budget Book ⋮ → *Export* (Pro)
     steps:
-      - summary · period · all matches
+      - period card (+ summary card in Summary view)
+      - CSV / PDF if both
+      - "*Save to device* or *Share*"
     result: file = screen
     checks: [C-BB-004]

@@ -112,19 +112,22 @@ items:
     group: Export
     title: Export what you see
     text: |
-      - ⋮ → *Export*: summary (CSV/PDF) · period · all matches
-      - CSV / PDF → *Save to device* (save dialog) first · *Share* second (D-DATA-18, 2026-11-09)
+      - ⋮ → *Export*: the period on screen with its filters · in Summary view also the summary (CSV/PDF), picked as a card
+      - no *All matches* row since 2026-11-28: all time = pick the *All* period first · whole book with filters → Settings › *Export bookings*
+      - a CSV/PDF toggle only when the scope has both · *Save to device* (save dialog) full width first · *Share* second, one tap each (D-DATA-18, 2026-11-09)
       - **Pro** · Free: lock
       - file = screen · no network needed
-      - each line counts the rows its file writes (starting balances, transfers included) · *All matches* only when a match lies outside the period (2026-11-13, E-BB-16)
+      - the card counts the rows its file writes (starting balances, transfers included) (2026-11-13, E-BB-16)
     source: BUDGET_BOOK §14
     tests:
       - file: test/shared/export/export_sheet_test.dart
-        name: a format offers saving first, then sharing, and runs the one picked (D-DATA-18)
+        name: save sits above share and each runs its own target in one tap (D-DATA-18)
+      - file: test/features/budget_book/ui/widgets/budget_book_export_options_test.dart
+        name: "matches outside the period are not offered: the sheet exports what the screen shows"
       - file: test/features/budget_book/ui/screens/budget_book_tab_test.dart
         name: export on a plan without filtered export wears the lock and opens the paywall
       - file: test/features/budget_book/ui/widgets/budget_book_export_run_test.dart
-        name: the all-matches option exports the whole book
+        name: matches outside the period still export only the paged period
   - id: R-BB-30
     group: Category activity
     title: Category activity
