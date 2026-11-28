@@ -22,7 +22,7 @@ groups:
       - id: C-SET-009
         text: Tips & features on Free → Forecast, Shared books, Investments wear the lock and open the paywall · after Pro the lock is gone · iOS has no widgets row
       - id: C-SET-010
-        text: "No account → drawer *Feedback* → reply email field, no checkbox · `a@b` → error, *Send* off · valid address → sent → admin shows it"
+        text: "No account → Settings → *Feedback* → reply email field, no checkbox · `a@b` → error, *Send* off · valid address → sent → admin shows it"
       - id: C-SET-011
         text: "No account, email left empty → sent → admin inbox row reads *no account* · dev server without the migration → error, draft kept"
       - id: C-SET-012
@@ -34,7 +34,7 @@ groups:
       - id: C-SET-015
         text: About → *Price data sources* → metal, crypto, exchange-rate rows · each opens its provider's site · German + Japanese titles
       - id: C-SET-016
-        text: "Review card (R-SET-47): internal-track build, not a debug one · a fresh install · 3 bookings today (one backdated to yesterday) → no card · next day (or the device date moved) one more save · restart the app, so no getting-started hint showed in this launch · save a booking → Home, then Play's card · a second save in the same launch → nothing · Settings → *Rate Money Koi* → the Play page · iOS: TestFlight shows no card; the row opens the App Store's review form"
+        text: "Review card (R-SET-47): internal-track build, not a debug one · a fresh install · 3 bookings today (one backdated to yesterday) → no card · next day (or the device date moved) one more save · restart the app, so no getting-started hint showed in this launch · save a booking → Home, then Play's card · a second save in the same launch → nothing · Settings → *Rate Money Koi* → the Play page · the drawer's *Rate Money Koi* (under *Settings*) too · iOS: TestFlight shows no card; the row opens the App Store's review form"
       - id: C-SET-017
         text: "Release build: *Quick Start* → *Create budget book* → Home shows the starting balance and the *Getting started* card at once, no *0,00 €* for seconds (AND-1-5)"
       - id: C-SET-018

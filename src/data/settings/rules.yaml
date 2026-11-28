@@ -163,7 +163,7 @@ items:
     group: Support
     title: Feedback for everyone
     text: |
-      - feedback · bug · idea · drawer + Settings · **no account needed**
+      - feedback · bug · idea · Settings → Support · **no account needed** · left the drawer 2026-11-28 (its place: *Rate Money Koi*)
       - account → *Attach email address* · admin reads it from the profile
       - no account → *Email for a reply (optional)* · checked, ≤ 254
       - → admin inbox · community voting removed 2026-10-02
@@ -178,7 +178,7 @@ items:
       - file: test/features/feedback/ui/pages/feedback_page_test.dart
         name: a malformed reply address says so and keeps Send disabled
       - file: test/shared/ui/drawer/app_drawer_test.dart
-        name: a book without an account keeps investments (prices come from the public price list) and feedback, and drops the account-bound entries
+        name: a book without an account keeps investments (prices come from the public price list) and the store rating, and drops the account-bound entries
     related: [D-SET-2, R-SET-33]
   - id: R-SET-33
     group: Support
@@ -297,7 +297,7 @@ items:
       - never in a launch that showed a getting-started hint · the first 14 days after setup are allowed otherwise
       - never in a launch that showed an update, the paywall or the usage-statistics ask · at most once per launch
       - at most every 120 days, 3 times per install · the store may still show nothing (its own quota) · the app never learns whether a review was left
-      - Settings → Support → *Rate Money Koi* → iOS: the App Store's review form straight away · Android: the Play page (Play has no direct link) · never the card: a button that may open nothing is what Google forbids
+      - Settings → Support → *Rate Money Koi*, and the same row in the drawer right under *Settings* (since 2026-11-28) → iOS: the App Store's review form straight away · Android: the Play page (Play has no direct link) · never the card: a button that may open nothing is what Google forbids
     source: STORE_REVIEW_AI_CONTEXT.md, STORE_LISTING_AI_CONTEXT.md §11
     tests:
       - file: test/features/store_review/review_prompt_test.dart
@@ -358,7 +358,7 @@ items:
       - Settings → *Personalize* → *Appearance* · *System* · *Light* · *Dark*
       - **default *Dark*** (since 2026-11-16, D-SET-7) · a light phone still opens the app dark until *Light* or *System* is picked
       - *System* follows the phone's light / dark setting, live while the app is open · *Light* / *Dark* ignore the phone
-      - German label *Design* (was *Erscheinungsbild*)
+      - German label *Design* (was *Erscheinungsbild*) · the row shows *System*; the picker says *Systemeinstellung* (de) / *システム設定* (ja)
       - switches at once · no restart · the open page and the back stack stay
       - **this phone only**: never synced, each device its own · kept through sign-out and leaving the demo
       - free in every plan

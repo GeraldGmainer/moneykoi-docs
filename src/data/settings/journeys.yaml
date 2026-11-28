@@ -48,7 +48,7 @@ items:
   - id: J-SET-02
     group: Support
     title: Sends feedback
-    from: Drawer or Settings → *Feedback*
+    from: Settings → Support → *Feedback*
     steps:
       - kind · message
       - "account: *Attach email address*"
