@@ -67,7 +67,7 @@ items:
     related: [R-BB-20, D-DATA-18]
     screens: [Budget Book export sheet]
   - n: 7
-    title: Fixes · many bug fixes and smaller improvements
+    title: Fixes · bug fixes
     area: platform
     what: |
       - *Book again* in title and button · the form recovers from a failed save · a budget widget without its category
