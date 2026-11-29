@@ -1707,7 +1707,7 @@ items:
     group: CSV import
     title: Rest into one category
     text: |
-      - *Import* with bookings still without a category → *{n} bookings have no category* · *Without a category they are left out. The same file brings them again next time.* (one booking: *it is left out*, 2026-11-28) (D-DATA-74, 2026-11-24)
+      - *Import* with bookings still without a category → *{n} bookings have no category* · *Bookings without a category aren't imported. The next import offers them again.* (one booking: *A booking without a category isn't imported…*; since 2026-11-29, was *Without a category they are left out. The same file brings them again next time.*; transfers: *{n} transfers without an account aren't imported*, was *stay out*) (D-DATA-74, 2026-11-24)
       - one pill per side: *For expenses* · *For income* (was *Expenses into*, 2026-11-28) · preset: the book's *Other* · else required
       - *Import all* · *Import without them* (one: *Import without it*) · *Sort now* (→ the triage list) · from the triage list: *Apply*
       - a transfer still without its account stays out, counted on its own line
