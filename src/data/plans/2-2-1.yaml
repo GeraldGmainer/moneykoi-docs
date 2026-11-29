@@ -161,3 +161,7 @@ agents:
   - text: "HICP refresh: no new Eurostat month, rerun in prepare-release"
     done: 2026-11-29
   - text: "prepare-release: `2.3.0` bump, release notes, changelog migration, docs test plan"
+    done: 2026-11-29
+    sub:
+      - text: "release suite: app 16,166 passed · 42 skipped · web 6,796 passed (324 timeouts under load, all 56 files green alone)"
+        done: 2026-11-29

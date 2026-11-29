@@ -29,3 +29,8 @@ groups:
         text: "Three bookings on one day → edit the middle one → it keeps its place · bulk-change the day, then *Undo* → order unchanged · a new booking still lands on top (D-BKG-42)"
       - id: C-BB-010
         text: "Transfer Checking → Savings → filter by *Savings* → listed · filter by *Checking* → listed (E-BB-11) · *Calendar* day holding only that transfer → no 0.00 (E-BB-20)"
+  - id: release-2-3-0
+    title: 2.3.0 · 2026-11-28
+    items:
+      - id: C-BB-011
+        text: "Pro, Budget Book on a month with filters → ⋮ › *Export* → one card for the period with its row count · *Save to device* full width, *Share* under it, one tap each · no *All matches* row · Summary view → a second card for the summary, a CSV / PDF toggle only where both exist · *All* period first → the card covers all time · Free → lock + paywall (R-BB-20)"
