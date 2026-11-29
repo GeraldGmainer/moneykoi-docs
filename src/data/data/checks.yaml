@@ -115,6 +115,8 @@ groups:
         text: "Web: rows copied in the online banking → import start › *Paste a table* → read like a file, the account asked · Ctrl/⌘ + V on the start screen does the same · one copied line → the error for a file without rows · the browser may ask for clipboard access (D-DATA-60)"
       - id: C-DATA-101
         text: "Web, the real DKB year file → the same line counts on the overview as the phone for that file · questions and the triage list (two columns at 1440) · *View bookings* closed under the card, *Import bookings* stays in view · 390 wide: one column, nothing cut · de + ja (D-DATA-81)"
+      - id: C-DATA-124
+        text: "Web, the real DKB year file, window 1920 and 1440 with the sidebar open → the account question beside *File contents* (headers no menus) · overview on the left, the bookings table beside it, no *View bookings* row · click *Open* → the table on *Without a category* · *Answer* → a transfer question beside all its bookings, the Amazon question beside all 395 · the triage list in three columns at 1920 · the table never scrolls sideways · window 1280 with the sidebar open → one column as before, *View bookings* under the card · collapse the sidebar at 1280 → two panes (R-DATA-106)"
       - id: C-DATA-102
         text: "Web: a sheet whose columns are not read → *Columns* opens by itself → *Send column headers to Money Koi* → the computer's mail program with the column names, no amounts, no names · ⋮ › *Check the columns* shows no such link (D-DATA-59)"
       - id: C-DATA-123
