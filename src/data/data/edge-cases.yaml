@@ -1361,3 +1361,33 @@ items:
         repo: web
         name: 'a monthly payment the bank booked up to a week late: recurring; eight days off: new'
     related: [D-DATA-97, R-DATA-102]
+  - id: E-DATA-141
+    group: Bank import
+    title: A row already in the book by hand could not be taken out of the import
+    when: "A bank row the book already holds as a hand-typed booking, but more than 3 days or a cent off · the duplicate check misses it · the row has no category · before 2026-11-29"
+    then: |
+      - **fixed on the web 2026-11-29**: *Ignore* on the row (R-DATA-120) · it leaves the list, *Import* asks nothing about it and leaves it out
+      - was: the row could not be unticked (no category, no tick) · *Import* opened *1 booking has no category*, and *Import all* would have booked it a second time
+      - phone: still no *Ignore* · there the row can be unticked only once it has a category
+    status: fixed
+    risk: medium
+    tests:
+      - file: e2e/import.spec.ts
+        repo: web
+        name: 'a bank file: a row already booked by hand is ignored in the table, so Import asks nothing and leaves it out; the description and category are set in the table (2026-11-29)'
+    related: [R-DATA-120, D-DATA-98]
+  - id: E-DATA-142
+    group: Bank import
+    title: An ignored row comes back with the next file
+    when: "A row ignored in one import · the next bank file covers the same days again"
+    then: |
+      - the row is offered as new again · nothing remembers that it was ignored
+      - the result even suggests it: *The next export can cover the whole period again*
+      - open: D-DATA-98
+    status: known-issue
+    risk: low
+    tests:
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: what was ignored outlives another file account, not a new set of drafts
+    related: [R-DATA-120, D-DATA-98]

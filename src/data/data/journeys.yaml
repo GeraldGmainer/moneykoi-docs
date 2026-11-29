@@ -170,7 +170,7 @@ items:
       - "Settings › Backup & restore › *Import bookings* (or the book card ⋮)"
       - "*Choose a CSV or Excel file* → *Reading the file…* → the overview · *Columns* or the account only when the file does not say (R-DATA-113)"
       - "no category column → categories guessed · *Sort* for the rest, one tap per payee · the last answer goes back to the overview by itself"
-      - "*Answer {n} questions* while any is open · then *Import bookings (n)*, or *Import {n} now* under the answer button · rows still open → *Import all* into one category, or without them"
+      - "*Answer {n} questions* while any is open · then *Import bookings (n)*, or *Import {n} now* under the answer button · rows still open → *Import all* into one category, or without them (web: both buttons counted, *Import all (n)*) · web: a row not to import at all → its eye, *Ignore*"
       - "*Undo import* under *Done* while on the result"
     result: bookings in · skipped rows listed
     tests:

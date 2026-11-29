@@ -1467,7 +1467,7 @@ items:
       - *View bookings* is a closed section under the overview, full width · *Import bookings* stays on the page · phone: a screen of its own
       - the overview, the account question and a question at form width, centred · the triage list in two columns on a wide screen, three from 1500 px, never more columns than cards (2026-11-29: two cards fill the width, no empty third)
       - **leaving with a file loaded asks first** since 2026-11-29, as the phone's back does: *Leave the import?* · *Nothing has been imported yet. The file and the choices made so far are dropped.* · *Cancel* keeps the file and every choice · asked for a link (sidebar, tab bar, *Bookings* above the title, the account menu), the N, R and I keys, ⌘K, *Log out*, *New book* and the browser's back · a reload or a closed tab: the browser's own question · nothing asked once the import ran, or when the file holds nothing new
-      - the start screen left-aligned under the title since 2026-11-29 · from 1024 px wide the koi and its sentence in a column on the right, the steps and the drop zone from the top (centred over the steps they cost 190 px of height) · a 1440×900 window shows it all without scrolling · phone: unchanged, the koi on top
+      - the start screen left-aligned under the title since 2026-11-29 · **the koi and its sentence inside the card of steps**, and from 1024 px wide that card on the right with the drop zone on the left, both from the top (Gerald, 2026-11-29: the upload first; earlier that day the koi stood alone in a column on the right) · a 1440×900 window shows it all without scrolling · phone: the card first, then the drop zone
       - **two panes on a wide page since 2026-11-29** (the import itself at least 1088 px: a window from about 1424 px with the sidebar open, 1250 with it collapsed): the overview on the left with the bookings table always open beside it, no *View bookings* row · the *Open* header filters the table to *Without a category* · the account question beside the file · a transfer or marketplace question beside every booking it answers, not two · the triage list in three columns from 1500 px · the table leaves out the row number and *Labels* when it is narrower than 1024 px (both in the edit panel)
       - the transfer questions and the marketplace default are always on · no lock anywhere · phone: Pro
       - a file with nothing new: *Done* goes to the bookings list · phone: closes the import page
@@ -1479,6 +1479,9 @@ items:
       - **the web's own**: the split stays the edit panel's cards with the wand and the sum line, not the phone's part sheets (R-DATA-107) · no *Split across categories* row at the end of the category picker
     source: IMPORT_WEB §4.22–§4.27, §5, §6, §7
     tests:
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: the start screen holds the koi in the card of steps; the drop zone comes after it, so it sits on the left beside the card (2026-11-29)
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
         name: View bookings is a closed section under the overview, with the New, Without a category and Already in the book filters (D-DATA-79)
@@ -1529,7 +1532,8 @@ items:
     text: |
       - since 2026-11-16 · the pencil on a row of *View bookings* (until 2026-11-24: of *Categories*) · the app keeps its sheet (R-DATA-99)
       - a **panel from the right**, full height, as wide as the sidebar leaves (up to 1024 px) · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
-      - left: the bank's text and the order · description · category · *Split* (or the parts) · right column: date · amount · *Income or expense* (only on a row whose file gives no direction, 2026-11-27) · account · *Make it a transfer* · labels · one column on a phone
+      - **two equal columns** since 2026-11-29 (was a narrow right column, Gerald) · left: the bank's text and the order · description · *Make it a transfer* (moved here from the right, 2026-11-29: it decides what comes under it) · then category and *Split*, the parts, or the other account · right: date · amount · *Income or expense* (only on a row whose file gives no direction, 2026-11-27) · account · labels · one column on a phone
+      - **as a transfer the accounts say which way** (2026-11-29, Gerald): an expense row's own account reads *From account*, the other *To account* · an income row the other way round · was: *Account* beside *To account*
       - category: **the add page's picker** (parents open their subcategories, search, icons) with the recent and favourite categories above it · the list's *Choose a category* pill uses it too · was: one long flat list
       - nothing focused on open · a missing amount, category or transfer account shows red only after *Apply*
       - **closing never applies** · with a change, *Cancel*, the ×, Esc or a click beside the panel asks *Discard changes?* (*Keep editing* / *Discard*) · nothing changed, or changed back → closes at once · as the app's sheet · was: a click beside it threw the change away (Gerald, 2026-11-16)
@@ -1541,6 +1545,9 @@ items:
       - the app keeps its own sheet: keypad, date tile, tag picker sheet, errors shown at once
     source: IMPORT_WEB §4.4, §4.14, §6
     tests:
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: as a transfer the row's account reads From account and the other To account; an income row the other way round (2026-11-29)
       - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
         repo: web
         name: 'picks with the add page picker: a parent opens its subcategories, and Enter in its search picks without applying'
@@ -1710,10 +1717,15 @@ items:
       - *Import* with bookings still without a category → *{n} bookings have no category* · *Bookings without a category aren't imported. The next import offers them again.* (one booking: *A booking without a category isn't imported…*; since 2026-11-29, was *Without a category they are left out. The same file brings them again next time.*; transfers: *{n} transfers without an account aren't imported*, was *stay out*) (D-DATA-74, 2026-11-24)
       - one pill per side: *For expenses* · *For income* (was *Expenses into*, 2026-11-28) · preset: the book's *Other* · else required
       - *Import all* · *Import without them* (one: *Import without it*) · *Sort now* (→ the triage list) · from the triage list: *Apply*
+      - **web since 2026-11-29**: both import buttons count what they write · *Import all (8)* = the ready bookings + the rest · *Import without them (7)* = the ready ones · the text from *Import* says what *Import all* does: *Import all books them under the category below. Without a category they aren't imported, and the next import offers them again.* (Gerald could not tell the two apart, nor what *Import all* does with a booking that has no category) · the triage list's *Apply* keeps the old text · phone: unchanged
+      - a row set aside with *Ignore* is no rest row: a file whose only open row was ignored goes straight to *Import* (web, R-DATA-120)
       - a transfer still without its account stays out, counted on its own line
       - teaches nothing: no payee, no default · the result names *{n} bookings left out without a category* apart from the unticked rows
-    source: BOOKING_IMPORT §8b, §12
+    source: BOOKING_IMPORT §8b, §12 · IMPORT_WEB §4.26
     tests:
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a bank file read with confidence and nothing that names its account asks for it, nothing preselected (D-DATA-76); the triage list sorts a payee with one chip
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: 'rest into one category takes every open row of a side but no transfer, and teaches nothing (D-DATA-74)'
       - file: test/features/data_import/ui/booking_import_flows_test.dart
@@ -1774,6 +1786,59 @@ items:
         name: a file dropped on the dashboard lands on the import with the file read
     checks: [C-DATA-099, C-DATA-100]
     related: [D-DATA-60, R-DATA-72, R-DATA-114]
+  - id: R-DATA-120
+    group: On the web
+    title: "Web import: *Ignore* a row"
+    text: |
+      - built 2026-11-29 · **web only**, the phone has no *Ignore* yet · Gerald: a booking typed by hand (*St. Berthold*) that the duplicate check missed sat in *Without a category*, could not be unticked (a row without a category has no tick) and made *Import* ask about it
+      - the eye beside the pencil on every new row of the bookings table, and on each booking of an opened triage card · *{name} ignored* with *Undo*
+      - an ignored row: never imported · never asked (no question, no triage card, not in *Rest into one category*) · cannot be ticked, *Tick all new* skips it · leaves *New* and *Without a category*
+      - a fourth tab *Ignored* (only while it holds a row) · there: no tick, *Include again* → back as a new row: ticked once it has a category, else open again · the last one included → back to *New*
+      - overview: *Left out* › *Ignored* · {n} bookings → opens that tab · *Unticked* no longer counts it
+      - only a row new to the book · kept when the file's account changes · a new reading of the file (*Check the columns*) drops it
+      - **not remembered**: the next file that holds the row offers it again (open: D-DATA-98)
+    source: IMPORT_WEB §4.30, §6
+    tests:
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: 'an ignored row is set aside: never ticked, never open, never asked and no rest row; the overview lists it under Left out'
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: 'included again, a row starts as a new row does: ticked with a category, open without one'
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: '*Ignore* sets a new row aside with an Undo; *Ignored* lists it with *Include again*, out of *New* (2026-11-29)'
+      - file: e2e/import.spec.ts
+        repo: web
+        name: 'a bank file: a row already booked by hand is ignored in the table, so Import asks nothing and leaves it out; the description and category are set in the table (2026-11-29)'
+    checks: [C-DATA-127]
+    related: [R-DATA-106, R-DATA-117, E-DATA-141, D-DATA-98]
+  - id: R-DATA-121
+    group: On the web
+    title: "Web import: edit a row right in the table"
+    text: |
+      - built 2026-11-29 · **web only** · Gerald: the account as a dropdown, labels and the description without opening the edit panel
+      - the cells read as text · a hover shows the field, a click edits it
+      - **description**: type, Enter or click away keeps it, Esc takes it back · at most 20 characters, cut at a word as in the panel · not on a split row (its parts carry the texts)
+      - **account**: a dropdown of the book's accounts and the ones the import creates · a transfer's other account is left out · the row is checked against the book again, its tick starts over
+      - **labels** (only when the table is 1024 px or wider; else in the panel): a click opens the label field under the cell · Enter takes a label, Enter on the empty field or a click away closes and keeps them · a new name becomes a label at *Import*
+      - description and labels keep the row's tick · all three are the same change the panel makes: the file's own value again is no change, the re-import key never sees it
+    source: IMPORT_WEB §6
+    tests:
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: 'a description is typed right in the table: Enter keeps it without ticking the row, Escape takes it back'
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: 'the account is a dropdown in the table: a pick becomes the row''s account edit, the file''s account again none'
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: 'labels are set right in the table: the list opens under the cell and what it holds when it closes is the row''s'
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: a description typed in the table keeps the row's tick; the file's own text again is no edit
+    checks: [C-DATA-127]
+    related: [R-DATA-107, R-DATA-106]
   - id: R-DATA-73
     group: On the web
     title: "Web booking export: ledger CSV"
