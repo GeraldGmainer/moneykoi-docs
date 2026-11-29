@@ -342,6 +342,32 @@ items:
       - file: e2e/bookings.spec.ts
         repo: web
         name: lists a balance correction and an opening balance, each opening what it belongs to
+  - id: R-BKG-68
+    group: Web ledger
+    title: Edit a booking right in the list
+    text: |
+      - wider than a phone: a click on date · account · category · description · amount edits that field in the row · saved at once
+      - the tag icon beside the description sets the labels · the pills still open their tag pages
+      - the pencil at the row's end opens the edit page · a click elsewhere on the row opens nothing · Enter on the row still opens it
+      - Enter or leaving a field keeps it · Escape takes it back · an amount of 0 is refused, the old one stays
+      - category from the booking's own side only · hidden and foreign-currency accounts not offered
+      - stays on the edit page: a transfer's accounts · a foreign entry's amount and account · the type
+      - only the changed field is written · a phone keeps tap = open · web only (since 2026-11-29)
+    source: BOOKINGS_WEB §4.7a
+    related: [E-BKG-105, R-BKG-51]
+    tests:
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: opens the booking through the pencil; a click elsewhere on the row opens nothing
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: picks a category from the booking's own side only
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: refuses an amount that is not above zero, and keeps the old one
+      - file: e2e/bookings.spec.ts
+        repo: web
+        name: edits a booking in place, one column per write
   - id: R-BKG-55
     group: Split
     title: One purchase, several categories

@@ -977,3 +977,15 @@ items:
       - file: test/features/booking/use_cases/use_cases_test.dart
         name: "a booking whose account has changed its currency since the delete is refused, nothing is written"
     related: [D-BKG-58]
+  - id: E-BKG-105
+    group: On the web
+    title: One field changed in the web list, another on the phone
+    when: the description is changed in the web list while the phone, offline, changed the amount of the same booking
+    then: the web writes the description alone, never the other fields as it last saw them · when the phone syncs, the row edited last wins as a whole (the app's last write wins), so one of the two edits can still be lost
+    status: by-design
+    risk: low
+    related: [R-BKG-68]
+    tests:
+      - file: src/app/(main)/bookings/services/bookings.service.test.ts
+        repo: web
+        name: writes only the given columns, of a live row, and asks which rows it hit

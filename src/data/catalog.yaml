@@ -24,7 +24,7 @@
   area: money
   tier: free
   web: partial
-  webNote: no trash or undo; no app keypad
+  webNote: no trash or undo; no app keypad; the list edits a booking in place (web only)
   docs: bookings
 - id: calculator-keypad
   name: Calculator keypad
