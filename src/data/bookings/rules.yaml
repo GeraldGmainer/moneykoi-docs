@@ -346,7 +346,8 @@ items:
     group: Web ledger
     title: Edit a booking right in the list
     text: |
-      - wider than a phone: a click on date · account · category · description · amount edits that field in the row · saved at once
+      - wider than a phone: a click on date · account · category · description · amount edits that field in the row · saved at once · *Changes saved* shows briefly
+      - the description field is only as wide as its 20 characters
       - the tag icon beside the description sets the labels · the pills still open their tag pages
       - the pencil at the row's end opens the edit page · a click elsewhere on the row opens nothing · Enter on the row still opens it
       - Enter or leaving a field keeps it · Escape takes it back · an amount of 0 is refused, the old one stays
