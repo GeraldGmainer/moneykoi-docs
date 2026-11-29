@@ -958,11 +958,24 @@ items:
     related: [D-DATA-46, R-DATA-102, E-DATA-140]
   - id: D-DATA-98
     question: "Bank import · a row set aside with *Ignore* comes back with the next file that holds it. Remember it?"
-    status: open
+    status: decided
+    date: 2026-11-29
     answer: |
-      - built 2026-11-29 for one import only (R-DATA-120) · web only
+      - **b) for this import only** (Gerald, 2026-11-29) · as built: nothing stored, the row is offered again by the next file of those days (E-DATA-142, by design)
+      - built 2026-11-29 for one import only (R-DATA-120)
       - **a) remember the row per book** · its re-import key kept in the import settings the phone and the web share (no amount, no text, no IBAN in it) · the next file lists it under *Ignored* at once · undo of the import forgets it again · app + web
       - **b) leave it per import** (today) · nothing stored · it comes back with every file of those days (E-DATA-142)
       - **c) let it name the booking it is** · *Already in the book* → pick that booking · the booking gets the row's re-import key, so the next file finds it as *already imported* · changes a booking the phone syncs
       - recommended: a
     related: [R-DATA-120, E-DATA-141, E-DATA-142]
+  - id: D-DATA-99
+    question: "Bank import · *Ignore*, the counted rest buttons, editing in the table and the *From / To account* labels were built on the web first. What does the phone get?"
+    status: decided
+    date: 2026-11-29
+    answer: |
+      - **a) *Ignore* and the counted rest buttons** (Gerald, 2026-11-29) · built the same day · app `31151b4b9`
+      - phone: the eye only on a row that waits for a category (a sorted row is unticked) · the tab *Ignored*, *Include again*, *Left out › Ignored* and the rest sheet's *Import all (n)* / *Import without them (n)* as on the web
+      - stays web only: editing description, account and labels in the table · the edit panel's *From / To account* labels (the phone has its row sheet)
+      - **a) *Ignore* + the counted buttons** · **b) web only for now** · **c) everything** (also the row sheet's labels and editing in place)
+      - recommended: a
+    related: [R-DATA-117, R-DATA-120, R-DATA-121, D-DATA-98]

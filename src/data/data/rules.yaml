@@ -1717,12 +1717,14 @@ items:
       - *Import* with bookings still without a category → *{n} bookings have no category* · *Bookings without a category aren't imported. The next import offers them again.* (one booking: *A booking without a category isn't imported…*; since 2026-11-29, was *Without a category they are left out. The same file brings them again next time.*; transfers: *{n} transfers without an account aren't imported*, was *stay out*) (D-DATA-74, 2026-11-24)
       - one pill per side: *For expenses* · *For income* (was *Expenses into*, 2026-11-28) · preset: the book's *Other* · else required
       - *Import all* · *Import without them* (one: *Import without it*) · *Sort now* (→ the triage list) · from the triage list: *Apply*
-      - **web since 2026-11-29**: both import buttons count what they write · *Import all (8)* = the ready bookings + the rest · *Import without them (7)* = the ready ones · the text from *Import* says what *Import all* does: *Import all books them under the category below. Without a category they aren't imported, and the next import offers them again.* (Gerald could not tell the two apart, nor what *Import all* does with a booking that has no category) · the triage list's *Apply* keeps the old text · phone: unchanged
-      - a row set aside with *Ignore* is no rest row: a file whose only open row was ignored goes straight to *Import* (web, R-DATA-120)
+      - **since 2026-11-29, web and phone** (D-DATA-99): both import buttons count what they write · *Import all (8)* = the ready bookings + the rest · *Import without them (7)* = the ready ones · the text from *Import* says what *Import all* does: *Import all books them under the category below. Without a category they aren't imported, and the next import offers them again.* (Gerald could not tell the two apart, nor what *Import all* does with a booking that has no category) · the triage list's *Apply* keeps the old text
+      - a row set aside with *Ignore* is no rest row: a file whose only open row was ignored goes straight to *Import* (R-DATA-120)
       - a transfer still without its account stays out, counted on its own line
       - teaches nothing: no payee, no default · the result names *{n} bookings left out without a category* apart from the unticked rows
     source: BOOKING_IMPORT §8b, §12 · IMPORT_WEB §4.26
     tests:
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: 'a book without an Other asks for the category first: Import all waits for the pick'
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
         name: a bank file read with confidence and nothing that names its account asks for it, nothing preselected (D-DATA-76); the triage list sorts a payee with one chip
@@ -1787,17 +1789,17 @@ items:
     checks: [C-DATA-099, C-DATA-100]
     related: [D-DATA-60, R-DATA-72, R-DATA-114]
   - id: R-DATA-120
-    group: On the web
-    title: "Web import: *Ignore* a row"
+    group: Bank import
+    title: "Import: *Ignore* a row"
     text: |
-      - built 2026-11-29 · **web only**, the phone has no *Ignore* yet · Gerald: a booking typed by hand (*St. Berthold*) that the duplicate check missed sat in *Without a category*, could not be unticked (a row without a category has no tick) and made *Import* ask about it
-      - the eye beside the pencil on every new row of the bookings table, and on each booking of an opened triage card · *{name} ignored* with *Undo*
+      - built 2026-11-29 on the web, the phone the same day (D-DATA-99) · free · Gerald: a booking typed by hand (*St. Berthold*) that the duplicate check missed sat in *Without a category*, could not be unticked (a row without a category has no tick) and made *Import* ask about it
+      - web: the eye beside the pencil on every new row of the bookings table · phone: an eye pill on each row of *View bookings* that waits for a category (a sorted row is simply unticked) · both: the eye on each booking of an opened triage card · *{name} ignored* with *Undo*
       - an ignored row: never imported · never asked (no question, no triage card, not in *Rest into one category*) · cannot be ticked, *Tick all new* skips it · leaves *New* and *Without a category*
       - a fourth tab *Ignored* (only while it holds a row) · there: no tick, *Include again* → back as a new row: ticked once it has a category, else open again · the last one included → back to *New*
       - overview: *Left out* › *Ignored* · {n} bookings → opens that tab · *Unticked* no longer counts it
       - only a row new to the book · kept when the file's account changes · a new reading of the file (*Check the columns*) drops it
-      - **not remembered**: the next file that holds the row offers it again (open: D-DATA-98)
-    source: IMPORT_WEB §4.30, §6
+      - **for this import only** (D-DATA-98, Gerald 2026-11-29): the next file that holds the row offers it again
+    source: IMPORT_WEB §4.30, §6 · BOOKING_IMPORT §9
     tests:
       - file: src/app/(main)/bookings/import/lib/wizard.test.ts
         repo: web
@@ -1811,8 +1813,12 @@ items:
       - file: e2e/import.spec.ts
         repo: web
         name: 'a bank file: a row already booked by hand is ignored in the table, so Import asks nothing and leaves it out; the description and category are set in the table (2026-11-29)'
-    checks: [C-DATA-127]
-    related: [R-DATA-106, R-DATA-117, E-DATA-141, D-DATA-98]
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: 'an ignored row is set aside: never ticked, open, asked or a rest row; the overview lists it under Left out'
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: an ignored row leaves New and waits under Ignored, without a tick, to be included again (D-DATA-99)
+    checks: [C-DATA-127, C-DATA-128]
+    related: [R-DATA-106, R-DATA-117, E-DATA-141, D-DATA-98, D-DATA-99]
   - id: R-DATA-121
     group: On the web
     title: "Web import: edit a row right in the table"
