@@ -680,7 +680,7 @@ items:
     group: Bank import
     title: Recurring payments in the file
     text: |
-      - match: same account and side · amount **±1 %** · date **±3 days** · the text only breaks a tie
+      - match: same account and side · amount **±1 %** · date **±7 days** for a payment once a month or less often, **±3 days** for anything more frequent (since 2026-11-29, D-DATA-97; was ±3 for all) · the text only breaks a tie
       - the payment **booked it already** → *Recurring payment, already booked* · unticked · in a closed group of its own since 2026-11-15 (D-DATA-53), before: main list · own summary line, *already in this book from recurring payments*
       - **due but not booked** (set up later, paused, booking deleted) → stays **ticked** · grey *Recurring payment, not booked yet*
       - the row takes the **payment's category** · a recurring transfer makes it a transfer · a file category, a learned payee, a pick or an edit wins · never learned as a payee rule
@@ -706,6 +706,13 @@ items:
         name: 'a recurring transfer makes the row a transfer: to the other account, or from it on the receiving side'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
         name: 'a row a recurring payment stands for says so: due and ticked among the new rows, booked under its header'
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: 'a monthly payment the bank booked up to a week late: recurring; eight days off: new'
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: a week either way once a month or less often, three days for anything more frequent
+      - file: src/app/(main)/bookings/import/lib/recurring.test.ts
+        repo: web
+        name: 'a monthly payment the bank booked up to a week late: recurring; eight days off: new'
       - file: src/app/(main)/bookings/import/lib/recurring.test.ts
         repo: web
         name: 'the same amount three days later: recurring, unticked, in a group of its own, still tickable'
@@ -1458,7 +1465,7 @@ items:
       - the same since 2026-11-24, decided that day: *Apply to all* never ticks (D-DATA-82) · *Nothing new in this file* + *Done* (D-DATA-83) · *{n} defaults kept* on the result (D-DATA-84) · the warning line for a file in another currency, new on the web (D-DATA-85) · `SM.` card rows are cash (T-DATA-14)
       - **different on the web:**
       - *View bookings* is a closed section under the overview, full width · *Import bookings* stays on the page · phone: a screen of its own
-      - the overview, the account question and a question at form width, centred · the triage list in two columns on a wide screen
+      - the overview, the account question and a question at form width, centred · the triage list in two columns on a wide screen, three from 1500 px, never more columns than cards (2026-11-29: two cards fill the width, no empty third)
       - the start screen left-aligned under the title since 2026-11-29 · from 1024 px wide the koi and its sentence in a column on the right, the steps and the drop zone from the top (centred over the steps they cost 190 px of height) · a 1440×900 window shows it all without scrolling · phone: unchanged, the koi on top
       - **two panes on a wide page since 2026-11-29** (the import itself at least 1088 px: a window from about 1424 px with the sidebar open, 1250 with it collapsed): the overview on the left with the bookings table always open beside it, no *View bookings* row · the *Open* header filters the table to *Without a category* · the account question beside the file · a transfer or marketplace question beside every booking it answers, not two · the triage list in three columns from 1500 px · the table leaves out the row number and *Labels* when it is narrower than 1024 px (both in the edit panel)
       - the transfer questions and the marketplace default are always on · no lock anywhere · phone: Pro

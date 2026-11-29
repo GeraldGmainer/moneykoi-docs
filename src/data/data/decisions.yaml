@@ -943,3 +943,16 @@ items:
       - **c) the column, and the import reads it back** · as b, plus an exported file imported into another book keeps its order links · the most work
       - recommended: a
     related: [D-DATA-95, R-DATA-98]
+  - id: D-DATA-97
+    question: "Bank import · how far may a bank row sit from a recurring payment's day?"
+    status: decided
+    date: 2026-11-29
+    answer: |
+      - **by the payment's rhythm** (Gerald, 2026-11-29): **±7 days** once a month or less often · **±3 days** for anything more frequent
+      - why: Liwest, due Thursday the 15th, was booked by the bank on Monday the 19th → came in as new · a due day on a weekend or holiday is debited later, some billers collect a few days late
+      - more often than monthly keeps ±3: with ±7 a weekly payment's row could take the next week's
+      - counted short: a month as 28 days, two days a month (1st and 15th) as 14 → ±3 · every 4 weeks → ±7
+      - a booking whose recurring payment was deleted keeps ±3 · the hand-typed duplicate check stays ±3 (D-BANK-12)
+      - app `52da5b11e` · web `430b0ff` · the book is now read ±7 days around the file (was ±3)
+      - turned down: ±7 for every payment (a weekly one would match the wrong week)
+    related: [D-DATA-46, R-DATA-102, E-DATA-140]

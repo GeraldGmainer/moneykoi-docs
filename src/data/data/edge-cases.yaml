@@ -1343,3 +1343,21 @@ items:
         repo: web
         name: a backup carries the re-import keys, a split and the learned payees into the restored book
     related: [R-DATA-70, R-DATA-93, T-DATA-17, C-DATA-121]
+  - id: E-DATA-140
+    group: Bank import
+    title: A monthly payment the bank booked four days late came in as new
+    when: "A recurring payment booked the bill on its due day (Liwest, the 15th) · the bank booked it 4 days later (Monday the 19th, the 15th was a Thursday) · before 2026-11-29"
+    then: |
+      - **fixed 2026-11-29** (D-DATA-97) · app `52da5b11e` · web `430b0ff`
+      - was: the recurring check looked ±3 days → the row was new and ticked · importing it would have booked the bill twice
+      - now: a payment once a month or less often is looked for ±7 days → *Recurring payment, already booked*, unticked
+      - a weekly payment keeps ±3 · a row 8 days or more off a monthly payment is still new
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: 'a monthly payment the bank booked up to a week late: recurring; eight days off: new'
+      - file: src/app/(main)/bookings/import/lib/recurring.test.ts
+        repo: web
+        name: 'a monthly payment the bank booked up to a week late: recurring; eight days off: new'
+    related: [D-DATA-97, R-DATA-102]
