@@ -17,6 +17,8 @@ groups:
         text: "2.2.1 · fresh setup → *Add the first entry* → *Or import a bank file* under *Add entry* → Pro: bank import · Free: simple import · a member of a shared book: no line · German and Japanese not clipped on a small phone (D-HOM-18)"
       - id: C-HOM-040
         text: "Free, Home never customized → *Quick entry*: *Scan receipt*, then favorites · buy Pro → *Bank import* second, without leaving Home · tap → the bank import · *Customize* → drag *Bank import* first, remove it, add it back from *More actions* · German *Bankimport* and Japanese 銀行インポート on two lines, not cut (R-HOM-06)"
+      - id: C-HOM-043
+        text: "Web, signed in → open the site's address → koi breathing over ripples, *MONEY KOI* at the bottom, no text pill · lands on Home without a blink or a jump of the koi · reload any page → the same splash · system *Reduce motion* → the koi still, no ripples"
       - id: C-HOM-012
         text: One booking → no trend, no timeline, no *Upcoming* · second day booked → trend + timeline appear · first rule → *Upcoming* appears
       - id: C-HOM-013
@@ -26,7 +28,7 @@ groups:
       - id: C-HOM-015
         text: "Small_Phone, Free → drawer: *Settings* on screen without scrolling · scroll → *Pro features* + *Get Pro*, 4 dimmed pages · German + Japanese: button not clipped"
       - id: C-HOM-016
-        text: "Web, window ≤ 900 px tall (1440×900) → sidebar footer one row: *Add Booking* + 2 icon squares, keys in tooltips · taller → stacked · collapsed → rail · phone drawer stacked"
+        text: "Web, window ≤ 940 px tall (1440×900) → sidebar footer one row: wide orange **+** and 3 icon squares (quick entry, receipt, bank import), no label cut, keys in tooltips · taller → stacked, *Bank import* under *Enter Receipt* with **I** · press **I** → the import · a member's book: no *Bank import* · collapsed → rail · phone drawer stacked"
       - id: C-HOM-021
         text: "Web on an iPad (768 portrait, 1024 landscape) → icon rail, Home cards two columns, no title cut (*Cash fl…*) · arrow → full sidebar over the page, tap beside it closes · landscape: rail shows only **+** and every nav icon · iPhone: bottom bar Dashboard · Bookings · **+** · Analytics · Goals, current tab orange, sits above the home indicator, last row not under it · tap **+** → *Add*, hold → quick entry · *Add* and a booking's edit page: no bar · search icon opens ⌘K · accounts one row each · a sheet hides the page behind it · Analytics change chips and tables inside their cards, nothing scrolls sideways"
       - id: C-HOM-018

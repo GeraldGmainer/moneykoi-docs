@@ -192,9 +192,10 @@ items:
       - tablet and narrow window (640–1279 px): an icon rail · its arrow opens the full sidebar over the page, a tap beside it, Esc or a page change closes it
       - from 1280 px: sidebar open beside the page · its arrow folds it to the rail
       - ⌘K: pages, actions, records · under 1024 px the search is an icon
-      - sidebar footer: *Add Booking* full width · *Quick entry* · *Enter Receipt*
-      - window ≤ 900px tall: the three in one row · *Quick entry* and *Enter Receipt* as icons, label and key in the tooltip
-      - keys **N** · **Q** · **R**, shown on the buttons and in ⌘K · not while typing
+      - sidebar footer: *Add Booking* full width · *Quick entry* · *Enter Receipt* · *Bank import* (since 2026-11-29 · owners and admins, like the import itself · a member sees no button and no ⌘K entry)
+      - window ≤ 940px tall: all in one row as icons · *Add Booking* the wide orange **+** (its label was cut to *Neue Bu…* beside three squares · Gerald's call 2026-11-29) · label and key in the tooltip
+      - keys **N** · **Q** · **R** · **I** (bank import), shown on the buttons and in ⌘K · not while typing · **I** does nothing for a member or on the import itself (a loaded file stays)
+      - opening the site or reloading a page: the app's launch splash (koi breathing over ripples, *MONEY KOI* at the bottom) until the session and the profile are read · `/` hands over to the page on the same frame · was a *Restoring session...* pill, then a spinner (2026-11-29)
       - long press the phone bar's **+** → quick entry · the app opens its create menu instead (R-HOM-15)
       - dark only · no offline
     source: APP_SHELL_WEB §1, §4.7, web 02_FEATURES
@@ -202,6 +203,18 @@ items:
       - file: src/app/(main)/layout.test.tsx
         repo: web
         name: marks the tab that owns the page
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: opens the bank import from the footer and from I
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: offers a member no bank import
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: folds the quick actions into one row on a short viewport
+      - file: src/app/page.test.tsx
+        repo: web
+        name: shows the splash, and says the session is being restored, while it checks
   - id: R-HOM-31
     group: Web shell
     title: "Web dashboard: 17 card types"
