@@ -979,3 +979,14 @@ items:
       - **a) *Ignore* + the counted buttons** · **b) web only for now** · **c) everything** (also the row sheet's labels and editing in place)
       - recommended: a
     related: [R-DATA-117, R-DATA-120, R-DATA-121, D-DATA-98]
+  - id: D-DATA-100
+    question: "Bank import · a file that does not name the account holder (Mein ELBA) books a transfer to your own DKB account as an expense. How is it recognized?"
+    status: decided
+    date: 2026-11-29
+    answer: |
+      - **a) the book's members' names, app + web** (Gerald, 2026-11-29) · they stand in for the account holder's name when the file has none · the row asks *Which account is this?*, its IBAN is then remembered
+      - measured on Gerald's ELBA November: 4 rows to the DKB IBAN and 1 from Wise become two questions · before: 5 rows without a category
+      - a file's own name is never widened · the profile name needs two words
+      - **a) members' names, app + web** · **b) the same, web only for now** · **c) the bank code (BIC) matched to an account's name**
+      - recommended: a
+    related: [R-DATA-105, R-DATA-89, D-DATA-54]

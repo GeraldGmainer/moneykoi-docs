@@ -1315,6 +1315,7 @@ items:
     title: "Own transfers and cash: a question each · a card bill is an expense"
     text: |
       - **own account:** the other side's name = the account holder's name in the file (the payer column on an expense, the payee column on an income) · word order and case don't matter · two words at least · the own name followed by an address counts too (*Erika Mustermann Hauptplatz 3*, F14) · or the other side's IBAN is an own account's (R-DATA-89)
+      - **a file without the account holder's name** (Mein ELBA): the names of the book's members stand in for it (D-DATA-100, Gerald 2026-11-29) · the same match, two words at least · so a transfer to or from yourself asks *Which account is this?* instead of landing among the expenses · once answered its IBAN is remembered (R-DATA-89) · the member name comes from the profile: a one-word name (*Gerald*) matches nothing
       - **cash withdrawal:** *SB-Behebung*, *Bargeldauszahlung*, *Bargeldabhebung*, *Geldautomat*, *GAA*, *ATM*, *Cash withdrawal*, *現金引出* … as a whole word · *Atmos Energie* is not
       - also cash: a card row whose payee **starts with `SM.`** · a cash machine on a DKB card statement, *SM.STEYR.…/STEYR* (T-DATA-14, Gerald 2026-11-24) · only with the dot at the very start: *SM Mode GmbH* is a shop
       - **a credit card's bill is never a transfer** (D-DATA-88, Gerald 2026-11-26) · *Kreditkartenabrechnung*, *Kartenabrechnung*, *Visa-Abrechnung*, *Mastercard-Abrechnung*, *Credit card statement* … · an ordinary row on the triage list, to sort or to split (R-DATA-99) · also when the other side is the own name or its IBAN an own account's · no guess and no learned payee: what the card paid for changes every month · was until 2026-11-26: a transfer to the book's only credit card account
@@ -1333,6 +1334,11 @@ items:
         name: only cash account; an own transfer waits for a pick; a card bill is no transfer
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'a card bill is never a transfer: not to the own name, and not by an own IBAN (D-DATA-88)'
+      - file: test/features/data_import/domain/import_transfer_lines_test.dart
+        name: a file without an own name takes the book's members as the own name (D-DATA-100)
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: asks for the member's own account, one line per IBAN, whichever way the money went
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'a bill once made a transfer by hand is one again, to that account: only what a bill taught counts (D-DATA-93)'
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
