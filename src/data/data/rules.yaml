@@ -1178,7 +1178,8 @@ items:
       - PayPal → the shop after *Ihr Einkauf bei* (`Galaxus Deutschland`) · no shop → **PayPal**
       - Amazon and shop-less PayPal **learn no payee** · a category picked there is for that row only · a PayPal shop learns
       - edit sheet: the order number on top · tap → **the number is copied, then** the order page on amazon.de opens (browser or the Amazon app) · button → copy, with a short *copied*
-      - web: **↗ in the booking's row** since 2026-11-30 · same copy + order page · payee list + *View bookings* · phone: edit sheet only
+      - web: **↗ in the booking's row** since 2026-11-30 · same copy + order page · phone: edit sheet only
+      - payee list: first of the tools, before pencil and eye · *View bookings*: beside the description
       - the link is `amazon.de/your-orders/order-details` with the order number and nothing else · no tracking or session parameter (2026-11-27, was the older `gp/your-account` address)
       - found without asking Amazon anything: the number `123-1234567-1234567` (digital orders `D01-…`) is read from the bank's text, also when it stands in the payee cell or the row belongs to a card line that only names *Amazon.de* · other country sites can be added, today every order opens on amazon.de
       - **the booking keeps the order** (D-DATA-95, 2026-11-27) · the booking form shows the same order row under the tags · same tap, same copy button · phone and web · every plan, like any data already in the book
@@ -1218,10 +1219,10 @@ items:
         name: 'a bank file: the shop order a row paid for stays on its booking, and the booking page shows the order row (D-DATA-95)'
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
         repo: web
-        name: a booking that paid for a shop order links it in its row
+        name: a booking that paid for a shop order links it first among its tools
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
         repo: web
-        name: a one-booking line links its order next to its text
+        name: a one-booking line links its order first among its tools
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
         name: a row that paid for a shop order links it beside its description
@@ -1561,8 +1562,9 @@ items:
       - the *Account* column hidden while every row is on one account · back once a row moves · the account stays in the edit panel
       - a waiting transfer's pick: a dialog · phone: a sheet · the card-bill chip never offers a foreign-currency card · phone: any card
       - a line of one booking: pencil + *Ignore* at its end · phone: a tap → a sheet (D-DATA-116, app only)
-      - an opened payee line: full width · text left · ↗, amount, pick, tools in aligned columns right (2026-11-30)
-      - tried and reverted the same day: a text column only as wide as its texts · read worse
+      - an opened payee line: its bookings in the lines' columns · amount under the totals · pick where chips start (2026-11-30)
+      - the name column 26rem · **32rem** on a wide page · Amazon texts not cut
+      - tried and reverted the same day: text column sized to its texts · full-width grid out of line
       - a question's bookings: the **date its own column** since 2026-11-30 · no year within this year · was: glued to the text by `·`
       - D-DATA-114: one header line *← Bookings*, no big title · the edit panel ~640 px, one column · the overview titled with the file's name, the format in the grey line · toasts bottom centre, gone on Import or a new file
       - D-DATA-107: a narrow page keeps *View bookings* closed (D-DATA-79), its link no longer under the bar
@@ -1625,7 +1627,7 @@ items:
         name: a currency column naming another currency is a warning after the unread line; it blocks nothing
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
         repo: web
-        name: an opened line is a table at the card's width, the text taking the rest
+        name: "an opened line's bookings stand in the line's own columns"
       - file: src/app/(main)/bookings/import/components/questions-step.test.tsx
         repo: web
         name: "a sample's date is a column of its own beside the bank text"
