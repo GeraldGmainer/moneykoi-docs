@@ -57,6 +57,7 @@ agents:
     done: 2026-11-27
   - section: "Nov 30 · a review before Gerald's list (D-PLAT-41)"
   - text: "Review app + web: taps, detection, layout, workflow"
+    done: 2026-11-30
   - text: "Import round from Gerald's list · app + web · before build 46"
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
