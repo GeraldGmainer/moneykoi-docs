@@ -114,21 +114,21 @@ groups:
       - id: C-DATA-100
         text: "Web: rows copied in the online banking → import start › *Paste a table* → read like a file, the account asked · Ctrl/⌘ + V on the start screen does the same · one copied line → the error for a file without rows · the browser may ask for clipboard access (D-DATA-60)"
       - id: C-DATA-101
-        text: "Web, the real DKB year file → the same line counts on the overview as the phone for that file · questions and the triage list (two columns at 1440) · *View bookings* closed under the card, *Import bookings* stays in view · 390 wide: one column, nothing cut · de + ja (D-DATA-81)"
+        text: "Web, the real DKB year file → the same line counts on the overview as the phone for that file · questions and the payee list (one card per side) · *View bookings* closed under the card, *Import bookings* stays in view · 390 wide: one column, nothing cut · de + ja (D-DATA-81)"
       - id: C-DATA-124
-        text: "Web, the real DKB year file, window 1920 and 1440 with the sidebar open → the account question beside *File contents* (headers no menus) · overview on the left, the bookings table beside it, no *View bookings* row · click *Open* → the table on *Without a category* · *Answer* → a transfer question beside all its bookings, the Amazon question beside all 395 · the triage list in three columns at 1920 · the table never scrolls sideways · window 1280 with the sidebar open → one column as before, *View bookings* under the card · collapse the sidebar at 1280 → two panes (R-DATA-106)"
+        text: "Web, the real DKB year file, window 1920 and 1440 with the sidebar open → the account question beside *File contents* (headers no menus) · overview on the left, the bookings table beside it, no *View bookings* row · click *Open* → the table on its *Open* tab · *Sort* → a transfer question beside its bookings, the Amazon question beside all 395 · the payee list one card per side · the table never scrolls sideways · window 1280 with the sidebar open → one column as before, *View bookings* under the card · collapse the sidebar at 1280 → two panes (R-DATA-106)"
       - id: C-DATA-125
         text: "Phone and web, the DKB file of 13.10–02.11.2026 (Liwest 57,73 € on 19.10) with the Liwest payment booked on 15.10 → Liwest under *Already in this book* as *Recurring payment, already booked*, unticked, not under *New* · a weekly payment's row 4 days off stays new (D-DATA-97, E-DATA-140)"
       - id: C-DATA-126
         text: "Web: open the import from the sidebar, load a file → click *Dashboard* in the sidebar → *Leave the import?* → *Cancel* → the file still there · the browser's back arrow → the same question, the address stays on the import · press N → asked · *Leave* → the page goes · ⌘K → a page, the account menu → *Settings*, *Log out* → each asks first · after *Import* or a file with nothing new → nothing asked · reload → the browser's own question"
       - id: C-DATA-128
-        text: "Phone, bank import with a row already typed by hand → *View bookings*: the eye pill on that row (only rows without a category have it) → *{name} ignored* with *Undo* · ignored → chip *Ignored* 1, the overview *Left out › Ignored* · *Import* asks nothing about it · *Ignored* › *Include again* → back under *New* · the triage list: the eye on an opened booking does the same · *Import* with rows left open → *Import all (n)* and *Import without them (n)* match the overview · de + ja, 360 dp wide (R-DATA-120, D-DATA-99)"
+        text: "Phone, bank import with a row already typed by hand → *View bookings*: tap that row → *Ignore* (only rows without a category have it) → *{name} ignored* with *Undo* · ignored → chip *Ignored* 1, the overview *Left out › Ignored* · *Import* asks nothing about it · *Ignored* › *Include again* → back under *New* · the triage list: the eye on an opened booking does the same · *Import {n} now* = *Ready* + the rest with a category · de + ja, 360 dp wide (R-DATA-120, D-DATA-99)"
       - id: C-DATA-127
-        text: "Web, a bank file with a row already typed by hand (St. Berthold) → the eye on that row → *St. Berthold ignored* · *Undo* brings it back · ignored again → tab *Ignored* 1, the overview *Left out › Ignored* · *Import* asks nothing about it and leaves it out · *Ignored* › *Include again* → back under *New* · in the table: type a description + Enter, Esc on another → only the first kept · the account cell → another account → the row checked again · window 2000: the labels cell → add *Urlaub* → Enter on the empty field → the label shows · rest dialog: *Import all (n)* and *Import without them (n)* match the overview · edit panel: *Make it a transfer* on the left, on → *From account* (right) and *To account* (left), an income row the other way round · start screen: koi inside the card of steps, card right, drop zone left · de + ja (R-DATA-120, R-DATA-121)"
+        text: "Web, a bank file with a row already typed by hand (St. Berthold) → the eye on that row → *St. Berthold ignored* · *Undo* brings it back · ignored again → tab *Ignored* 1, the overview *Left out › Ignored* · *Import* asks nothing about it and leaves it out · *Ignored* › *Include again* → back under *New* · in the table: type a description + Enter, Esc on another → only the first kept · the account cell → another account → the row checked again · window 2000: the labels cell → add *Urlaub* → Enter on the empty field → the label shows · *Import {n} now* = *Ready* + the rest with a category · edit panel: *Make it a transfer* on the left, on → *From account* (right) and *To account* (left), an income row the other way round · start screen: koi inside the card of steps, card right, drop zone left · de + ja (R-DATA-120, R-DATA-121)"
       - id: C-DATA-102
         text: "Web: a sheet whose columns are not read → *Columns* opens by itself → *Send column headers to Money Koi* → the computer's mail program with the column names, no amounts, no names · ⋮ › *Check the columns* shows no such link (D-DATA-59)"
       - id: C-DATA-123
-        text: "Web, after the deploy: import start → the koi over one sentence, three numbered steps, the drop zone, *Paste a table*, the two trust lines · a file → the koi bobs while it is read (still with the system's *Reduce motion*) · overview: *Ready · Open · Left out*, each with its total, the three adding up to the file · a part with a question says it in orange, the whole row opens it · *Answer {n} questions* as the button, *Import {n} now* beside it · no questions → *Import bookings (n)* · 390 px and 1440 px, de + ja (D-DATA-86, D-DATA-87)"
+        text: "Web, after the deploy: import start → the koi over one sentence, three numbered steps, the drop zone, *Paste a table*, the two trust lines · a file → the koi bobs while it is read (still with the system's *Reduce motion*) · overview: *Ready · Open · Left out*, each with its total, the three adding up to the file · a part with a question says it in orange, the whole row opens it · *Sort {n} bookings* as the button, *Import {n} now* beside it · nothing open → *Import bookings (n)* · 390 px and 1440 px, de + ja (D-DATA-86, D-DATA-87)"
       - id: C-DATA-106
         text: "Web: a file whose currency column says *USD* into a EUR book → a warning line on the overview naming the column, *USD* and *EUR* · *Import bookings* still works, the amounts arrive as written · a file in the book's currency → no line (D-DATA-85)"
       - id: C-DATA-073
@@ -183,7 +183,7 @@ groups:
       - id: C-DATA-079
         text: "Bank file with rows already typed by hand → overview *{n} already in the book* · *View bookings* › *New* lists only the new rows · *Already in the book*: three groups under their headers *n possible duplicates*, *n booked by recurring payments*, *n already imported* · each row unticked, a duplicate with the category of the booking it matched, a recurring row with its payment's · ⋮ › *Tick all new* leaves the groups alone · same on the web (D-DATA-53, D-DATA-79)"
       - id: C-DATA-080
-        text: "Bank file without a category column (DKB, ELBA) → overview *{n} without a category* › *Sort*: one line per payee, most bookings first, *SPAR* branches on one line · a chip → every open row of it set, *Undo* in the toast · *Other category* → the picker · open a line → one row changed · *Rest into one category* pinned at the bottom → the rest · the last answer (chip, pick, rest or a row edit) → back on the overview by itself, no empty *All sorted* screen (phone and web) · *View bookings* is a card row of its own under the overview card (list icon, hint *Einzeln prüfen, abwählen oder bearbeiten*, chevron) · a tap on the file row at the card's top opens the file's table, like ⋮ › *Datei ansehen* · *View bookings*: the checkbox sits at the page edge, in line with the filter chips · the sorted rows ticked, a possible duplicate not, a row left without a category unticked · a filter chip with nothing in it is not shown (*Already in the book 0*) · a row unticked by hand, alone under *Left out* → *Unticked* keeps its › and opens the list · small phone and the web at 1280 / 1600 / wide (D-DATA-54, D-DATA-72)"
+        text: "Bank file without a category column (DKB, ELBA) → overview *Sort {n} bookings* → the payee list: one line per payee, most bookings first, *SPAR* branches on one line · a chip → every open row of it set, *Undo* in the toast · *Other category* → the picker · open a line → one row changed · the last answer (chip, pick or a row edit) → back on the overview by itself, no empty *All sorted* screen (phone and web) · *View bookings* is a card row of its own under the overview card (list icon, hint *Einzeln prüfen, abwählen oder bearbeiten*, chevron) · a tap on the file row at the card's top opens the file's table, like ⋮ › *Datei ansehen* · *View bookings*: the checkbox sits at the page edge, in line with the filter chips · the sorted rows ticked, a possible duplicate not, a row left without a category unticked · a filter chip with nothing in it is not shown (*Already in the book 0*) · a row unticked by hand, alone under *Left out* → *Unticked* keeps its › and opens the list · small phone and the web at 1280 / 1600 / wide (D-DATA-54, D-DATA-72)"
       - id: C-DATA-082
         text: "Pro, a book with one cash and one credit card account → DKB file: overview *Transfers* *{n} bookings · 1 question* · the card's bill is **no** transfer and no question (D-DATA-88, C-DATA-109) · *Answer* → *Which account is this?* (rows to the own name; an account named like its type, *Cash*, shows no second line repeating it) → pick savings · *Not a transfer* (hint *Sorted as an expense or income*) → the rows show up on the triage list · import → transfers, no expense in analytics · Mein ELBA: the cash withdrawals → the cash account, no question · Free → no transfer line, the rows are ordinary rows · web at 390 / 1440 (D-DATA-54, D-DATA-72)"
       - id: C-DATA-083
@@ -213,7 +213,7 @@ groups:
     setup: Gerald's phone · his real DKB and Raiffeisen files · a fresh Quick-start book, then the same book again
     items:
       - id: C-DATA-094
-        text: "First DKB year file into a fresh book, everything imported → count the taps: **≤ 25** · no screen with more than three lines of running text · same file in a hurry (*Import* at once → *Import all*) → **≤ 10 taps**, 0 rows left out"
+        text: "First DKB year file into a fresh book, everything imported → count the taps: **≤ 25** · no screen with more than three lines of running text · same file in a hurry (*Import {n} now* at once, the rest into *Other*) → **≤ 10 taps**, 0 rows left out"
       - id: C-DATA-095
         text: "Second month, same bank → file → overview with everything under *Ready* → *Import* = **3 taps** · no row of last month asked again · Amazon rows arrive with the default, marked *Default*"
       - id: C-DATA-096
@@ -231,19 +231,19 @@ groups:
       - id: C-DATA-107
         text: "*Bank import* and *Import bookings* → the koi, the headline and three steps (online banking vs. the other app) · the undo and *recognized* lines · free: the imports-left line · pick the DKB year file → the koi bobs, ripples and bubbles while reading · Settings › Accessibility › *Remove animations* → the koi keeps still · de, en, ja at the smallest width (D-DATA-86)"
       - id: C-DATA-108
-        text: "DKB year file → overview *Ready* + *Open* + *Left out* = the file's bookings · *Ready* = the number on *Import {n} now* · open parts that ask say *{n} questions* · *Answer {n} questions* starts the first one · after the last, back on the overview: the button is *Import bookings (n)* · unticking a row under *View bookings* moves it to *Left out* › *Unticked* (D-DATA-87)"
+        text: "DKB year file → overview *Ready* + *Open* + *Left out* = the file's bookings · *Ready* = the number on *Import {n} now* · open parts that ask say *{n} questions* · the questions start by themselves (C-DATA-129) · nothing left open: the button is *Import bookings (n)* · unticking a row under *View bookings* moves it to *Left out* › *Unticked* (D-DATA-87)"
       - id: C-DATA-109
-        text: "Bank import, a DKB file with *Kreditkartenabrechnung* rows, a book with a credit card account → no transfer question for them · overview: not under *Transfers* · *Sort* → a card *Deutsche Kreditbank* with the bills, no *Learned* · split one bill into two categories (C-DATA-112) · row editor › *Make it a transfer* still turns one into a transfer (D-DATA-88)"
+        text: "Bank import, a DKB file with *Kreditkartenabrechnung* rows, a book with a credit card account → no transfer question for them · overview: not under *Transfers* · the payee list: a line *Deutsche Kreditbank* with the bills, no *Learned*, its first chip *Transfer to {card}* (C-DATA-132) · split one bill into two categories (C-DATA-112) · row editor › *Make it a transfer* still turns one into a transfer (D-DATA-88)"
       - id: C-DATA-110
-        text: "Bank import, the DKB year → *Sort*: one **card per line** · the landlord as several cards (*Miete …*, *Betriebskosten …*, *Heizkosten …*), each with its own text right under the name and its count · *{n} bookings ⌄* opens the bookings · a person's *Geburtstag* apart from *Fam …* · Amazon one card · a chip on one card leaves the landlord's other cards open · *View bookings*: a category on one row → *Apply to all* names only the rows of that kind (D-DATA-89)"
+        text: "Bank import, the DKB year → the payee list: one **line per kind of payment** · the landlord as several cards (*Miete …*, *Betriebskosten …*, *Heizkosten …*), each with its own text right under the name and its count · *{n} bookings ⌄* opens the bookings · a person's *Geburtstag* apart from *Fam …* · Amazon one card · a chip on one card leaves the landlord's other cards open · *View bookings*: a category on one row → *Apply to all* names only the rows of that kind (D-DATA-89)"
       - id: C-DATA-111
-        text: "Triage list, a book that already holds earlier bookings → the chips differ from card to card: a payee booked before offers that category first · an insurer offers the insurance categories · after one landlord card is answered, the next landlord card offers that category · a payee nothing is known about offers the last picks and favourites (D-DATA-90)"
+        text: "Triage list, a book that already holds earlier bookings → the chips differ from card to card: a payee booked before offers that category first · an insurer offers the insurance categories · after one landlord card is answered, the next landlord card offers that category · a payee nothing is known about offers *Search categories*, no chips (D-DATA-90, D-DATA-102)"
       - id: C-DATA-112
-        text: "Bank import, Pro → *View bookings* › *Without a category*: the pencil beside *Choose a category*, on one line with it → the row editor as the row is, no *Income or expense* switch on a bank row · what ends a row stands on one edge (copy, the plain ✕ of the description, the chevrons, the switch) · ‹ › on the date move it by a day · *Split across categories* under the category → the parts, the first reading *Choose a category* in grey, not red · *Add part* → the part's sheet with the keypad up, category, description · *{n} left to assign* in amber, *Apply* still works · tap a part → change it, the bin removes it · *Merge into one booking* · import → the parts are one split booking in the ledger · the same from the picker's last row *Split across categories* and from the small pencil beside the amount of a booking in an opened triage card (it opens the editor; Split is asked for there) · those bookings start on the card's own left edge, a line parts them from the chips · German and Japanese, the smallest width (D-DATA-91)"
+        text: "Bank import, Pro → *View bookings* › *Without a category*: tap a row → *Edit row* → the row editor as the row is, no *Income or expense* switch on a bank row · what ends a row stands on one edge (copy, the plain ✕ of the description, the chevrons, the switch) · ‹ › on the date move it by a day · *Split across categories* under the category → the parts, the first reading *Choose a category* in grey, not red · *Add part* → the part's sheet with the keypad up, category, description · *{n} left to assign* in amber, *Apply* still works · tap a part → change it, the bin removes it · *Merge into one booking* · import → the parts are one split booking in the ledger · the same from the picker's last row *Split across categories* and from the small pencil beside the amount of a booking in an opened triage card (it opens the editor; Split is asked for there) · those bookings start on the card's own left edge, a line parts them from the chips · German and Japanese, the smallest width (D-DATA-91)"
       - id: C-DATA-113
-        text: "*View bookings* › *Without a category* → pick a category on a row: the row shows it for a moment, then folds away · the number on *Without a category* slides down by one, *New* stays · *Apply to all* → the named rows fold away together · system setting *Remove animations* → the row is gone at once"
+        text: "*View bookings* › *Without a category* → pick a category on a row's pill: the row shows it for a moment, then folds away · the number on *Without a category* slides down by one, *New* stays · *Apply to all* → the named rows fold away together · system setting *Remove animations* → the row is gone at once"
       - id: C-DATA-114
-        text: "Web › import, a bank file → *Sort*: two cards of one payee differ in the line under the name · *{n} bookings ⌄* opens the bookings · the pencil on a booking → the panel as the row is · *Split* there → the parts, part 1 the whole amount · close it untouched → no *Discard?* · fill both parts → *Apply* → the booking leaves the card · *View bookings* › *Without a category*: the row's pencil → the same panel, no split icon of its own · no *Income or expense* on a row of a bank file · pick a category → the row stays half a second with it, folds away, the count on the tab rises to the new number · the system's *Reduce motion* → gone at once · Safari and Firefox, German and Japanese, a 390 px window (D-DATA-91, E-DATA-123)"
+        text: "Web › import, a bank file → the payee list: two lines of one payee differ in the text under the name · *{n} bookings ⌄* opens the bookings · the pencil on a booking → the panel as the row is · *Split* there → the parts, part 1 the whole amount · close it untouched → no *Discard?* · fill both parts → *Apply* → the booking leaves the card · *View bookings* › *Without a category*: the row's pencil → the same panel, no split icon of its own · no *Income or expense* on a row of a bank file · pick a category → the row stays half a second with it, folds away, the count on the tab rises to the new number · the system's *Reduce motion* → gone at once · Safari and Firefox, German and Japanese, a 390 px window (D-DATA-91, E-DATA-123)"
       - id: C-DATA-115
         text: "Bank import, Pro, two month files of one landlord → file 1: *Miete* on the rent card, *Heizung* on the heating card → import · Settings › *Learned payees*: the landlord twice, each row with its kind before the category · file 2: both rows arrive *Learned* with their own category · a text not seen before from that payee (*Betriebskosten*) is on the triage list, not learned · a payee learned before 2026-11-27 still arrives as before (D-DATA-92)"
       - id: C-DATA-116
@@ -251,7 +251,7 @@ groups:
       - id: C-DATA-117
         text: "A book with a credit card account, Pro → a *Kreditkartenabrechnung* row › row editor › *Make it a transfer* → the card → import · next month's file: the bill arrives as a transfer to the card, nothing asked · *Not a transfer* on it → the month after it is an ordinary row again · a book that never made a bill a transfer still gets it as an expense (D-DATA-93)"
       - id: C-DATA-118
-        text: "Bank import on the phone → pick a file: the start gives way to the swimming koi, then to the account question or the overview, each coming in from the right · *Answer questions*: every answered question leaves to the left and the next comes from the right, the last one brings the overview back from the left · back (button and gesture) is the mirror · a tap during the move does nothing wrong · system setting *Remove animations* → screens swap at once · does it feel right, or should the slide be longer (D-DATA-72)"
+        text: "Bank import on the phone → pick a file: the start gives way to the swimming koi, then to the account question or the overview, each coming in from the right · the questions: every answered question leaves to the left and the next comes from the right, the last one brings the payee list or the overview · back (button and gesture) is the mirror · a tap during the move does nothing wrong · system setting *Remove animations* → screens swap at once · does it feel right, or should the slide be longer (D-DATA-72)"
       - id: C-DATA-119
         text: "After T-DATA-16 · bank import of a real file with an Amazon row → import → open that booking in the book: the order row under the tags, the same as in the import · tap → number on the clipboard, the order opens at Amazon · copy button → check mark · change the category, save, reopen → the row is still there · split it in the form → each part shows the row · ⋮ › *Book again* → the copy has no order row · second phone on the same book → the row is there after a sync · a booking from an import before 2026-11-27 → no row"
       - id: C-DATA-120
@@ -260,6 +260,64 @@ groups:
         text: "Web, after a deploy · a book with imported bookings, one split purchase and learned payees → *Create backup* → restore the file into a new book → the split is still one purchase · Settings › *Learned payees* lists them · import the same bank file → every row *already in the book* · then, in the first book: forget one learned payee, *set back* with that file → it is back, the others untouched"
       - id: C-DATA-122
         text: "After T-DATA-16 · phone: export the bookings of a month that holds an imported Amazon booking → open the CSV in a spreadsheet → column `order_number` behind `to_amount` holds the order number as text (the leading zero stays), empty in every other row · web: the same from the bookings list · import that CSV into another book → imports as before, no order row on the booking"
+  - id: import-round-app
+    title: Import round · phone · 2026-11-30 (D-DATA-101…116)
+    setup: Gerald's phone · a release build of `main` · real DKB files · a Quick-start book, en
+    items:
+      - id: C-DATA-129
+        text: "DKB month file with questions → account answered → question 1 without a tap → last answer → the payee list → *Done* → overview (D-DATA-101)"
+      - id: C-DATA-130
+        text: "Overview with open rows → *Sort n bookings*, *Import n now* under it · rest pill → *Leave out* → *Import n now* drops by the rest (D-DATA-101)"
+      - id: C-DATA-131
+        text: "Payee line *Zahnarztpraxis …* → chip *Doctor Visit* · *Unknown GmbH* → search field, type *gro* → *Groceries* → one tap answers it (D-DATA-102)"
+      - id: C-DATA-132
+        text: "Book with a *Visa* card account → bill line → *Transfer to Visa* → 12 rows leave, *Transfers* +12 · *Undo* · next month: a transfer (D-DATA-108)"
+      - id: C-DATA-133
+        text: "DKB file with Amazon rows → the Amazon question → first chips *Essentials · Electronic · Clothing* (D-DATA-105)"
+      - id: C-DATA-134
+        text: "DKB giro file → account question → *Bank* first, *Likely*, nothing ticked → tap *Bank* → question 1 (D-DATA-103)"
+      - id: C-DATA-135
+        text: "Book with one earlier import → Budget Book ⋮ › *Bank import* → file picker at once · back out → start screen · Home tile, widget, reminder the same (D-DATA-104)"
+      - id: C-DATA-136
+        text: "DKB month file at 360 dp → *Ready* one row, *Open* visible without scrolling → tap *Ready* → the sorted rows (D-DATA-110)"
+      - id: C-DATA-137
+        text: "DKB year → *Open* lists the own-transfer lines with *Choose an account* → pick one → it leaves *Open*, *Ready* grows (D-DATA-112)"
+      - id: C-DATA-138
+        text: "Transfer question for a DKB IBAN → savings and checking first, cash last → *New account* → name *DKB ··xxxx* (D-DATA-112)"
+      - id: C-DATA-139
+        text: "*View bookings* at 360 dp → *Zahnarztpraxis Dr. …* on one line with its pill · tap row → *Edit row* · *Ignore* · tap pill → picker (D-DATA-114, D-DATA-116)"
+      - id: C-DATA-140
+        text: "DKB year, payee list at 360 dp → more lines per screen, income under expenses · chips swipe sideways · one-booking line: its date, tap → *Edit row* · *Ignore* (D-DATA-109, D-DATA-116)"
+      - id: C-DATA-141
+        text: "Three free imports used → share a DKB CSV → the lock names the file → buy (sandbox) → it opens in the bank import · new paywall text (D-DATA-113)"
+      - id: C-DATA-142
+        text: "Settings › Backup & restore › *Import bookings* → DKB file → card *Open as bank import* → tap → bank import with own-transfer questions (D-DATA-106)"
+      - id: C-DATA-143
+        text: "Re-import a DKB file imported before → *Nothing new in this file* · the overview file row: this year's dates without the year (D-DATA-115, D-DATA-114)"
+  - id: import-round-web
+    title: Import round · web · 2026-11-30 (D-DATA-101…115)
+    setup: after the web deploy · Chrome, then Safari and Firefox · real DKB files
+    items:
+      - id: C-DATA-144
+        text: "DKB file with own transfers + Amazon → after the account: question 1 at once · last → payee list · *Done* → *Sort n* / *Import n now* · rest chip + *Leave out* (D-DATA-101)"
+      - id: C-DATA-145
+        text: "Next month's file → click *Ready* → only the sorted rows, tab *Sorted* · tab *Open* · *Learned* a dot · one account → no *Account* column (D-DATA-110)"
+      - id: C-DATA-146
+        text: "1024×768 → *View bookings* row not under the bar · a chip, then *Import another file* → toast gone · edit panel ~640 px · title = file name (D-DATA-114)"
+      - id: C-DATA-147
+        text: "Unknown payee → search field, type *leb* → *Lebensmittel* → one click sorts it · the Amazon question starts with the shopping categories (D-DATA-102, D-DATA-105)"
+      - id: C-DATA-148
+        text: "DKB year at 1440×900 → 12+ payee lines per screen · *Expenses* and *Income* both visible · a one-booking line shows its date (D-DATA-109)"
+      - id: C-DATA-149
+        text: "DKB year, a book with a Visa card → bill line → one click *Transfer to Visa* → 12 transfers · next month's bill arrives as a transfer (D-DATA-108)"
+      - id: C-DATA-150
+        text: "DKB giro file → *Bank* first, *Likely · Checking* · a *Sparen* transfer → *Savings · Likely* first, cash last · *New account* → *DKB ··xxxx* (D-DATA-103, D-DATA-112)"
+      - id: C-DATA-151
+        text: "After one import → sidebar *Bank import* → file dialog at once · cancel → start screen · key **I** and Backup › *Import bookings* the same (D-DATA-104)"
+      - id: C-DATA-152
+        text: "Skip every question → *Open* lists each transfer with *Choose an account* → dialog → answered in place · the bar names the transfers left out (D-DATA-112)"
+      - id: C-DATA-153
+        text: "Livebank-style file → no *Columns*, rows named by the payee · import it again → *Nothing new in this file* (D-DATA-111, D-DATA-115)"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:

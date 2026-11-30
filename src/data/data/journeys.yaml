@@ -169,15 +169,19 @@ items:
     steps:
       - "Settings › Backup & restore › *Import bookings* (or the book card ⋮)"
       - "*Choose a CSV or Excel file* → *Reading the file…* → the overview · *Columns* or the account only when the file does not say (R-DATA-113)"
-      - "no category column → categories guessed · *Sort* for the rest, one tap per payee · the last answer goes back to the overview by itself"
-      - "*Answer {n} questions* while any is open · then *Import bookings (n)*, or *Import {n} now* under the answer button · rows still open → *Import all* into one category, or without them (web: both buttons counted, *Import all (n)*) · web: a row not to import at all → its eye, *Ignore*"
+      - "a bank file → card *Open as bank import* → one tap (R-DATA-125)"
+      - "no category column → categories guessed · *Sort {n} bookings* → one tap per payee · *Done* → the overview"
+      - "*Import {n} now* · the rest goes where the rest choice says (R-DATA-117)"
+      - "nothing open → *Import bookings (n)*"
       - "*Undo import* under *Done* while on the result"
     result: bookings in · skipped rows listed
     tests:
       - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
         name: import writes, reports progress, then the result offers undo
-    checks: [C-DATA-009]
-    related: [J-DATA-22, J-DATA-23]
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: the simple import offers a bank file to the bank import in one tap, the same file handed on (D-DATA-106)
+    checks: [C-DATA-009, C-DATA-142]
+    related: [J-DATA-22, J-DATA-23, J-DATA-33, R-DATA-125]
   # Bank import (2026-11-10)
   - id: J-DATA-22
     group: Bank import
@@ -185,11 +189,12 @@ items:
     from: Pro, owner or admin
     steps:
       - "Budget Book ⋮ › *Bank import* → *Choose a CSV or Excel file*"
-      - "the account found, or *Which account is this file from?* (R-DATA-114)"
-      - "overview *Ready* · *Open* · *Left out* → ***Answer {n} questions***: own transfers, cash and Amazon one question each (R-DATA-115, R-DATA-116)"
-      - "*Open* › *Without a category*: one tap per payee (R-DATA-103)"
+      - "the account found, or asked · *Likely* first (R-DATA-114)"
+      - "question 1 at once: own transfers, cash, Amazon (R-DATA-115)"
+      - "last answer → the payee list: a tap per line (R-DATA-103)"
+      - "*Done* → overview *Ready* · *Open* · *Left out*"
       - "*Save this format* in ⋮, on by default"
-      - "*Import bookings (n)*"
+      - "*Import bookings (n)* · open rows: *Import {n} now* (R-DATA-117)"
     result: "bookings in · *Format saved: {name}*"
     note: "Free: *Bank import* wears the lock → paywall · *Import bookings* takes the same steps without saving a format · a full walk-through: J-DATA-29"
     tests:
@@ -199,34 +204,38 @@ items:
         name: Save this format sits in the overview's menu, ticked, and the sheet names the format
       - file: test/features/data_import/ui/bank_import_ui_test.dart
         name: a saved format and learned payees are named on the result card
-    checks: [C-DATA-057, C-DATA-065, C-DATA-078]
-    related: [R-DATA-83, J-DATA-20]
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: the account question answered flows on into the first question (D-DATA-101)
+    checks: [C-DATA-057, C-DATA-065, C-DATA-078, C-DATA-129, C-DATA-134]
+    related: [R-DATA-83, J-DATA-20, D-DATA-101, R-DATA-113]
   - id: J-DATA-23
     group: Bank import
     title: Next month, same bank
     from: Pro, a saved format
     steps:
+      - "*Bank import* → the file picker at once (R-DATA-124)"
       - "choose the new file"
-      - "the overview, titled with the format's name · everything under *Ready*, or *Open* for what is new"
+      - "a question when one is open · else the overview, titled with the format's name"
+      - "everything under *Ready*, or *Open* for what is new"
       - "*Left out* › *Already in the book* counts them · *View bookings* › *Already in the book* lists them"
       - "*Import bookings (n)*"
     result: "*Matches the bank* with the bank's figure · or the bank's and the book's figure and *Check balance*"
     note: "three taps when nothing is new (J-DATA-30)"
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
-        name: its account found, it opens on the overview with the format and the facts; nothing is asked on the way
+        name: its account found, it opens on the first question with the format and the facts; the account is not asked (D-DATA-101)
       - file: test/features/data_import/fixtures/bank_fixtures_test.dart
         name: 'two overlapping exports: the second adds only the rows the first did not have'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
         name: a balance that matches is one line, without a button
-    checks: [C-DATA-060, C-DATA-061]
-    related: [R-DATA-81, R-DATA-78, R-DATA-90]
+    checks: [C-DATA-060, C-DATA-061, C-DATA-135]
+    related: [R-DATA-81, R-DATA-78, R-DATA-90, R-DATA-124]
   - id: J-DATA-24
     group: Bank import
     title: Fixes a row · payee learned
-    from: Pro, on *Review*
+    from: Pro, on *View bookings*
     steps:
-      - "tap the row → *Edit row*"
+      - "tap the row → *Edit row* · an open row: the sheet's *Edit row*"
       - "pick the category → *Apply*"
       - "*Import bookings (n)*"
     result: "*1 payee learned* · next file shows *Learned*"
@@ -265,9 +274,10 @@ items:
     from: any plan, owner or admin
     steps:
       - "tap the `.csv` → Money Koi"
-      - "Pro → the bank import · Free → *Import bookings*"
+      - "Pro or free imports left → the bank import"
+      - "used up → its lock names the file (J-DATA-34)"
       - "start: *Into {book}*"
-      - "*Next* → the overview"
+      - "*Next* → question 1, or the overview"
     result: "import loaded with that file"
     note: member → *Only the owner or an admin of this book can import bookings into it*
     tests:
@@ -299,12 +309,12 @@ items:
   - id: J-DATA-28
     group: Bank import
     title: An Amazon row into bookings
-    from: Pro, Review of a DKB file
+    from: Pro, *View bookings* of a DKB file
     steps:
       - "just a category: the pill → pick → *Apply to all* for the other Amazon rows"
-      - "or the pencil on the row → the order number on top → tap: the number is copied and the order opens on amazon.de"
+      - "or tap the row → *Edit row* → the order number on top → tap: the number is copied and the order opens on amazon.de"
       - "back in the app: description · category"
-      - "several items: the pencil on the row → *Split across categories* in the editor (or the same row at the end of the category picker) → part 1 holds the whole amount"
+      - "several items: tap the row → *Edit row* → *Split across categories* in the editor (or the same row at the end of the category picker) → part 1 holds the whole amount"
       - "tap part 1 → its amount · *Add part* starts with what is left: category, description · *Apply* on the part"
       - "*Apply* → the row lists its parts"
     result: "one booking per part, one split booking in the ledger · next month's file knows the row"
@@ -322,30 +332,35 @@ items:
     steps:
       - "*Choose a CSV or Excel file* → the year's export"
       - "*Reading the file…* → *Which account is this file from?* → *New account*: name, *Balance today* → save"
-      - "overview: *Ready* (*Sorted automatically*, settled transfers) · *Open*: *Transfers* *2 questions* · *Amazon* *1 question* · *Without a category* · *Left out*: *Already in the book*"
-      - "*Answer 3 questions* → *Which account is this?* → *New account* for the savings account → next question: *One category for all Amazon bookings?* → a chip"
-      - "back on the overview: *Open* › *Without a category* → one tap per payee"
-      - "*Import bookings (n)* → *Import all* into *Other* for the rest"
+      - "question 1 at once: *Which account is this?* → *New account*, prefilled *DKB ··4050*"
+      - "next: *One category for all Amazon bookings?* → *Essentials*"
+      - "the payee list by itself → one tap per line → *Done*"
+      - "overview: *Ready* one row · *Open* with the rest choice · *Left out*"
+      - "*Import {n} now* · the rest into *Other*"
     result: "every row booked or left out on purpose · the format, the payees and the Amazon default kept (Pro)"
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: own transfers first, then the marketplaces
-    checks: [C-DATA-094]
-    related: [R-DATA-113, R-DATA-114, R-DATA-115, R-DATA-116, R-DATA-117]
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: Skip and back walk the queue, the last flows on into the triage list (D-DATA-101)
+    checks: [C-DATA-094, C-DATA-129, C-DATA-130]
+    related: [R-DATA-113, R-DATA-114, R-DATA-115, R-DATA-116, R-DATA-117, D-DATA-101]
   - id: J-DATA-30
     group: Bank import
     title: The next month, same bank
     from: Pro, a saved format
     steps:
-      - "*Choose a CSV or Excel file* → the month's export"
-      - "the overview opens with everything under *Ready* · Amazon by its default"
+      - "*Bank import* → the file picker at once (R-DATA-124)"
+      - "the month's export → the overview · everything under *Ready* · Amazon by its default"
       - "*Import bookings (n)*"
-    result: "three taps · rows from last month's file are recognized and left out"
+    result: "no start screen · rows from last month's file are recognized and left out"
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: 'the second month: everything sorted, the overview is ready and Import is the third tap'
-    checks: [C-DATA-095]
-    related: [R-DATA-81, R-DATA-116]
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: a saved format opens the file picker at once
+    checks: [C-DATA-095, C-DATA-135]
+    related: [R-DATA-81, R-DATA-116, R-DATA-124]
   - id: J-DATA-31
     group: CSV import
     title: A file the app cannot read
@@ -365,7 +380,7 @@ items:
     from: a book that already imports a DKB file
     steps:
       - "*Choose a CSV or Excel file* → the Raiffeisen export"
-      - "its bookings the book already holds, or the bank's name, find its account · else *Which account is this file from?*, nothing preselected"
+      - "its bookings the book already holds, or the bank's name, find its account · else *Which account is this file from?*, nothing preselected, *Likely* first"
       - "transfers between the two banks: one question per account, both directions"
     result: "the second bank's rows in its own account · never the first bank's, never cash"
     tests:
@@ -373,6 +388,58 @@ items:
         name: 'each shared case: the signal that answers, or none'
     checks: [C-DATA-096]
     related: [R-DATA-114, E-DATA-113]
+  - id: J-DATA-33
+    group: CSV import
+    title: A bank file in the simple import
+    from: owner or admin, *Import bookings*
+    steps:
+      - "Settings › Backup & restore › *Import bookings*"
+      - "*Choose a CSV or Excel file* → the DKB export"
+      - "overview card *Open as bank import*"
+      - "tap → the bank import reads it again"
+      - "account · questions · payee list"
+    result: "own transfers found · payees learned with Pro"
+    note: "app only · free: the bank import's commit counts one of the three imports (R-DATA-125)"
+    tests:
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: the simple import offers a bank file to the bank import in one tap, the same file handed on (D-DATA-106)
+    checks: [C-DATA-142]
+    related: [R-DATA-125, D-DATA-106, J-DATA-20]
+  - id: J-DATA-34
+    group: Bank import
+    title: A file shared after the free imports
+    from: Free, three imports used
+    steps:
+      - "share a DKB CSV to Money Koi"
+      - "bank import's lock names the file"
+      - "*{file} opens right after the purchase*"
+      - "buy Pro on that panel"
+    result: "the bank import reads the kept file"
+    note: "leaving the page before buying drops the file (E-DATA-110)"
+    tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: a file opened while locked is named on the lock, and opens once a purchase unlocks the import (D-DATA-113)
+    checks: [C-DATA-141]
+    related: [D-DATA-113, R-DATA-74, R-DATA-91, E-DATA-110]
+  - id: J-DATA-35
+    group: Bank import
+    title: Card bills into the card account
+    from: Pro, a book with a credit card
+    steps:
+      - "DKB year file → the payee list"
+      - "the bill line: chip *Transfer to Visa*"
+      - "its rows become transfers · *Undo* on the message"
+      - "*Done* → the overview → *Import*"
+    result: "next month's bill arrives as a transfer"
+    note: "offered, never automatic (D-DATA-88) · remembered by the bill's IBAN (D-DATA-93)"
+    tests:
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: line offers a transfer to the card, with an undo (D-DATA-108)
+      - file: e2e/import.spec.ts
+        repo: web
+        name: line offers the card as a transfer, one click for all its bills, remembered as a bill (D-DATA-108, D-DATA-93)
+    checks: [C-DATA-132, C-DATA-149]
+    related: [D-DATA-108, D-DATA-93, R-DATA-123, R-DATA-105]
   - id: J-DATA-21
     group: CSV in & out
     title: Exports bookings

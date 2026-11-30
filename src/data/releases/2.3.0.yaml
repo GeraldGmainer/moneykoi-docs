@@ -25,8 +25,11 @@ items:
       - triage list per payee and kind of payment · rest into one category · a card bill is never a transfer
       - learned payee per kind of payment · a tie of words is no guess · screens move along one axis
       - not in the notes: the Amazon order row on the booking and the CSV `order_number` (needs T-DATA-16)
-    checks: [C-DATA-094, C-DATA-095, C-DATA-096, C-DATA-097, C-DATA-098, C-DATA-103, C-DATA-104, C-DATA-105, C-DATA-107, C-DATA-108, C-DATA-109, C-DATA-110, C-DATA-111, C-DATA-112, C-DATA-113, C-DATA-115, C-DATA-116, C-DATA-117, C-DATA-118, C-DATA-119, C-DATA-122]
-    related: [D-PLAT-41, T-DATA-15, D-DATA-72, D-DATA-81, D-DATA-88, D-DATA-92, D-DATA-93, D-DATA-94, T-DATA-16, D-DATA-95, R-DATA-98]
+      - not in the notes, round of 2026-11-30 (D-DATA-101 … 116): questions start by themselves · *Sort {n} bookings* · the rest choice on the overview
+      - also: better chips, a search · card-bill chip · *Likely* account · straight to the file picker · *Ready* one row
+      - also: waiting transfers on the overview · dense payee list · a tap → *Edit row* · *Ignore* · a bank file offered to the bank import · the file kept across the paywall
+    checks: [C-DATA-094, C-DATA-095, C-DATA-096, C-DATA-097, C-DATA-098, C-DATA-103, C-DATA-104, C-DATA-105, C-DATA-107, C-DATA-108, C-DATA-109, C-DATA-110, C-DATA-111, C-DATA-112, C-DATA-113, C-DATA-115, C-DATA-116, C-DATA-117, C-DATA-118, C-DATA-119, C-DATA-122, C-DATA-129, C-DATA-130, C-DATA-131, C-DATA-132, C-DATA-133, C-DATA-134, C-DATA-135, C-DATA-136, C-DATA-137, C-DATA-138, C-DATA-139, C-DATA-140, C-DATA-141, C-DATA-142, C-DATA-143]
+    related: [D-PLAT-41, T-DATA-15, D-DATA-72, D-DATA-81, D-DATA-88, D-DATA-92, D-DATA-93, D-DATA-94, T-DATA-16, D-DATA-95, R-DATA-98, D-DATA-101, D-DATA-102, D-DATA-103, D-DATA-104, D-DATA-105, D-DATA-106, D-DATA-108, D-DATA-109, D-DATA-110, D-DATA-111, D-DATA-112, D-DATA-113, D-DATA-114, D-DATA-115, D-DATA-116, T-DATA-18]
     screens: [import start, overview, account question, triage list, view bookings, row editor, result]
   - n: 3
     title: Import from other apps · Excel, subcategories, transfers, three free imports
@@ -45,8 +48,9 @@ items:
       - Pro: *Bank import* second in the default quick row
       - widget on Android and iPhone · Free with no import left → paywall
       - iPhone needs T-PLAT-37 before the archive
-    checks: [C-HOM-040, C-HOM-041, C-HOM-042]
-    related: [R-HOM-15, R-HOM-20, T-PLAT-37]
+      - a book that imported before: the tile opens the file picker at once (D-DATA-104)
+    checks: [C-HOM-040, C-HOM-041, C-HOM-042, C-DATA-135]
+    related: [R-HOM-15, R-HOM-20, T-PLAT-37, D-DATA-104, R-DATA-124]
     screens: [Home quick row, Android widget list, iOS widget gallery]
   - n: 5
     title: Hide amounts · toggle on Home
@@ -85,7 +89,9 @@ items:
       - start screen, overview, questions, triage list · two panes on a wide page
       - drop a file on any page · paste a table · Excel · transfers, subcategories, starting balances
       - a currency column other than the book's → a warning line · send column headers by mail
-    checks: [C-DATA-099, C-DATA-100, C-DATA-101, C-DATA-102, C-DATA-106, C-DATA-114, C-DATA-123, C-DATA-124]
+      - not in the notes, round of 2026-11-30: the phone's new flow (D-DATA-101 … 115) · web only: header, 640 px panel, toasts (D-DATA-107, D-DATA-114)
+    checks: [C-DATA-099, C-DATA-100, C-DATA-101, C-DATA-102, C-DATA-106, C-DATA-114, C-DATA-123, C-DATA-124, C-DATA-144, C-DATA-145, C-DATA-146, C-DATA-147, C-DATA-148, C-DATA-149, C-DATA-150, C-DATA-151, C-DATA-152, C-DATA-153]
+    related: [D-DATA-101, D-DATA-102, D-DATA-103, D-DATA-104, D-DATA-105, D-DATA-107, D-DATA-108, D-DATA-109, D-DATA-110, D-DATA-111, D-DATA-112, D-DATA-114, D-DATA-115, R-DATA-106]
     screens: [import start, overview, triage list, bookings table]
   - n: 9
     title: "Web · multiple currencies, shown"

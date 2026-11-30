@@ -195,13 +195,15 @@ items:
       - `Feature.statementImport` live since 2026-11-10 · paywall *Bank import with saved formats*
       - entry: Budget Book ⋮ › *Bank import* · the free *Import bookings* never shows a Pro part (D-DATA-52)
       - inside the three free imports the bank import opens with every Pro part (D-DATA-67, R-DATA-74)
-      - paywall page: *The first file of a bank is mapped once. Every later file goes straight to Review, with its account and categories set.*
+      - paywall page: *Money Koi recognizes the next file of the same bank. Its account, the payees and the Amazon category are remembered.* (D-DATA-113, 2026-11-30)
+      - was: *… Every later file goes straight to Review …*, a step that is gone
+      - free imports used up, a file opened or shared: the lock keeps it, the purchase opens it (R-DATA-74)
       - its points: *Payees remember their category* · *Every row can be edited before the import* · *A monthly reminder for the next file*
     source: feature.dart · en.json `paywall.detail.statementImport.*` · BOOKING_IMPORT §1
     tests:
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: no recognition, no learned payees, no row edit, no transfer answer, no format, no default kept
-    related: [R-DATA-74, R-MON-21, D-DATA-19]
+    related: [R-DATA-74, R-MON-21, D-DATA-19, D-DATA-113]
   # Store & purchases
   - id: R-MON-30
     group: Store & purchases

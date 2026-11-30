@@ -998,6 +998,9 @@ items:
       - **a) flow into sorting** (Gerald, 2026-11-30, in chat after the import review (`moneykoi-app/.agents/reports/2026-11-30_import_review.md`)) · reading → question 1 → last question → payee list
       - while rows are open: main *Sort n bookings*, text button *Import n now* · the rest choice sits on the overview, the rest sheet goes
       - changes D-DATA-87 (questions as the main button) and D-DATA-74 (rest sheet) · b) only the button · c) keep
+      - built 2026-11-30 · app `4f0490719` · web `5bdfa26` (+ `8edbe41` layout) · R-DATA-113, R-DATA-117
+      - web: the rest choice is a category chip + a *Leave out* button · the app's pill opens a sheet
+      - only a subcategory question open, no open row → still *Answer {n} questions*
     related: [D-DATA-87, D-DATA-74]
   - id: D-DATA-102
     question: "Import · the same three chips under almost every payee line: how far does the fix go?"
@@ -1007,6 +1010,9 @@ items:
       - **a) better chips, offered** (Gerald, 2026-11-30) · bank-table words match compound parts and a trailing *-s* · stop list for bank words
       - a key without its category → the group's category as first chip, never an automatic guess · no clue → a search field instead of three chips
       - no rule change · b) auto-guess the group · c) a create-category chip (against D-BANK-34, app context doc) — both turned down
+      - built 2026-11-30 · app `98b9a6c75` · web `d9e123e` · R-DATA-123
+      - a part counts from 5 letters · payee names stay whole words · the automatic guess unchanged
+      - the group's chip stands in the key's place among the chips, not always first
     related: [D-DATA-90]
   - id: D-DATA-103
     question: "Import · the account question asked for every first file: use the account type?"
@@ -1015,6 +1021,7 @@ items:
     answer: |
       - **a) likely account first, still a question** (Gerald, 2026-11-30) · the file's kind (Girokonto, Tagesgeld, Kreditkarte) + one book account of that type → listed first, tag *Likely*
       - D-DATA-76 holds: nothing preselected · b) use it automatically · c) keep
+      - built 2026-11-30 · app `1f6386d07` · web `72a0175` · R-DATA-114
     related: [D-DATA-76]
   - id: D-DATA-104
     question: "Import · a returning user sees the start screen every month?"
@@ -1023,6 +1030,8 @@ items:
     answer: |
       - **a) straight to the file** (Gerald, 2026-11-30) · a saved format or an earlier import → the tile and the reminder open the file picker at once
       - the start screen stays for the first import and after a cancel · changes D-DATA-86 for returning users · b) fold the steps · c) keep
+      - built 2026-11-30 · app `2d3849646` · web `b46376a` + `51571f9` (Backup's tile) · R-DATA-124
+      - app: also the Home quick tile, the create menu and the widget · web: sidebar, **I**, ⌘K, bookings menu, books card, Backup · no reminder on the web
     related: [D-DATA-86]
   - id: D-DATA-105
     question: "Import · Amazon question chips, and a question of its own for Amazon refunds?"
@@ -1032,7 +1041,9 @@ items:
       - **a) shopping first, refunds follow** (Gerald, 2026-11-30) · the marketplace question offers shopping categories first
       - refunds take the category given to the marketplace's purchases → lower that spend (D-BKG-41) · no refund question · rows stay editable
       - changes D-DATA-90 for marketplaces, narrows D-DATA-75 · b) only the chips · c) keep
-    related: [D-DATA-90, D-DATA-75, D-BKG-41]
+      - half built 2026-11-30 · app `385d7a0af` · web `5a8cd29` · the shopping chips only (R-DATA-116)
+      - **refunds not built**: still their own question → 2.3.1 with refunds (D-BKG-60, T-BKG-11)
+    related: [D-DATA-90, D-DATA-75, D-BKG-41, D-BKG-60, T-BKG-11]
   - id: D-DATA-106
     question: "Import · a bank file opened in the simple import finds no transfers and learns nothing?"
     status: decided
@@ -1040,6 +1051,7 @@ items:
     answer: |
       - **a) offer the bank import** (Gerald, 2026-11-30) · a file that looks like a bank export → one-tap *Open as bank import*
       - free users spend one of the three imports both entries share · narrows D-DATA-52 · b) switch automatically · c) keep
+      - built 2026-11-30 · app `fea2e23a2` · n/a on the web: one import reads every file · R-DATA-125
     related: [D-DATA-52]
   - id: D-DATA-107
     question: "Web import · the bookings table on a narrow page stays closed, and the bar covers *View bookings*?"
@@ -1048,6 +1060,7 @@ items:
     answer: |
       - **a) keep it closed, unhide the link** (Gerald, 2026-11-30) · D-DATA-79 holds · bottom padding = the action bar's height
       - b) open the table by default · c) leave as is
+      - built 2026-11-30 · web only `b390977` · R-DATA-106
     related: [D-DATA-79]
   - id: D-DATA-108
     question: "Import · a credit-card bill made a transfer costs 6 clicks per row?"
@@ -1056,6 +1069,8 @@ items:
     answer: |
       - **a) a line chip, app + web** (Gerald, 2026-11-30) · a card-bill line offers *Transfer to {card account}* for all its rows
       - offered, never automatic → D-DATA-88 holds · D-DATA-93 remembers it · b) web only · c) after 2.3.0
+      - built 2026-11-30 · app `145ccbd60` · web `ad5d7d0` + `f3939dd` · R-DATA-123
+      - one chip per credit card of the book, no cap · web: never a foreign-currency card
     related: [D-DATA-88, D-DATA-93]
   - id: D-DATA-109
     question: "Import · the payee list is slow to work through: tall cards, an Expenses / Income switch, no keys?"
@@ -1064,6 +1079,8 @@ items:
     answer: |
       - **a) a dense list, keys later** (Gerald, 2026-11-30) · dense rows · chips in one sideways row · the date on one-row lines · one list with Expenses / Income headers
       - web keyboard path and multi-select after 2.3.0 · b) everything now · c) after 2.3.0
+      - built 2026-11-30 · app `5e8dcc901` · web `7bd45a1` (+ `4b18c98` e2e) · R-DATA-103
+      - the marketplace question keeps its wrapped chips
     related: [D-DATA-90]
   - id: D-DATA-110
     question: "Import overview · *Ready* hides *Open*, automatic sorting cannot be checked, web badges hide categories?"
@@ -1073,6 +1090,8 @@ items:
       - **a) fix all** (Gerald, 2026-11-30) · app: *Ready* as one row that opens a list to check
       - web: badge as a dot, *Sorted automatically* filters the table, the tab is *Open*, padding for the bar, *Account* hidden while all rows share it
       - D-DATA-87's groups stay · b) only the readability bugs · c) after 2.3.0
+      - built 2026-11-30 · app `1705453eb` · web `ef3a0f0` · R-DATA-113, R-DATA-106
+      - app: the *Ready* row opens *View bookings* on a new *Ready* filter · web: no *Guessed* mark
     related: [D-DATA-87]
   - id: D-DATA-111
     question: "Import · unknown banks: the wrong text column, a shared *No name* line, app and web differ?"
@@ -1082,6 +1101,9 @@ items:
       - **a) one shared rule, app + web** (Gerald, 2026-11-30) · text = the column with the most different values · repeated bank words = the kind of booking
       - an empty text → the next text column · rows without a name never share a line · every row parses → no Columns step
       - narrows D-DATA-77 · b) only the No-name line + parity · c) wait for real files
+      - built 2026-11-30 · app `7fb832f5a` · web `925f93f` · rows without a name, no Columns step (R-DATA-104)
+      - the text column: built with D-DATA-115 (app `56ac86651`, web `ebe76f4`) · shown only, the key stays
+      - Columns skipped only when **every** sampled row reads · named headers keep 95 %
     related: [D-DATA-77]
   - id: D-DATA-112
     question: "Import · *Import all* leaves open transfers out; the transfer question lists Cash first; a new account starts without a name?"
@@ -1091,6 +1113,8 @@ items:
       - **a) fix both** (Gerald, 2026-11-30) · open transfers counted in the button and shown with an account pick
       - IBAN rows: savings and checking first, cash last, *Likely* from the word · a new account's name from the bank + the IBAN's last 4 digits
       - b) only the transfers · c) after 2.3.0
+      - built 2026-11-30 · app `8970da24b` · web `66e6bc2` · R-DATA-105, R-DATA-115
+      - web: the overview's account pick is a dialog, the app's a sheet
     related: [D-DATA-78]
   - id: D-DATA-113
     question: "Import · free imports used up: an opened or shared file is dropped, and the paywall names a *Review* step that is gone?"
@@ -1099,6 +1123,8 @@ items:
     answer: |
       - **a) keep the file + new text** (Gerald, 2026-11-30) · the file is kept while locked · after the purchase the bank import reopens with it
       - the paywall line rewritten in en, de, ja · b) only the text · c) after 2.3.0
+      - built 2026-11-30 · app `431aedf52` · n/a on the web: no paywall, no lock · R-DATA-74, E-DATA-110
+      - leaving the page before buying drops the kept file
     related: [D-DATA-52]
   - id: D-DATA-114
     question: "Import · the small layout faults in app and web?"
@@ -1108,6 +1134,9 @@ items:
       - **a) fix all** (Gerald, 2026-11-30) · app: one control per *View bookings* row, a short date range on the file row
       - web: a compact header, a ~640 px edit panel, the file name as the next month's title, toasts bottom-centre and gone on Import or a new file
       - b) only the bugs · c) after 2.3.0
+      - built 2026-11-30 · app `4293582f6` · web `b390977` · R-DATA-86, R-DATA-106
+      - app: edit and ignore first behind a long press · a tap since D-DATA-116
+      - web: review items #16 and #22 not part of it, not built (hint on read-only headers, bank text under the panel title)
     related: [D-DATA-107]
   - id: D-DATA-115
     question: "Unknown banks · a better text column changes the re-import key: old files would import twice?"
@@ -1117,6 +1146,7 @@ items:
       - **a) the key stays, the new column is shown** (Gerald, 2026-11-30) · the re-import key keeps today's text column (`import_ref.dart:45-55`)
       - the column with the most different values is only shown and used for chips and sorting · no double bookings · app + web
       - completes D-DATA-111 · b) switch fully, accept duplicates · c) leave as built
+      - built 2026-11-30 · app `56ac86651` · web `ebe76f4` · R-DATA-122 · re-record the corpus: T-DATA-18
     related: [D-DATA-111]
   - id: D-DATA-116
     question: "Import rows · Edit and Ignore moved behind a long press: findable enough?"
@@ -1125,4 +1155,5 @@ items:
     answer: |
       - **a) a tap opens a row sheet** (Gerald, 2026-11-30) · a tap on the row outside its category pill → a sheet with *Edit* and *Ignore* · the long press stays as a shortcut
       - app: single-booking payee lines and *View bookings* rows · b) keep the long press · c) icons back
+      - built 2026-11-30 · app only `bee2176a8` · the web keeps its pencil and *Ignore* on the line · R-DATA-86
     related: [D-DATA-109, D-DATA-114]

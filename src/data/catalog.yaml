@@ -410,9 +410,9 @@
   name: CSV booking import
   area: data
   feature: bookingImport
-  note: three imports free, then Pro (D-DATA-65) · transfers in the file imported as transfers, new accounts with a starting balance, subcategories kept, Excel `.xlsx` read since 2026-11-22 (R-DATA-109…112) · the door in · re-import key, ±3-day duplicate check, pending rows unticked since 2026-11-10 · rows a recurring payment booked unticked since 2026-11-12 · possible duplicates in a closed group with the matched booking's category, recurring-booked rows in one of their own, since 2026-11-15 · *Ignore* a row waiting for a category and the rest sheet's counted buttons since 2026-11-29 (R-DATA-120, D-DATA-99)
+  note: three imports free, then Pro (D-DATA-65) · transfers in the file imported as transfers, new accounts with a starting balance, subcategories kept, Excel `.xlsx` read since 2026-11-22 (R-DATA-109…112) · the door in · re-import key, ±3-day duplicate check, pending rows unticked since 2026-11-10 · rows a recurring payment booked unticked since 2026-11-12 · possible duplicates in a closed group with the matched booking's category, recurring-booked rows in one of their own, since 2026-11-15 · *Ignore* a row waiting for a category since 2026-11-29 (R-DATA-120, D-DATA-99) · a bank file in *Import bookings* offered to the bank import since 2026-11-30 (D-DATA-106, R-DATA-125) · unknown banks show the most varied text column, the re-import key unchanged (D-DATA-115, R-DATA-122)
   web: parity
-  webNote: since 2026-11-11 · no three-import count (every web book is Cloud) · a file's transfers, starting balances, subcategories and `.xlsx` as in the app since 2026-11-24 (R-DATA-109…112) · no *Deleted earlier* (no trash on the web) · no usage event · the app's flow since 2026-11-24 · overview, questions, triage list, *View bookings* under the overview (D-DATA-81, R-DATA-106) · a file dropped on any page, a pasted table (R-DATA-119) · *Split* from the lists and the row folding out of *Without a category* since 2026-11-27 · the start screen with three steps and the overview in *Ready* · *Open* · *Left out* since 2026-11-27 (D-DATA-86, D-DATA-87, web `ac56df5`) · the 2026-11-28 round too (unticked rows left out, *View bookings* and *Sort one by one* as card rows, *Not a transfer*) · two panes on a wide page since 2026-11-29 (R-DATA-106) · since 2026-11-29 *Ignore* on every new row (the phone only on rows waiting for a category) and the rest dialog's buttons counted, as on the phone (R-DATA-120, R-DATA-117) · web only since 2026-11-29 · description, account and labels edited in the table (R-DATA-121), the edit panel's *From / To account* · on web `main`, not deployed · web is still 1.10.0
+  webNote: since 2026-11-11 · no three-import count (every web book is Cloud) · a file's transfers, starting balances, subcategories and `.xlsx` as in the app since 2026-11-24 (R-DATA-109…112) · no *Deleted earlier* (no trash on the web) · no usage event · the app's flow since 2026-11-24 · overview, questions, triage list, *View bookings* under the overview (D-DATA-81, R-DATA-106) · a file dropped on any page, a pasted table (R-DATA-119) · *Split* from the lists and the row folding out of *Without a category* since 2026-11-27 · the start screen with three steps and the overview in *Ready* · *Open* · *Left out* since 2026-11-27 (D-DATA-86, D-DATA-87, web `ac56df5`) · the 2026-11-28 round too (unticked rows left out, *View bookings* and *Sort one by one* as card rows, *Not a transfer*) · two panes on a wide page since 2026-11-29 (R-DATA-106) · since 2026-11-29 *Ignore* on every new row (the phone only on rows waiting for a category) and the rest dialog's buttons counted, as on the phone (R-DATA-120, R-DATA-117) · web only since 2026-11-29 · description, account and labels edited in the table (R-DATA-121), the edit panel's *From / To account* · the round of 2026-11-30 as on the phone, except *Open as bank import* and the kept file (app only, D-DATA-106, D-DATA-113) · its own differences in R-DATA-106 · on web `main`, not deployed · web is still 1.10.0
   docs: data
 - id: import-balance-compare
   name: Balance compare after an import
@@ -433,7 +433,7 @@
   name: Share a bank file into Money Koi
   area: data
   tier: free
-  note: Android share sheet *In Money Koi importieren* · CSV types only, never octet-stream · Pro → bank import, Free → simple import (D-DATA-57, R-DATA-91) · which bank apps list it is T-DATA-11 · iPhone at the iOS launch (D-DATA-62)
+  note: Android share sheet *In Money Koi importieren* · CSV types only, never octet-stream · Pro or free imports left → bank import · used up → its lock keeps the file for after the purchase since 2026-11-30 (D-DATA-57, D-DATA-113, R-DATA-91) · which bank apps list it is T-DATA-11 · iPhone at the iOS launch (D-DATA-62)
   since: app 2.2.1 · Android
   web: app-only
   docs: data
@@ -441,9 +441,9 @@
   name: Import that reads first and asks little
   area: data
   tier: free
-  note: start → overview → Import instead of five steps · account found or asked, never preselected · no Columns screen when the file reads · one question per own account and marketplace · rest into one category · the marketplace default kept with Pro (D-DATA-72…81, R-DATA-113…117) · built 2026-11-24
+  note: start → overview → Import instead of five steps · account found or asked, never preselected · no Columns screen when the file reads · one question per own account and marketplace · rest into one category · the marketplace default kept with Pro (D-DATA-72…81, R-DATA-113…117) · built 2026-11-24 · since 2026-11-30 the questions start by themselves, then the payee list · *Sort {n} bookings* · the rest choice on the overview · *Likely* account · returning importers straight to the file (D-DATA-101…116, R-DATA-122…125)
   web: parity
-  webNote: the same flow since 2026-11-24 · *View bookings* under the overview, questions and default without a lock (R-DATA-106)
+  webNote: the same flow since 2026-11-24 · *View bookings* under the overview, questions and default without a lock (R-DATA-106) · the 2026-11-30 round too · the rest choice a chip + *Leave out*, *Sorted automatically* filters the table, the tab *Open* (R-DATA-106)
   docs: data
 - id: import-header-mail
   name: Send a bank file's column headers
@@ -512,7 +512,7 @@
   name: Bank import with saved formats
   area: data
   feature: statementImport
-  note: saved formats → recognized, straight to the overview · learned payees · the Amazon default · row editing · transfer questions and suggestion · import reminder · CSV and `.xlsx`, CAMT.053 / MT940 stay parked
+  note: saved formats → recognized, straight to the questions or the overview · the entry opens the file picker at once (D-DATA-104) · learned payees · the Amazon default · row editing · transfer questions and suggestion · import reminder · CSV and `.xlsx`, CAMT.053 / MT940 stay parked
   since: built 2026-11-10 on synthetic bank files
   web: parity
   webNote: since 2026-11-11 · no paywall (every web book is Cloud) · no *Deleted earlier*, open-with, import reminder or usage event · managed in Settings › Data Management (R-DATA-95) · one import, no separate simple *Import bookings* (D-DATA-52, app only) · edit panel with calendar and label suggestions since 2026-11-16 (R-DATA-107) · transfer questions and the marketplace default always on, since 2026-11-24 (R-DATA-106)

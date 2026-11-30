@@ -154,6 +154,8 @@ items:
       - added 2026-11-27: C-DATA-119 (the Amazon order on the booking) · only after T-DATA-16 · web C-DATA-120
       - added 2026-11-27: C-DATA-123 (the web's start screen and overview groups, after a web deploy)
       - added 2026-11-27: C-DATA-121 (web backup with a split, imported bookings and learned payees, after a web deploy) · C-DATA-122 (the order number in the bookings CSV, phone and web)
+      - **the flow changed again 2026-11-30** (D-DATA-101 … 116): questions start by themselves, *Sort {n} bookings*, the rest choice on the overview, the dense payee list, a tap → *Edit row* · *Ignore*
+      - added 2026-11-30: phone C-DATA-129 … 143 · web C-DATA-144 … 153 (after the web deploy) · older checks reworded to the new flow
   - id: T-DATA-16
     title: Order number on the booking · apply the server migration
     owner: gerald
@@ -178,3 +180,15 @@ items:
       - both migrations are on prod (T-DATA-07, T-BKG-05) · the local stack may lack them: a web backup there fails until `supabase migration up`
       - left for a browser after the next web deploy: C-DATA-121
     related: [E-DATA-139, R-DATA-70]
+  - id: T-DATA-18
+    title: Re-record the public import corpus
+    owner: gerald
+    detail: |
+      - after D-DATA-115 (2026-11-30): Livebank and Oberbank rows show another text column · their two stored expectations pin the old text
+      - files: `moneykoi-imports/public-ofxstatement-austrian/livebank.expect.json`, `oberbank.expect.json`
+      - check the diff: only `guesses` and the sample texts of livebank and oberbank may change · anything else → stop, tell an agent
+      - run in moneykoi-app
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app
+      IMPORT_CORPUS_RECORD=1 TZ=Europe/Vienna .fvm/flutter_sdk/bin/flutter test test/features/data_import/corpus/import_corpus_test.dart --plain-name "public-ofxstatement-austrian/"
+    related: [D-DATA-115, R-DATA-122, E-DATA-144]

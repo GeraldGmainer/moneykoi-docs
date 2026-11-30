@@ -85,14 +85,14 @@ items:
     text: |
       - channel *Import reminders* · **Pro** · off by default
       - *Time for the bank file* · 30 days after the last import into the book
-      - Settings shows *Import reminder* only with Pro · tap opens the import for that book
+      - Settings shows *Import reminder* only with Pro · tap opens the import for that book · the file picker at once since 2026-11-30 (R-DATA-124)
     source: NOTIFICATIONS §1 · BOOKING_IMPORT §19
     tests:
       - file: test/features/data_import/use_cases/import_extras_test.dart
         name: the channel id is the one Android stores, in its own id block
       - file: test/features/data_import/use_cases/import_extras_test.dart
         name: off by default; nothing without Pro, for a member, or in a book that never imported
-    related: [R-DATA-92]
+    related: [R-DATA-92, R-DATA-124]
   - id: R-NTF-14
     group: Channels
     title: A tap lands on the subject
