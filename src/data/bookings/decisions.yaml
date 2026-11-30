@@ -445,3 +445,12 @@ items:
       - local stack: *Lukas privat* 97,129.53 on both sides
     related: [T-BKG-01]
 
+  - id: D-BKG-60
+    question: "Refunds as less spend (D-BKG-41): wait, or build it in the week of 2.3.0 so Amazon refunds can follow their purchases?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **b) build T-BKG-07 now** (Gerald, 2026-11-30) · knowingly a cross-cutting change in the release week · risk to Dec 6 accepted
+      - first the check + plan T-BKG-07 asks for · its open points (existing *Refunds* bookings, a server change) come back as questions · then the build
+      - then the import's refund half of D-DATA-105 follows · a) wait · c) refunds as income — turned down
+    related: [D-BKG-41, T-BKG-07, D-DATA-105]

@@ -1109,3 +1109,20 @@ items:
       - web: a compact header, a ~640 px edit panel, the file name as the next month's title, toasts bottom-centre and gone on Import or a new file
       - b) only the bugs · c) after 2.3.0
     related: [D-DATA-107]
+  - id: D-DATA-115
+    question: "Unknown banks · a better text column changes the re-import key: old files would import twice?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) the key stays, the new column is shown** (Gerald, 2026-11-30) · the re-import key keeps today's text column (`import_ref.dart:45-55`)
+      - the column with the most different values is only shown and used for chips and sorting · no double bookings · app + web
+      - completes D-DATA-111 · b) switch fully, accept duplicates · c) leave as built
+    related: [D-DATA-111]
+  - id: D-DATA-116
+    question: "Import rows · Edit and Ignore moved behind a long press: findable enough?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) a tap opens a row sheet** (Gerald, 2026-11-30) · a tap on the row outside its category pill → a sheet with *Edit* and *Ignore* · the long press stays as a shortcut
+      - app: single-booking payee lines and *View bookings* rows · b) keep the long press · c) icons back
+    related: [D-DATA-109, D-DATA-114]
