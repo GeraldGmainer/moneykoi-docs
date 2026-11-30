@@ -1561,7 +1561,8 @@ items:
       - the *Account* column hidden while every row is on one account · back once a row moves · the account stays in the edit panel
       - a waiting transfer's pick: a dialog · phone: a sheet · the card-bill chip never offers a foreign-currency card · phone: any card
       - a line of one booking: pencil + *Ignore* at its end · phone: a tap → a sheet (D-DATA-116, app only)
-      - an opened payee line: a **table** since 2026-11-30 · text column as wide as its texts · amount + pick right after · was: the pick at the far edge
+      - an opened payee line: full width · text left · ↗, amount, pick, tools in aligned columns right (2026-11-30)
+      - tried and reverted the same day: a text column only as wide as its texts · read worse
       - a question's bookings: the **date its own column** since 2026-11-30 · no year within this year · was: glued to the text by `·`
       - D-DATA-114: one header line *← Bookings*, no big title · the edit panel ~640 px, one column · the overview titled with the file's name, the format in the grey line · toasts bottom centre, gone on Import or a new file
       - D-DATA-107: a narrow page keeps *View bookings* closed (D-DATA-79), its link no longer under the bar
@@ -1624,7 +1625,7 @@ items:
         name: a currency column naming another currency is a warning after the unread line; it blocks nothing
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
         repo: web
-        name: an opened line is a table whose text column is as wide as its texts
+        name: an opened line is a table at the card's width, the text taking the rest
       - file: src/app/(main)/bookings/import/components/questions-step.test.tsx
         repo: web
         name: "a sample's date is a column of its own beside the bank text"

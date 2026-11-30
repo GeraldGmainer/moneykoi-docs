@@ -319,7 +319,7 @@ groups:
       - id: C-DATA-153
         text: "Livebank-style file → no *Columns*, rows named by the payee · import it again → *Nothing new in this file* (D-DATA-111, D-DATA-115)"
       - id: C-DATA-154
-        text: "DKB file with Amazon, 1440 → question: date column, *30.11* · *Sort one by one* → amount + pick beside the text · ↗ → order page, number copied · *View bookings* ↗ too, row stays unticked"
+        text: "DKB file with Amazon, 1440 → question: date column, *30.11* · *Sort one by one* → full width, amount + pick at the right, aligned · ↗ → order page, number copied · *View bookings* ↗ too, row stays unticked"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
