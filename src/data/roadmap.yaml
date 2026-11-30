@@ -6,7 +6,7 @@
 # Every planned row of catalog.yaml must sit in a bucket — /meta/health/ fails otherwise.
 # A release ships → delete its bucket.
 - id: nov
-  title: Nov 22 → Nov 29
+  title: Nov 22 → Dec 6
   goal: Free basics every budget app has
   items:
     - ref: multi-currency
@@ -18,7 +18,7 @@
       why: Apple products · iOS sells from its first release
 
 - id: dec
-  title: Dec 6 → Dec 20
+  title: Dec 13 → Dec 20
   goal: Pro content before the paywall
   items:
     - ref: analytics-custom-range

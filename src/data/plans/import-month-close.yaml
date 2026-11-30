@@ -4,6 +4,7 @@
 title: "Import & month close"
 goal: "Bank file → book in fewer taps · close a month (Pro)"
 gerald:
+  - text: "Write the import list after the agent review"
   - section: "Bank files"
   - ref: T-DATA-10
   - ref: T-DATA-14
@@ -54,6 +55,9 @@ agents:
     done: 2026-11-27
   - text: "A card bill made a transfer by hand is remembered (D-DATA-93)"
     done: 2026-11-27
+  - section: "Nov 30 · a review before Gerald's list (D-PLAT-41)"
+  - text: "Review app + web: taps, detection, layout, workflow"
+  - text: "Import round from Gerald's list · app + web · before build 46"
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"
