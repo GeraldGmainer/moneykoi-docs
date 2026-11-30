@@ -9,7 +9,11 @@ gerald:
   - text: "Search Console: new validation on the feeds row · request indexing · check 404 rows"
   - ref: T-PLAT-42
     note: "on 2027-01-20 · free trial ends 2027-01-23"
-  - text: "Push the site once 2.3.0 is in the stores · home currencies chapter"
+  - text: "Push the site once 2.3.0 is on Play · home, hero, currencies post"
+  - text: "2.3.0 slips → move the currencies post date in both files (S-43)"
+  - text: "Dec 6 carries the currencies and the offline post · keep or move one"
+  - text: "Approve the currencies post cover · koi shared with the loans post"
+  - text: "IndexNow for both currencies post URLs once live"
   - section: "Growth work of 2026-11-20 (S-37)"
   - text: "Read + push it: header, /delete-account, /press, savings challenge, RKSV reader, calculator"
   - text: "Play Console deletion URL → `https://www.moneykoi.com/en/delete-account` · then close the Google Form (S-04)"
@@ -39,6 +43,12 @@ gerald:
 agents:
   - text: "Home: multiple currencies as story chapter 03, Pro badge (3d5efa7)"
     done: 2026-11-30
+  - text: "Home: currencies in the hero subline + a Pro fact in the strip (6a74e84)"
+    done: 2026-11-30
+  - text: "Blog: currencies guide de + en for Dec 6, linked once out (663e7ff)"
+    done: 2026-11-30
+  - text: "RKSV post: comment below the title, else llms-full repeats it"
+  - text: "Betriebskosten post overflows 390 px as featured post (Jan 17)"
   - text: "S-04 · `/delete-account` replaces the Google Form · privacy §10 + §11, FAQ"
     done: 2026-11-20
   - text: "S-10 · header Play button (folds away over the home hero) + *Web login*"
