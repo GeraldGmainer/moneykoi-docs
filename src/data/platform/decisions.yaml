@@ -436,4 +436,5 @@ items:
       - this week: an import round after the agent review · multi-currency tested meanwhile (T-BKG-01 → C-BKG-063 … 068)
       - b) build 45 as tagged · fastest · import fixes wait for 2.3.1
       - c) hold until the import is good · no date · December roadmap slips further
+      - scope (Gerald, 2026-11-30): **all 14 import fixes go into build 46** (D-DATA-101 … 114) · Dec 6 moves if they are not done
     related: [T-BKG-01, T-DATA-16, D-PLAT-23]

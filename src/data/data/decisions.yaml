@@ -990,3 +990,122 @@ items:
       - **a) members' names, app + web** · **b) the same, web only for now** · **c) the bank code (BIC) matched to an account's name**
       - recommended: a
     related: [R-DATA-105, R-DATA-89, D-DATA-54]
+  - id: D-DATA-101
+    question: "Import · after the questions the main button said *Import (14)* while 16 rows were open: what comes next?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) flow into sorting** (Gerald, 2026-11-30, in chat after the import review (`moneykoi-app/.agents/reports/2026-11-30_import_review.md`)) · reading → question 1 → last question → payee list
+      - while rows are open: main *Sort n bookings*, text button *Import n now* · the rest choice sits on the overview, the rest sheet goes
+      - changes D-DATA-87 (questions as the main button) and D-DATA-74 (rest sheet) · b) only the button · c) keep
+    related: [D-DATA-87, D-DATA-74]
+  - id: D-DATA-102
+    question: "Import · the same three chips under almost every payee line: how far does the fix go?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) better chips, offered** (Gerald, 2026-11-30) · bank-table words match compound parts and a trailing *-s* · stop list for bank words
+      - a key without its category → the group's category as first chip, never an automatic guess · no clue → a search field instead of three chips
+      - no rule change · b) auto-guess the group · c) a create-category chip (against D-BANK-34, app context doc) — both turned down
+    related: [D-DATA-90]
+  - id: D-DATA-103
+    question: "Import · the account question asked for every first file: use the account type?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) likely account first, still a question** (Gerald, 2026-11-30) · the file's kind (Girokonto, Tagesgeld, Kreditkarte) + one book account of that type → listed first, tag *Likely*
+      - D-DATA-76 holds: nothing preselected · b) use it automatically · c) keep
+    related: [D-DATA-76]
+  - id: D-DATA-104
+    question: "Import · a returning user sees the start screen every month?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) straight to the file** (Gerald, 2026-11-30) · a saved format or an earlier import → the tile and the reminder open the file picker at once
+      - the start screen stays for the first import and after a cancel · changes D-DATA-86 for returning users · b) fold the steps · c) keep
+    related: [D-DATA-86]
+  - id: D-DATA-105
+    question: "Import · Amazon question chips, and a question of its own for Amazon refunds?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) shopping first, refunds follow** (Gerald, 2026-11-30) · the marketplace question offers shopping categories first
+      - refunds take the category given to the marketplace's purchases → lower that spend (D-BKG-41) · no refund question · rows stay editable
+      - changes D-DATA-90 for marketplaces, narrows D-DATA-75 · b) only the chips · c) keep
+    related: [D-DATA-90, D-DATA-75, D-BKG-41]
+  - id: D-DATA-106
+    question: "Import · a bank file opened in the simple import finds no transfers and learns nothing?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) offer the bank import** (Gerald, 2026-11-30) · a file that looks like a bank export → one-tap *Open as bank import*
+      - free users spend one of the three imports both entries share · narrows D-DATA-52 · b) switch automatically · c) keep
+    related: [D-DATA-52]
+  - id: D-DATA-107
+    question: "Web import · the bookings table on a narrow page stays closed, and the bar covers *View bookings*?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) keep it closed, unhide the link** (Gerald, 2026-11-30) · D-DATA-79 holds · bottom padding = the action bar's height
+      - b) open the table by default · c) leave as is
+    related: [D-DATA-79]
+  - id: D-DATA-108
+    question: "Import · a credit-card bill made a transfer costs 6 clicks per row?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) a line chip, app + web** (Gerald, 2026-11-30) · a card-bill line offers *Transfer to {card account}* for all its rows
+      - offered, never automatic → D-DATA-88 holds · D-DATA-93 remembers it · b) web only · c) after 2.3.0
+    related: [D-DATA-88, D-DATA-93]
+  - id: D-DATA-109
+    question: "Import · the payee list is slow to work through: tall cards, an Expenses / Income switch, no keys?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) a dense list, keys later** (Gerald, 2026-11-30) · dense rows · chips in one sideways row · the date on one-row lines · one list with Expenses / Income headers
+      - web keyboard path and multi-select after 2.3.0 · b) everything now · c) after 2.3.0
+    related: [D-DATA-90]
+  - id: D-DATA-110
+    question: "Import overview · *Ready* hides *Open*, automatic sorting cannot be checked, web badges hide categories?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) fix all** (Gerald, 2026-11-30) · app: *Ready* as one row that opens a list to check
+      - web: badge as a dot, *Sorted automatically* filters the table, the tab is *Open*, padding for the bar, *Account* hidden while all rows share it
+      - D-DATA-87's groups stay · b) only the readability bugs · c) after 2.3.0
+    related: [D-DATA-87]
+  - id: D-DATA-111
+    question: "Import · unknown banks: the wrong text column, a shared *No name* line, app and web differ?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) one shared rule, app + web** (Gerald, 2026-11-30) · text = the column with the most different values · repeated bank words = the kind of booking
+      - an empty text → the next text column · rows without a name never share a line · every row parses → no Columns step
+      - narrows D-DATA-77 · b) only the No-name line + parity · c) wait for real files
+    related: [D-DATA-77]
+  - id: D-DATA-112
+    question: "Import · *Import all* leaves open transfers out; the transfer question lists Cash first; a new account starts without a name?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) fix both** (Gerald, 2026-11-30) · open transfers counted in the button and shown with an account pick
+      - IBAN rows: savings and checking first, cash last, *Likely* from the word · a new account's name from the bank + the IBAN's last 4 digits
+      - b) only the transfers · c) after 2.3.0
+    related: [D-DATA-78]
+  - id: D-DATA-113
+    question: "Import · free imports used up: an opened or shared file is dropped, and the paywall names a *Review* step that is gone?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) keep the file + new text** (Gerald, 2026-11-30) · the file is kept while locked · after the purchase the bank import reopens with it
+      - the paywall line rewritten in en, de, ja · b) only the text · c) after 2.3.0
+    related: [D-DATA-52]
+  - id: D-DATA-114
+    question: "Import · the small layout faults in app and web?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) fix all** (Gerald, 2026-11-30) · app: one control per *View bookings* row, a short date range on the file row
+      - web: a compact header, a ~640 px edit panel, the file name as the next month's title, toasts bottom-centre and gone on Import or a new file
+      - b) only the bugs · c) after 2.3.0
+    related: [D-DATA-107]
