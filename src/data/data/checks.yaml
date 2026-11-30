@@ -322,6 +322,8 @@ groups:
         text: "Edit panel → *Split* → a part's description → last descriptions · type 2 letters → matches · click one → panel stays · Esc → list only"
       - id: C-DATA-154
         text: "DKB file with Amazon, 1440 → question: date column, *30.11* · *Sort one by one* → amounts, picks, tools in the lines' columns · ↗ → order page, number copied · *View bookings* ↗ too, row stays unticked"
+      - id: C-DATA-156
+        text: "DKB file, 2000 and 1440 → the bookings table: categories as badges sized to their names, no *Labels* column · a label → pill after the text · split row → its categories as badges · click right of a row's text → ticks it"
   - id: release-2-2-1
     title: 2.2.1 · web 1.10.0
     items:
