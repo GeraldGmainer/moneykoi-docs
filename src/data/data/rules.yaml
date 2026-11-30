@@ -1323,6 +1323,7 @@ items:
       - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash per direction · cash → the book's only cash account is answered without a question
       - *Which account is this?* · *{n} bookings with {name} ··{last4}* · two of its rows · the book's accounts, never the file's own · *New account* (R-DATA-115) · *Not a transfer*, hint *Sorted as an expense or income* → the rows stay expenses or income on the file's account and go back to the payees (R-DATA-103)
       - a row still without its account stays out · it is never booked as an expense by a guess · rest into one category never takes it
+      - a category picked for such a row (in the list or the row editor) is the answer *Not a transfer* for that row · it books that category (2026-11-30, E-DATA-143) · another change alone leaves the question open
       - untouched: a row with a category from the file · a learned payee · a transfer the file itself writes
       - imported as a transfer between the two accounts · no category · no expense in analytics
       - app: Pro (bank import) · web: always · the words are one shared list

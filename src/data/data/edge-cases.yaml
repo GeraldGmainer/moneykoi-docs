@@ -1390,3 +1390,24 @@ items:
         repo: web
         name: what was ignored outlives another file account, not a new set of drafts
     related: [R-DATA-120, D-DATA-98]
+  - id: E-DATA-143
+    group: Bank import
+    title: A category picked for a row that waits for its transfer account did nothing
+    when: "A row taken for a transfer to or from an own account (R-DATA-105, e.g. the member's name on a Mein ELBA row, D-DATA-100) · no account picked yet · a category picked for it in the list or in the row editor · before 2026-11-30"
+    then: |
+      - **fixed 2026-11-30**, web and phone: the pick is the answer *Not a transfer* for that row · it books the picked category, ticked · the row's question goes away · another change in the row editor alone leaves the question open · a *Not a transfer* given earlier stays after the row editor's *Apply* · web `a487d0f` · app `b01caaa3c`
+      - was: the list kept *Choose category*, the row stayed unticked, and *Apply* in the row editor lost the category too · only answering the question first worked
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: 'a category picked for a row still waiting for its account answers it: no transfer, the row books that category (2026-11-30)'
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: 'a row still waiting for its own account: a category given in the dialog answers it, a "not a transfer" answer survives Apply (2026-11-30)'
+      - file: test/features/data_import/domain/import_review_bank_test.dart
+        name: 'a category picked for a row still waiting for its own account answers it: not a transfer, the row books that category (2026-11-30)'
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: 'a row still waiting for its own account: a category given in the sheet answers it, a "not a transfer" answer survives Apply (2026-11-30)'
+    related: [R-DATA-105, D-DATA-100]
