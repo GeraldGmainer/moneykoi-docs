@@ -1641,6 +1641,8 @@ items:
       - a **panel from the right**, full height, **about 960 px** since 2026-11-30 (Gerald) · ~640 px from D-DATA-114 the same day · was up to 1024 px · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
       - **two columns** on a wide page: the row's booking, the facts in a narrow column right · narrow → one column
       - **a part = one row**: amount · description · category · remove (2026-11-30) · phone: a card per part
+      - **description suggests** as on *New booking* (2026-11-30): last ones on focus · matches from 2 letters · the row's and each part's
+      - Enter on a suggestion takes it · Esc closes the list first · a click on it keeps the panel open
       - its order: the bank's text and the order · description · *Make it a transfer* (it decides what comes under it) · category and *Split*, the parts, or the other account · date · amount · *Income or expense* (only on a row whose file gives no direction, 2026-11-27) · account · labels
       - **as a transfer the accounts say which way** (2026-11-29, Gerald): an expense row's own account reads *From account*, the other *To account* · an income row the other way round · was: *Account* beside *To account*
       - category: **the add page's picker** (parents open their subcategories, search, icons) with the recent and favourite categories above it · the list's *Choose a category* pill uses it too · was: one long flat list
@@ -1699,7 +1701,16 @@ items:
       - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
         repo: web
         name: '*Already in the book* lists its groups with their headers, each row with the category it paired with, unticked'
-    checks: [C-DATA-083]
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: a part is one row on a wide panel
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: a description suggests the book's last ones as the add page does
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: Esc with the suggestions open closes them, not the panel
+    checks: [C-DATA-083, C-DATA-155]
     related: [R-DATA-99, R-DATA-106, R-DATA-40, R-DATA-78, E-DATA-91, E-DATA-104]
   - id: R-DATA-113
     group: CSV import

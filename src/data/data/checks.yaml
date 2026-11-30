@@ -318,6 +318,8 @@ groups:
         text: "Skip every question → *Open* lists each transfer with *Choose an account* → dialog → answered in place · the bar names the transfers left out (D-DATA-112)"
       - id: C-DATA-153
         text: "Livebank-style file → no *Columns*, rows named by the payee · import it again → *Nothing new in this file* (D-DATA-111, D-DATA-115)"
+      - id: C-DATA-155
+        text: "Edit panel → *Split* → a part's description → last descriptions · type 2 letters → matches · click one → panel stays · Esc → list only"
       - id: C-DATA-154
         text: "DKB file with Amazon, 1440 → question: date column, *30.11* · *Sort one by one* → amounts, picks, tools in the lines' columns · ↗ → order page, number copied · *View bookings* ↗ too, row stays unticked"
   - id: release-2-2-1
