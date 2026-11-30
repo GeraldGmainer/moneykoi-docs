@@ -453,4 +453,33 @@ items:
       - **b) build T-BKG-07 now** (Gerald, 2026-11-30) · knowingly a cross-cutting change in the release week · risk to Dec 6 accepted
       - first the check + plan T-BKG-07 asks for · its open points (existing *Refunds* bookings, a server change) come back as questions · then the build
       - then the import's refund half of D-DATA-105 follows · a) wait · c) refunds as income — turned down
-    related: [D-BKG-41, T-BKG-07, D-DATA-105]
+      - **changed the same day: all in 2.3.1, Dec 13** (Gerald, 2026-11-30) · the import's refund half can't make Dec 6 · a 4th server migration in release week · 2.2.x phones can't save an edit to a refund row
+      - the check: T-BKG-07 → `moneykoi-app/.agents/plans/REFUNDS_PLAN.md` · model: a negative amount in an expense category · build T-BKG-11 · server file T-BKG-12
+    related: [D-BKG-41, T-BKG-07, D-DATA-105, D-BKG-61, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12]
+  - id: D-BKG-61
+    question: "Refunds · how does the booking form offer a refund?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) a *Refund* switch in Expense mode, under the amount** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q3) · one control · the type toggle keeps 3 segments · the picker stays expense
+      - a refund hides *Split* and *Make recurring*
+      - b) a 4th segment *Refund* · tight at 360 dp · c) a typed minus = refund · hidden, easy to hit by mistake
+    related: [D-BKG-41, D-BKG-60, T-BKG-11]
+  - id: D-BKG-62
+    question: "Refunds · existing bookings in the *Refunds* income category?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) left as income, moved by hand** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q1) · open one → expense category + *Refund* · no data change
+      - *Refunds* also holds money back with no purchase behind it · nothing is safe to move by rule · import twins (E-DATA-33) the same
+      - b) a one-time list after the update, a category pick per row · c) bulk edit *Move to an expense category as refund*
+    related: [D-BKG-41, D-BKG-60, D-BKG-63]
+  - id: D-BKG-63
+    question: "Refunds · keep the *Refunds* category in the starter set of new books?"
+    status: decided
+    date: 2026-11-30
+    answer: |
+      - **a) dropped from new books, app + web** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q2) · a return goes to the purchase's category, tax or insurance money to *Other income*
+      - existing books keep theirs (D-BKG-62)
+      - b) renamed *Reimbursements* / *Erstattungen* / *払い戻し* · c) keep as is
+    related: [D-BKG-41, D-BKG-60, D-BKG-62, T-BKG-11]

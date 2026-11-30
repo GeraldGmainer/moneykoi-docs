@@ -66,12 +66,32 @@ items:
   - id: T-BKG-07
     title: Refunds · check how they count today
     owner: ai
+    status: done
     detail: |
+      - **done 2026-11-30** → `moneykoi-app/.agents/plans/REFUNDS_PLAN.md` · model: a negative amount in an expense category · needs a server migration
+      - Gerald's answers: D-BKG-60 … D-BKG-63 · build T-BKG-11 · server file T-BKG-12
       - for D-BKG-41, decided 2026-11-18: a refund lowers the original expense category, in the month of its own date · check before planning
       - can a booking be a negative expense? the form and its calculator, quick-add, the bank CSV import, the scanner, the web
       - where a refund lands today: the *Refunds* income category, a bank credit, a returned receipt line
       - which figures it moves: budgets, savings rate, analytics, cash flow, forecast, tag totals
       - output: what happens today, file:line, what blocks the decided way, and a plan sketch (app, web, server, the *Refunds* category of existing books)
+  - id: T-BKG-11
+    title: Refunds as less spend · build for 2.3.1
+    owner: ai
+    waitsFor: [T-BKG-07]
+    detail: |
+      - per `moneykoi-app/.agents/plans/REFUNDS_PLAN.md` · app + web + the server file `20261201120000_booking_refund_amount.sql`
+      - a refund = a negative amount in an expense category (D-BKG-41) · the form's *Refund* switch (D-BKG-61) · *Refunds* out of the starter set (D-BKG-63)
+      - then the import's refund half: Amazon refunds follow the purchases (D-DATA-105) · 2.3.1, Dec 13 (D-BKG-60)
+  - id: T-BKG-12
+    title: Refunds · apply the server file
+    owner: gerald
+    waitsFor: [T-BKG-11]
+    detail: |
+      - `moneykoi-supabase/supabase/migrations/20261201120000_booking_refund_amount.sql` · **not written yet** (T-BKG-11)
+      - dev first · prod **before** the 2.3.1 build and the web deploy that carry refunds
+      - it relaxes two CHECKs on `booking`: `amount >= 0` and the foreign-amount check · recurring bookings untouched (REFUNDS_PLAN.md §4 Step 1)
+      - an app build with refunds against a server without it: a refund stays in the outbox
   - id: T-BKG-08
     title: Voice input · can speech become a booking with cloud AI?
     owner: ai

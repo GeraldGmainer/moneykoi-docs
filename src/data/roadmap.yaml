@@ -26,6 +26,8 @@
       why: small Pro add
     - ref: saved-views
       why: Budget Book power users · Pro
+    - ref: T-BKG-11
+      why: refunds as less spend (D-BKG-41) + the import's refund half (D-DATA-105) · 2.3.1
 
 - id: jan
   title: Jan 2027
