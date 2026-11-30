@@ -1178,6 +1178,7 @@ items:
       - PayPal → the shop after *Ihr Einkauf bei* (`Galaxus Deutschland`) · no shop → **PayPal**
       - Amazon and shop-less PayPal **learn no payee** · a category picked there is for that row only · a PayPal shop learns
       - edit sheet: the order number on top · tap → **the number is copied, then** the order page on amazon.de opens (browser or the Amazon app) · button → copy, with a short *copied*
+      - web, payee list: **↗ in the booking's row** since 2026-11-30 · same copy + order page · an opened line's rows + a one-booking line · phone: edit sheet only
       - the link is `amazon.de/your-orders/order-details` with the order number and nothing else · no tracking or session parameter (2026-11-27, was the older `gp/your-account` address)
       - found without asking Amazon anything: the number `123-1234567-1234567` (digital orders `D01-…`) is read from the bank's text, also when it stands in the payee cell or the row belongs to a card line that only names *Amazon.de* · other country sites can be added, today every order opens on amazon.de
       - **the booking keeps the order** (D-DATA-95, 2026-11-27) · the booking form shows the same order row under the tags · same tap, same copy button · phone and web · every plan, like any data already in the book
@@ -1215,7 +1216,13 @@ items:
       - file: e2e/import.spec.ts
         repo: web
         name: 'a bank file: the shop order a row paid for stays on its booking, and the booking page shows the order row (D-DATA-95)'
-    checks: [C-DATA-074, C-DATA-119, C-DATA-120]
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: a booking that paid for a shop order links it in its row
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: a one-booking line links its order next to its text
+    checks: [C-DATA-074, C-DATA-119, C-DATA-120, C-DATA-154]
     related: [R-DATA-76, R-DATA-99, R-DATA-100, J-DATA-28, D-DATA-44, D-DATA-95, E-DATA-136, E-DATA-137, E-DATA-138, T-DATA-16, R-BKG-61, R-BKG-57]
   - id: R-DATA-99
     group: Bank import
@@ -1551,6 +1558,8 @@ items:
       - the *Account* column hidden while every row is on one account · back once a row moves · the account stays in the edit panel
       - a waiting transfer's pick: a dialog · phone: a sheet · the card-bill chip never offers a foreign-currency card · phone: any card
       - a line of one booking: pencil + *Ignore* at its end · phone: a tap → a sheet (D-DATA-116, app only)
+      - an opened payee line: a **table** since 2026-11-30 · text column as wide as its texts · amount + pick right after · was: the pick at the far edge
+      - a question's bookings: the **date its own column** since 2026-11-30 · no year within this year · was: glued to the text by `·`
       - D-DATA-114: one header line *← Bookings*, no big title · the edit panel ~640 px, one column · the overview titled with the file's name, the format in the grey line · toasts bottom centre, gone on Import or a new file
       - D-DATA-107: a narrow page keeps *View bookings* closed (D-DATA-79), its link no longer under the bar
       - **not built** (review items outside the decisions): a hint on the account question's read-only headers · the bank's text under the edit panel's title
@@ -1610,7 +1619,13 @@ items:
       - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
         name: a currency column naming another currency is a warning after the unread line; it blocks nothing
-    checks: [C-DATA-101, C-DATA-102, C-DATA-106, C-DATA-144, C-DATA-145, C-DATA-146, C-DATA-147, C-DATA-148, C-DATA-149, C-DATA-150, C-DATA-151, C-DATA-153]
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: an opened line is a table whose text column is as wide as its texts
+      - file: src/app/(main)/bookings/import/components/questions-step.test.tsx
+        repo: web
+        name: "a sample's date is a column of its own beside the bank text"
+    checks: [C-DATA-101, C-DATA-102, C-DATA-106, C-DATA-144, C-DATA-145, C-DATA-146, C-DATA-147, C-DATA-148, C-DATA-149, C-DATA-150, C-DATA-151, C-DATA-153, C-DATA-154]
     related: [D-DATA-81, D-DATA-55, D-DATA-82, D-DATA-83, D-DATA-85, D-DATA-101, D-DATA-107, D-DATA-109, D-DATA-110, D-DATA-114, R-DATA-113, R-DATA-103, R-DATA-78, R-DATA-95, R-DATA-119, R-DATA-124, J-DATA-22, J-DATA-23]
   - id: R-DATA-107
     group: On the web
