@@ -1566,7 +1566,7 @@ items:
       - the name column 26rem · **32rem** on a wide page · Amazon texts not cut
       - tried and reverted the same day: text column sized to its texts · full-width grid out of line
       - a question's bookings: the **date its own column** since 2026-11-30 · no year within this year · was: glued to the text by `·`
-      - D-DATA-114: one header line *← Bookings*, no big title · the edit panel ~640 px, one column · the overview titled with the file's name, the format in the grey line · toasts bottom centre, gone on Import or a new file
+      - D-DATA-114: one header line *← Bookings*, no big title · the edit panel ~640 px, one column (since widened, R-DATA-107) · the overview titled with the file's name, the format in the grey line · toasts bottom centre, gone on Import or a new file
       - D-DATA-107: a narrow page keeps *View bookings* closed (D-DATA-79), its link no longer under the bar
       - **not built** (review items outside the decisions): a hint on the account question's read-only headers · the bank's text under the edit panel's title
       - not on the web: *Open as bank import* (one import, D-DATA-106) · the file kept across the paywall (no paywall, D-DATA-113) · keyboard path and multi-select: after 2.3.0 (D-DATA-109)
@@ -1638,8 +1638,9 @@ items:
     title: "Web import: the edit panel and its split"
     text: |
       - since 2026-11-16 · the pencil on a row of *View bookings* (until 2026-11-24: of *Categories*) · the app keeps its sheet (R-DATA-99)
-      - a **panel from the right**, full height, **about 640 px** since 2026-11-30 (D-DATA-114; was up to 1024 px) · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
-      - **one column** since 2026-11-30 (D-DATA-114): the row's booking first, the facts after · was 2026-11-29: two equal columns
+      - a **panel from the right**, full height, **about 960 px** since 2026-11-30 (Gerald) · ~640 px from D-DATA-114 the same day · was up to 1024 px · header with the row's name and amount, footer with *Reset to the file* · the parts' sum · *Cancel* · *Apply* always in view · was: a centred dialog, too cramped (Gerald)
+      - **two columns** on a wide page: the row's booking, the facts in a narrow column right · narrow → one column
+      - **a part = one row**: amount · description · category · remove (2026-11-30) · phone: a card per part
       - its order: the bank's text and the order · description · *Make it a transfer* (it decides what comes under it) · category and *Split*, the parts, or the other account · date · amount · *Income or expense* (only on a row whose file gives no direction, 2026-11-27) · account · labels
       - **as a transfer the accounts say which way** (2026-11-29, Gerald): an expense row's own account reads *From account*, the other *To account* · an income row the other way round · was: *Account* beside *To account*
       - category: **the add page's picker** (parents open their subcategories, search, icons) with the recent and favourite categories above it · the list's *Choose a category* pill uses it too · was: one long flat list

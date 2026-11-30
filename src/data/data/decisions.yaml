@@ -1137,6 +1137,7 @@ items:
       - built 2026-11-30 · app `4293582f6` · web `b390977` · R-DATA-86, R-DATA-106
       - app: edit and ignore first behind a long press · a tap since D-DATA-116
       - web: review items #16 and #22 not part of it, not built (hint on read-only headers, bank text under the panel title)
+      - web edit panel widened the same day (Gerald): ~960 px, facts beside, a part per row (R-DATA-107)
     related: [D-DATA-107]
   - id: D-DATA-115
     question: "Unknown banks · a better text column changes the re-import key: old files would import twice?"

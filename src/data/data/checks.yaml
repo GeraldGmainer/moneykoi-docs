@@ -303,7 +303,7 @@ groups:
       - id: C-DATA-145
         text: "Next month's file → click *Ready* → only the sorted rows, tab *Sorted* · tab *Open* · *Learned* a dot · one account → no *Account* column (D-DATA-110)"
       - id: C-DATA-146
-        text: "1024×768 → *View bookings* row not under the bar · a chip, then *Import another file* → toast gone · edit panel ~640 px · title = file name (D-DATA-114)"
+        text: "1024×768 → *View bookings* row not under the bar · a chip, then *Import another file* → toast gone · edit panel ~960 px, a part per row · title = file name (D-DATA-114, R-DATA-107)"
       - id: C-DATA-147
         text: "Unknown payee → search field, type *leb* → *Lebensmittel* → one click sorts it · the Amazon question starts with the shopping categories (D-DATA-102, D-DATA-105)"
       - id: C-DATA-148
