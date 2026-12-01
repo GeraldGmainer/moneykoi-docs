@@ -49,6 +49,8 @@ agents:
     done: 2026-11-30
   - text: "Currencies more visible: *New* pill above the home + /features heroes, chapter and spotlight second with a *New* badge, home Pro line · marks end 2027-03-06"
     done: 2026-12-01
+  - text: "Home facts strip: scanner, no bank login, Upper Austria, currencies, paid once · free / no ads / offline / private stay in the hero"
+    done: 2026-12-01
   - text: "RKSV post: comment below the title, else llms-full repeats it"
   - text: "Betriebskosten post overflows 390 px as featured post (Jan 17)"
   - text: "S-04 · `/delete-account` replaces the Google Form · privacy §10 + §11, FAQ"
