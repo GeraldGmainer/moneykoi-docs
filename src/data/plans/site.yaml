@@ -51,10 +51,14 @@ agents:
     done: 2026-12-01
   - text: "Home facts strip: scanner, nine Android widgets, Upper Austria, currencies, paid once · free / no ads / offline / private stay in the hero · *never sold* in the privacy band · no Pro badges in the strip (Gerald)"
     done: 2026-12-01
+  - text: "Every app screenshot + clip re-taken from app 2.3.0 (eye + bank import on Home, keypad-first form, *Buchungen* tab) · scanner page step times measured again · /features currencies spotlight plays the clip · roadmap *Up next* without a year"
+    done: 2026-12-01
   - text: "Home currencies chapter plays a clip (`moneykoi_currencies`, de + en): a koruna bill, the book's amount filling in as it is typed · from app 2.3.0"
     done: 2026-12-01
   - text: "RKSV post: comment below the title, else llms-full repeats it"
-  - text: "Betriebskosten post overflows 390 px as featured post (Jan 17)"
+    done: 2026-12-01
+  - text: "Betriebskosten post overflows 390 px as featured post (Jan 17) · long German compounds in blog titles hyphenate"
+    done: 2026-12-01
   - text: "S-04 · `/delete-account` replaces the Google Form · privacy §10 + §11, FAQ"
     done: 2026-11-20
   - text: "S-10 · header Play button (folds away over the home hero) + *Web login*"
