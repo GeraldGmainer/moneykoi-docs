@@ -43,6 +43,8 @@ gerald:
   - text: "RKSV post: own photo + screenshot, fact check, real date · parked at 2099 (S-34) · the reader it links is built"
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
+  - text: "Home: *Free to join* label on chapter 04, the shared book"
+    done: 2026-12-01
   - text: "Home: *No cloud needed* label on the scan chapter, app button orange"
     done: 2026-12-01
   - text: "Home: slanted *No cloud needed* label, framed, instead of the round seal"
