@@ -22,6 +22,7 @@ gerald:
   - text: "PageSpeed /de + /en on pagespeed.web.dev · numbers into S-40"
   - section: "Decide"
   - text: "S-44 · Household tab shot (demo has no members page) · features roadmap link"
+    done: 2026-12-01
   - text: "S-30 · receipts for scanner training: per receipt, a toggle, or none"
   - text: "S-05 · show or hide the *Lifetime* definition on /pricing"
   - text: "S-06 · keep the public \"features only move down\" promise"
