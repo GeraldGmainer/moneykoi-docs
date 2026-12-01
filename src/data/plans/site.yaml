@@ -21,6 +21,7 @@ gerald:
   - text: "Play `pro.lifetime` €14.99 for Dec 26 → Jan 31, before Dec 26 · else `proOffer = null` (S-39, D19)"
   - text: "PageSpeed /de + /en on pagespeed.web.dev · numbers into S-40"
   - section: "Decide"
+  - text: "S-44 · Household tab shot (demo has no members page) · features roadmap link"
   - text: "S-30 · receipts for scanner training: per receipt, a toggle, or none"
   - text: "S-05 · show or hide the *Lifetime* definition on /pricing"
   - text: "S-06 · keep the public \"features only move down\" promise"
@@ -41,6 +42,10 @@ gerald:
   - text: "RKSV post: own photo + screenshot, fact check, real date · parked at 2099 (S-34) · the reader it links is built"
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
+  - text: "Home: real-feature strip, *No cloud needed* stamp, currencies last, Household tab"
+    done: 2026-12-01
+  - text: "/features: Currencies + Bank import tabs · /scanner: shorter, no *Made for Austrian receipts*"
+    done: 2026-12-01
   - text: "Home: multiple currencies as story chapter 03, Pro badge (3d5efa7)"
     done: 2026-11-30
   - text: "Home: currencies in the hero subline + a Pro fact in the strip (6a74e84)"
