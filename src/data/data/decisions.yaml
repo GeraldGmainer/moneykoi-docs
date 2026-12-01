@@ -1042,8 +1042,8 @@ items:
       - refunds take the category given to the marketplace's purchases → lower that spend (D-BKG-41) · no refund question · rows stay editable
       - changes D-DATA-90 for marketplaces, narrows D-DATA-75 · b) only the chips · c) keep
       - half built 2026-11-30 · app `385d7a0af` · web `5a8cd29` · the shopping chips only (R-DATA-116)
-      - **refunds not built**: still their own question → 2.3.1 with refunds (D-BKG-60, T-BKG-11)
-    related: [D-DATA-90, D-DATA-75, D-BKG-41, D-BKG-60, T-BKG-11]
+      - **refunds not built**: still their own question · the refund booking exists since 2026-12-01 (D-BKG-41, 2.3.0) · the import half is T-BKG-13
+    related: [D-DATA-90, D-DATA-75, D-BKG-41, D-BKG-60, T-BKG-11, T-BKG-13]
   - id: D-DATA-106
     question: "Import · a bank file opened in the simple import finds no transfers and learns nothing?"
     status: decided

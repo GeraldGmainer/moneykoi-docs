@@ -286,8 +286,8 @@ items:
       - the other ways seen: Wallet by BudgetBakers books a refund as income, like Money Koi today · users complain · Fold links each refund to its purchase and lowers that purchase
       - rejected: income *Refunds* (spend overstated by every return) · a link to the purchase (more UI, no answer for an unlinked bank credit) · the purchase's month (rewrites a closed month)
       - today, probably: a booking's direction comes from its category, so a refund goes into the income category *Refunds* (`en.json` key `retour`) · a returned €80 jacket raises income instead of lowering clothing spend
-      - not built · T-BKG-07 checks first how negative expenses behave today, then a plan
-    related: [T-BKG-07]
+      - **built 2026-12-01 for 2.3.0** (T-BKG-11): a negative amount in an expense category · R-BKG-69, R-BKG-70 · the server file T-BKG-12
+    related: [T-BKG-07, T-BKG-11, R-BKG-69]
   - id: D-BKG-42
     question: Ledger · an edited booking jumps to the top of its day. Keep?
     status: decided
@@ -454,8 +454,9 @@ items:
       - first the check + plan T-BKG-07 asks for · its open points (existing *Refunds* bookings, a server change) come back as questions · then the build
       - then the import's refund half of D-DATA-105 follows · a) wait · c) refunds as income — turned down
       - **changed the same day: all in 2.3.1, Dec 13** (Gerald, 2026-11-30) · the import's refund half can't make Dec 6 · a 4th server migration in release week · 2.2.x phones can't save an edit to a refund row
+      - **changed back 2026-12-01: on `main` now, live in 2.3.0 / build 46** (Gerald) · a 4th server file before Dec 6 accepted (T-BKG-12) · built the same day (T-BKG-11) · the import's refund half still open (T-BKG-13)
       - the check: T-BKG-07 → `moneykoi-app/.agents/plans/REFUNDS_PLAN.md` · model: a negative amount in an expense category · build T-BKG-11 · server file T-BKG-12
-    related: [D-BKG-41, T-BKG-07, D-DATA-105, D-BKG-61, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12]
+    related: [D-BKG-41, T-BKG-07, D-DATA-105, D-BKG-61, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12, T-BKG-13]
   - id: D-BKG-61
     question: "Refunds · how does the booking form offer a refund?"
     status: decided
@@ -463,6 +464,7 @@ items:
     answer: |
       - **a) a *Refund* switch in Expense mode, under the amount** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q3) · one control · the type toggle keeps 3 segments · the picker stays expense
       - a refund hides *Split* and *Make recurring*
+      - built 2026-12-01 (R-BKG-70)
       - b) a 4th segment *Refund* · tight at 360 dp · c) a typed minus = refund · hidden, easy to hit by mistake
     related: [D-BKG-41, D-BKG-60, T-BKG-11]
   - id: D-BKG-62
@@ -472,6 +474,7 @@ items:
     answer: |
       - **a) left as income, moved by hand** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q1) · open one → expense category + *Refund* · no data change
       - *Refunds* also holds money back with no purchase behind it · nothing is safe to move by rule · import twins (E-DATA-33) the same
+      - built as decided 2026-12-01: no data change
       - b) a one-time list after the update, a category pick per row · c) bulk edit *Move to an expense category as refund*
     related: [D-BKG-41, D-BKG-60, D-BKG-63]
   - id: D-BKG-63
@@ -481,5 +484,6 @@ items:
     answer: |
       - **a) dropped from new books, app + web** (Gerald, 2026-11-30, `REFUNDS_PLAN.md` Q2) · a return goes to the purchase's category, tax or insurance money to *Other income*
       - existing books keep theirs (D-BKG-62)
+      - built 2026-12-01 in the app · the import's words for *Refunds* now point at *Other income*
       - b) renamed *Reimbursements* / *Erstattungen* / *払い戻し* · c) keep as is
     related: [D-BKG-41, D-BKG-60, D-BKG-62, T-BKG-11]

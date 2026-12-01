@@ -16,6 +16,8 @@
       why: iPhone gets what Android has
     - ref: T-MON-02
       why: Apple products · iOS sells from its first release
+    - ref: T-BKG-11
+      why: refunds as less spend (D-BKG-41) · moved back into 2.3.0 on Dec 1 (D-BKG-60) · server file first (T-BKG-12)
 
 - id: dec
   title: Dec 13 → Dec 20
@@ -26,8 +28,8 @@
       why: small Pro add
     - ref: saved-views
       why: Budget Book power users · Pro
-    - ref: T-BKG-11
-      why: refunds as less spend (D-BKG-41) + the import's refund half (D-DATA-105) · 2.3.1
+    - ref: T-BKG-13
+      why: the import's refund half (D-DATA-105) · 2.3.1
 
 - id: jan
   title: Jan 2027

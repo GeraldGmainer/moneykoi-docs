@@ -91,3 +91,22 @@ groups:
         text: "Recurring rule in USD → next occurrence at the day's rate · quick entry `CZK 250 lunch` → CZK booking · a code without a rate → *No exchange rate for SEK* in the sheet (E-BKG-98) · trip with a currency → a new booking starts in it · Settings › Currency refuses while foreign rows exist"
       - id: C-BKG-068
         text: "Web, after T-BKG-01 · a CZK booking from the app → ledger and detail show EUR with CZK and the rate under it · edit: amount and accounts locked, date / description / category save · *Accounts*: CZK balance + *≈* EUR, or *No exchange rate* · new booking: the CZK account is not offered, note *Foreign-currency entries are made in the app* · Home total equals the app's"
+  - id: refunds
+    title: Refunds · 2.3.0
+    items:
+      - id: C-BKG-069
+        text: "After T-BKG-12 · new expense in *Clothing* `80` → *Refund* on → save → the row reads `+€80`, untinted · Budget Book *Clothing* falls by 80 · its budget shows more left · reopen → switch on, `80` · change to `60` → `+€60`"
+      - id: C-BKG-070
+        text: "*Refund* on → no *Split* in the bar or the category picker · ⋮ has no *Make recurring* · no make-recurring hint after the save · *Income* → switch gone · back to *Expense* → off"
+      - id: C-BKG-071
+        text: "A month with only an €80 refund in *Clothing* → Budget Book row `+€80` · Analytics waterfall: *Clothing* steps up, the closing bar equals the balance · savings rate rises · a round-up goal gets nothing"
+      - id: C-BKG-072
+        text: "Type an €80 refund by hand → import the bank file with that €80 credit → the row is unticked as a duplicate (E-BKG-108)"
+      - id: C-BKG-073
+        text: "A new book (onboarding) has no *Refunds* category · an older book keeps it, its bookings unchanged · open one → expense category + *Refund* → it moves"
+      - id: C-BKG-074
+        text: "Old *Refunds* booking on a 2.2.x phone next to a refund made on 2.3.0 → totals agree on both phones · the 2.2.x phone reads `−€80` for the refund (E-BKG-107)"
+      - id: C-BKG-075
+        text: "Web, after T-BKG-12 on dev · *Add booking* → Expense → *Refund* on → `80` → *Clothing* → *Add refund* → row `+$ 80.00` untinted · Summary *Clothing* falls by 80 · open it → `80`, switch on, preview `+` · change to `75` → still a refund · switch off → a 75 expense"
+      - id: C-BKG-076
+        text: "Web · *Clothing* 100 spent, 150 refunded → Summary row `+$ 50.00`, last, no % · waterfall steps up, closing = balance · Export CSV → `amount -80`, `signed_amount 80` · a new web book has no *Refunds*"

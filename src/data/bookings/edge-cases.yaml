@@ -989,3 +989,65 @@ items:
       - file: src/app/(main)/bookings/services/bookings.service.test.ts
         repo: web
         name: writes only the given columns, of a live row, and asks which rows it hit
+  - id: E-BKG-106
+    group: Refunds
+    title: More refunded than spent in a month
+    when: November has an €80 refund in *Clothing* and no purchase there
+    then: the *Clothing* row reads `+€80` · *Expenses* falls by 80 and can go below zero · pies and bars draw it as 0 · the Analytics waterfall steps up for it and still closes on the balance
+    status: by-design
+    risk: low
+    related: [R-BKG-69, D-BKG-41]
+    tests:
+      - file: test/features/analytics/waterfall_builder_test.dart
+        name: a category with more refunded than spent steps up and the closing still lands
+  - id: E-BKG-107
+    group: Refunds
+    title: A refund on a phone with an older app
+    when: a 2.2.x phone syncs a book with a refund
+    then: totals are right (sums net) · the row reads `−€80` · its edit cannot be saved · typing a positive amount turns it into spend
+    status: known-issue
+    risk: medium
+    related: [R-BKG-69]
+  - id: E-BKG-108
+    group: Refunds
+    title: A typed refund, then the bank file
+    when: an €80 refund was typed by hand, then the bank file with the €80 credit is imported
+    then: the credit row is found as a duplicate and left unticked, not booked again as income
+    status: fixed
+    risk: medium
+    related: [R-BKG-69]
+    tests:
+      - file: test/features/data_import/domain/import_review_builder_test.dart
+        name: a hand-typed refund is the bank's credit row
+  - id: E-BKG-109
+    group: Refunds
+    title: An exported refund imported again
+    when: a CSV exported from Money Koi with a refund is imported into a book
+    then: the type column says *expense* and the sign is dropped, so the refund comes back as a purchase
+    status: known-issue
+    risk: low
+    related: [R-BKG-69]
+  - id: E-BKG-110
+    group: Refunds
+    title: A refund before the server knows refunds
+    when: the server file of T-BKG-12 is not applied yet and a phone saves a refund
+    then: the phone keeps it, but the server refuses the row, so it stays waiting to sync · the web refuses to save it at once
+    status: known-issue
+    risk: high
+    related: [T-BKG-12]
+  - id: E-BKG-111
+    group: Refunds
+    title: Web categories page, a sub with more refunded than ever spent
+    when: a subcategory's all-time total is below zero
+    then: the web categories page shows *No spending yet* for it
+    status: known-issue
+    risk: low
+    related: [R-BKG-71]
+  - id: E-BKG-112
+    group: Refunds
+    title: Web Summary shares over 100 %
+    when: refunds in one category outweigh its spending while others have spend
+    then: shares are of the net *Expenses*, so another category's share can pass 100 %
+    status: by-design
+    risk: low
+    related: [R-BKG-71]

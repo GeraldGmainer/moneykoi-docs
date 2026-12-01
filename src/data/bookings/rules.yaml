@@ -607,3 +607,72 @@ items:
         name: parts are booked in its currency at one rate and add up to the book total
       - file: test/features/booking_bulk/use_cases/bulk_edit_bookings_use_case_test.dart
         name: a booking already in that currency moves as it is
+  - id: R-BKG-69
+    group: Refunds
+    title: A refund lowers the spend of its category
+    text: |
+      - money back goes into the purchase's expense category with the *Refund* switch · stored as a negative amount (D-BKG-41)
+      - every figure nets it: the category, budgets, savings rate, analytics, cash flow, Home cards · the month is the refund's own date
+      - more back than spent shows the net: the category row `+€20`, *Expenses* `−€20`, pies and bars at 0
+      - the row reads `+€80` in plain text, like every expense amount
+      - old *Refunds* income bookings stay as they are · open one → expense category + *Refund* to move it (D-BKG-62)
+      - new books start without *Refunds* (D-BKG-63) · a refund never rounds up into a goal
+    source: CATEGORY › Refunds
+    related: [D-BKG-41, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12, E-BKG-106]
+    tests:
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: a refund nets the spend of its category and the cash flow
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: an expense category with more refunded than spent reads +
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: a negative amount in an expense category is a refund, reads + and moved money in
+      - file: test/features/budget_goals/use_cases/apply_round_up_use_case_test.dart
+        name: a refund never rounds up into savings
+  - id: R-BKG-70
+    group: Refunds
+    title: The *Refund* switch in the booking form
+    text: |
+      - Expense only, right under the amount · the amount is typed as a positive figure
+      - *Income* or *Transfer* turns it off · back to *Expense*: off
+      - a refund offers no *Split* and no *Make recurring*
+      - a refund in another currency: both amounts stored negative
+      - quick entry, the scanner, recurring rules and split parts make no refunds
+    source: CATEGORY › Refunds, FORMS
+    related: [D-BKG-61, R-BKG-69]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the Refund switch sits under the amount of an expense only, and leaving Expense turns it off
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a refund offers no Split and no Make recurring, and saves negative
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: a foreign refund stores the foreign amount negative too
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: a refund cannot be split
+  - id: R-BKG-71
+    group: Refunds
+    title: Refunds on the web
+    text: |
+      - *Add booking* and the edit page: *Refund* switch under the amount in Expense mode · the button reads *Add refund* · the edit preview `+` and a *Refund* badge
+      - on *Add booking* the switch turns off after each save and on *Reset* · a type change turns it off
+      - the in-place amount edit in the list keeps a refund a refund · no *Make recurring* for a refund
+      - Summary, tag page and analytics net it · a category below zero reads `+`, sorts last, no share, bar or slice
+      - CSV: `amount -80`, `signed_amount 80`, as the app's file · new books made on the web start without *Refunds*
+      - a refund made in the app in another currency: the edit page keeps it an expense, switch on and locked
+    source: BOOKING_ENTRY_WEB §4.1a, BOOKINGS_WEB, DATA_EXPORT_WEB
+    related: [R-BKG-69, R-BKG-70, D-BKG-41]
+    tests:
+      - file: src/app/(main)/add/page.test.tsx
+        repo: web
+        name: books a refund as a negative amount in the expense category
+      - file: src/app/(main)/add/page.test.tsx
+        repo: web
+        name: offers the refund switch in expense mode only
+      - file: src/app/(main)/bookings/[id]/page.test.tsx
+        repo: web
+        name: offers no Make recurring for a stored refund
+      - file: src/app/(main)/bookings/components/bookings-summary.test.tsx
+        repo: web
+        name: nets a refund into its category and shows a category with more back than spent as +
+      - file: src/app/(main)/bookings/lib/export-csv.test.ts
+        repo: web
+        name: writes a refund with its stored minus
