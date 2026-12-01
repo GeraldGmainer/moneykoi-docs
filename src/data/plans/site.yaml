@@ -47,9 +47,11 @@ agents:
     done: 2026-11-30
   - text: "Blog: currencies guide de + en for Dec 6, linked once out (663e7ff)"
     done: 2026-11-30
-  - text: "Currencies more visible: *New* pill above the home + /features heroes, chapter and spotlight second with a *New* badge, home Pro line · marks end 2027-03-06"
+  - text: "Currencies more visible: chapter and spotlight second with a *New* badge (ends 2027-03-06), home Pro line · a *New* pill above the heroes tried and removed"
     done: 2026-12-01
-  - text: "Home facts strip: scanner, nine Android widgets, Upper Austria, currencies, paid once · free / no ads / offline / private stay in the hero · *never sold* in the privacy band"
+  - text: "Home facts strip: scanner, nine Android widgets, Upper Austria, currencies, paid once · free / no ads / offline / private stay in the hero · *never sold* in the privacy band · no Pro badges in the strip (Gerald)"
+    done: 2026-12-01
+  - text: "Home currencies chapter plays a clip (`moneykoi_currencies`, de + en): a koruna bill, the book's amount filling in as it is typed · from app 2.3.0"
     done: 2026-12-01
   - text: "RKSV post: comment below the title, else llms-full repeats it"
   - text: "Betriebskosten post overflows 390 px as featured post (Jan 17)"
