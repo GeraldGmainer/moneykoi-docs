@@ -1882,11 +1882,11 @@ items:
     group: Bank import
     title: "Amazon and PayPal · one question, a default with Pro"
     text: |
-      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per side**: *One category for all Amazon bookings?* (refunds: *One category for all Amazon income?*, 2026-11-28) · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
+      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per marketplace**, purchases and money back together (2026-12-01; was one per side): *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
       - purchases: the book's **shopping categories first** (D-DATA-105, 2026-11-30): *Essentials* · *Electronic* · *Clothing* · a coarse book: *Personal & Shopping* · then the general chips · was: *Groceries · Dining Out · Snacks*
-      - refunds: still their own question with the general chips · following the purchases' category waits for T-BKG-07 (D-BKG-60)
+      - money back follows the purchases (D-DATA-105, built 2026-12-01): the answer books the credits as **refunds** in the same category, lowering that spend (D-BKG-41) · no refund question · a file of refunds only gets the same shopping chips · *Sort one by one* sends purchases and refunds to the triage list · the overview counts them as one marketplace line
       - the answer sorts every open row of it · single rows can still be changed and never change the default
-      - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default* · no question then (D-DATA-75, 2026-11-24)
+      - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default*, its credits as refunds · no question then (D-DATA-75, 2026-11-24) · a default of the income side (only possible before 2.3.0) is never read
       - a default is weaker than anything a row knows itself: a category in the file, a learned payee, a pick, an edit, a paired duplicate or recurring payment
       - learned only from this question · never from a pill, a chip or the rest · undone with the import · shown and editable in Settings › *Learned payees* (D-DATA-44 closed so, 2026-11-24)
       - result: ***{n} defaults kept*** on its own line · *payees learned* counts real payees only (D-DATA-84, 2026-11-24) · was: counted as learned payees
@@ -1894,7 +1894,7 @@ items:
     source: BOOKING_IMPORT §8a, §18
     tests:
       - file: test/features/data_import/domain/import_marketplace_default_test.dart
-        name: a default is applied per side, marked as the default and never as learned or picked
+        name: a default is applied, marked as the default and never as learned or picked; money back takes
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: a marketplace answer sorts its open rows, goes on, and with Pro reaches the commit as a default (D-DATA-75)
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
@@ -1905,12 +1905,23 @@ items:
         repo: web
         name: a kept marketplace default gets its own line, and payees learned counts only the real payees (D-DATA-75)
       - file: test/features/data_import/ui/import_category_suggestions_test.dart
-        name: purchases offer the shopping categories first, a coarse book their group; refunds keep the general chips (D-DATA-105)
+        name: a marketplace's purchases offer the shopping categories first, a coarse book their group; refunds answer with them
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: a marketplace's money back is no question of its own
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: one question for purchases and refunds, on the purchases' side
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: a file of refunds only asks the same question, with the shopping side
       - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
         repo: web
-        name: purchases offer the shopping categories first, a coarse book their group; refunds keep the general chips (D-DATA-105)
-    checks: [C-DATA-105, C-DATA-133, C-DATA-147]
-    related: [D-DATA-75, D-DATA-44, D-DATA-84, D-DATA-105, D-BKG-60, T-BKG-07, R-DATA-98, R-DATA-85, R-DATA-123]
+        name: a default is the purchases' for both sides, marked as the default and never as learned or picked
+      - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
+        repo: web
+        name: a marketplace's purchases offer the shopping categories first, a coarse book their group; its refunds answer with them
+    checks: [C-DATA-105, C-DATA-133, C-DATA-147, C-DATA-157, C-DATA-158]
+    related: [D-DATA-75, D-DATA-44, D-DATA-84, D-DATA-105, D-BKG-60, T-BKG-13, R-DATA-98, R-DATA-85, R-DATA-123, R-DATA-126]
   - id: R-DATA-117
     group: CSV import
     title: The rest choice on the overview
@@ -2220,3 +2231,41 @@ items:
         name: the bank import, or a file that is no bank export, offers nothing (D-DATA-106)
     checks: [C-DATA-142]
     related: [D-DATA-106, D-DATA-52, R-DATA-74, J-DATA-33, E-DATA-153]
+  - id: R-DATA-126
+    group: Bank import
+    title: Money in with an expense category is a refund
+    text: |
+      - a bank row of money in that carries an expense category is booked as a **refund**: a negative amount in that category, lowering its spend (D-BKG-41) · it reads `+` in the row, the triage card and the sample
+      - an expense row never takes an income category (unchanged)
+      - a marketplace's credit: its category picker (row pill, triage *Other category*, row editor) opens on **Expenses**, the switch to Income stays · another expense category keeps it a refund, an income category makes it plain income
+      - an ordinary payee's credit stays locked to income categories (open question)
+      - a refund offers no *Split* in the row editor, as in the booking form (D-BKG-61) · a refund teaches no payee rule
+      - a refund typed by hand that is found as a credit row's duplicate gives the row its category: ticked anyway, it books as a refund
+    source: BOOKING_IMPORT §8a, §8b, §9a, §12
+    related: [D-DATA-105, D-BKG-41, R-DATA-116, T-BKG-13, E-BKG-108]
+    checks: [C-DATA-157, C-DATA-159]
+    tests:
+      - file: test/features/data_import/domain/import_review_builder_test.dart
+        name: money the bank says came in keeps an expense category and is written as a refund in it
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: a refund is never split, as in the booking form
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: a refund teaches nothing
+      - file: test/features/data_import/domain/import_opening_shift_test.dart
+        name: a refund before the opening day is money in
+      - file: test/features/data_import/ui/import_category_suggestions_test.dart
+        name: a marketplace's refunds line on the triage list offers the expense side
+      - file: test/features/data_import/ui/import_booking_tile_test.dart
+        name: a refund reads + in plain text, as in the ledger
+      - file: src/app/(main)/bookings/import/components/row-edit-dialog.test.tsx
+        repo: web
+        name: a marketplace's credit opens its category on the expense side with income a tap away; as a refund it has no Split
+      - file: src/app/(main)/bookings/import/lib/import-flow.test.ts
+        repo: web
+        name: a refund teaches no payee rule
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: a refund on or before the opening day counts as money in
+      - file: src/app/(main)/bookings/import/components/review-cells.test.tsx
+        repo: web
+        name: tints money in, never a refund

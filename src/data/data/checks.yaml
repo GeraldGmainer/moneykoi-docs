@@ -333,3 +333,14 @@ groups:
         text: "File where one payee holds every open row (*ATM withdrawal*, 36 rows) → the triage list (*Sort*) offers them once, no second line for the same rows (E-DATA-107)"
       - id: C-DATA-089
         text: "Web › import → *View bookings*: tick, untick, edit a row in the panel from the right (change → close → *Discard / Keep editing*) · split parts with own amounts, the wand fills the gap · marketplace row without a guessed category"
+  - id: refunds-import
+    title: Refunds in the import · build 46
+    items:
+      - id: C-DATA-157
+        text: "DKB file with Amazon purchases and an Amazon credit → one Amazon question · *Electronics* → the credit shows `+€x` with *Electronics* · after the import the ledger shows `+€x` in *Electronics* and its total drops by it"
+      - id: C-DATA-158
+        text: "Pro · the next file with an Amazon credit → it arrives *Default* as a refund in the purchases' category · no question"
+      - id: C-DATA-159
+        text: "Tap an Amazon credit's category pill → the picker opens on *Expenses* · switch to *Income* → plain income · row editor of a refund → no *Split*"
+      - id: C-DATA-160
+        text: "Export a book with a refund → import the CSV into a fresh book → the refund comes back `+€80` in its category (E-BKG-109)"

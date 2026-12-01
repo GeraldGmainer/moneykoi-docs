@@ -1132,12 +1132,13 @@ items:
     then: |
       - fixed 2026-11-27 · each line is its own entry (kind, name and side)
       - was: both lines carried the same list key, so the browser could keep a stale line or drop one after an answer · seen as a warning in the tests, not reported from a real import
+      - since 2026-12-01 a marketplace's purchases and refunds are one line (D-DATA-105), so the two never meet
     status: fixed
     risk: low
     tests:
       - file: src/app/(main)/bookings/import/components/overview-step.test.tsx
         repo: web
-        name: a marketplace with purchases and refunds has a line per side, each its own row of the list
+        name: a marketplace with purchases and refunds is one line, counting both
     related: [R-DATA-116]
   - id: E-DATA-127
     group: Bank import
@@ -1585,3 +1586,30 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: the bank import, or a file that is no bank export, offers nothing (D-DATA-106)
     related: [D-DATA-106, R-DATA-125]
+  - id: E-DATA-154
+    group: CSV import
+    title: Another app writes every expense negative
+    when: a file with a type column (e.g. BudgetBakers) writes each expense as a negative amount
+    then: the rows stay spending · only a Money Koi export's positive `signed_amount` turns a negative expense into a refund
+    status: by-design
+    risk: low
+    related: [E-BKG-109, R-DATA-126]
+    tests:
+      - file: test/features/data_import/fixtures/moneykoi_export_test.dart
+        name: another app's negative expense stays spend
+  - id: E-DATA-155
+    group: Bank import
+    title: A file with only Amazon refunds
+    when: the file holds Amazon credits but no Amazon purchase
+    then: still one Amazon question with the shopping chips · the answer books the credits as refunds and, with Pro, becomes the purchases' default
+    status: by-design
+    risk: low
+    related: [R-DATA-116]
+  - id: E-DATA-156
+    group: Bank import
+    title: An open marketplace credit and the rest choice
+    when: an Amazon credit is still open when the rest goes into one category
+    then: it rests into the income pick as plain income, not as a refund (unchanged) · open question for Gerald
+    status: known-issue
+    risk: low
+    related: [R-DATA-116, R-DATA-126]

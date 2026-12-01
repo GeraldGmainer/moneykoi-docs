@@ -1012,7 +1012,7 @@ items:
     group: Refunds
     title: A typed refund, then the bank file
     when: an €80 refund was typed by hand, then the bank file with the €80 credit is imported
-    then: the credit row is found as a duplicate and left unticked, not booked again as income
+    then: the credit row is found as a duplicate and left unticked, not booked again as income · ticked anyway, it takes the refund's category and books as a refund (2026-12-01)
     status: fixed
     risk: medium
     related: [R-BKG-69]
@@ -1023,10 +1023,18 @@ items:
     group: Refunds
     title: An exported refund imported again
     when: a CSV exported from Money Koi with a refund is imported into a book
-    then: the type column says *expense* and the sign is dropped, so the refund comes back as a purchase
-    status: known-issue
+    then: "comes back as a refund in its expense category, a foreign original included (`type expense`, `amount -80`, a positive `signed_amount`) · fixed 2026-12-01 (T-BKG-13) · before, the sign was dropped and it came back as a purchase"
+    status: fixed
     risk: low
-    related: [R-BKG-69]
+    related: [R-BKG-69, R-DATA-126]
+    tests:
+      - file: test/features/data_import/fixtures/moneykoi_export_test.dart
+        name: an exported refund comes back as money in
+      - file: test/features/data_import/domain/import_review_builder_test.dart
+        name: a MoneyKoi export's refund comes back as a refund in its expense category
+      - file: src/app/(main)/bookings/import/lib/moneykoi-export.test.ts
+        repo: web
+        name: an exported refund comes back as money in
   - id: E-BKG-110
     group: Refunds
     title: A refund before the server knows refunds
