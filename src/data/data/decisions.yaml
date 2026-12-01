@@ -1158,3 +1158,20 @@ items:
       - app: single-booking payee lines and *View bookings* rows · b) keep the long press · c) icons back
       - built 2026-11-30 · app only `bee2176a8` · the web keeps its pencil and *Ignore* on the line · R-DATA-86
     related: [D-DATA-109, D-DATA-114]
+  - id: D-DATA-117
+    question: "Import · may any credit be booked as a refund from the picker, not only Amazon and PayPal?"
+    status: decided
+    date: 2026-12-01
+    answer: |
+      - **a) every credit can be a refund** (Gerald, 2026-12-01) · a credit row's picker gets the Expenses / Income switch, opening on Income · an expense category books it as a refund (D-BKG-41), as the booking form's switch does
+      - after build 46: 2.3.1 · app + web · T-BKG-14
+      - b) only Amazon and PayPal, as built · c) now, in build 46
+    related: [D-DATA-105, D-BKG-41, R-DATA-126, T-BKG-14]
+  - id: D-DATA-118
+    question: "Import · an open Amazon credit when the rest goes into one category: income, or a refund?"
+    status: decided
+    date: 2026-12-01
+    answer: |
+      - **a) stays income** (Gerald, 2026-12-01) · the rest choice books each row on its own side · answering the Amazon question is what makes credits refunds (E-DATA-156)
+      - b) follow the expense rest as a refund · c) decide after a device test
+    related: [D-DATA-105, R-DATA-116, E-DATA-156]

@@ -2238,7 +2238,7 @@ items:
       - a bank row of money in that carries an expense category is booked as a **refund**: a negative amount in that category, lowering its spend (D-BKG-41) · it reads `+` in the row, the triage card and the sample
       - an expense row never takes an income category (unchanged)
       - a marketplace's credit: its category picker (row pill, triage *Other category*, row editor) opens on **Expenses**, the switch to Income stays · another expense category keeps it a refund, an income category makes it plain income
-      - an ordinary payee's credit stays locked to income categories (open question)
+      - an ordinary payee's credit stays locked to income categories for now · every credit gets the switch in 2.3.1 (D-DATA-117, T-BKG-14)
       - a refund offers no *Split* in the row editor, as in the booking form (D-BKG-61) · a refund teaches no payee rule
       - a refund typed by hand that is found as a credit row's duplicate gives the row its category: ticked anyway, it books as a refund
     source: BOOKING_IMPORT §8a, §8b, §9a, §12

@@ -93,7 +93,15 @@ items:
     waitsFor: [T-BKG-11]
     detail: |
       - **done 2026-12-01** on `main` for build 46 (Gerald: build it now) · app `2a6861d33`, `bc7de6217` · web `6a2efc3`, `1767d49` · R-DATA-116 rewritten, R-DATA-126 · E-BKG-109 fixed · checks C-DATA-157 … 160
-      - open for Gerald: an ordinary payee's credit as a refund from the picker, and an open marketplace credit in the rest choice (E-DATA-156)
+      - Gerald's answers the same day: every credit may become a refund from the picker → T-BKG-14 (D-DATA-117) · an open marketplace credit rests as income (D-DATA-118)
+  - id: T-BKG-14
+    title: Refunds · any credit in the import can be a refund
+    owner: ai
+    waitsFor: [T-BKG-13]
+    detail: |
+      - D-DATA-117: a credit row's category picker (row pill, triage *Other category*, row editor) gets the Expenses / Income switch the marketplace credits have, **opening on Income**
+      - an expense category books it as a refund (`ImportReviewRow.isRefund` → `-amount`, already built in T-BKG-13) · app + web
+      - after build 46 is cut: 2.3.1, Dec 13
       - D-DATA-105: an Amazon or PayPal credit takes the category given to that marketplace's purchases and lowers that spend · no refund question
       - today the review drops a category of the other side (`import_review_builder.dart:146`) and writes a credit as a positive income · app + web + shared vectors
       - the duplicate check already treats a typed refund as the bank's credit row (E-BKG-108)

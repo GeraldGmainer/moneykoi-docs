@@ -69,6 +69,9 @@ agents:
   - ref: T-BKG-11
   - ref: T-BKG-13
     note: "Amazon refunds follow their purchases (D-DATA-105)"
+  - section: "2.3.1 · Dec 13"
+  - ref: T-BKG-14
+    note: "any credit can be a refund from the picker (D-DATA-117)"
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"

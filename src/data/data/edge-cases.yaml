@@ -1609,7 +1609,7 @@ items:
     group: Bank import
     title: An open marketplace credit and the rest choice
     when: an Amazon credit is still open when the rest goes into one category
-    then: it rests into the income pick as plain income, not as a refund (unchanged) · open question for Gerald
-    status: known-issue
+    then: it rests into the income pick as plain income, not as a refund · answering the Amazon question makes credits refunds (D-DATA-118)
+    status: by-design
     risk: low
-    related: [R-DATA-116, R-DATA-126]
+    related: [R-DATA-116, R-DATA-126, D-DATA-118]
