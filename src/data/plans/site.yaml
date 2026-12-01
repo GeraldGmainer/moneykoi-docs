@@ -43,6 +43,8 @@ gerald:
   - text: "RKSV post: own photo + screenshot, fact check, real date · parked at 2099 (S-34) · the reader it links is built"
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
+  - text: "Home: round *No cloud needed* seal, accent orange · rest of site plainer copy, legal untouched"
+    done: 2026-12-01
   - text: "Pricing, features, scanner, FAQ: plainer copy · stamp AA contrast (S-46)"
     done: 2026-12-01
   - text: "Home audit: plainer copy, honest delete line, dollar web mockup, phone tabs fit"
