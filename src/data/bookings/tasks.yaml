@@ -29,9 +29,10 @@ items:
   - id: T-BKG-03
     title: Multi-currency · delete the built plan file
     owner: gerald
+    status: done
     detail: |
+      - **done 2026-12-01** · deleted by an agent at Gerald's word in the plans review (`_IMPLEMENTATION_PLAN.md` §5 has the record)
       - `moneykoi-app/.agents/plans/MULTI_CURRENCY_PLAN.md` · built, its content moved to `MULTI_CURRENCY_AI_CONTEXT.md`
-      - an agent may not delete it here (the auto-mode guard refused)
   - id: T-BKG-04
     title: Multi-currency · renumber the local migration if split lands first
     owner: ai
