@@ -149,7 +149,21 @@ items:
       - **labelled total** (*Income*, *Spent*) → none
       - **net or change** → signed · zero bare
       - **level** (balance, net worth, target) → none
-    source: CLAUDE.md, CATEGORY "Which amounts take a sign"
+      - **a category's total in a list** → − for spend, + for income or a net refund · zero bare · app and web alike (D-LED-8)
+    source: CLAUDE.md, CATEGORY "Which amounts take a sign", SETTINGS_FORMATTING_WEB §6
+    related: [D-LED-8]
+    tests:
+      - file: test/features/booking/domain/booking_refund_test.dart
+        name: an expense category with more refunded than spent reads +
+      - file: src/app/(main)/bookings/lib/booking-display.test.ts
+        repo: web
+        name: "signs an expense category: net spend −, a net refund +"
+      - file: src/app/(main)/bookings/lib/booking-display.test.ts
+        repo: web
+        name: leaves an exact zero bare, never -0
+      - file: src/app/(main)/bookings/components/bookings-summary.test.tsx
+        repo: web
+        name: signs each category row by its type, subcategories too, and leaves the hero unsigned
   - id: R-LED-31
     group: Money signs & colour
     title: Expenses never tinted

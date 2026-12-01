@@ -31,3 +31,5 @@ groups:
         text: "*Personalize* → credit card, owed 300 → Home total drops by 300 · card shows −300"
       - id: C-LED-015
         text: "Web › Accounts → *Cash & bank*, *Savings & investments*, *Credit & loans*, a subtotal each · credit subtotal = what is owed · a hidden account last in its group · an empty group not shown"
+      - id: C-LED-016
+        text: "Web 1.11.0 · *Bookings* › *Summary*: expense rows `−`, the Income face `+`, the hero unsigned · Analytics › *Spending*: leaderboard and both breakdown legends signed, donut centres unsigned · a parent's sheet: rows signed, *Total* unsigned · tag page *By category* and a category's activity breakdown signed · same totals and signs as the app (D-LED-8)"

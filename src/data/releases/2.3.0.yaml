@@ -125,8 +125,8 @@ items:
     what: |
       - *Refund* switch under the amount of an expense · the row reads `+€80` · the category's spend, budgets and savings rate net it
       - no *Split*, no *Make recurring* for a refund · new books start without *Refunds*
-      - web 1.11.0 the same: *Refund* switch on *Add booking* and the edit page
+      - web 1.11.0 the same: *Refund* switch on *Add booking* and the edit page · every category total in a web list now signed like the app (D-LED-8)
       - needs T-BKG-12 on the server the build talks to
-    checks: [C-BKG-069, C-BKG-070, C-BKG-071, C-BKG-072, C-BKG-073, C-BKG-074, C-BKG-075, C-BKG-076]
+    checks: [C-BKG-069, C-BKG-070, C-BKG-071, C-BKG-072, C-BKG-073, C-BKG-074, C-BKG-075, C-BKG-076, C-LED-016]
     related: [T-BKG-11, T-BKG-12, D-BKG-41, D-BKG-60, D-BKG-61, R-BKG-69, R-BKG-70, R-BKG-71, E-BKG-106, E-BKG-107, E-BKG-110]
     screens: [booking form, Budget Book, Analytics, onboarding]

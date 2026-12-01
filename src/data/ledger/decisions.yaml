@@ -46,3 +46,5 @@ items:
       - **yes, minus for an expense and plus for income** (Gerald, 2026-11-21): Budget Book › Summary rows, the Analytics category ranking and income breakdown, the subcategory sheet, the Home cash-flow breakdown
       - before, the Summary printed *-¥25,776* and Analytics *¥25,776* for the same total (device test C-U10)
       - an exact zero stays bare · labelled totals (*INCOME*, *EXPENSES*, *Spent*) keep no sign
+      - since refunds (2026-12-01, D-BKG-41) an expense category can net below zero → `+`
+      - **the web the same since 2026-12-01** (Gerald: full parity): Summary rows, tag page *By category*, category activity, the analytics leaderboard, breakdown legends, subcategory sheet and period comparison · web `7c09326`
