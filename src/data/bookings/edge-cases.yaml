@@ -1213,3 +1213,18 @@ items:
     tests:
       - file: test/features/attachment/service/attachment_picker_test.dart
         name: a declined camera says so, any other failure is unreadable
+  - id: E-BKG-128
+    group: Files
+    title: Attaching a photo took a moment too long
+    when: "a photo from the gallery or the camera is attached"
+    then: "fixed 2026-12-02 · the phone's own decoder shrinks the photo · Android emulator: 12 MP photo 2.1 s → 1.0 s, camera photo 1.3 s · small text in a photographed page stays readable · was: decoded in Dart, about twice as long, jagged downscale · on a real phone not measured (C-BKG-086)"
+    status: fixed
+    risk: low
+    related: [R-BKG-74, D-BKG-66]
+    tests:
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: a photo the platform reads never reaches the Dart decoder
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: a photo the platform cannot read goes through the Dart decoder
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: a half-transparent picture looks as it does through the Dart decoder

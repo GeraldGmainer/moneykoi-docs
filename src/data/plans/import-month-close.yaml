@@ -28,7 +28,7 @@ gerald:
     note: "prod by Dec 5 · build 46 carries files"
   - ref: T-PRIV-07
     note: "by Dec 5 · before build 46 ships"
-  - text: "Device checks C-BKG-077 … 085 · a real Android phone + iPhone · emulator passed 077 … 080, 082 … 084 on Dec 2 · 081 needs T-BKG-15"
+  - text: "Device checks C-BKG-077 … 086 · a real Android phone + iPhone · emulator passed 077 … 080, 082 … 084 on Dec 2 · 081 needs T-BKG-15"
   - section: "Booking PDF · built Dec 2"
   - text: "Decide: the PDF import ships in 2.3.0 or later (D-DATA-129)"
     done: 2026-12-02
@@ -88,6 +88,10 @@ agents:
     note: "Amazon refunds follow their purchases (D-DATA-105)"
   - section: "Dec 2 · files on a booking, emulator round"
   - text: "Android emulator, release build · 1 bug + 5 findings fixed (E-BKG-123 … 127, D-BKG-75, D-BKG-76)"
+    done: 2026-12-02
+  - text: "Update from the 2.3.0 build on the emulator · bookings, receipts and photos kept, files work afterwards"
+    done: 2026-12-02
+  - text: "Photo attach about twice as fast, smoother downscale (E-BKG-128) · real-phone time open (C-BKG-086)"
     done: 2026-12-02
   - section: "Dec 2 · a bank's PDF of one booking"
   - text: "PDF of one booking → filled booking form, file attached · app (D-DATA-120…127)"

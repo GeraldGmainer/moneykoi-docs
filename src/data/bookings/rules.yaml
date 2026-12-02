@@ -722,13 +722,13 @@ items:
     group: Files
     title: Which files, how large
     text: |
-      - photos: JPEG, PNG, WebP, HEIC → always shrunk to a 1600 px JPEG, location removed (D-BKG-66)
+      - photos: JPEG, PNG, WebP, HEIC → always shrunk to a 1600 px JPEG, location removed, turned upright (D-BKG-66)
       - PDF · DOCX · XLSX · ODT · TXT · CSV · EML → kept as picked, **5 MB** at most
       - anything else → *This file type is not supported…* · too large → *The file is larger than 5 MB*
       - a photo that cannot be read → *The file could not be read* · camera access declined → *Camera access was denied…*
       - a row shows the name and the size · a photo shows its thumbnail · a camera photo is named `IMG_<date>_<time>.jpg`
     source: ATTACHMENTS §1
-    related: [D-BKG-66, D-BKG-67, E-PRIV-51, E-BKG-124, E-BKG-126, E-BKG-127]
+    related: [D-BKG-66, D-BKG-67, E-PRIV-51, E-BKG-124, E-BKG-126, E-BKG-127, E-BKG-128]
     tests:
       - file: test/features/attachment/service/attachment_picker_test.dart
         name: from the camera is dated even when the cache name is a bare id, as on Android
@@ -744,6 +744,10 @@ items:
         name: is shrunk to a JPEG with a thumbnail, whatever it was picked as
       - file: test/features/attachment/service/attachment_image_shrinker_test.dart
         name: a large photo comes out as a 1600 px JPEG with a thumbnail
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: a photo stored sideways comes out upright, at the size of the turned photo
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: the photo and its thumbnail leave without the EXIF location
       - file: test/features/attachment/domain/attachment_rules_test.dart
         name: accepts the document types of the bucket and nothing else
   - id: R-BKG-75
