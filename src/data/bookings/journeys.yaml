@@ -115,7 +115,7 @@ items:
   - id: J-BKG-32
     group: Entering
     title: Splits by the receipt's items
-    from: a booking with an attached receipt that has line items
+    from: a booking whose scanned receipt has line items
     steps:
       - "*Split by receipt items* under the receipt"
       - one part per category of the items, amounts summed
@@ -135,3 +135,34 @@ items:
       - change what differs → *Book again*
     result: a second booking · the first unchanged
     checks: [C-BKG-059]
+  - id: J-BKG-34
+    group: Entering
+    title: Adds a file to a booking
+    from: the booking form, new or existing
+    steps:
+      - "card *Attachments* → *Add file*"
+      - "*Camera* · *Gallery* · *File*"
+      - the file appears as a row
+      - "*Save*"
+    result: the booking keeps the file
+    tests:
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: a picked file is appended to the list
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a new booking saves its files onto the id it was saved under
+    checks: [C-BKG-077, C-BKG-078, C-BKG-084]
+    related: [R-BKG-72, R-BKG-74]
+  - id: J-BKG-35
+    group: Fixing
+    title: Opens or removes a file
+    from: a booking with files
+    steps:
+      - tap the row → viewer or phone app
+      - "× on the row → gone from the list"
+      - "*Save*"
+    result: opened · or removed with Save
+    tests:
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: removing a file hands back the list without it, no question asked
+    checks: [C-BKG-079, C-BKG-080, C-BKG-081]
+    related: [R-BKG-75, R-BKG-76]

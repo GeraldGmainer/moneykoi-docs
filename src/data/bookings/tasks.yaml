@@ -142,3 +142,29 @@ items:
       - January 2027 (D-BKG-46) · `AUTO_CAPTURE_PLAN.md` phase 0
       - real payment notifications from own bank apps · the Android 15+ redaction · the iOS Wallet *Transaction* trigger
       - an agent turns them into fixtures → go / no-go
+  - id: T-BKG-15
+    title: Files on a booking · apply the server file
+    owner: gerald
+    detail: |
+      - `moneykoi-supabase/supabase/migrations/20261202120000_attachment.sql` · written 2026-12-02 on `develop` (`9b9081c`), not applied anywhere
+      - new table `attachment` + private bucket `attachments` (5 MB, the 12 file types) + the reaper that deletes a removed file · redefines `booking_delete`, `booking_delete_many`, `delete_current_user`, `sync_all`
+      - **before build 46 (2.3.0, Dec 6), which carries files** (D-BKG-74) · dev first, in the same run as T-BKG-01 + T-DATA-16 + T-BKG-12 · prod by Dec 5
+      - released apps and the web keep working with it applied · a build with files against a server without it: E-BKG-121
+      - then run the read-only checks at the end of the file · the reaper needs no new secret, it reads the receipt reaper's
+      - local: `supabase migration up` · dev / prod: as every migration (CI pushes)
+  - id: T-BKG-16
+    title: Files on a booking · the web shows and adds them
+    owner: ai
+    detail: |
+      - decided 2026-12-02 (D-BKG-72): view, download and add · in `moneykoi-web`
+      - the booking page lists the files of a booking · a split purchase shows one set · open or download through a signed URL
+      - upload: 3 files · 5 MB · photos shrunk to a 1600 px JPEG with a thumbnail, location removed · the type list of R-BKG-74 · the object names the server's cleanup expects (`file.<ext>`, `thumb.jpg`)
+      - needs T-BKG-15 applied · then the catalog row `attachments` → `web: parity`
+  - id: T-BKG-17
+    title: Files on a booking · paperclip and *With files* filter
+    owner: ai
+    detail: |
+      - decided 2026-12-02 (D-BKG-73) · app
+      - a paperclip on ledger, search and calendar rows whose booking has files · a split shows it on the purchase row
+      - a *With files* filter in Budget Book and search
+      - new device checks with it · then R-BKG-78 loses its third line

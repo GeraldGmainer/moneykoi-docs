@@ -1059,3 +1059,100 @@ items:
     status: by-design
     risk: low
     related: [R-BKG-71]
+  - id: E-BKG-113
+    group: Files
+    title: No scan onto an existing booking
+    when: "a typed or imported booking should get a receipt's line items"
+    then: "not possible since 2026-12-02 · delete it and scan the receipt · a photo of the receipt goes in as a file"
+    status: by-design
+    risk: low
+    related: [D-BKG-64]
+  - id: E-BKG-114
+    group: Files
+    title: Restore without a file from another phone
+    when: "Trash › restore · a file of the booking was added on another phone"
+    then: "the booking comes back, that file does not · the server removed it with the booking · files this phone holds come back"
+    status: known-issue
+    risk: medium
+    related: [R-BKG-77, R-BKG-31]
+    tests:
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: a file this phone never held does not come back
+  - id: E-BKG-115
+    group: Files
+    title: File not uploaded by its phone yet
+    when: "another device taps a file whose phone was offline since adding it"
+    then: "*The file is still on the device it was added on* · it opens once that phone was online"
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: tapping a file that is on no reachable device says so
+      - file: test/features/attachment/service/attachment_uploader_test.dart
+        name: skips a row whose file is on another device
+  - id: E-BKG-116
+    group: Files
+    title: First open while offline
+    when: "a file from another device, never opened here, tapped without a connection"
+    then: "*Loading the file needs an internet connection* · once loaded it opens offline"
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: tapping an uploaded file that cannot be loaded asks for a connection
+      - file: test/features/attachment/use_cases/fetch_attachment_file_use_case_test.dart
+        name: is null when the download fails, and nothing is kept
+  - id: E-BKG-117
+    group: Files
+    title: New phone without Cloud
+    when: "Pro without Cloud moves to a new phone · backup file or Android device transfer"
+    then: "the files do not move · the backup sheet says so · device transfer: entries without files, *The file is still on the device it was added on* · until T-DATA-19"
+    status: known-issue
+    risk: high
+    related: [D-DATA-119, R-DATA-127, T-DATA-19, R-BKG-78]
+  - id: E-BKG-118
+    group: Files
+    title: Two phones add files offline
+    when: "a booking with 2 files · two phones each add one while offline"
+    then: "both are kept · the header reads `4/3` · no *Add file* until one is removed · the limit is checked on the phone only"
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: never deletes a file the form did not open with
+  - id: E-BKG-119
+    group: Files
+    title: Read-only members cannot open files
+    when: "a member without write rights taps a file"
+    then: "nothing opens · the whole form is locked for them · same for receipt photos"
+    status: known-issue
+    risk: low
+    related: [R-BKG-75]
+  - id: E-BKG-120
+    group: Files
+    title: PDF with a password
+    when: "a protected or damaged PDF is tapped"
+    then: "*The file could not be opened* in the viewer · the share button still hands it to another app"
+    status: handled
+    risk: low
+    related: [R-BKG-75]
+  - id: E-BKG-121
+    group: Files
+    title: A file before the server knows files
+    when: "the server file of T-BKG-15 is not applied and a Cloud phone saves a file"
+    then: "the file stays on the phone · its row cannot sync · nothing reaches other devices until the file is applied"
+    status: known-issue
+    risk: high
+    related: [T-BKG-15]
+  - id: E-BKG-122
+    group: Files
+    title: File removed while it uploads
+    when: "a file is removed, or its booking deleted, during the upload"
+    then: "the upload is taken off the server again · the file stays deleted"
+    status: handled
+    risk: medium
+    tests:
+      - file: test/features/attachment/service/attachment_uploader_test.dart
+        name: a file removed while it uploaded is taken off the server again, and its row stays deleted
+      - file: test/features/attachment/service/attachment_uploader_test.dart
+        name: a row waiting for its delete to sync is not brought back by the upload

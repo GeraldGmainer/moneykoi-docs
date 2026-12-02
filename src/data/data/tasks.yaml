@@ -192,3 +192,11 @@ items:
       cd ~/Projects/moneykoi/moneykoi-app
       IMPORT_CORPUS_RECORD=1 TZ=Europe/Vienna .fvm/flutter_sdk/bin/flutter test test/features/data_import/corpus/import_corpus_test.dart --plain-name "public-ofxstatement-austrian/"
     related: [D-DATA-115, R-DATA-122, E-DATA-144]
+  - id: T-DATA-19
+    title: Backup · files on a booking travel in the file
+    owner: ai
+    detail: |
+      - decided 2026-12-02 (D-DATA-119): the next task after files on a booking · until it lands a backup leaves them out and says so (R-DATA-127)
+      - the entries + the files in the `.moneykoi` file and the whole-book ZIP, like receipt photos (BACKUP §4d): collected from the phone or the book's storage, restored under new ids, uploaded again
+      - app: `BackupEntity`, the collector and restorer, the local restore, the preview and result counts · server: `restore_entities()`, `restore_book_apply`, rewind · web backup · `BACKUP_FORMAT.md`
+      - then delete the named exception `test/support/backup_exceptions.dart` and the *not included* notes · close E-BKG-117

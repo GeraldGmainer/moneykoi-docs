@@ -676,3 +676,121 @@ items:
       - file: src/app/(main)/bookings/lib/export-csv.test.ts
         repo: web
         name: writes a refund with its stored minus
+
+  # Files
+  - id: R-BKG-72
+    group: Files
+    title: Up to 3 files per booking
+    text: |
+      - booking form → card *Attachments* → *Add file* → *Camera* · *Gallery* · *File*
+      - new and existing bookings · expense, income and transfer
+      - **3** files per booking · the header counts `2/3` · at 3 *Add file* is gone
+      - written with *Save* · × discards · removing asks nothing (D-BKG-68)
+      - replaced *Attach receipt* and *Replace receipt* on an existing booking (D-BKG-64)
+    source: ATTACHMENTS §1, §6
+    related: [D-BKG-64, D-BKG-68, R-BKG-73, R-BKG-74]
+    tests:
+      - file: test/features/attachment/domain/attachment_rules_test.dart
+        name: the limits are 3 files and 5 MB
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: with three files there is nothing more to add
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: the camera and the gallery are offered beside files
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: adding or removing a file is a change the form can save
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: save writes the booking first, then its files against what the form opened with
+  - id: R-BKG-73
+    group: Files
+    title: Adding a file is Pro
+    text: |
+      - without **Pro**: the card shows a lock · *Add file* opens the paywall on *File attachments*
+      - a file already there opens and can be removed on every plan
+      - reaching the other devices is Cloud (R-BKG-76)
+    source: ATTACHMENTS §8, MONETIZATION §4
+    related: [D-BKG-65, R-BKG-76]
+    tests:
+      - file: test/features/attachment/ui/booking_attachment_section_test.dart
+        name: without the plan the card wears the lock and adding opens the paywall on this feature
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: adding without the plan is refused before anything is written
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: removing stays possible without the plan
+  - id: R-BKG-74
+    group: Files
+    title: Which files, how large
+    text: |
+      - photos: JPEG, PNG, WebP, HEIC → always shrunk to a 1600 px JPEG, location removed (D-BKG-66)
+      - PDF · DOCX · XLSX · ODT · TXT · CSV · EML → kept as picked, **5 MB** at most
+      - anything else → *This file type is not supported…* · too large → *The file is larger than 5 MB*
+      - a row shows the name and the size · a photo shows its thumbnail
+    source: ATTACHMENTS §1
+    related: [D-BKG-66, D-BKG-67, E-PRIV-51]
+    tests:
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: of exactly 5 MB is accepted, one byte more is refused
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: of an unknown type is refused before anything is copied
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: is shrunk to a JPEG with a thumbnail, whatever it was picked as
+      - file: test/features/attachment/service/attachment_image_shrinker_test.dart
+        name: a large photo comes out as a 1600 px JPEG with a thumbnail
+      - file: test/features/attachment/domain/attachment_rules_test.dart
+        name: accepts the document types of the bucket and nothing else
+  - id: R-BKG-75
+    group: Files
+    title: Opening a file
+    text: |
+      - tap a row · photo → full screen, pinch to zoom · PDF → its pages inside the app
+      - every other type → the phone's app for it · no app → the share sheet
+      - photo and PDF viewer have a share button
+    source: ATTACHMENTS §9
+    related: [D-BKG-70, E-BKG-119, E-BKG-120]
+  - id: R-BKG-76
+    group: Files
+    title: Where a file is kept
+    text: |
+      - on the phone that added it, **always** · opens offline
+      - Cloud book: uploaded after *Save*, or once the phone is online · another device downloads it on first open and keeps it
+      - no Cloud: the file waits on the phone · it goes up once the book syncs
+      - leaves the phone only when its booking left the trash, or the book is removed from the phone
+    source: ATTACHMENTS §4, §5
+    related: [D-BKG-69, D-BKG-65, T-BKG-15, R-PRIV-42]
+    tests:
+      - file: test/features/attachment/service/attachment_uploader_test.dart
+        name: does nothing without cloud sync
+      - file: test/features/attachment/service/attachment_uploader_test.dart
+        name: uploads a row whose file is on this phone and saves the path on the current row
+      - file: test/features/attachment/use_cases/fetch_attachment_file_use_case_test.dart
+        name: a file added on another device is downloaded once and kept
+      - file: test/features/attachment/use_cases/fetch_attachment_file_use_case_test.dart
+        name: a saved file on the phone is read without the network
+      - file: test/features/attachment/service/attachment_file_store_test.dart
+        name: leaves a fresh folder alone
+  - id: R-BKG-77
+    group: Files
+    title: Splits, trash, Book again
+    text: |
+      - split purchase: one set of 3 for the whole purchase, shown on every part · splitting and merging keep it (D-BKG-71)
+      - deleting the booking takes its files to the trash · *Undo* and restore bring back the files this phone holds (E-BKG-114)
+      - *Book again* copies no file · a recurring rule carries none
+    source: ATTACHMENTS §7, TRASH §4
+    related: [D-BKG-71, R-BKG-31, R-BKG-55, R-BKG-61]
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a split purchase holds one set of files
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: moves the files of a part that leaves the split to a part that stays
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: a file still on the phone comes back under a new id on the new booking and is uploaded again
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: book again carries no file over
+  - id: R-BKG-78
+    group: Files
+    title: Where files are missing
+    text: |
+      - web: not shown yet · view, download and add are decided (D-BKG-72, T-BKG-16)
+      - backup file, restore, rewind, whole-book ZIP: no files · the app says so · backup support is next (R-DATA-127, T-DATA-19)
+      - ledger rows: no mark yet · a paperclip and a *With files* filter are decided (D-BKG-73, T-BKG-17)
+    source: ATTACHMENTS §10
+    related: [D-BKG-72, D-BKG-73, D-DATA-119, R-DATA-127, E-BKG-117, T-BKG-16, T-BKG-17, T-DATA-19]

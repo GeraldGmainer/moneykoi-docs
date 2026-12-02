@@ -478,7 +478,6 @@ items:
       - an item printed at 1,80 then reads 1,52 · the review says why, in a note above the items
       - "*Markerlrabatt 20 % of 39,34 is included in the item prices* · the name comes from the rule, never from the row as read"
       - no readable name, or several such discounts: *A discount of … on the whole purchase is included in the item prices*
-      - not shown when a receipt is only attached to a booking
     source: SCANNER §4.35, §4.55
     related: [R-SCN-31]
     tests:

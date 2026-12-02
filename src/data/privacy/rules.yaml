@@ -363,4 +363,5 @@ items:
     text: |
       - on-device OCR · no cloud AI
       - photos stay on the phone · Cloud book → book storage
+      - files attached to a booking: the same · R-BKG-76
     source: 01_OVERVIEW, OFFLINE_TIER §7

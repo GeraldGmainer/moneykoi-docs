@@ -21,6 +21,14 @@ gerald:
   - section: "Build 46 · refunds"
   - ref: T-BKG-12
     note: "before build 46 ships, with T-BKG-01 + T-DATA-16"
+  - section: "Build 46 · files on a booking"
+  - text: "Decide: files ship in 2.3.0 or are held back (D-BKG-74)"
+    done: 2026-12-02
+  - ref: T-BKG-15
+    note: "prod by Dec 5 · build 46 carries files"
+  - ref: T-PRIV-07
+    note: "by Dec 5 · before build 46 ships"
+  - text: "Device checks C-BKG-077 … 084 · Android + iPhone · none run yet"
 agents:
   - section: "App 2.2.1 · share, reassurance, checklist line"
   - text: "Android share target · CSV labels only (D-DATA-57)"

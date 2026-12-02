@@ -77,3 +77,12 @@ items:
       cd /Users/gerald/Projects/moneykoi/moneykoi-web
       printf 'NEXT_PUBLIC_DEV_LOGIN_EMAILS=%s\nNEXT_PUBLIC_DEV_LOGIN_PASSWORD=%s\n' '<a@x,b@y>' '<new password>' > .env.development.local
     related: [T-PRIV-05, C-PRIV-040, E-PRIV-41, E-PRIV-42]
+  - id: T-PRIV-07
+    title: Store privacy forms · attached files
+    owner: gerald
+    detail: |
+      - files on a booking go to the book's storage with **Cloud** (R-BKG-76) · before build 46 (2.3.0, Dec 6) ships (D-BKG-74)
+      - Play Data safety: add *Files and docs* · collected, not shared, app functionality, optional · *Photos* already covers the pictures
+      - Apple label: add *Other User Content* · *Photos or Videos* covers the pictures · answer the follow-up questions as for receipt photos
+      - site privacy policy, en + de: name files attached to a booking where receipt photos are named
+      - answer sheet: `STORE_LISTING_AI_CONTEXT.md` §8 · iPhone camera text changed: it no longer says photos stay on the device

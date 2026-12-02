@@ -2269,3 +2269,24 @@ items:
       - file: src/app/(main)/bookings/import/components/review-cells.test.tsx
         repo: web
         name: tints money in, never a refund
+  - id: R-DATA-127
+    group: Backup files
+    title: Files on a booking stay out, for now
+    text: |
+      - backup file, whole-book ZIP (*Export all data*) and *Download all data* carry no file attached to a booking
+      - the backup sheet says *Files attached to bookings are not included* when the book has any
+      - the all-data sheet, the export page and every README say it always
+      - backup support comes next (D-DATA-119, T-DATA-19)
+    source: BACKUP §9, ATTACHMENTS §10
+    related: [D-DATA-119, T-DATA-19, E-BKG-117, R-BKG-78]
+    tests:
+      - file: test/features/backup/backup_entity_coverage_test.dart
+        name: every tenant-scoped synced entity is backed up, except the one that is announced
+      - file: test/shared/portable/portable_book_test.dart
+        name: the write order covers exactly the tenant-scoped entities, except the one that is announced
+      - file: test/features/backup/ui/create_backup_sheet_test.dart
+        name: a book with files on its bookings says that a backup leaves them out
+      - file: test/features/backup/use_cases/create_backup_use_case_test.dart
+        name: counts the files on bookings, which a backup leaves out
+      - file: test/features/data_export/book_archive_encoder_test.dart
+        name: the README names the book, says photos are missing and counts every file

@@ -255,12 +255,14 @@
   docs: bookings
   note: Android bank notifications · iPhone Wallet taps → drafts to confirm · never automatic (D-BKG-12) · `plan_later/AUTO_CAPTURE_PLAN.md`
 - id: attachments
-  name: Attachments on bookings (PDF invoices, warranties)
+  name: Files on a booking (invoices, warranties, contracts)
   area: money
-  tier: pro
-  status: planned
+  feature: attachments
+  note: up to 3 per booking · photos, PDF, Word, Excel, text, email · 5 MB each · kept on the phone, Cloud syncs them · replaced *Attach receipt* on an existing booking (D-BKG-64) · not in a backup file yet (R-DATA-127)
+  since: built 2026-12-02 · ships in 2.3.0 (D-BKG-74) · needs the server file (T-BKG-15) · no device test yet
+  web: missing
+  webNote: not shown yet · view, download and add decided 2026-12-02 (D-BKG-72) → T-BKG-16
   docs: bookings
-  note: any file beside the receipt photos · `plan_later/ATTACHMENTS_PLAN.md`, parked · decide the local image store first (backlog › Decide) · Pro, the files sync with Cloud (decided 2026-11-18)
 
 # Viewing
 - id: budget-book

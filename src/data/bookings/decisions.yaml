@@ -487,3 +487,109 @@ items:
       - built 2026-12-01 in the app · the import's words for *Refunds* now point at *Other income*
       - b) renamed *Reimbursements* / *Erstattungen* / *払い戻し* · c) keep as is
     related: [D-BKG-41, D-BKG-60, D-BKG-62, T-BKG-11]
+  - id: D-BKG-64
+    question: "Files on a booking · keep the scan on an existing booking?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) both removed** (Gerald, 2026-12-02) · *Attach receipt* and *Replace receipt* are gone · the booking takes files instead (R-BKG-72)
+      - a booking that already has a scanned receipt keeps the card, the photos and *Split by receipt items*
+      - cost: a typed or imported booking never gets line items later · a bad scan → delete the booking, scan again (E-BKG-113)
+      - b) keep only *Replace receipt* · c) keep both beside files
+    related: [R-BKG-72, E-BKG-113]
+  - id: D-BKG-65
+    question: "Files on a booking · which plan?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **adding is Pro · the file stays on the phone · Cloud syncs it** (Gerald, 2026-12-02 · as planned 2026-11-18)
+      - Free sees the card locked → paywall · files already there open and can be removed after a lapse
+      - cost: Free loses the photo on an existing booking that *Attach receipt* gave
+      - b) photos free, files Pro · c) free for everyone, only the sync is Cloud
+    related: [R-BKG-73, R-BKG-76]
+  - id: D-BKG-66
+    question: "Files on a booking · photos against the 5 MB limit?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) every image is shrunk** (Gerald, 2026-12-02) · 1600 px JPEG + thumbnail, location removed, as receipt photos
+      - a photo never hits the limit · 5 MB counts for PDFs and other files as picked
+      - cost: the original resolution is not kept
+      - b) shrink only above 5 MB · c) originals only, refuse above 5 MB
+    related: [R-BKG-74]
+  - id: D-BKG-67
+    question: "Files on a booking · which file types?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **b) images + PDF + office and text files** (Gerald, 2026-12-02) · JPEG, PNG, HEIC, WebP · PDF · DOCX, XLSX, ODT, TXT, CSV, EML
+      - anything else is refused at the pick, with a message
+      - a) images + PDF only · c) any file
+    related: [R-BKG-74]
+  - id: D-BKG-68
+    question: "Files on a booking · when is an added or removed file written?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) with *Save*, new and existing bookings alike** (Gerald, 2026-12-02)
+      - a file change lights up *Save* · × discards · removing asks nothing
+      - b) at once on existing bookings · c) only after the first save
+    related: [R-BKG-72]
+  - id: D-BKG-69
+    question: "Files on a booking · keep the phone's copy after the upload?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) kept on the phone** (Gerald, 2026-12-02) · opens offline, with or without Cloud
+      - another device downloads on first open and keeps its copy
+      - closes the backlog question *Attachments wait for the local image store?* · they do not
+      - b) online only after the upload, like receipt photos · c) build the receipt image store first
+    related: [R-BKG-76]
+  - id: D-BKG-70
+    question: "Files on a booking · how does a file open?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **c) PDF inside Money Koi** (Gerald, 2026-12-02) · photos in the full-screen viewer · every other type in the phone's app
+      - no app for the type → the share sheet
+      - two new packages: `pdfx` draws PDF pages · `open_filex` hands a file to another app
+      - a) everything in the phone's app · b) share sheet only
+    related: [R-BKG-75]
+  - id: D-BKG-71
+    question: "Files on a booking · where do they belong on a split purchase?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) to the purchase** (Gerald, 2026-12-02) · one set of 3, shown on every part
+      - splitting, removing a part and merging back keep the files
+      - b) to each part · c) no files on splits
+    related: [R-BKG-77, R-BKG-55]
+  - id: D-BKG-72
+    question: "Files on a booking · does the web show them?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **b) view, download and add** (Gerald, 2026-12-02) · the web booking page lists the files, opens and downloads them, and uploads new ones
+      - the browser repeats the rules: 3 files · 5 MB · photos shrunk to 1600 px · the type list
+      - not built yet → T-BKG-16 · until then the web shows no file
+      - a) view and download only · c) app only
+    related: [R-BKG-78, T-BKG-16]
+  - id: D-BKG-73
+    question: "Files on a booking · how is a booking with files found again?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **b) paperclip + a *With files* filter** (Gerald, 2026-12-02) · a paperclip on ledger, search and calendar rows · a split shows it on the purchase
+      - the filter in Budget Book and search lists only bookings with files
+      - not built yet → T-BKG-17 · until then a file shows only in the booking form
+      - a) paperclip only · c) leave as is
+    related: [R-BKG-78, T-BKG-17]
+  - id: D-BKG-74
+    question: "Files on a booking · ship in 2.3.0 (build 46, Dec 6)?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **b) 2.3.0 on Dec 6** (Gerald, 2026-12-02) · with multi-currency and refunds
+      - by Dec 5: T-BKG-15 on prod · T-PRIV-07 · device checks C-BKG-077 … 084 on Android + iPhone · none run yet
+      - a) hidden in 2.3.0, live in 2.3.1 · c) build 46 from the commit before files
+    related: [T-BKG-15, T-PRIV-07]

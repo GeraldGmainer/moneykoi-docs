@@ -279,12 +279,10 @@ items:
     group: Photos
     title: "Replace took the receipt from sibling bookings"
     when: "split scan · *Replace* the receipt on one of its bookings"
-    then: "the others keep photos, lines and merchant · fixed 2026-11-12 · before, the shared receipt was deleted (bug hunt 7)"
+    then: "fixed 2026-11-12 (bug hunt 7) · cannot happen any more: *Replace receipt* was removed 2026-12-02 (D-BKG-64)"
     status: fixed
-    risk: high
-    tests:
-      - file: test/features/receipt/use_cases/attach_receipt_use_case_test.dart
-        name: "keeps a receipt that another booking from the same scan still shows"
+    risk: low
+    related: [D-BKG-64]
   - id: E-SCN-30
     group: Photos
     title: "*Scan more* dropped the photos"

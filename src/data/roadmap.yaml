@@ -20,6 +20,8 @@
       why: refunds as less spend (D-BKG-41) · moved back into 2.3.0 on Dec 1 (D-BKG-60) · server file first (T-BKG-12)
     - ref: T-BKG-13
       why: the import's refund half (D-DATA-105) · built Dec 1 for build 46
+    - ref: attachments
+      why: files on a booking · built Dec 2 · ships in 2.3.0 (D-BKG-74) · by Dec 5 the server file (T-BKG-15), the store forms (T-PRIV-07) and the device checks
 
 - id: dec
   title: Dec 13 → Dec 20
@@ -27,6 +29,8 @@
   items:
     - ref: T-BKG-14
       why: any import credit can be a refund (D-DATA-117) · 2.3.1
+    - ref: T-DATA-19
+      why: a backup carries a booking's files · the next task after files (D-DATA-119)
     - ref: analytics-custom-range
       size: S
       why: small Pro add
@@ -86,8 +90,10 @@
       why: Book again shipped first in 2.2.1 (Gerald, 2026-11-20) · saved templates need a synced table · no date
     - ref: shopping-item-photo
       why: asked 2026-11-17 · no plan yet
-    - ref: attachments
-      why: plan parked · decide the local image store first
+    - ref: T-BKG-16
+      why: the web shows and adds a booking's files · decided 2026-12-02 (D-BKG-72) · no date yet
+    - ref: T-BKG-17
+      why: paperclip and *With files* filter · decided 2026-12-02 (D-BKG-73) · no date yet
     - ref: bill-qr
       why: first of the three · small · sells the forecast
     - ref: auto-capture

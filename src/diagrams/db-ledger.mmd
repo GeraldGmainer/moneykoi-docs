@@ -13,6 +13,7 @@ erDiagram
   ACCOUNT ||--o{ RECONCILIATION_LINE : "account_id"
   ACCOUNT |o--o{ RECONCILIATION : "target_account_id"
   BOOKING ||--o{ BOOKING_TAG : "booking_id"
+  BOOKING ||--o{ ATTACHMENT : "booking_id"
   TAG ||--o{ BOOKING_TAG : "tag_id"
   CATEGORY ||--o{ IMPORT_PAYEE_RULE : "category_id"
   ACCOUNT {
@@ -25,7 +26,7 @@ erDiagram
     text variability "fixed, variable, or not set"
   }
   BOOKING {
-    numeric amount "always positive"
+    numeric amount "below zero = a refund"
     date date
     text adjustment_type "corrections only"
     text import_ref "re-import key, bank import"
@@ -37,4 +38,9 @@ erDiagram
   RECEIPT {
     jsonb photos
     jsonb line_items
+  }
+  ATTACHMENT {
+    text file_name
+    text mime_type
+    text path "empty until uploaded"
   }

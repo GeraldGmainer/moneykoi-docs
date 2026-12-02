@@ -241,13 +241,11 @@ items:
   - id: E-ANL-25
     group: Price changes
     title: A receipt scanned onto an existing booking
-    when: a booking › attach a receipt › scan
-    then: saved with quantities and products like a new scan · before 2026-11-16 it was saved bare and read as **≈** for good
-    status: fixed
-    risk: medium
-    tests:
-      - file: test/features/receipt/use_cases/attach_receipt_use_case_test.dart
-        name: saves the quantities and the parts like a new receipt
+    when: a receipt attached to a booking before 2026-11-16
+    then: saved bare, reads as **≈** for good · later ones carry quantities · the flow itself was removed 2026-12-02 (D-BKG-64)
+    status: by-design
+    risk: low
+    related: [D-BKG-64]
   - id: E-ANL-26
     group: Price changes
     title: A merged line renamed in review

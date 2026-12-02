@@ -1175,3 +1175,13 @@ items:
       - **a) stays income** (Gerald, 2026-12-01) · the rest choice books each row on its own side · answering the Amazon question is what makes credits refunds (E-DATA-156)
       - b) follow the expense rest as a refund · c) decide after a device test
     related: [D-DATA-105, R-DATA-116, E-DATA-156]
+  - id: D-DATA-119
+    question: "Backup · do a booking's files travel in a backup file?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) left out for now, said in the app · backup support is the next task** (Gerald, 2026-12-02) · R-DATA-127
+      - the rule *every synced table is in the backup* gets one named exception until then · T-DATA-19 removes it
+      - until then Pro without Cloud on a new phone loses the files (E-BKG-117) · with Cloud they download again
+      - b) backup support first, nothing lands before · c) the entries only, without the files
+    related: [R-DATA-127, T-DATA-19, E-BKG-117, R-BKG-78]

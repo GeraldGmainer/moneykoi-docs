@@ -36,7 +36,7 @@ groups:
       - id: C-BKG-053
         text: "Open a part → whole split opens · change the total to 50 → *8 left to assign* · merge icon → one category row, amount 50 → *Save* → one booking · split again, *Delete* → *Delete split booking?* → both parts gone → *Undo* → both back"
       - id: C-BKG-054
-        text: "Booking with one receipt of several categories (scan → *Skip items*, or attach a receipt) → *Split by receipt items* → one part per category · a discount shows as *left to assign* · itemized scan (one booking per line) → no such button · new itemized scan → its lines sit under one header in the ledger"
+        text: "Booking with one receipt of several categories (scan → *Skip items*) → *Split by receipt items* → one part per category · a discount shows as *left to assign* · itemized scan (one booking per line) → no such button · new itemized scan → its lines sit under one header in the ledger"
       - id: C-BKG-055
         text: "Round-up goal on, unit 1 · split 3.40 + 2.30 → one round-up of 0.30 · scan a receipt of 3 items → one round-up on the total, not three · server migration `20261114100000_booking_split_group` applied first, else the save stays *not synced*"
       - id: C-BKG-056
@@ -110,3 +110,23 @@ groups:
         text: "Web, after T-BKG-12 on dev · *Add booking* → Expense → *Refund* on → `80` → *Clothing* → *Add refund* → row `+$ 80.00` untinted · Summary *Clothing* falls by 80 · open it → `80`, switch on, preview `+` · change to `75` → still a refund · switch off → a 75 expense"
       - id: C-BKG-076
         text: "Web · *Clothing* 100 spent, 150 refunded → Summary row `+$ 50.00`, last, no % · waterfall steps up, closing = balance · Export CSV → `amount -80`, `signed_amount 80` · a new web book has no *Refunds*"
+  - id: files
+    title: Files on a booking
+    setup: after T-BKG-15 · Android + iPhone · none run yet (built 2026-12-02)
+    items:
+      - id: C-BKG-077
+        text: "New expense → *Attachments* › *Add file* › *Camera* → photo → row with thumbnail, `1/3` → *Save* → reopen → still there · a transfer and an existing booking offer the card too"
+      - id: C-BKG-078
+        text: "*Gallery* → a HEIC photo → a JPEG row under 1 MB · *File* → a PDF and a DOCX → rows with their size · a 6 MB PDF → *The file is larger than 5 MB* · a ZIP → *This file type is not supported…*"
+      - id: C-BKG-079
+        text: "Tap the photo → full screen, pinch zooms · tap the PDF → pages scroll, `1 / 3` on top · share button → share sheet, real file name · a password PDF → *The file could not be opened*"
+      - id: C-BKG-080
+        text: "Tap the DOCX → opens in the phone's Office app under its real name · a phone with no app for XLSX → the share sheet"
+      - id: C-BKG-081
+        text: "Cloud book, two phones · PDF added on A → B opens the booking → tap → loads → flight mode → opens again · A offline while adding → B: *The file is still on the device it was added on* until A is online"
+      - id: C-BKG-082
+        text: "Free plan → the card shows a lock → *Add file* → paywall on *File attachments* · Pro lapsed with files → they open, × removes, adding asks for Pro"
+      - id: C-BKG-083
+        text: "Booking with a file › *Split across categories* → the file on both parts → merge back → still there · delete → *Undo* → file back · delete → Trash › restore → file back and opens"
+      - id: C-BKG-084
+        text: "Add a file → × → *Discard* → reopen: no file · remove a file → close without saving → still there · an existing booking has no *Attach receipt* · a scanned one keeps its receipt card and photos"
