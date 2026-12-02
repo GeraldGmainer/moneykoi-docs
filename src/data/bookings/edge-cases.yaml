@@ -1228,3 +1228,11 @@ items:
         name: a photo the platform cannot read goes through the Dart decoder
       - file: test/features/attachment/service/attachment_image_shrinker_test.dart
         name: a half-transparent picture looks as it does through the Dart decoder
+  - id: E-BKG-129
+    group: Files
+    title: Android may count stored files as cache
+    when: "Android · the phone's storage info for Money Koi, with files on bookings"
+    then: "seen 2026-12-02 on the emulator: a stored file keeps the cache group it was picked into · inferred, not checked on a phone: its size shows under *Cache*, *Clear cache* leaves the file and the number · no file is lost"
+    status: known-issue
+    risk: low
+    related: [R-BKG-74]
