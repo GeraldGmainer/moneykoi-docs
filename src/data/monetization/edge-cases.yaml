@@ -308,6 +308,25 @@ items:
     tests:
       - file: test/features/monetization/data/revenue_cat_purchase_gateway_test.dart
         name: no product the store would sell is the store unavailable, a warning kept out of the crash reports
+  - id: E-MON-68
+    group: Paywall & store
+    title: Paywall stuck loading
+    when: plan row *Cloud is active* → paywall · the store SDK never answers (Gerald's phone, 2026-12-01)
+    then: |
+      - was: endless spinner · every later open too, until the app restarted · cause not proven, no log of that day
+      - fixed 2026-12-02 · page at once from the phone · bones where store data goes · gives up after 5 s
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/monetization/data/entitlement_service_test.dart
+        name: a catalog read gives up after the store timeout, as the store being unavailable
+      - file: test/features/monetization/data/entitlement_service_test.dart
+        name: an SDK setup that never finishes is capped the same way
+      - file: test/features/monetization/data/entitlement_service_test.dart
+        name: a restore waiting on an SDK setup that never finishes reports failed
+      - file: test/features/monetization/bloc/paywall_cubit_test.dart
+        name: a store that never answers ends in the error
+    related: [R-MON-60, E-MON-53]
   - id: E-MON-54
     group: Paywall & store
     title: Cloud bought, nothing unlocked

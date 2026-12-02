@@ -51,6 +51,8 @@ groups:
         text: "Paywall: Free · Pro · Cloud cards · Cloud monthly/yearly/lifetime · from a lock → that feature's details"
       - id: C-MON-020
         text: "Pro owner: no Pro price, Cloud **upgrade** · Cloud owner: *Manage subscription*, no buy button"
+      - id: C-MON-078
+        text: "Airplane mode → plan row → paywall: cards at once, price bones → 5 s → *store unavailable* + retry · Cloud owner: page at once, no error · online → *Retry* shows prices (E-MON-68)"
       - id: C-MON-023
         text: "Free → drawer *Get Pro* → paywall top: Pro disc, *Money Koi Pro*, *Paid once, kept for good. Works offline.*, two columns of Pro features · no scroll"
       - id: C-MON-074

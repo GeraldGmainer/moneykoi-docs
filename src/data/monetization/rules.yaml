@@ -348,6 +348,23 @@ items:
         name: a Pro owner is offered the lifetime upgrade instead of paying for Pro twice
       - file: test/features/monetization/ui/paywall_page_test.dart
         name: a Cloud subscriber sees Manage subscription instead of the prices, and buys nothing
+  - id: R-MON-60
+    group: Paywall
+    title: Plans show without the store
+    text: |
+      - cards, features and *Current plan* come from the phone, at once
+      - only prices, the buy button and *Manage subscription* wait for the store, as shimmer bones
+      - store silent for 5 s → *store unavailable* + retry · prices *—*
+      - Cloud owner → no store error · nothing is sold
+    source: §7
+    tests:
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: draws every plan at once, with bones where the prices go, then the store error
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: a Cloud subscriber sees the page at once and no store error, since nothing is sold
+      - file: test/features/monetization/bloc/paywall_cubit_test.dart
+        name: a Cloud subscriber keeps the manage link when the price read fails
+    related: [E-MON-68]
   - id: R-MON-41
     group: Paywall
     title: Copy promises budgeting
