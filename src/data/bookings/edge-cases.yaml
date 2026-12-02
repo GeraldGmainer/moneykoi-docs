@@ -1156,3 +1156,60 @@ items:
         name: a file removed while it uploaded is taken off the server again, and its row stays deleted
       - file: test/features/attachment/service/attachment_uploader_test.dart
         name: a row waiting for its delete to sync is not brought back by the upload
+  - id: E-BKG-123
+    group: Files
+    title: An attached spreadsheet opened the bank import
+    when: "Android · tap an attached XLSX or CSV"
+    then: "fixed 2026-12-02 · another app opens it, Money Koi is never offered · no other app → the share sheet · was: Money Koi's own *Bank import* opened (found on the Android emulator)"
+    status: fixed
+    risk: medium
+    related: [D-BKG-75, R-BKG-75, C-BKG-085]
+    tests:
+      - file: test/features/attachment/service/attachment_outside_opener_test.dart
+        name: on Android the file goes to the native side, which leaves Money Koi out of the apps asked
+  - id: E-BKG-124
+    group: Files
+    title: Camera photo with a random name
+    when: "Android · *Add file* › *Camera*"
+    then: "fixed 2026-12-02 · the row, the viewer and the shared file are named `IMG_<date>_<time>.jpg` · was: the camera's cache name, a long random id"
+    status: fixed
+    risk: low
+    related: [R-BKG-74]
+    tests:
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: from the camera is dated even when the cache name is a bare id, as on Android
+  - id: E-BKG-125
+    group: Files
+    title: Zoomed photo stayed in a small box
+    when: "a photo is opened and pinched larger"
+    then: "fixed 2026-12-02 · the zoomed photo uses the whole page and a drag stops at its edge (D-BKG-76) · was: clipped to the box it had unzoomed, a landscape photo used a third of the screen"
+    status: fixed
+    risk: low
+    related: [R-BKG-75, D-BKG-76]
+    tests:
+      - file: test/features/attachment/ui/attachment_image_page_test.dart
+        name: the zoom area is the whole page under the bar, not the box of the unzoomed photo
+      - file: test/features/attachment/ui/attachment_image_page_test.dart
+        name: a zoomed photo dragged far down stops with its top edge at the top of the page
+  - id: E-BKG-126
+    group: Files
+    title: A photo that cannot be read
+    when: "a damaged photo is picked, e.g. a `.jpg` that is no image"
+    then: "*The file could not be read* · until 2026-12-02: *This file type is not supported…*, which named its own type as working"
+    status: fixed
+    risk: low
+    related: [R-BKG-74]
+    tests:
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: that cannot be decoded is unreadable
+  - id: E-BKG-127
+    group: Files
+    title: Camera access declined
+    when: "*Add file* › *Camera* after camera access was declined"
+    then: "*Camera access was denied. Enable it in the device settings to take a photo.* · until 2026-12-02: *The file could not be read*, with no hint to the settings"
+    status: fixed
+    risk: low
+    related: [R-BKG-74]
+    tests:
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: a declined camera says so, any other failure is unreadable

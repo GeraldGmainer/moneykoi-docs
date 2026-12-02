@@ -725,10 +725,17 @@ items:
       - photos: JPEG, PNG, WebP, HEIC → always shrunk to a 1600 px JPEG, location removed (D-BKG-66)
       - PDF · DOCX · XLSX · ODT · TXT · CSV · EML → kept as picked, **5 MB** at most
       - anything else → *This file type is not supported…* · too large → *The file is larger than 5 MB*
-      - a row shows the name and the size · a photo shows its thumbnail
+      - a photo that cannot be read → *The file could not be read* · camera access declined → *Camera access was denied…*
+      - a row shows the name and the size · a photo shows its thumbnail · a camera photo is named `IMG_<date>_<time>.jpg`
     source: ATTACHMENTS §1
-    related: [D-BKG-66, D-BKG-67, E-PRIV-51]
+    related: [D-BKG-66, D-BKG-67, E-PRIV-51, E-BKG-124, E-BKG-126, E-BKG-127]
     tests:
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: from the camera is dated even when the cache name is a bare id, as on Android
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: a declined camera says so, any other failure is unreadable
+      - file: test/features/attachment/service/attachment_picker_test.dart
+        name: that cannot be decoded is unreadable
       - file: test/features/attachment/service/attachment_picker_test.dart
         name: of exactly 5 MB is accepted, one byte more is refused
       - file: test/features/attachment/service/attachment_picker_test.dart
@@ -745,9 +752,18 @@ items:
     text: |
       - tap a row · photo → full screen, pinch to zoom · PDF → its pages inside the app
       - every other type → the phone's app for it · no app → the share sheet
+      - Android: a tap never opens Money Koi itself, also not for a CSV or XLSX its bank import reads (D-BKG-75)
+      - a zoomed photo uses the whole page · a drag stops at its edge (D-BKG-76)
       - photo and PDF viewer have a share button
     source: ATTACHMENTS §9
-    related: [D-BKG-70, E-BKG-119, E-BKG-120]
+    related: [D-BKG-70, D-BKG-75, D-BKG-76, E-BKG-119, E-BKG-120, E-BKG-123, E-BKG-125]
+    tests:
+      - file: test/features/attachment/service/attachment_outside_opener_test.dart
+        name: on Android the file goes to the native side, which leaves Money Koi out of the apps asked
+      - file: test/features/attachment/service/attachment_outside_opener_test.dart
+        name: on Android no other app for the type is noApp, which the opener answers with the share sheet
+      - file: test/features/attachment/ui/attachment_image_page_test.dart
+        name: the zoom area is the whole page under the bar, not the box of the unzoomed photo
   - id: R-BKG-76
     group: Files
     title: Where a file is kept

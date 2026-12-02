@@ -112,7 +112,7 @@ groups:
         text: "Web · *Clothing* 100 spent, 150 refunded → Summary row `+$ 50.00`, last, no % · waterfall steps up, closing = balance · Export CSV → `amount -80`, `signed_amount 80` · a new web book has no *Refunds*"
   - id: files
     title: Files on a booking
-    setup: after T-BKG-15 · Android + iPhone · none run yet (built 2026-12-02)
+    setup: "after T-BKG-15 · a real Android phone + iPhone · Android emulator 2026-12-02, release build · 077 … 080 and 082 … 084 passed there · 081 and 085 not run there"
     items:
       - id: C-BKG-077
         text: "New expense → *Attachments* › *Add file* › *Camera* → photo → row with thumbnail, `1/3` → *Save* → reopen → still there · a transfer and an existing booking offer the card too"
@@ -130,3 +130,5 @@ groups:
         text: "Booking with a file › *Split across categories* → the file on both parts → merge back → still there · delete → *Undo* → file back · delete → Trash › restore → file back and opens"
       - id: C-BKG-084
         text: "Add a file → × → *Discard* → reopen: no file · remove a file → close without saving → still there · an existing booking has no *Attach receipt* · a scanned one keeps its receipt card and photos"
+      - id: C-BKG-085
+        text: "Android phone with Sheets or Excel · tap an attached XLSX and a CSV → opens there, or asks which app · Money Koi is not among them · zoomed photo: a drag stops at its edge"

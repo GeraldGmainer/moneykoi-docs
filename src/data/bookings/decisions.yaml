@@ -593,3 +593,21 @@ items:
       - by Dec 5: T-BKG-15 on prod · T-PRIV-07 · device checks C-BKG-077 … 084 on Android + iPhone · none run yet
       - a) hidden in 2.3.0, live in 2.3.1 · c) build 46 from the commit before files
     related: [T-BKG-15, T-PRIV-07]
+  - id: D-BKG-75
+    question: "Files on a booking · how does an attached XLSX or CSV open on Android?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) other apps only** (Gerald, 2026-12-02) · a tap never opens Money Koi itself · no other app → the share sheet
+      - why: the tap opened Money Koi's own *Bank import*, whose *open with* answers CSV and XLSX (E-BKG-123, found on the Android emulator)
+      - the share sheet may still list *Import into Money Koi* for CSV, XLSX and PDF · left as it is (Gerald, 2026-12-02): nothing opens by itself
+      - b) always the share sheet for XLSX and CSV · c) leave it for 2.3.0
+    related: [E-BKG-123, R-BKG-75, C-BKG-085]
+  - id: D-BKG-76
+    question: "Files on a booking · how far does a zoomed photo go?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) the whole page, and a drag stops at the photo's edge** (Gerald, 2026-12-02) · as in a gallery app
+      - b) the old zoom: inside the box the photo had unzoomed, as the receipt photo viewer still does · c) the whole page without the stop, the photo can be dragged out of sight
+    related: [E-BKG-125, R-BKG-75]
