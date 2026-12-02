@@ -1613,3 +1613,193 @@ items:
     status: by-design
     risk: low
     related: [R-DATA-116, R-DATA-126, D-DATA-118]
+  - id: E-DATA-157
+    group: Booking PDF
+    title: A statement or a list of bookings as PDF
+    when: a monthly statement, a daily statement or a transaction list is chosen or shared
+    then: |
+      - *A list of bookings* · *A statement or a list of bookings as PDF can't be read yet. The bank's CSV or Excel export works.* · *Choose another file*
+      - nothing is booked, nothing counts · a statement with one booking is still a statement (R-DATA-129)
+      - no *New booking with this file* here
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: a statement with a column for each way (Sparkasse, DKB)
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: a daily statement with one row and a balance carried forward (neon)
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: it ends on a message, and nothing is prepared
+    related: [R-DATA-129]
+  - id: E-DATA-158
+    group: Booking PDF
+    title: A scanned PDF
+    when: the PDF holds a picture of a paper and no text
+    then: "*No booking found in this PDF* · *This PDF holds a picture and no text* · *New booking with this file* · no text recognition (D-DATA-126)"
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'a scan is told apart: a picture holds no text to read'
+    related: [R-DATA-129, D-DATA-126]
+  - id: E-DATA-159
+    group: Booking PDF
+    title: A PDF between 5 and 16 MB
+    when: the import reads it, a booking cannot keep it
+    then: |
+      - the booking form opens filled, **without** the file · *The PDF is larger than 5 MB and can't be attached*
+      - *Attach the file to it* on a booking of the book: the same line, nothing attached, nothing counted
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a file too large to keep still opens the form, without the file and with the reason
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a file too large to keep is said so, nothing is attached or counted
+    related: [R-DATA-137, R-DATA-133]
+  - id: E-DATA-160
+    group: Booking PDF
+    title: An IBAN nobody explains
+    when: the PDF prints one IBAN without *Kontoinhaber*, *Empfänger* or the like beside it (findependent *Einzahlung*)
+    then: not taken as the own account · the account is asked · the same IBAN in the file name makes it the own one
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'findependent Einzahlung: a lone IBAN without an account label is not taken as the own account'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'findependent Einzahlung: the same IBAN in the file name makes it the own account'
+    related: [R-DATA-132]
+  - id: E-DATA-161
+    group: Booking PDF
+    title: A returned debit or a reversal
+    when: the kind is *Rücklastschrift*, *Storno*, *Retoure*
+    then: says neither way, whatever the word ends in · *Expense or income?* is asked
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Volksbank Raiffeisenbank Umsatzdetails: a returned debit says no side'
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: a booking undone says no side, whatever its word ends in
+    related: [R-DATA-131]
+  - id: E-DATA-162
+    group: Booking PDF
+    title: "Free: the account is mostly asked"
+    when: a Free book reads a PDF that names its own IBAN
+    then: |
+      - which IBAN belongs to which account is kept in the saved formats (Pro) · without it only the bank and account name on the page and the file name can match
+      - no match → the account list · one tap more than on Pro
+    status: by-design
+    risk: low
+    related: [R-DATA-132, R-DATA-114]
+  - id: E-DATA-163
+    group: Booking PDF
+    title: The same PDF twice
+    when: a PDF already booked is chosen again
+    then: |
+      - *Already in the book?* shows the first booking · *Attach the file to it* would attach the PDF a second time, *Book as new* doubles the booking
+      - no re-import key: a booking moved more than 3 days, into another account or to another amount is not found, and the form opens
+    status: handled
+    risk: medium
+    tests:
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: the book is asked for the days of the duplicate window only
+    checks: [C-DATA-165]
+    related: [R-DATA-133]
+  - id: E-DATA-164
+    group: Booking PDF
+    title: A PDF in another currency than the book
+    when: "`CHF 1'200.00` on the PDF, a book in EUR"
+    then: |
+      - the form opens with 1,200.00 in the book's currency · the currency on the PDF is read and not used
+      - nothing says so · the amount has to be corrected by hand
+      - open: D-DATA-128
+    status: known-issue
+    risk: medium
+    related: [D-DATA-128, R-DATA-130]
+  - id: E-DATA-165
+    group: Booking PDF
+    title: A damaged or locked PDF
+    when: the file does not open, or needs a password
+    then: |
+      - *No booking found in this PDF* · *New booking with this file* still attaches it
+      - tested with bytes that only claim to be a PDF · a password-protected file was not tried
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: bytes that are no PDF read as a paper without text
+      - file: test/features/data_import/pdf/import_pdf_lines_test.dart
+        name: a file that only claims to be a PDF reads as empty
+    related: [R-DATA-129]
+  - id: E-DATA-166
+    group: Booking PDF
+    title: A word torn apart by the PDF's letter spacing
+    when: the DKB web PDF spaces its letters so that a word reads as two (*Vertri eb*), or two lines run together
+    then: the name or purpose arrives in the form with that flaw · seen on the real DKB file · corrected by hand in the form
+    status: known-issue
+    risk: low
+    related: [R-DATA-130, R-DATA-136]
+  - id: E-DATA-167
+    group: Booking PDF
+    title: The booking form closed without saving
+    when: × on the form the import opened, *Discard*
+    then: |
+      - nothing is booked, no free import counted
+      - back on the screen the form came from: *Already in the book?*, *No booking found*, else the import's start
+      - the PDF's copy is removed with the next cleanup of unused files
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'discarded: nothing counts and the wizard is back at the start'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: the form closed without saving returns to the bookings found
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'closed without saving: the wizard is told that too, and the page stays'
+    related: [R-DATA-128, R-DATA-134]
+  - id: E-DATA-168
+    group: Booking PDF
+    title: The booking found already holds 3 files
+    when: "*Attach the file to it* on a booking with three files"
+    then: the files card's own limit message · nothing attached, nothing counted · the import stays on *Already in the book?*
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a booking that is full says so in the files card
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: 'a granted fourth file is refused like any other: the limit holds'
+    related: [R-DATA-133, R-BKG-72]
+  - id: E-DATA-169
+    group: Booking PDF
+    title: The day stands only in a sentence
+    when: a fee advice writes *… has been debited on 01.04.2025* and has no labelled day (Alpian)
+    then: "*No booking found in this PDF* · a day is read under a label or in a table row only"
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: a paper that names its day only in a sentence (Alpian fee advice)
+    related: [R-DATA-129, R-DATA-136]
+  - id: E-DATA-170
+    group: Booking PDF
+    title: Money Koi in the share sheet of every PDF
+    when: "any PDF is shared on the phone, a ticket or a contract"
+    then: Money Koi is listed · chosen, the import says *No booking found in this PDF* and offers a booking with the file (D-DATA-125)
+    status: by-design
+    risk: low
+    checks: [C-DATA-161, C-DATA-162]
+    related: [R-DATA-135, D-DATA-125]
+  - id: E-DATA-171
+    group: Booking PDF
+    title: A PDF of more than 12 pages
+    when: a long document
+    then: the first 12 pages are read · what stands later is not seen
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_lines_test.dart
+        name: pages past the limit are not read, the count says how many there are
+    related: [R-DATA-137]

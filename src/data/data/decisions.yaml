@@ -1185,3 +1185,98 @@ items:
       - until then Pro without Cloud on a new phone loses the files (E-BKG-117) · with Cloud they download again
       - b) backup support first, nothing lands before · c) the entries only, without the files
     related: [R-DATA-127, T-DATA-19, E-BKG-117, R-BKG-78]
+  - id: D-DATA-120
+    question: "Booking PDF · a PDF with one booking was read: what does the import show next?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) the booking form, filled** (Gerald, 2026-12-02) · date, amount, name, account, guessed category · the PDF in the files card · *Save* books it, × discards · no undo screen, the booking is deleted like any other
+      - b) a confirm screen inside the import with *Undo import* · c) the wizard of a CSV, 3 to 5 screens for one booking
+      - built 2026-12-02 · app `249152ec8` · app only · R-DATA-128
+    related: [R-DATA-128, J-DATA-36]
+  - id: D-DATA-121
+    question: "Booking PDF · the booking is already in the book: what happens?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) ask: attach or book as new** (Gerald, 2026-12-02) · same account, side and amount within ±3 days → the booking found is shown · *Attach the file to it* is the button, *Book as new* beside it · several matches are listed
+      - b) attach without asking · two coffees of one price in a week get the file silently · c) always a new booking with a note
+      - built 2026-12-02 · as a screen of the import, not a sheet · R-DATA-133
+    related: [R-DATA-133, J-DATA-38]
+  - id: D-DATA-122
+    question: "Booking PDF · the PDF does not say whether money came in or went out: what then?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) ask: money out or in** (Gerald, 2026-12-02) · two tiles, nothing preselected, before the form · a word that says it (*Lastschrift*, *Geldausgang*, *Gutschrift*, a minus sign) skips the question
+      - found on the DKB PDF: the amount without a sign, the creditor of a debit called *Absender*, the kind only in the file name
+      - b) assume money out · c) decide by the guessed category
+      - built 2026-12-02 · R-DATA-131
+    related: [R-DATA-131, J-DATA-37]
+  - id: D-DATA-123
+    question: "Booking PDF · real PDFs exist for two banks only: how are the others covered?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) one label reader + researched words** (Gerald, 2026-12-02) · no template per bank · every word marked real, researched or assumed · tests use invented PDFs in each researched layout · real proof stays DKB + Mein ELBA until more files arrive (T-DATA-21)
+      - b) only banks with a real file, every other PDF *layout not known yet* · c) a hand-written template per bank from screenshots
+      - built 2026-12-02 · R-DATA-130, R-DATA-136
+      - *every common DACH bank* is **not** proven: eleven banks had no public sample (R-DATA-136)
+    related: [R-DATA-130, R-DATA-136, T-DATA-21]
+  - id: D-DATA-124
+    question: "Booking PDF · what does reading one booking from a PDF cost?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) one of the three free imports** (Gerald, 2026-12-02) · counted once the booking is saved, with the file attached · attaching to a booking of the book counts the same · a discarded form does not · after three: Pro
+      - the PDF is attached without Pro, though adding a file is Pro (D-BKG-65): every Pro part is open in the trial (D-DATA-67)
+      - b) Pro only · c) the booking free, the file only with Pro
+      - built 2026-12-02 · R-DATA-134
+    related: [R-DATA-134, D-DATA-65, D-DATA-66, D-DATA-67, D-BKG-65]
+  - id: D-DATA-125
+    question: "Booking PDF · is Money Koi offered for PDFs outside the app?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) the share sheet only** (Gerald, 2026-12-02) · Android share sheet, iOS *Open in Money Koi* · listed whenever any PDF is shared · never the app that opens a tapped PDF
+      - b) share sheet and open-with, Money Koi a PDF viewer for every PDF · c) the file picker only
+      - built 2026-12-02 · not run on a device (T-DATA-20) · R-DATA-135
+    related: [R-DATA-135, T-DATA-20, D-DATA-57]
+  - id: D-DATA-126
+    question: "Booking PDF · a PDF with no booking in it (a scan, an unknown layout): what happens?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) a message + a booking with the file** (Gerald, 2026-12-02) · *No booking found in this PDF* · *New booking with this file*: the empty form with the PDF in the files card
+      - b) the message only · c) read scans with text recognition, a misread digit unnoticed
+      - built 2026-12-02 · R-DATA-129
+    related: [R-DATA-129, J-DATA-39]
+  - id: D-DATA-127
+    question: "Booking PDF · which PDF engine reads the text?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) `pdf_graphics`, pure Dart, pinned to 4.0.0** (Gerald, 2026-12-02, two answers) · no native code, runs in unit tests · behind one file, so it can be swapped
+      - 16.3.0 does not install beside the PDF export package · 4.0.0 (2026-08-25) is the last that fits · no upstream fixes until that cap lifts · `image` moved 4.8.0 → 4.10.1, capped below 4.11
+      - b) PDFium, about 6.5 MiB per platform · c) an own reader, 1,500 to 2,000 lines
+      - built 2026-12-02 · both real PDFs read · the app size it adds is not measured
+    related: [R-DATA-130]
+  - id: D-DATA-128
+    question: "Booking PDF · the PDF is in another currency than the book: what goes into the form?"
+    status: open
+    answer: |
+      - today: the currency on the PDF is read and not used · the amount goes into the form as it stands, in the book's currency · `CHF 1'200.00` opens as 1,200.00 in a EUR book (E-DATA-164)
+      - a) the form opens in the PDF's currency: the amount as on the paper, *Amount in {book currency}* from the day's rate (multi-currency, R-BKG-62) · the check for a booking already in the book compares the paper's amount
+      - b) a line before the form: *The PDF is in CHF* · the form opens without an amount, to be typed
+      - c) as built: the amount at face value
+    related: [E-DATA-164, R-DATA-130, R-BKG-62]
+  - id: D-DATA-129
+    question: "Booking PDF · does it ship in 2.3.0 (build 46, Dec 6)?"
+    status: open
+    answer: |
+      - built on `main` on 2026-12-02 · build 46 is cut from `main` (D-PLAT-41), so it carries the PDF import unless something is done
+      - not run on a device: the share sheet on Android and iPhone (T-DATA-20) · real PDFs of two banks only (T-DATA-21) · the `image` package moved with the PDF engine (D-DATA-127)
+      - a) ships in 2.3.0 once T-DATA-20 passed · a fail → switched off for the build
+      - b) 2.3.1 (Dec 13): one switch hides the PDF path and the share-sheet entry in build 46
+      - c) 2.3.0 with *Choose file* only: the share-sheet entries wait for a device pass
+    related: [T-DATA-20, T-DATA-21, D-DATA-127, D-PLAT-41]

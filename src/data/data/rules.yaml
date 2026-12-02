@@ -2290,3 +2290,283 @@ items:
         name: counts the files on bookings, which a backup leaves out
       - file: test/features/data_export/book_archive_encoder_test.dart
         name: the README names the book, says photos are missing and counts every file
+  - id: R-DATA-128
+    group: Booking PDF
+    title: A bank's PDF of one booking becomes a booking
+    text: |
+      - built 2026-12-02 (D-DATA-120) · app only · the release is open (D-DATA-129)
+      - the import page takes a PDF like any file: *Choose file*, Android's share sheet, iOS *Open in Money Koi* (R-DATA-135) · no menu entry of its own · the same in *Import bookings* and the bank import
+      - the start screen says it: *A bank's PDF of one booking becomes a booking with the file attached*
+      - read: day, amount, money out or in, the other side's name, the purpose, the account (R-DATA-130)
+      - then the **usual booking form opens filled**: date, amount, name, account, the guessed category · the PDF already in the files card
+      - *Save* books it · × asks before it drops the file · every field can be changed first
+      - no overview, no review, no *Undo import*: the booking is an ordinary one, deleted like any other
+      - a PDF is known by what is in it (`%PDF-`), not by its name
+    source: BOOKING_IMPORT §21, ATTACHMENTS §6
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: it is read, its account found, the book asked for a twin, and the booking form requested filled
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'the read chain of a table is never entered: no overview, no review'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: nothing is written and no free import counted before the form is saved
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a form request opens the booking form filled, with the PDF as a file the import paid for
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: the start says a PDF of one booking is read too
+      - file: test/features/data_import/use_cases/read_import_file_use_case_test.dart
+        name: a PDF is known by what is in it, not by its name
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a file added in the form is not granted along with the one handed in
+    checks: [C-DATA-161, C-DATA-162, C-DATA-164]
+    related: [D-DATA-120, R-DATA-129, R-DATA-130, R-DATA-134, R-BKG-72]
+  - id: R-DATA-129
+    group: Booking PDF
+    title: One booking, a list, or nothing
+    text: |
+      - the app looks at the PDF and says which of three it is
+      - **one booking**: an amount and a day under labels, at most one booked row, nothing that marks a statement → the booking form (R-DATA-128)
+      - **a list**: a balance line (*Alter Saldo*, *Kontostand* …), a heading with a column for each way (*Soll / Haben*, *Belastung / Gutschrift*), or more than one booked row → *A list of bookings* · *A statement or a list of bookings as PDF can't be read yet. The bank's CSV or Excel export works.* · *Choose another file*
+      - a list is told apart so that it never becomes one wrong booking · reading lists is not built
+      - **nothing**: no amount or no day, a scan, a file that does not open → *No booking found in this PDF* · *A booking is read from its date and amount* · button *New booking with this file* (D-DATA-126): the empty booking form with the PDF in its files card
+      - a scan says *This PDF holds a picture and no text* · no text recognition here
+      - at most the first 12 pages are read
+    source: BOOKING_IMPORT §21
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: several rows under the header of a one-row document
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: a statement with one booking is still a statement (old and new balance)
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: rows on a second page count too
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: a page without text, as a scan is
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: a balance word inside a purpose does not
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'new booking with this file: an empty form that holds the PDF'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: it says a list cannot be read yet and offers another file
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'a scan is told apart: a picture holds no text to read'
+    checks: [C-DATA-167]
+    related: [D-DATA-126, E-DATA-157, E-DATA-158, E-DATA-165]
+  - id: R-DATA-130
+    group: Booking PDF
+    title: What is read from the PDF
+    text: |
+      - **one reader for every bank, no template per bank** (D-DATA-123): it finds a labelled value by where it stands (beside the label, in the next column, on the line below, in a table under a heading row)
+      - **day**: the booking day, else the value day, else the execution day · never the day the paper was made (*Datum*, *Erstellt am*)
+      - **amount**: `1.234,56` · `1'200.00` · `10 000.00` · the sign before or after · `S` / `H` · the currency before or after · a booked amount over a total · zero is none
+      - **name**: the other side (*Empfänger*, *Auftraggeber*, *Absender* …), cleaned as a CSV row's text is · **purpose**: up to 4 lines
+      - **category**: guessed from name and purpose as in the bank import · learned payees with Pro · a guess of the other side is not put into the form
+      - **account**: R-DATA-132 · **money out or in**: R-DATA-131
+      - a label without a colon counts only when its value fits: *Total Deutschland GmbH* is no total
+      - the currency the PDF names is read and **not used yet**: the amount goes into the form as it stands (E-DATA-164, D-DATA-128)
+      - the PDF never leaves the phone to be read
+    source: BOOKING_IMPORT §21
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: booking day over value day over execution day, whatever the order on the paper
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: the day a paper was made is no booking day
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: the booked amount over a total, in either order
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: a purpose runs on over the lines under it, up to the limit, and stops at a label
+      - file: test/features/data_import/pdf/import_pdf_tokens_test.dart
+      - file: test/features/data_import/pdf/import_pdf_lines_test.dart
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: it goes through the chain a CSV row takes, as a one-row table with the account block as preamble
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a guessed category of the other side is not put into the form
+    related: [D-DATA-123, D-DATA-127, R-DATA-136, E-DATA-164, E-DATA-166]
+  - id: R-DATA-131
+    group: Booking PDF
+    title: Money out or in · asked when the PDF does not say
+    text: |
+      - the first of these that speaks decides: the amount's sign · the amount's label (*Gutgeschriebener Betrag*) · a heading (*Geldausgang*) · a sentence of the bank (*… gutgeschrieben*) · the kind of booking in a field of its own (*Lastschrift*, *Gutschrift*) · a one-word title · only a sender or only a recipient named · the kind in the file name (DKB: *Lastschrift … .pdf*)
+      - *Überweisung* says neither way: banks print it for both
+      - the same words inside the purpose say nothing: a payer writes *Gutschrift Rechnung 12* on money going out
+      - nothing says it, or two things disagree, or the booking was undone (*Rück-*, *Storno*, *Retour*) → **asked** (D-DATA-122): *Expense or income?* · *The PDF doesn't say which way the money went* · two tiles, nothing preselected, the amount without a sign
+      - never assumed: a salary is not booked as spending
+    source: BOOKING_IMPORT §21
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: 'the order: sign, amount label, heading, sentence, kind, title, parties, file name'
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: 'the same words inside a purpose say nothing: a payer writes them on money going out'
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: a booking undone says no side, whatever its word ends in
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: 'two headings that disagree: open'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a paper that does not say it stops on the question, before anything is prepared
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: the question, what the PDF said, and one tile for each way, without a button below
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: the amount carries no sign while the side is open
+    checks: [C-DATA-164]
+    related: [D-DATA-122, E-DATA-161]
+  - id: R-DATA-132
+    group: Booking PDF
+    title: The account · found or asked, never created
+    text: |
+      - found as for a CSV (R-DATA-114): the PDF's own IBAN against the saved formats (Pro) · the bank and account name on the page against the account names · the file name
+      - **whose IBAN**: after *Empfänger* / *Auftraggeber* it is the other side's · after *Kontoinhaber*, *Kontoname*, *Kunde* the own account's · a lone IBAN nobody explains is nobody's (E-DATA-160)
+      - a booking in the other side's account would be worse than a question → anything unclear is **asked**: the account list of the book
+      - no *New account* here: a PDF never creates an account
+      - Free: mostly asked, the IBAN memory is part of the saved formats (E-DATA-162)
+    source: BOOKING_IMPORT §21, §7
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Volksbank Raiffeisenbank Umsatzdetails: two IBANs, the first is the own account'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'findependent Einzahlung: a lone IBAN without an account label is not taken as the own account'
+      - file: test/features/data_import/pdf/import_pdf_reader_test.dart
+        name: a hint never holds an IBAN
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a paper that names none the book knows asks, and nothing else happens yet
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a PDF never creates an account
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'a PDF picks among the accounts of the book: no new account from here'
+    checks: [C-DATA-164]
+    related: [R-DATA-114, E-DATA-160, E-DATA-162]
+  - id: R-DATA-133
+    group: Booking PDF
+    title: Already in the book · attach the file or book as new
+    text: |
+      - before the form opens the book is asked (D-DATA-121): a booking of **that account, the same side and amount, within ±3 days**
+      - found → *Already in the book?* · the booking is shown (day, text, category, account)
+      - one found: button *Attach the file to it* · beside it *Book as new*
+      - several: a tap on a row attaches the file to that one · the button books a new one
+      - attached → the PDF is on that booking · *File attached to the booking* · no second booking
+      - counted as a match: a row a CSV import brought, a transfer on either of its accounts, a split purchase by its total, a refund as money in · not: a booking in the trash, an opening balance
+      - the same PDF read twice is caught here only: a PDF booking has no re-import key
+      - a booking that already holds 3 files, or a PDF over 5 MB, says so and nothing is attached (E-DATA-159, E-DATA-168)
+    source: BOOKING_IMPORT §21
+    tests:
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: 'same account, side and amount: found, the nearest day first'
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: another amount, another account or the other side is no twin
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: a transfer is money out of its account and money into the other
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: a split purchase is one booking of its total, shown as its first part
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: the file goes beside what the booking and its split parts already hold, as a granted file
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'attach: the file goes onto that booking, the import counts, and the wizard ends'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'book as new: the form opens filled all the same'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'one booking found: attaching the file to it is the button, booking anew the way beside it'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'several found: a tap on a row says which, and the button books a new one'
+    checks: [C-DATA-165]
+    related: [D-DATA-121, E-DATA-159, E-DATA-163, E-DATA-168]
+  - id: R-DATA-134
+    group: Booking PDF
+    title: One of the three free imports · the file needs no Pro
+    text: |
+      - a PDF booking counts as **one import** (D-DATA-124), like a finished CSV import (D-DATA-65, D-DATA-66)
+      - counted when the booking is **saved**, or the file attached to a booking of the book · a form closed without saving counts nothing
+      - Free: three imports, then Pro · after it: *n of 3 free imports left* · *That was the last free import. Pro imports any number of files.*
+      - **the PDF is attached without Pro**: the import pays for it · files on a booking are otherwise Pro (R-BKG-73)
+      - only that one file: a second file added in the form asks for Pro as always · at most 3 files per booking, for everyone
+      - a PDF shared after the free imports → the lock names the file, as for a CSV (J-DATA-34)
+    source: BOOKING_IMPORT §21, ATTACHMENTS §8, MONETIZATION §3
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'saved: the import counts as one, and the wizard ends'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'discarded: nothing counts and the wizard is back at the start'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'saved on Pro: nothing to count down, no number to show'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'booked: the page leaves and says how many free imports are left'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: the last free import says it was the last
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: a granted file is saved without the plan
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: 'a granted fourth file is refused like any other: the limit holds'
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a file added in the form is not granted along with the one handed in
+    checks: [C-DATA-166]
+    related: [D-DATA-124, D-DATA-65, D-DATA-66, R-BKG-73, R-MON-21]
+  - id: R-DATA-135
+    group: Booking PDF
+    title: From the share sheet · never the app that opens a PDF
+    text: |
+      - a bank app's share button is where such a PDF comes from (D-DATA-125)
+      - Android: Money Koi is in the share sheet for a PDF · iPhone: *Open in Money Koi* / the share sheet's app row
+      - the PDF opens the import with the file read · a PDF without a booking gets the message of R-DATA-129
+      - Money Koi is then listed whenever **any** PDF is shared (E-DATA-170)
+      - **not** offered as the app that opens a PDF tapped in Files or a mail · a CSV still is
+      - not run on a device yet (T-DATA-20)
+    source: BOOKING_IMPORT §19, §21
+    tests:
+      - file: test/features/data_import/service/opened_file_sniffer_test.dart
+        name: 'a PDF is an import, with its name and bytes, whatever it is called: the wizard says what is in it'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a PDF shared into the app takes the same way
+    checks: [C-DATA-161, C-DATA-162, C-DATA-163]
+    related: [D-DATA-125, D-DATA-57, T-DATA-20, E-DATA-170]
+  - id: R-DATA-136
+    group: Booking PDF
+    title: Which banks · two proven, the rest researched
+    text: |
+      - **proven on a real file** (Gerald's, 2026-12-02): DKB web *Umsatzdetails* · Mein ELBA app *Buchung* (Raiffeisen Austria)
+      - **researched** (the public text of a real document, proven only on PDFs the tests make with invented data): Mein ELBA web *Umsätze* with one row · ING *Umsatzdetails* · Volksbank Raiffeisenbank *Umsatzdetails* · DADAT *Buchungsbestätigung* · Trade Republic *Überweisungsbestätigung* and *Abrechnung Einzahlung* · PostFinance, Swissquote / Yuh *Transaktionsbeleg* · findependent *Einzahlung* · WIR Bank *Einzahlung 3a*
+      - told apart as lists (not read): statements of Sparkasse, DKB, Volksbank Raiffeisenbank, C24, neon
+      - **not claimed, no public sample found**: Sparkasse, Commerzbank, Deutsche Bank, Postbank, N26, George (Erste), BAWAG / easybank, Bank Austria, UBS, ZKB, Raiffeisen Schweiz single-booking PDFs · they read when their labels are among the known words, else *No booking found* · N26 confirmations may be pictures
+      - every known word names where it was seen: a real file, a researched document, or standard SEPA wording
+      - no bank's file is in the repo · real files and their expectations live in the private corpus · more real files: T-DATA-21
+    source: BOOKING_IMPORT §21
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'DKB web Umsatzdetails: stacked labels, no own account, the kind only in the file name'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Mein ELBA app Buchung: account block, heading, a table row far under its header'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'ING Umsatzdetails: two columns of labels, a signed amount, the booking day over the value day'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'DADAT Buchungsbestätigung: colon labels, the currency in the label, the letter date ignored'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Trade Republic Überweisungsbestätigung, outgoing: a field table and a recipient table'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'PostFinance Transaktionsbeleg, credit: the amount label says the side, apostrophe thousands'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Swissquote / Yuh Transaktionsbeleg: labels and values on one line, the payer named'
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'WIR Bank Einzahlung 3a: labels behind a lead-in'
+      - file: test/features/data_import/corpus/import_pdf_corpus_test.dart
+    checks: [C-DATA-168]
+    related: [D-DATA-123, T-DATA-21, R-DATA-130]
+  - id: R-DATA-137
+    group: Booking PDF
+    title: Sizes
+    text: |
+      - read: a PDF up to 16 MB, as every import file · its first 12 pages
+      - kept on a booking: up to 5 MB, as every file on a booking (R-BKG-74)
+      - between the two the booking form opens **without** the file · *The PDF is larger than 5 MB and can't be attached* · the booking can still be saved
+    source: BOOKING_IMPORT §21, ATTACHMENTS §1
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a file too large to keep still opens the form, without the file and with the reason
+      - file: test/features/data_import/use_cases/read_import_file_use_case_test.dart
+        name: a PDF above the size cap is refused like any file
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a PDF too large to keep opens the form without it and says why
+    related: [E-DATA-159, R-BKG-74]
+  - id: R-DATA-138
+    group: On the web
+    title: "Web: no booking PDF"
+    text: |
+      - app only since 2026-12-02 · the web import reads CSV and `.xlsx`
+      - a file added to a booking on the web is its own open task (T-BKG-16)
+    source: BOOKING_IMPORT §21
+    related: [R-DATA-128, T-BKG-16]

@@ -440,6 +440,83 @@ items:
         name: line offers the card as a transfer, one click for all its bills, remembered as a bill (D-DATA-108, D-DATA-93)
     checks: [C-DATA-132, C-DATA-149]
     related: [D-DATA-108, D-DATA-93, R-DATA-123, R-DATA-105]
+  - id: J-DATA-36
+    group: Booking PDF
+    title: Books a bank's PDF of one booking
+    from: any plan with a free import left, a booking PDF of the own bank
+    steps:
+      - "bank app → the booking → share → *Money Koi* · or the import › *Choose file*"
+      - "the PDF is read on the phone"
+      - "the booking form opens filled · the PDF in the files card"
+      - "check the category → *Save*"
+    result: "one booking with its PDF attached · *n of 3 free imports left*"
+    note: "Mein ELBA names its account and the way of the money: no question (D-DATA-120)"
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'Mein ELBA app Buchung: account block, heading, a table row far under its header'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a form request opens the booking form filled, with the PDF as a file the import paid for
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'booked: the page leaves and says how many free imports are left'
+    checks: [C-DATA-161, C-DATA-162]
+    related: [D-DATA-120, R-DATA-128, R-DATA-134, R-DATA-135]
+  - id: J-DATA-37
+    group: Booking PDF
+    title: A PDF that says neither the way nor the account
+    from: a DKB *Umsatzdetails* PDF under a name without *Lastschrift*
+    steps:
+      - "import › *Choose file* → the PDF"
+      - "*Expense or income?* → a tile"
+      - "the account list → an account of the book"
+      - "the booking form, filled → *Save*"
+    result: "the booking in the chosen account, the PDF attached"
+    note: "the DKB page prints no sign and no own account · the kind stands only in the file name (D-DATA-122)"
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
+        name: 'DKB web under a name that says no kind: the direction stays open'
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: the answer goes on to the twin check and the form with that account
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a tile answers with its side
+    checks: [C-DATA-164]
+    related: [D-DATA-122, R-DATA-131, R-DATA-132]
+  - id: J-DATA-38
+    group: Booking PDF
+    title: The booking is already in the book
+    from: a booking a CSV import brought, its PDF shared afterwards
+    steps:
+      - "share the PDF to Money Koi"
+      - "*Already in the book?* · the booking found"
+      - "*Attach the file to it*"
+    result: "*File attached to the booking* · no second booking · counts as one import"
+    note: "*Book as new* opens the filled form instead (D-DATA-121)"
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'attach: the file goes onto that booking, the import counts, and the wizard ends'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: 'attached to a booking of the book: the page leaves and says so; on Pro no count follows'
+    checks: [C-DATA-165]
+    related: [D-DATA-121, R-DATA-133]
+  - id: J-DATA-39
+    group: Booking PDF
+    title: A PDF without a booking
+    from: a scanned invoice, or a layout nothing is found in
+    steps:
+      - "import › *Choose file* → the PDF"
+      - "*No booking found in this PDF*"
+      - "*New booking with this file*"
+      - "type amount and date → *Save*"
+    result: "a booking typed by hand, the PDF attached · counts as one import"
+    note: "a statement PDF ends on *A list of bookings* with no such button (R-DATA-129)"
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: 'new booking with this file: an empty form that holds the PDF'
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: it says so, with a booking by hand as the button and another file beside it
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: by hand is not offered for it
+    checks: [C-DATA-167]
+    related: [D-DATA-126, R-DATA-129]
   - id: J-DATA-21
     group: CSV in & out
     title: Exports bookings

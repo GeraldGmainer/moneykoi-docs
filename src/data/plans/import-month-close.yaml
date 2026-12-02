@@ -29,6 +29,13 @@ gerald:
   - ref: T-PRIV-07
     note: "by Dec 5 · before build 46 ships"
   - text: "Device checks C-BKG-077 … 084 · Android + iPhone · none run yet"
+  - section: "Booking PDF · built Dec 2"
+  - text: "Decide: the PDF import ships in 2.3.0 or later (D-DATA-129)"
+  - text: "Decide: a PDF in another currency than the book (D-DATA-128)"
+  - ref: T-DATA-20
+    note: "share sheet on Android + iPhone · before the build that ships it"
+  - ref: T-DATA-21
+    note: "two banks proven · every other real PDF helps"
 agents:
   - section: "App 2.2.1 · share, reassurance, checklist line"
   - text: "Android share target · CSV labels only (D-DATA-57)"
@@ -77,6 +84,10 @@ agents:
   - ref: T-BKG-11
   - ref: T-BKG-13
     note: "Amazon refunds follow their purchases (D-DATA-105)"
+  - section: "Dec 2 · a bank's PDF of one booking"
+  - text: "PDF of one booking → filled booking form, file attached · app (D-DATA-120…127)"
+    done: 2026-12-02
+  - text: "Read a statement or booking list from a PDF · not built (R-DATA-129)"
   - section: "2.3.1 · Dec 13"
   - ref: T-BKG-14
     note: "any credit can be a refund from the picker (D-DATA-117)"

@@ -706,9 +706,10 @@ items:
     text: |
       - without **Pro**: the card shows a lock · *Add file* opens the paywall on *File attachments*
       - a file already there opens and can be removed on every plan
+      - one exception since 2026-12-02: the PDF a booking was imported from is attached without Pro, the import pays for it (R-DATA-134, D-DATA-124)
       - reaching the other devices is Cloud (R-BKG-76)
     source: ATTACHMENTS §8, MONETIZATION §4
-    related: [D-BKG-65, R-BKG-76]
+    related: [D-BKG-65, R-BKG-76, R-DATA-134, D-DATA-124]
     tests:
       - file: test/features/attachment/ui/booking_attachment_section_test.dart
         name: without the plan the card wears the lock and adding opens the paywall on this feature

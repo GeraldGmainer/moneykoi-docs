@@ -344,3 +344,23 @@ groups:
         text: "Tap an Amazon credit's category pill → the picker opens on *Expenses* · switch to *Income* → plain income · row editor of a refund → no *Split*"
       - id: C-DATA-160
         text: "Export a book with a refund → import the CSV into a fresh book → the refund comes back `+€80` in its category (E-BKG-109)"
+  - id: booking-pdf
+    title: A bank's PDF of one booking
+    setup: "a booking PDF from the own bank app · a DKB *Umsatzdetails* PDF · a statement PDF · a scanned PDF · T-DATA-20"
+    items:
+      - id: C-DATA-161
+        text: "Android · bank app › a booking › share → *Money Koi* in the share sheet → the import opens → booking form filled, the PDF in the files card → *Save* → the booking opens its PDF"
+      - id: C-DATA-162
+        text: "iPhone · Files or the bank app › share a booking PDF → *Open in Money Koi* / the app row → the same as C-DATA-161"
+      - id: C-DATA-163
+        text: "Android + iPhone · tap a PDF in Files and in a mail → Money Koi is **not** offered as the app that opens it · a CSV still is"
+      - id: C-DATA-164
+        text: "DKB PDF renamed to `umsatz.pdf` → *Choose file* → *Expense or income?*, no tile preselected → the account list without *New account* → the form with date, amount, name"
+      - id: C-DATA-165
+        text: "The PDF of C-DATA-161 once more → *Already in the book?* shows the booking → *Attach the file to it* → *File attached to the booking* · the booking now holds the file twice, no second booking"
+      - id: C-DATA-166
+        text: "Free, a fresh book · a PDF → *Save* → *2 of 3 free imports left* · the booking keeps its PDF without Pro · *Add file* on it → the paywall · close a second PDF's form with × → still 2 left"
+      - id: C-DATA-167
+        text: "A statement PDF → *A list of bookings*, only *Choose another file* · a scanned PDF → *This PDF holds a picture and no text* → *New booking with this file* → empty form with the PDF"
+      - id: C-DATA-168
+        text: "A booking PDF of a bank other than DKB and Raiffeisen (Sparkasse, ING, N26, George …) → what the form shows against the paper · a miss → the file into `moneykoi-imports/inbox` (T-DATA-21)"
