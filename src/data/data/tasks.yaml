@@ -205,9 +205,9 @@ items:
     owner: gerald
     detail: |
       - built 2026-12-02 (D-DATA-125) and never run on a device: Android's `ACTION_SEND` filter for `application/pdf`, the iPhone's document type `com.adobe.pdf` (Viewer, alternate rank)
-      - Android + iPhone: C-DATA-161 … 163 · then C-DATA-164 … 167 on one of them
+      - Android + iPhone: C-DATA-161 … 163 · then C-DATA-164 … 167 on one of them · C-DATA-169 when a PDF in another currency is at hand
       - watch for: Money Koi missing from the share sheet · Money Koi offered to **open** a tapped PDF (must not be) · a cold start from the share sheet landing on Home instead of the import
-      - before the build that ships it (D-DATA-129)
+      - before build 46 (2.3.0): Gerald decided on 2026-12-02 that everything ships in it (D-DATA-129)
     related: [D-DATA-125, D-DATA-129, R-DATA-135]
   - id: T-DATA-21
     title: Booking PDF · real files of more banks into the private corpus

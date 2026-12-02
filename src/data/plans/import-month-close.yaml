@@ -31,9 +31,11 @@ gerald:
   - text: "Device checks C-BKG-077 … 084 · Android + iPhone · none run yet"
   - section: "Booking PDF · built Dec 2"
   - text: "Decide: the PDF import ships in 2.3.0 or later (D-DATA-129)"
+    done: 2026-12-02
   - text: "Decide: a PDF in another currency than the book (D-DATA-128)"
+    done: 2026-12-02
   - ref: T-DATA-20
-    note: "share sheet on Android + iPhone · before the build that ships it"
+    note: "share sheet on Android + iPhone · by Dec 5 · build 46 carries the PDF import"
   - ref: T-DATA-21
     note: "two banks proven · every other real PDF helps"
 agents:
@@ -86,6 +88,8 @@ agents:
     note: "Amazon refunds follow their purchases (D-DATA-105)"
   - section: "Dec 2 · a bank's PDF of one booking"
   - text: "PDF of one booking → filled booking form, file attached · app (D-DATA-120…127)"
+    done: 2026-12-02
+  - text: "A PDF in another currency opens the form in that currency · app (D-DATA-128)"
     done: 2026-12-02
   - text: "Read a statement or booking list from a PDF · not built (R-DATA-129)"
   - section: "2.3.1 · Dec 13"

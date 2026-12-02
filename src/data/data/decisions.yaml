@@ -1263,20 +1263,21 @@ items:
     related: [R-DATA-130]
   - id: D-DATA-128
     question: "Booking PDF · the PDF is in another currency than the book: what goes into the form?"
-    status: open
+    status: decided
+    date: 2026-12-02
     answer: |
-      - today: the currency on the PDF is read and not used · the amount goes into the form as it stands, in the book's currency · `CHF 1'200.00` opens as 1,200.00 in a EUR book (E-DATA-164)
-      - a) the form opens in the PDF's currency: the amount as on the paper, *Amount in {book currency}* from the day's rate (multi-currency, R-BKG-62) · the check for a booking already in the book compares the paper's amount
-      - b) a line before the form: *The PDF is in CHF* · the form opens without an amount, to be typed
-      - c) as built: the amount at face value
-    related: [E-DATA-164, R-DATA-130, R-BKG-62]
+      - **a) the form opens in the PDF's currency** (Gerald, 2026-12-02) · the amount as on the paper · *Amount in {book currency}* from the rate (R-BKG-63) · the check for a booking already in the book compares the paper's amount
+      - b) a line *The PDF is in CHF*, the amount typed · c) the amount at face value, as first built
+      - built 2026-12-02 · R-DATA-139 · was: `CHF 1'200.00` opened as 1,200.00 in a EUR book (E-DATA-164)
+      - kept on Free too: the currency came with the import, nobody chose it · the rule imports already follow (a CSV's foreign rows stay foreign on every plan) · choosing another currency in the form stays Pro
+      - 30 currency codes are read beside an amount · another code leaves the amount without a currency (E-DATA-173)
+    related: [E-DATA-164, R-DATA-139, R-DATA-130, R-BKG-62, R-BKG-63, E-DATA-172, E-DATA-173]
   - id: D-DATA-129
     question: "Booking PDF · does it ship in 2.3.0 (build 46, Dec 6)?"
-    status: open
+    status: decided
+    date: 2026-12-02
     answer: |
-      - built on `main` on 2026-12-02 · build 46 is cut from `main` (D-PLAT-41), so it carries the PDF import unless something is done
-      - not run on a device: the share sheet on Android and iPhone (T-DATA-20) · real PDFs of two banks only (T-DATA-21) · the `image` package moved with the PDF engine (D-DATA-127)
-      - a) ships in 2.3.0 once T-DATA-20 passed · a fail → switched off for the build
-      - b) 2.3.1 (Dec 13): one switch hides the PDF path and the share-sheet entry in build 46
-      - c) 2.3.0 with *Choose file* only: the share-sheet entries wait for a device pass
+      - **ship everything in 2.3.0** (Gerald, 2026-12-02, his own answer) · the PDF import with its share-sheet entries goes into build 46 · no switch
+      - offered: a) 2.3.0 once T-DATA-20 passed, switched off on a fail · b) 2.3.1 behind a switch · c) 2.3.0 with *Choose file* only
+      - still not run on a device: the share sheet on Android and iPhone (T-DATA-20) · real PDFs of two banks only (T-DATA-21)
     related: [T-DATA-20, T-DATA-21, D-DATA-127, D-PLAT-41]

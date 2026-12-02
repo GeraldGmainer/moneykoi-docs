@@ -420,8 +420,8 @@
   name: A bank's PDF of one booking
   area: data
   feature: bookingImport
-  note: a PDF chosen in the import or shared from the bank app → the booking form filled, the PDF attached (R-DATA-128) · one of the three free imports, the file without Pro (D-DATA-124) · asks money out or in and the account when the PDF does not say · a booking already in the book gets the file instead (D-DATA-121) · statements and lists as PDF are told apart, not read (R-DATA-129) · proven on real files of DKB and Mein ELBA, other banks researched (R-DATA-136)
-  since: built 2026-12-02 · the release is open (D-DATA-129)
+  note: a PDF chosen in the import or shared from the bank app → the booking form filled, the PDF attached (R-DATA-128) · one of the three free imports, the file without Pro (D-DATA-124) · asks money out or in and the account when the PDF does not say · a booking already in the book gets the file instead (D-DATA-121) · statements and lists as PDF are told apart, not read (R-DATA-129) · a PDF in another currency opens the form in that currency, on every plan (R-DATA-139) · proven on real files of DKB and Mein ELBA, other banks researched (R-DATA-136)
+  since: built 2026-12-02 · ships in 2.3.0, build 46 (D-DATA-129)
   web: missing
   webNote: app only · the web import reads CSV and `.xlsx` (R-DATA-138)
   docs: data

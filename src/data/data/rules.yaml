@@ -2294,7 +2294,7 @@ items:
     group: Booking PDF
     title: A bank's PDF of one booking becomes a booking
     text: |
-      - built 2026-12-02 (D-DATA-120) · app only · the release is open (D-DATA-129)
+      - built 2026-12-02 (D-DATA-120) · app only · ships in 2.3.0, build 46 (D-DATA-129)
       - the import page takes a PDF like any file: *Choose file*, Android's share sheet, iOS *Open in Money Koi* (R-DATA-135) · no menu entry of its own · the same in *Import bookings* and the bank import
       - the start screen says it: *A bank's PDF of one booking becomes a booking with the file attached*
       - read: day, amount, money out or in, the other side's name, the purpose, the account (R-DATA-130)
@@ -2362,7 +2362,7 @@ items:
       - **category**: guessed from name and purpose as in the bank import · learned payees with Pro · a guess of the other side is not put into the form
       - **account**: R-DATA-132 · **money out or in**: R-DATA-131
       - a label without a colon counts only when its value fits: *Total Deutschland GmbH* is no total
-      - the currency the PDF names is read and **not used yet**: the amount goes into the form as it stands (E-DATA-164, D-DATA-128)
+      - a PDF in another currency than the book: R-DATA-139
       - the PDF never leaves the phone to be read
     source: BOOKING_IMPORT §21
     tests:
@@ -2380,7 +2380,7 @@ items:
         name: it goes through the chain a CSV row takes, as a one-row table with the account block as preamble
       - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
         name: a guessed category of the other side is not put into the form
-    related: [D-DATA-123, D-DATA-127, R-DATA-136, E-DATA-164, E-DATA-166]
+    related: [D-DATA-123, D-DATA-127, R-DATA-136, R-DATA-139, E-DATA-166]
   - id: R-DATA-131
     group: Booking PDF
     title: Money out or in · asked when the PDF does not say
@@ -2562,6 +2562,44 @@ items:
       - file: test/features/data_import/ui/import_pdf_ui_test.dart
         name: a PDF too large to keep opens the form without it and says why
     related: [E-DATA-159, R-BKG-74]
+  - id: R-DATA-139
+    group: Booking PDF
+    title: A PDF in another currency than the book
+    text: |
+      - decided 2026-12-02 (D-DATA-128) · `CHF 1'200.00` on the PDF, a book in EUR
+      - the booking form opens **in the PDF's currency**: CHF 1,200.00 as the amount · *Amount in EUR* filled from the rate (R-BKG-63) · both can be changed
+      - no rate known → the paid figure stays, *Amount in EUR* is empty and Save waits for it · never 1:1
+      - the questions before the form show the amount under its own code
+      - *Already in the book?* compares what was paid in that currency, never the book value: a booking of CHF 1,200.00 is found, one of € 1,200.00 is not · a transfer by what arrived
+      - an account kept in that currency: the figure is the account's own · an account in a third currency: converted through the book, without a rate the amount is left empty
+      - **every plan**: the currency came with the PDF, nobody chose it · as a CSV's foreign rows are kept · choosing another currency in the form stays Pro (R-BKG-62)
+      - codes read beside an amount: EUR CHF USD GBP PLN CZK HUF SEK NOK DKK RON BGN RSD ISK TRY JPY CAD AUD NZD CNY HKD SGD THB KRW INR AED ILS ZAR MXN BRL · and € $ £ Fr. SFr.
+    source: BOOKING_IMPORT §21, MULTI_CURRENCY §3
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: the figure is what was paid in that currency, its book value follows the rate
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: 'without a rate the paid figure stays and the book value is left to type: never at parity'
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: on an account in a third currency the figure goes through the book into the account
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: 'save keeps that currency on any plan: it came with the caller, nobody chose it'
+      - file: test/features/booking/use_cases/save_booking_foreign_test.dart
+        name: 'the grant names one currency: another is refused as before'
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: the figure paid in that currency counts, never its worth in the book
+      - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
+        name: a transfer into an account in that currency is found by what arrived
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a paper that names no currency is book money
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a paper in another currency hands its code to the form with the figure (D-DATA-128)
+      - file: test/features/data_import/ui/import_pdf_ui_test.dart
+        name: a paper in another currency shows its amount under its own code
+      - file: test/features/data_import/pdf/import_pdf_tokens_test.dart
+        name: the code of another currency, before or after, in either case
+    checks: [C-DATA-169]
+    related: [D-DATA-128, R-BKG-62, R-BKG-63, E-DATA-164, E-DATA-172, E-DATA-173]
   - id: R-DATA-138
     group: On the web
     title: "Web: no booking PDF"

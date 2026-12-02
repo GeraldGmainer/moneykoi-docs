@@ -364,3 +364,5 @@ groups:
         text: "A statement PDF → *A list of bookings*, only *Choose another file* · a scanned PDF → *This PDF holds a picture and no text* → *New booking with this file* → empty form with the PDF"
       - id: C-DATA-168
         text: "A booking PDF of a bank other than DKB and Raiffeisen (Sparkasse, ING, N26, George …) → what the form shows against the paper · a miss → the file into `moneykoi-imports/inbox` (T-DATA-21)"
+      - id: C-DATA-169
+        text: "EUR book · a real booking PDF in CHF, USD or another currency → the question screens show the code · form: the paid amount in that currency, *Amount in EUR* filled, the rate line · *Save* works on Free · ledger: the EUR amount, the paid amount beneath"

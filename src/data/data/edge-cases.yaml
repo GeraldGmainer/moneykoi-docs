@@ -1712,12 +1712,14 @@ items:
     title: A PDF in another currency than the book
     when: "`CHF 1'200.00` on the PDF, a book in EUR"
     then: |
-      - the form opens with 1,200.00 in the book's currency · the currency on the PDF is read and not used
-      - nothing says so · the amount has to be corrected by hand
-      - open: D-DATA-128
-    status: known-issue
+      - the form opens with CHF 1,200.00 and *Amount in EUR* from the rate (R-DATA-139)
+      - was, for a few hours on 2026-12-02: 1,200.00 in the book's currency, the currency read and not used · decided and fixed the same day (D-DATA-128)
+    status: fixed
     risk: medium
-    related: [D-DATA-128, R-DATA-130]
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: the figure is what was paid in that currency, its book value follows the rate
+    related: [D-DATA-128, R-DATA-139]
   - id: E-DATA-165
     group: Booking PDF
     title: A damaged or locked PDF
@@ -1803,3 +1805,34 @@ items:
       - file: test/features/data_import/pdf/import_pdf_lines_test.dart
         name: pages past the limit are not read, the count says how many there are
     related: [R-DATA-137]
+  - id: E-DATA-172
+    group: Booking PDF
+    title: No rate for the PDF's currency
+    when: a PDF in a currency the book never used and no feed rate is on the phone (offline, first start)
+    then: |
+      - the form opens with the paid figure in that currency · *Amount in {book currency}* empty · Save waits until it or a rate is typed
+      - an account in a third currency and no rate: the amount is left empty, nothing under a wrong code
+      - the rates cannot be read at all: the amount is left empty
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: 'without a rate the paid figure stays and the book value is left to type: never at parity'
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: 'on an account in a third currency without a rate the amount is left empty: no figure under a wrong code'
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: when the rates cannot be read at all the amount is left empty rather than booked under the book
+    related: [R-DATA-139, R-BKG-63]
+  - id: E-DATA-173
+    group: Booking PDF
+    title: A currency code the reader does not know
+    when: "the PDF prints `1 500,00 VND` or another code outside the 30 that are read (R-DATA-139)"
+    then: |
+      - the amount is read without a currency and goes into the form as book money: 1,500.00 in the book's currency
+      - nothing says so · corrected by hand in the form · a missing code is one word to add
+    status: known-issue
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_tokens_test.dart
+        name: the code of another currency, before or after, in either case
+    related: [R-DATA-139, D-DATA-128]

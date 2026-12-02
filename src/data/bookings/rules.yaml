@@ -524,9 +524,10 @@ items:
       - every amount in lists, totals, budgets and charts is the **book currency** · always
       - a foreign booking adds what was paid abroad: amount · currency · rate · shown under the book amount
       - chip beside the amount picks the currency · **Pro** · Free tap → paywall · existing foreign bookings stay editable on every plan
+      - a bank's PDF in another currency opens the form in that currency on every plan: it came with the import (R-DATA-139, D-DATA-128)
       - foreign amount and book amount are linked: typing the book amount (bank statement) derives the rate · typing a rate recomputes it
     source: MULTI_CURRENCY §0, §1, MONETIZATION §3a
-    related: [D-BKG-24, D-BKG-25, E-BKG-45, E-BKG-46]
+    related: [D-BKG-24, D-BKG-25, E-BKG-45, E-BKG-46, R-DATA-139, D-DATA-128]
     tests:
       - file: test/features/booking/domain/booking_draft_currency_test.dart
         name: a new entry reads the number already typed as the foreign amount
