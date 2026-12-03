@@ -14,6 +14,7 @@ gerald:
   - text: "Dec 6 carries the currencies and the offline post · keep or move one"
   - text: "Approve the currencies post cover · koi shared with the loans post"
   - text: "IndexNow for both currencies post URLs once live"
+  - text: "Google Alerts for \"Money Koi\" + \"moneykoi\" · ask each mention for a link"
   - section: "Growth work of 2026-11-20 (S-37)"
   - text: "Read + push it: header, /delete-account, /press, savings challenge, RKSV reader, calculator"
   - text: "Play Console deletion URL → `https://www.moneykoi.com/en/delete-account` · then close the Google Form (S-04)"
@@ -43,6 +44,10 @@ gerald:
   - text: "RKSV post: own photo + screenshot, fact check, real date · parked at 2099 (S-34) · the reader it links is built"
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
+  - text: "Jan 2027: 13./14. Gehalt post (de + en) → 2027 tax values + `updated`"
+  - text: "Before Jan 10: Arbeitnehmerveranlagung post shows 2025 values · readers then file 2026"
+  - text: "Blog: sources in the RKSV post · Steuerbuch link to BMF's newest edition (a7f63a3)"
+    done: 2026-12-03
   - text: "Home: *Free to join* label on chapter 04, the shared book"
     done: 2026-12-01
   - text: "Home: *No cloud needed* label on the scan chapter, app button orange"
