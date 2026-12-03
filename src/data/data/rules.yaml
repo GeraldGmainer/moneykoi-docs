@@ -2604,7 +2604,7 @@ items:
     group: Statement PDF
     title: A bank statement as PDF becomes a list import
     text: |
-      - built 2026-12-02 (D-DATA-130) · app and web (R-DATA-138) · in 2.3.0 unless held back (D-DATA-134)
+      - built 2026-12-02 (D-DATA-130) · app and web (R-DATA-138) · ships in 2.3.0 (D-DATA-134)
       - the import takes it like any file: *Choose file*, the share sheet, *Open in Money Koi* (R-DATA-135) · *Import bookings* and the bank import alike
       - its table is read row by row (R-DATA-142) → **the list import, as for a CSV**: the account found or asked, the overview, the questions, *Import*, the result
       - no *Columns* step: the reader made the columns · *Check the columns* in the overview's menu still opens them
@@ -2665,6 +2665,8 @@ items:
       - **money out or in**, the first that speaks: the column (*Soll / Haben*, *Debit / Credit*, *Paid out / Paid in*) · the printed sign (`-`, `CR` / `DR`, brackets) · the section (*Deposits*, *Withdrawals*) · the step of the running balance
       - **card statement** (*credit limit*, *minimum payment* …): a purchase is money out, a payment money in, whatever sign the paper prints
       - **days without a year** take the statement period's · day or month first decided by the period
+      - **opening and closing balance**: the figure after the phrase, else under it · a heading printed over two lines (*CLOSING* over *BALANCE*) counts · never the table's own *Closing Balance* column, never a *daily*, *average* or *minimum* balance (E-DATA-184)
+      - text printed up the margin is no part of a line (E-DATA-183)
       - **proof**: the rows add up from the opening to the closing balance, or every running balance printed agrees · a statement without either is read but not checked (E-DATA-177)
       - a row nothing gives a side is left out, never guessed (E-DATA-174)
       - at most 40 pages (E-DATA-175)
@@ -2682,16 +2684,18 @@ items:
         name: 'a card statement: a purchase is money out, a payment money in, though the paper prints the payment negative'
       - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
         name: 'two pages: the heading again on the next page, the carried balance no booking'
-    related: [D-DATA-130, R-DATA-140, R-DATA-143, E-DATA-174, E-DATA-175, E-DATA-176, E-DATA-177, E-DATA-178]
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a summary heading printed over two lines gives the balance under it; a table of daily balances does not'
+    related: [D-DATA-130, R-DATA-140, R-DATA-143, E-DATA-174, E-DATA-175, E-DATA-176, E-DATA-177, E-DATA-178, E-DATA-183, E-DATA-184]
   - id: R-DATA-143
     group: Statement PDF
-    title: Which banks · 36 sample statements checked, 86 later
+    title: Which banks · 41 sample statements checked, 81 later
     text: |
-      - **checked** (public sample statements, 2026-12-02): Ally Bank · ANZ · Barclays · BMO · Capital One · Chase · Chime · Comerica · Deutsche Bank · Fidelity Bank · First Direct · Go2bank · GoTyme · Green Dot · Halifax · Heritage Bank · HSA Bank · iFAST Global Bank · ING · Marcus · Metro Bank · N26 · Prosperity Bank · Revolut · SBI · Schwab · Sogexia · Standard Chartered · Starling · Synchrony · The Co-operative Bank · UBS · USAA · Virgin Money · Webster Bank · Westpac
-      - checked = the rows add up from the opening to the closing balance, or every running balance agrees and the sample itself is at fault (ANZ, Metro Bank, UBS: their own summaries disagree with their tables)
+      - **checked** (public sample statements, 2026-12-02, five more on 2026-12-03): Ally Bank · ANZ · Barclays · BMO · Capital One · Chase · Chime · Comerica · Deutsche Bank · Fidelity Bank · First Direct · Go2bank · GoTyme · Green Dot · Halifax · HDFC Bank · Heritage Bank · HSA Bank · iFAST Global Bank · ING · Marcus · Metro Bank · N26 · PNC Bank · Prosperity Bank · Revolut · SBI · Schwab · Scotiabank · Sogexia · Standard Chartered · Starling · Synchrony · The Co-operative Bank · UBS · USAA · Virgin Money · Webster Bank · Westpac · Woodforest · a generic sample (6126)
+      - checked = the rows add up from the opening to the closing balance, or every running balance agrees and the sample itself is at fault (ANZ, Metro Bank, Scotiabank, UBS: their own summaries or balances disagree with their tables)
       - a running balance cannot show a row missed at the very start or end: only the opening and closing can (E-DATA-183)
       - **none of Gerald's own banks yet**: no ELBA or DKB statement PDF in the corpus (T-DATA-22)
-      - **later**, each with its reason in the corpus README: 5 scans (no text recognition) · 6 in other languages (French, Italian, Portuguese, Romanian) · 3 with a broken or doubled text layer · 5 African banks (Gerald) · 22 with no table found · 18 without a balance to check by · 24 whose balances disagree with the rows read · 3 moved on 2026-12-03: Scotiabank's first rows missed (E-DATA-183), HDFC's and Woodforest's closing balance misread (E-DATA-184)
+      - **later**, each with its reason in the corpus README: 5 scans (no text recognition) · 6 in other languages (French, Italian, Portuguese, Romanian) · 3 with a broken or doubled text layer · 5 African banks (Gerald) · 22 with no table found · 17 without a balance to check by · 23 whose balances disagree with the rows read
       - a statement of a bank not listed is read when its headings are among the known words · else *A list of bookings* with the hint to use the CSV
       - the web reads the same files with the same results (R-DATA-138)
     source: BOOKING_IMPORT §21a

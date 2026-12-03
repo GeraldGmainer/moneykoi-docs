@@ -1950,22 +1950,35 @@ items:
   - id: E-DATA-183
     group: Statement PDF
     title: Rows missed at the start of a statement
-    when: "a statement whose first rows print the amount on a line of its own (the Scotiabank sample, Jan 3 – 8)"
+    when: "a reference number printed up the page margin beside the table's heading (the Scotiabank sample)"
     then: |
-      - those rows are not read · the reading starts with the next row
-      - every running balance still agrees, only the opening shows the gap · the balance compare after the import shows it when the account was right before
-      - found 2026-12-03 · the sample moved to `later/` · a fix needs app and web
-    status: known-issue
+      - was: the margin text joined the heading line and ran its words together · no table on that page · its rows were not read, and every running balance after them still agreed
+      - fixed 2026-12-03 in app and web (D-DATA-134): text that does not run along a level line is dropped · all 36 rows read
+      - a running balance cannot show a row missed at the very start or end · the opening and closing can, so a statement whose rows don't reach them stays parked (R-DATA-143)
+    status: fixed
     risk: medium
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_lines_test.dart
+        name: text printed up the margin is no part of the lines beside it
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: text printed up the margin is no part of the lines beside it; slanted text is
     related: [R-DATA-142, R-DATA-143, D-DATA-134]
   - id: E-DATA-184
     group: Statement PDF
     title: A closing balance misread from a summary table
     when: "the closing balance stands in a summary table, the figures a line under the headings (HDFC: *Opening Balance … Closing Bal*; Woodforest: *BALANCE FORWARD … CLOSING BALANCE*)"
     then: |
-      - another figure is taken as the closing: HDFC 29,064.95 for the printed 7,194.94, Woodforest the forward balance · the rows are right
-      - the result's balance compare then says the book does not match the bank though it does · a correction from it in the balance check would be wrong
-      - found 2026-12-03 · both samples moved to `later/` · a fix needs app and web
-    status: known-issue
+      - was: another figure taken as the closing (HDFC 29,064.95 for the printed 7,194.94: the first row under the table's *Closing Balance* column; Woodforest: the first line of its *Daily Closing Balance Summary*) · the result's balance compare then said the book does not match the bank though it did
+      - fixed 2026-12-03 in app and web (D-DATA-134): the heading of the table is no balance line · a balance after *daily*, *average*, *minimum* is not the statement's · a heading printed over two lines (*CLOSING* over *BALANCE*) is read · both samples add up now
+    status: fixed
     risk: medium
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'the table heading names a balance column, not the closing balance; the summary under the table does'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a summary heading printed over two lines gives the balance under it; a table of daily balances does not'
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'the table heading names a balance column, not the closing balance; the summary under the table does'
     related: [R-DATA-140, R-DATA-142, R-DATA-90, D-DATA-134]

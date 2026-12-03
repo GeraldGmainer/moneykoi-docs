@@ -238,7 +238,7 @@ items:
     title: Statement PDF · the own banks' statements into the private corpus
     owner: gerald
     detail: |
-      - the 36 checked statements are public samples (R-DATA-143) · none of the own banks: no Mein ELBA, DKB or George statement PDF yet
+      - the 41 checked statements are public samples (R-DATA-143) · none of the own banks: no Mein ELBA, DKB or George statement PDF yet
       - a month's statement PDF of each own account, a credit card's too → `moneykoi-imports/inbox/` · never into an app or web repo
       - then hand them to an agent as in T-DATA-21: read, checked against the paper's balances, recorded, sorted
       - most wanted: Raiffeisen Mein ELBA, DKB giro and Visa, Erste George, Sparkasse
@@ -250,5 +250,5 @@ items:
       - built 2026-12-02 (D-DATA-130, D-DATA-131) · never run on a phone or in a browser · the web build passed with the PDF reader's worker in it
       - phone, release build: C-DATA-170 … 172 · web (`npm run dev` or after a deploy): C-DATA-173
       - watch for: a statement read short (rows and total against the paper), the closing balance in the result against the paper (E-DATA-184), the one-row form without its file, a free import counted after ×
-      - before build 46 when D-DATA-134 keeps both in 2.3.0
+      - before build 46: both ship in 2.3.0 (D-DATA-134)
     related: [D-DATA-134, R-DATA-140, R-DATA-141, R-DATA-138]

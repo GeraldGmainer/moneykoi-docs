@@ -1289,7 +1289,7 @@ items:
       - Gerald asked for it on 2026-12-02: most bank PDFs hold many bookings, read them as the CSV is read · German and English banks first · African banks later (his words)
       - **a) scans, other languages and broken text later** (Gerald, 2026-12-02) · plus every file whose balances do not add up after a real attempt, named per file
       - offered: b) French, Italian and Portuguese headings now too · c) only scans later, every language and broken text tried now
-      - built 2026-12-02 (R-DATA-140, R-DATA-142) · 39 sample statements checked, 83 parked with their reason (R-DATA-143)
+      - built 2026-12-02 (R-DATA-140, R-DATA-142) · 41 sample statements checked, 81 parked with their reason (R-DATA-143, after the fixes of 2026-12-03)
     related: [R-DATA-140, R-DATA-142, R-DATA-143, D-DATA-131, D-DATA-132, D-DATA-133]
   - id: D-DATA-131
     question: "Import · a file of one booking: the booking form or the list import?"
@@ -1320,10 +1320,12 @@ items:
     related: [R-DATA-138, D-DATA-131, E-DATA-181, E-DATA-182]
   - id: D-DATA-134
     question: "Statement PDF and the one-row route · ship in 2.3.0 (build 46, Dec 6)?"
-    status: open
+    status: decided
+    date: 2026-12-03
     answer: |
-      - both are on app `main` since 2026-12-02 (`3db242ccd`), so build 46 carries them unless held back · no switch
+      - **fix everything for 2.3.0** (Gerald, 2026-12-03, his own words) · both reading gaps fixed the same day in app and web (E-DATA-183, E-DATA-184) · build 46 carries statements and the one-row route
+      - offered: a) fix the gaps, then 2.3.0 (recommended) · b) 2.3.0 as is, fixes in 2.3.1 · c) held for 2.3.1 behind a switch
       - changes for everyone: a statement PDF is read instead of *can't be read yet* · a CSV of one new row opens the booking form instead of the overview
-      - not run on a device: C-DATA-170 … 172 (T-DATA-23) · proven on 39 public sample statements, none of Gerald's own banks (T-DATA-22)
+      - not run on a device: C-DATA-170 … 172 (T-DATA-23) · proven on 41 public sample statements, none of Gerald's own banks (T-DATA-22)
       - the web is on web `main`, not deployed
-    related: [D-DATA-129, D-DATA-130, D-DATA-131, T-DATA-22, T-DATA-23, D-PLAT-41]
+    related: [D-DATA-129, D-DATA-130, D-DATA-131, E-DATA-183, E-DATA-184, T-DATA-22, T-DATA-23, D-PLAT-41]

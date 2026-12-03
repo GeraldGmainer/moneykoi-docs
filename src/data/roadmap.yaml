@@ -23,7 +23,7 @@
     - ref: attachments
       why: files on a booking · built Dec 2 · ships in 2.3.0 (D-BKG-74) · by Dec 5 the server file (T-BKG-15), the store forms (T-PRIV-07) and the device checks
     - ref: pdf-booking-import
-      why: a bank's PDF of one booking → the booking form with the file · built Dec 2 · ships in 2.3.0 (D-DATA-129) · by Dec 5 the device pass (T-DATA-20) · statements read row by row and the one-row route built Dec 2, on `main` · 2.3.0 open (D-DATA-134, T-DATA-23)
+      why: a bank's PDF of one booking → the booking form with the file · built Dec 2 · ships in 2.3.0 (D-DATA-129) · by Dec 5 the device pass (T-DATA-20) · statements read row by row and the one-row route built Dec 2, reading fixed Dec 3, in 2.3.0 (D-DATA-134) · by Dec 5 T-DATA-23
 
 - id: dec
   title: Dec 13 → Dec 20
