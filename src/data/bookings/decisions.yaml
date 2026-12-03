@@ -612,3 +612,13 @@ items:
       - **a) the whole page, and a drag stops at the photo's edge** (Gerald, 2026-12-02) · as in a gallery app
       - b) the old zoom: inside the box the photo had unzoomed, as the receipt photo viewer still does · c) the whole page without the stop, the photo can be dragged out of sight
     related: [E-BKG-125, R-BKG-75]
+  - id: D-BKG-77
+    question: "Booking form · where does *Add receipt* go?"
+    status: decided
+    date: 2026-12-03
+    answer: |
+      - **a) a receipt icon in the app bar of a new booking, the bar at the bottom removed** (Gerald, 2026-12-03) · seen without scrolling, one tap, no height in the form · not on a transfer or an edit · tablets get it too
+      - why: the bar sat below *Attachments*, under the fold, and its page starts empty, so a form already filled in is left behind
+      - b) keep the bar and add it to the ⋮ menu · two taps, hidden · c) the labelled bar under the amount · every new form ~70 dp lower
+      - same day: *Split across categories* moved right under the form, above *Refund* (D-BKG-61)
+    related: [D-BKG-61, R-BKG-55, C-BKG-087]
