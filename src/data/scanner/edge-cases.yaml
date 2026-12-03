@@ -927,3 +927,11 @@ items:
         name: "one Continue button closes it: no Allow, no Not now"
       - file: test/features/receipt/ui/pages/scanner_page_test.dart
         name: closing it with back still leads on to the system prompt
+  - id: E-SCN-86
+    group: Photos
+    title: A zoomed receipt photo stays in a small box
+    when: "a receipt photo opened full screen and pinched larger"
+    then: "the zoom stays inside the box the photo had unzoomed · a landscape photo uses about a third of the screen · the viewer of files on a booking was fixed for the same thing (E-BKG-125, D-BKG-76), the receipt viewer was left as it was"
+    status: known-issue
+    risk: low
+    related: [E-BKG-125, D-BKG-76]

@@ -29,6 +29,9 @@ gerald:
   - ref: T-PRIV-07
     note: "by Dec 5 · before build 46 ships"
   - text: "Device checks C-BKG-077 … 086 · a real Android phone + iPhone · emulator passed 077 … 080, 082 … 084 on Dec 2 · 081 needs T-BKG-15"
+  - section: "Build 46 · release, Dec 5–6"
+  - ref: T-PLAT-47
+    note: "notes for everything since build 45 · server files → build → tag → pushes"
   - section: "Booking PDF · built Dec 2"
   - text: "Decide: the PDF import ships in 2.3.0 or later (D-DATA-129)"
     done: 2026-12-02
@@ -93,6 +96,12 @@ agents:
     done: 2026-12-02
   - text: "Photo attach about twice as fast, smoother downscale (E-BKG-128) · real-phone time open (C-BKG-086)"
     done: 2026-12-02
+  - section: "After the files round · open"
+  - ref: T-DATA-24
+  - text: "Trash lists a part removed inside a split (E-BKG-130) · analyse, then fix or rule"
+  - text: "Receipt photo viewer: zoom on the whole page like the files viewer (E-SCN-86)"
+  - text: "Split form: does the left / over line of E-BKG-71 show? The emulator round saw *Save* off without a hint (13 + 5 on 13)"
+  - text: "First start logs `duplicate column name: split_group_id` once and `FlutterSecureStorage: Key mismatch` · check both are harmless"
   - section: "Dec 2 · a bank's PDF of one booking"
   - text: "PDF of one booking → filled booking form, file attached · app (D-DATA-120…127)"
     done: 2026-12-02

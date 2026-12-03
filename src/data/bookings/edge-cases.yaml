@@ -1236,3 +1236,11 @@ items:
     status: known-issue
     risk: low
     related: [R-BKG-74]
+  - id: E-BKG-130
+    group: Trash
+    title: A part removed inside a split shows in the trash
+    when: "a split purchase · one part deleted in the split form → Save"
+    then: "seen 2026-12-02 on the emulator, twice: the trash lists that part as a booking of its own (e.g. *Groceries −$8.00*) with *Restore* · what a restore does to the split was not tried · not analysed"
+    status: known-issue
+    risk: medium
+    related: [E-BKG-71]

@@ -666,6 +666,16 @@ items:
       - meanwhile: open its Play Console every < 180 days · Google closes inactive accounts
       - later: close it via support → Google refunds its $25
       - sources: support.google.com/googleplay/android-developer/answer/6230247 + 10627869 + 11605267 · RevenueCat docs *Update after developer account transfer*
+  - id: T-PLAT-47
+    title: Build 46 · release notes, tag and pushes
+    owner: gerald
+    detail: |
+      - the 2.3.0 notes were written 2026-11-29 for build 45 · build 46 (Dec 6, D-PLAT-41) carries more: the import round of Nov 30 (D-DATA-101 … 114), refunds (D-BKG-60), files on a booking (D-BKG-74), a bank's PDF of one booking (D-DATA-129)
+      - three places say what is new: the store text `moneykoi-app/release_notes/{en,de,ja}.txt` · the in-app changelog, server file `20261129120000_release_notes_app_2_3_0_web_1_11_0.sql` (not applied as of 2026-11-30, so it can still change) · the release page `releases/2.3.0.yaml`, items 1 … 11
+      - **Dec 5 or 6:** ask an agent for `prepare-release` (app and web) · it rewrites all three and adds the checks (files: C-BKG-077 … 086) · read the text before it goes out
+      - then, in this order: the server files on prod (T-BKG-01, T-DATA-16, T-BKG-12, T-BKG-15, the notes file) · build 46 from `main` · a tag on its commit (`v2.3.0` points at build 45) · the web deploy
+      - pushes: app `main` · docs `main` · supabase `develop` (prod as every migration) · nothing of 2026-12-02/03 is pushed yet
+    related: [D-PLAT-41, D-BKG-74, D-DATA-129]
   - id: T-PLAT-46
     title: Review the four Austrian posts and the new hero, then push the site
     owner: gerald
