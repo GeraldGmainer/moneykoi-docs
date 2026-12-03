@@ -409,6 +409,7 @@ items:
       - Gerald adds own screenshots + experience, then pushes · before December, indexing takes weeks
       - **RKSV drafted 2026-11-12** · `content/blog/de/rksv-qr-code-kassabon.md` + en pair · `date: 2099-01-01` keeps it off the site · RKSV facts written without a source → fact check · site S-34
       - **RKSV scheduled 2026-11-29** for **2026-12-27** (Gerald) · facts checked · cover + scanner screenshot in · open for Gerald: own receipt photo + 2–3 sentences of experience (the `GERALD` comments) before 12-27 · site S-34
+      - **RKSV live 2026-12-03** (Gerald, same day) · sources linked: USP, RIS (RKSV), VIES · photo + experience still open, added later with `updated`
       - **built 2026-11-20** (site growth plan 2026-11-19, site S-37): `/resources/rksv-check` (D-PLAT-24) · `/resources/savings-challenge` + xlsx template (52 weeks + no-spend month) · budget calculator 12 / 13 / 14 salaries · Gerald reads + pushes
       - not built, Gerald 2026-11-20: inflation calculator · German URL paths
     prompt: |
@@ -682,7 +683,7 @@ items:
     detail: |
       - 2026-11-27 · site commits `027a9ff` (hero) + `7196895` (posts) + `19a1d08` (iOS without a date in 36 post footers, FAQ and facts) · nothing pushed · a push to main deploys
       - hero: the title is the D-PLAT-31 line · /de *Das Haushaltsbuch für alle, die ihre Daten nicht hergeben.* · /en *The budget book for people who keep their data to themselves.* · checked at 1440, 390 and 320 px
-      - posts go live on their date: 13./14. Gehalt 2026-12-13 · ORF-Beitrag 12-20 · Arbeitnehmerveranlagung 2027-01-10 · Betriebskosten 01-17 · change a `date:` to move one
+      - posts go live on their date: 13./14. Gehalt 2026-12-03 (was 12-13, Gerald 2026-12-03) · ORF-Beitrag 12-20 · Arbeitnehmerveranlagung 2027-01-10 · Betriebskosten 01-17 · change a `date:` to move one
       - every figure is from BMF Steuerbuch 2026, RIS (§ 67 EStG, § 21 MRG, ORF-Beitrags-Gesetz), oesterreich.gv.at or AK · no ORF state levy amounts and no exemption income limits (only guide sites had them)
       - read the figures once: €620 per year · 6 % · €2,615 · €15.30 frozen to 2029 · €132 · Pendlereuro €2 → €6 from 2026 · Familienbonus €2,000.16 · Kirchenbeitrag €600 · 30 June + second rent date
       - covers: drawn fallback with a koi each · rendered covers still open (blog-cover skill)
