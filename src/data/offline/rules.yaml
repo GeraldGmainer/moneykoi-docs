@@ -89,7 +89,7 @@ items:
       - the outbox sends up to 200 records of one kind and one book per request · 1000 bookings = 5 requests
       - bulk delete of bookings and their tag links → one request per 200
       - a batch the server refuses → its records go one by one · only the record at fault fails, with *Try again* / *Discard change* as always
-      - no connection → the batch waits and goes again as one
+      - no connection → the batch waits and goes again as one · server out of reach 3 times → the whole batch pauses (E-OFF-46)
     source: OFFLINE_FIRST §5
     related: [R-BKG-59, R-OFF-16]
     tests:
@@ -99,6 +99,8 @@ items:
         name: "a refused batch is pushed one by one: the good rows land, only the refused row fails, with its own retry"
       - file: test/core/offline_first/queue/queue_batch_test.dart
         name: an offline batch keeps its rows together and goes up as one request again
+      - file: test/core/offline_first/queue/queue_batch_test.dart
+        name: an unreachable server pauses the whole batch after three rounds, not three per row
       - file: test/core/offline_first/queue/queue_batch_test.dart
         name: deletes of a type with a many-RPC go up in one call and leave the phone in one write
       - file: test/core/offline_first/writer_test.dart

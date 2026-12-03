@@ -209,6 +209,20 @@ items:
     tests:
       - file: test/core/offline_first/queue/queue_manager_test.dart
         name: offline errors retry, pause, and resume when connectivity returns
+  - id: E-OFF-46
+    group: The outbox
+    title: Server out of reach kept the sync bar running for minutes
+    when: phone reports online · server down · many changes waiting (21 bookings)
+    then: |
+      - fixed 2026-12-03 · the whole batch pauses after 3 tries (~30 s) · bar stops · next sign-in refresh or app start tries again
+      - was: only one record per try counted · 3 tries per record · 21 bookings ≈ 12 min of loading bar, from zero on every start
+    status: fixed
+    risk: low
+    tests:
+      - file: test/core/offline_first/queue/queue_batch_test.dart
+        name: an unreachable server pauses the whole batch after three rounds, not three per row
+      - file: test/core/offline_first/queue/queue_batch_test.dart
+        name: an offline-paused batch goes up again as one request on reconnect
   - id: E-OFF-36
     group: The outbox
     title: Edit while the same record is being sent
