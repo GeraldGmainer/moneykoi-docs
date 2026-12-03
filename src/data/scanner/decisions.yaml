@@ -269,4 +269,14 @@ items:
       - *Slower* goes with the next reading at normal speed (D-SCN-26 said only when it comes)
       - not taken: b) a speed bar · e) a tick per good reading
     related: [R-SCN-34, D-SCN-26, D-SCN-25]
-
+  - id: D-SCN-30
+    question: "Scanner: should a QR that is a web link still be opened?"
+    status: decided
+    date: 2026-12-03
+    answer: |
+      - **a) never open a link** (Gerald): the receipt's own RKSV code is read every time and wins over what OCR read
+      - a) never open · RKSV data written into the link itself is still read, offline
+      - b) skip known survey sites only (qualtrics.com, fast-insight.com) · a new survey site would be opened until listed
+      - c) keep opening every link once per scan
+      - why: all 7 link QRs in the 146 corpus receipts are feedback surveys (BILLA joe club ×5, McDonald's ×2), none held receipt data · each one sent a request to the survey site and paused the QR reading up to 4 s
+    related: [E-SCN-02, E-SCN-87, R-SCN-02]

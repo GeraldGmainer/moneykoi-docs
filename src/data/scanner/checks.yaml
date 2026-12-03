@@ -53,7 +53,7 @@ groups:
       - id: C-SCN-024
         text: "Hover too far and too fast in turns → the hint changes within ~2 s, never stuck on the first one · no flicker"
       - id: C-SCN-025
-        text: "Receipt whose QR is a web link, one *Capture*, slow network → shutter spins ≤ 4 s → review with the code's total, date, shop · offline: the print's values"
+        text: "Receipt whose QR is a web link, one *Capture*, slow network → shutter spins ≤ 4 s → review with the code's total, date, shop · offline: the print's values · since 2026-12-03 links are never opened (D-SCN-30): no spin, the print's values"
       - id: C-SCN-026
         text: "Open the scanner → gallery button at once → back out of the picker → preview live, rows tick without a *Capture*"
       - id: C-SCN-027
@@ -95,4 +95,4 @@ groups:
       - id: C-SCN-045
         text: "The hints, checked 2026-11-18 on the Nothing 3a: frame red and three taps when too fast · orange *Slower* · no text on a normal scan · open after the last changes: *Slower* gone with the next normal reading · arrow on to the end before any yellow mark · *Keep going up to the store name* on a scan from the foot · the discount note in the review"
       - id: C-SCN-046
-        text: "McDonald's receipt (QR under the store name) · start on that QR → shop *McDonald's* and the date at once, hint to go down to the total · on to *INNEN TOTAL* and hold still → ends, one *Dining* booking at the printed total · a McDonald's QR that carries amounts ends the scan on the QR alone (E-SCN-87)"
+        text: "McDonald's receipt (QR under the store name) · start on that QR → shop *McDonald's* and the date at once, hint to go down to the total · on to *INNEN TOTAL* and hold still → ends, one *Dining* booking at the printed total · a McDonald's QR that carries amounts ends the scan on the QR alone · BILLA with its joe club survey QR in view: rows keep ticking, no pause, online and in flight mode alike (E-SCN-87, D-SCN-30)"
