@@ -43,3 +43,12 @@ items:
       - index: if the whole-book read or a budget window costs > ~20 ms, a query hint, no migration
       - Cloud book: if the re-read after the next pull is visible in C-OFF-042, small pulls patch the list too
     related: [C-OFF-040, C-OFF-042]
+  - id: D-OFF-4
+    question: What does the loading bar do while the network is dead?
+    status: decided
+    date: 2026-12-03
+    answer: |
+      - **bar follows server reach**: off after a request that can't reach the server · back once one gets through
+      - retries and timings unchanged · only the bar
+      - not chosen: bar only for work the user waits on (pull-to-refresh, first load) · hide while offline + fewer retries (the bar never showed while the phone reported offline anyway)
+    related: [R-OFF-72, E-OFF-47]

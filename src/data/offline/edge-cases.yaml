@@ -223,6 +223,19 @@ items:
         name: an unreachable server pauses the whole batch after three rounds, not three per row
       - file: test/core/offline_first/queue/queue_batch_test.dart
         name: an offline-paused batch goes up again as one request on reconnect
+  - id: E-OFF-47
+    group: The outbox
+    title: Loading bar almost always on without internet
+    when: Wi-Fi or mobile data on · nothing gets through (weak signal, train, dead Wi-Fi) or the connection keeps dropping
+    then: |
+      - fixed 2026-12-03 · bar off after the first failed request · on again once one gets through (R-OFF-72)
+      - was: each pull hung up to 60 s, three times · new pulls on a timer, every resume and every reconnect · bar on nearly nonstop
+      - the phone's own "online" only means Wi-Fi or mobile data is up
+    status: fixed
+    risk: low
+    tests:
+      - file: test/core/remote_loading/remote_loading_test.dart
+        name: a miss while a request runs hides the bar, a request that gets through shows it again
   - id: E-OFF-36
     group: The outbox
     title: Edit while the same record is being sent

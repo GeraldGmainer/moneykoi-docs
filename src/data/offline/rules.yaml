@@ -541,3 +541,21 @@ items:
         name: a pending delete says "deleting"
       - file: test/core/offline_first/entity_meta/entity_meta_cubit_test.dart
         name: when the push lands it re-reads the row by id and shows the server timestamps
+  - id: R-OFF-72
+    group: What you see
+    title: The loading bar stays off while the server can't be reached
+    text: |
+      - the thin loading bar = a pull or a send is running
+      - a request that can't reach the server → bar off · retries keep running without it
+      - a request that gets through → bar back for what is still running
+      - phone online by Wi-Fi or mobile data alone doesn't bring it back · only an answer from the server does
+      - first try after an app start still shows it
+    source: OFFLINE_FIRST §5
+    related: [D-OFF-4, E-OFF-47]
+    tests:
+      - file: test/core/remote_loading/remote_loading_test.dart
+        name: after a request that missed the server, requests run without the bar until one gets through
+      - file: test/core/offline_first/sync_manager/sync_manager_paging_test.dart
+        name: a page lost to a dead network turns the loading bar off, the page that lands turns it on
+      - file: test/core/offline_first/queue/queue_batch_test.dart
+        name: a push lost to a dead network turns the loading bar off, a push that lands turns it on
