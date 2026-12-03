@@ -12,14 +12,14 @@ items:
     group: The flow
     title: One live scan, then review
     text: |
-      1. **Read**: hover top to bottom · every frame and every *Capture* still go into one receipt · a row counts once seen twice (a still: once) · RKSV / TSE QR gives total and date exactly
+      1. **Read**: hover top to bottom · every frame and every *Capture* still go into one receipt · a row counts once seen twice (a still: once) · RKSV / TSE QR gives total and date exactly · a QR whose amounts are all 0,00 (McDonald's since 2026-07) gives shop and date, the total is read off the paper (E-SCN-87)
       2. **Photo**: optional, when no still was taken · *Without photo*
       3. **Review**: fix · merge · categorize · *Save*
     source: SCANNER §1, §4.37
     related: [R-SCN-11, R-SCN-25]
     tests:
       - file: test/features/receipt/bloc/scanner_cubit_live_test.dart
-        name: a QR code gives the total the rows never showed, and a zero-total code is ignored
+        name: a QR code gives the total the rows never showed, and a code without amounts gives none
   - id: R-SCN-04
     group: The flow
     title: Shop parsers + a generic one
