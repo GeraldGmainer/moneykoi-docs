@@ -41,6 +41,12 @@ gerald:
     note: "share sheet on Android + iPhone · by Dec 5 · build 46 carries the PDF import"
   - ref: T-DATA-21
     note: "two banks proven · every other real PDF helps"
+  - section: "Statement PDF · built Dec 2"
+  - text: "Decide: statements and the one-row route in 2.3.0 or later (D-DATA-134)"
+  - ref: T-DATA-23
+    note: "by Dec 5 when D-DATA-134 keeps them in build 46"
+  - ref: T-DATA-22
+    note: "no statement of an own bank checked yet"
 agents:
   - section: "App 2.2.1 · share, reassurance, checklist line"
   - text: "Android share target · CSV labels only (D-DATA-57)"
@@ -107,7 +113,13 @@ agents:
     done: 2026-12-02
   - text: "A PDF in another currency opens the form in that currency · app (D-DATA-128)"
     done: 2026-12-02
-  - text: "Read a statement or booking list from a PDF · not built (R-DATA-129)"
+  - text: "Read a statement PDF row by row into the list import · app (D-DATA-130)"
+    done: 2026-12-02
+  - text: "A file of one new booking opens the booking form · app (D-DATA-131)"
+    done: 2026-12-02
+  - text: "Web: bank PDFs through pdf.js, one new booking into the add page (D-DATA-133)"
+    done: 2026-12-02
+  - text: "Fix: Scotiabank's first rows, a closing read from a summary (E-DATA-183, E-DATA-184)"
   - section: "2.3.1 · Dec 13"
   - ref: T-BKG-14
     note: "any credit can be a refund from the picker (D-DATA-117)"

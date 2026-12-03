@@ -2294,9 +2294,9 @@ items:
     group: Booking PDF
     title: A bank's PDF of one booking becomes a booking
     text: |
-      - built 2026-12-02 (D-DATA-120) · app only · ships in 2.3.0, build 46 (D-DATA-129)
+      - built 2026-12-02 (D-DATA-120) · ships in 2.3.0, build 46 (D-DATA-129) · the web since 2026-12-02, without the file (R-DATA-138)
       - the import page takes a PDF like any file: *Choose file*, Android's share sheet, iOS *Open in Money Koi* (R-DATA-135) · no menu entry of its own · the same in *Import bookings* and the bank import
-      - the start screen says it: *A bank's PDF of one booking becomes a booking with the file attached*
+      - the start screen says it: *A bank's PDF becomes bookings: one booking opens with the file attached, a statement opens as a list* (since 2026-12-02)
       - read: day, amount, money out or in, the other side's name, the purpose, the account (R-DATA-130)
       - then the **usual booking form opens filled**: date, amount, name, account, the guessed category · the PDF already in the files card
       - *Save* books it · × asks before it drops the file · every field can be changed first
@@ -2319,19 +2319,19 @@ items:
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
         name: a file added in the form is not granted along with the one handed in
     checks: [C-DATA-161, C-DATA-162, C-DATA-164]
-    related: [D-DATA-120, R-DATA-129, R-DATA-130, R-DATA-134, R-BKG-72]
+    related: [D-DATA-120, R-DATA-129, R-DATA-130, R-DATA-134, R-DATA-140, R-BKG-72]
   - id: R-DATA-129
     group: Booking PDF
-    title: One booking, a list, or nothing
+    title: One booking, a statement, or nothing
     text: |
       - the app looks at the PDF and says which of three it is
       - **one booking**: an amount and a day under labels, at most one booked row, nothing that marks a statement → the booking form (R-DATA-128)
-      - **a list**: a balance line (*Alter Saldo*, *Kontostand* …), a heading with a column for each way (*Soll / Haben*, *Belastung / Gutschrift*), or more than one booked row → *A list of bookings* · *A statement or a list of bookings as PDF can't be read yet. The bank's CSV or Excel export works.* · *Choose another file*
-      - a list is told apart so that it never becomes one wrong booking · reading lists is not built
+      - **a list**: a balance line (*Alter Saldo*, *Kontostand* …), a heading with a column for each way (*Soll / Haben*, *Belastung / Gutschrift*), or more than one booked row → its table is read row by row into the list import (R-DATA-140, since 2026-12-02)
+      - a list is told apart so that it never becomes one wrong booking · no table found in it → *A list of bookings* · *No table of bookings found in this PDF. The bank's CSV or Excel export works.* · *Choose another file*
       - **nothing**: no amount or no day, a scan, a file that does not open → *No booking found in this PDF* · *A booking is read from its date and amount* · button *New booking with this file* (D-DATA-126): the empty booking form with the PDF in its files card
       - a scan says *This PDF holds a picture and no text* · no text recognition here
-      - at most the first 12 pages are read
-    source: BOOKING_IMPORT §21
+      - at most the first 40 pages are read (12 until 2026-12-02)
+    source: BOOKING_IMPORT §21, §21a
     tests:
       - file: test/features/data_import/pdf/import_pdf_layouts_test.dart
         name: several rows under the header of a one-row document
@@ -2350,7 +2350,7 @@ items:
       - file: test/features/data_import/ui/import_pdf_ui_test.dart
         name: 'a scan is told apart: a picture holds no text to read'
     checks: [C-DATA-167]
-    related: [D-DATA-126, E-DATA-157, E-DATA-158, E-DATA-165]
+    related: [D-DATA-126, R-DATA-140, E-DATA-157, E-DATA-158, E-DATA-165]
   - id: R-DATA-130
     group: Booking PDF
     title: What is read from the PDF
@@ -2550,7 +2550,7 @@ items:
     group: Booking PDF
     title: Sizes
     text: |
-      - read: a PDF up to 16 MB, as every import file · its first 12 pages
+      - read: a PDF up to 16 MB, as every import file · its first 40 pages (E-DATA-175)
       - kept on a booking: up to 5 MB, as every file on a booking (R-BKG-74)
       - between the two the booking form opens **without** the file · *The PDF is larger than 5 MB and can't be attached* · the booking can still be saved
     source: BOOKING_IMPORT §21, ATTACHMENTS §1
@@ -2600,11 +2600,142 @@ items:
         name: the code of another currency, before or after, in either case
     checks: [C-DATA-169]
     related: [D-DATA-128, R-BKG-62, R-BKG-63, E-DATA-164, E-DATA-172, E-DATA-173]
+  - id: R-DATA-140
+    group: Statement PDF
+    title: A bank statement as PDF becomes a list import
+    text: |
+      - built 2026-12-02 (D-DATA-130) · app and web (R-DATA-138) · in 2.3.0 unless held back (D-DATA-134)
+      - the import takes it like any file: *Choose file*, the share sheet, *Open in Money Koi* (R-DATA-135) · *Import bookings* and the bank import alike
+      - its table is read row by row (R-DATA-142) → **the list import, as for a CSV**: the account found or asked, the overview, the questions, *Import*, the result
+      - no *Columns* step: the reader made the columns · *Check the columns* in the overview's menu still opens them
+      - as for a CSV: the re-import key (the same statement twice → *Already in the book*) · the ±3-day duplicate check · *Undo import* · one of the three free imports · learned payees and saved formats with Pro
+      - the closing balance on the paper goes into the balance compare (R-DATA-90) · not on a card statement: its balance is a debt
+      - a saved format is per bank layout: two banks' statements are two formats
+      - **no file on the bookings** (D-DATA-132)
+      - exactly one new row → the booking form instead (R-DATA-141)
+    source: BOOKING_IMPORT §21a
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: way into the list import, with no Columns step
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: 'a card statement leaves its closing balance out: it is a debt, no account balance'
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: 'statements are two formats: the layout is in the fingerprint'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: a statement is a list with its rows
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: a paper of no table and no booking reads nothing
+    checks: [C-DATA-170, C-DATA-173]
+    related: [D-DATA-130, D-DATA-132, R-DATA-129, R-DATA-141, R-DATA-142, R-DATA-90]
+  - id: R-DATA-141
+    group: Statement PDF
+    title: A file of one new booking opens the booking form
+    text: |
+      - decided 2026-12-02 (D-DATA-131) · a CSV, an Excel file or a statement PDF
+      - after the review, **exactly one row**, new to the book, into an account of the book, no transfer, no split, not pending at the bank, not ignored → the booking form, filled: date, amount, text, account, the guessed category
+      - **the file is in its files card**, without Pro: the import pays for it, as for a booking PDF (R-DATA-134) · a type a booking cannot hold → the form opens without it and says why
+      - the booking keeps the row's re-import key: the next file of that bank finds it as *Already in the book*, not as a possible duplicate
+      - *Save* → one of the three free imports · × → the import starts again, nothing counted
+      - two rows or more, a transfer, a pending row, a new account, a possible duplicate → the list import as before
+      - a row in another currency opens in that currency (R-DATA-139)
+      - web: the add page, without the file (R-DATA-138)
+    source: BOOKING_IMPORT §21a
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a CSV of one new booking opens the booking form with the file and the row
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: saved, the import counts once; closed, the wizard starts again
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a row pending at the bank, a transfer, or two rows keep the list
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: 'a new account for the file keeps the list: the form books into accounts the book has'
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a file the form cannot keep still opens it, and says why
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: one row of a statement opens the booking form with the PDF
+    checks: [C-DATA-171, C-DATA-172, C-DATA-173]
+    related: [D-DATA-131, R-DATA-134, R-DATA-138, R-DATA-140, E-DATA-179, E-DATA-180, R-BKG-73]
+  - id: R-DATA-142
+    group: Statement PDF
+    title: How a statement is read
+    text: |
+      - **no template per bank**: a heading row names the columns, the rest follows from where a word or figure stands · English and German heading words
+      - **heading row**: at least three known headings with a day and a money column (*Buchungstag … Soll Haben*, *Date … Paid out Paid in Balance*, *WITHDRAWALS DEPOSITS BALANCE*) · repeated on each page
+      - **rows**: a day starts one · text lines under it continue it · a figure without a day joins the row above (UK papers print the day once) · balance lines (*Opening*, *Balance carried forward*) are no bookings · a total line or the closing balance ends the table
+      - **money out or in**, the first that speaks: the column (*Soll / Haben*, *Debit / Credit*, *Paid out / Paid in*) · the printed sign (`-`, `CR` / `DR`, brackets) · the section (*Deposits*, *Withdrawals*) · the step of the running balance
+      - **card statement** (*credit limit*, *minimum payment* …): a purchase is money out, a payment money in, whatever sign the paper prints
+      - **days without a year** take the statement period's · day or month first decided by the period
+      - **proof**: the rows add up from the opening to the closing balance, or every running balance printed agrees · a statement without either is read but not checked (E-DATA-177)
+      - a row nothing gives a side is left out, never guessed (E-DATA-174)
+      - at most 40 pages (E-DATA-175)
+    source: BOOKING_IMPORT §21a
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a German statement: Soll and Haben columns, days without a year, text over two lines, old and new balance'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a UK statement: the day printed once for its rows, paid out and paid in, a running balance'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a US statement: one signed amount column, the side from its sign'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'sections: Deposits and Withdrawals under the same headings give the side'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a card statement: a purchase is money out, a payment money in, though the paper prints the payment negative'
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'two pages: the heading again on the next page, the carried balance no booking'
+    related: [D-DATA-130, R-DATA-140, R-DATA-143, E-DATA-174, E-DATA-175, E-DATA-176, E-DATA-177, E-DATA-178]
+  - id: R-DATA-143
+    group: Statement PDF
+    title: Which banks · 36 sample statements checked, 86 later
+    text: |
+      - **checked** (public sample statements, 2026-12-02): Ally Bank · ANZ · Barclays · BMO · Capital One · Chase · Chime · Comerica · Deutsche Bank · Fidelity Bank · First Direct · Go2bank · GoTyme · Green Dot · Halifax · Heritage Bank · HSA Bank · iFAST Global Bank · ING · Marcus · Metro Bank · N26 · Prosperity Bank · Revolut · SBI · Schwab · Sogexia · Standard Chartered · Starling · Synchrony · The Co-operative Bank · UBS · USAA · Virgin Money · Webster Bank · Westpac
+      - checked = the rows add up from the opening to the closing balance, or every running balance agrees and the sample itself is at fault (ANZ, Metro Bank, UBS: their own summaries disagree with their tables)
+      - a running balance cannot show a row missed at the very start or end: only the opening and closing can (E-DATA-183)
+      - **none of Gerald's own banks yet**: no ELBA or DKB statement PDF in the corpus (T-DATA-22)
+      - **later**, each with its reason in the corpus README: 5 scans (no text recognition) · 6 in other languages (French, Italian, Portuguese, Romanian) · 3 with a broken or doubled text layer · 5 African banks (Gerald) · 22 with no table found · 18 without a balance to check by · 24 whose balances disagree with the rows read · 3 moved on 2026-12-03: Scotiabank's first rows missed (E-DATA-183), HDFC's and Woodforest's closing balance misread (E-DATA-184)
+      - a statement of a bank not listed is read when its headings are among the known words · else *A list of bookings* with the hint to use the CSV
+      - the web reads the same files with the same results (R-DATA-138)
+    source: BOOKING_IMPORT §21a
+    tests:
+      - file: test/features/data_import/corpus/import_pdf_corpus_test.dart
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-corpus.test.ts
+        repo: web
+    related: [D-DATA-130, R-DATA-142, T-DATA-22, R-DATA-136, E-DATA-183, E-DATA-184]
   - id: R-DATA-138
     group: On the web
-    title: "Web: no booking PDF"
+    title: "Web: bank PDFs, without the file"
     text: |
-      - app only since 2026-12-02 · the web import reads CSV and `.xlsx`
-      - a file added to a booking on the web is its own open task (T-BKG-16)
-    source: BOOKING_IMPORT §21
-    related: [R-DATA-128, T-BKG-16]
+      - since 2026-12-02 on web `main`, not deployed (D-DATA-133) · app only before
+      - the app's readers, ported rule for rule · the PDF is read in the browser, never sent anywhere
+      - a statement → the web's list import, its rows as a CSV's (R-DATA-140)
+      - a booking PDF, and any file of one new booking (CSV, Excel, PDF) → the add page, filled: day, amount, note (cut at a word to 20 characters), side, account, category · the re-import key is saved with the first booking saved there (R-DATA-141)
+      - **no file on the booking**: the web has no files on a booking (T-BKG-16)
+      - a booking PDF that does not say the way → the add page at once, the side left to choose · in another currency than the book → without the amount (E-DATA-182)
+      - a scan, no table, nothing read → *No table of bookings found in this PDF. The bank's CSV or Excel export works.*
+      - the values reach the add page in memory only, never in the address or the browser's storage (names and IBANs)
+      - another PDF engine than the app's: a saved format of First Direct or Halifax statements is not recognized across (E-DATA-181)
+    source: IMPORT_WEB §4.31, BOOKING_IMPORT §21a
+    tests:
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a statement: the list import, its table read as signed rows and the closing balance in the preamble'
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a booking paper that does not say its side: the booking form, the side left to ask'
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a booking paper in another currency than the book: the form without the figure'
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a paper of no booking: the no-table message'
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a file of one new booking opens the booking form with its values and import key, never in the URL (D-DATA-131)
+      - file: src/app/(main)/add/page.handoff.test.tsx
+        repo: web
+        name: opens on the file’s day, amount, note, account and category, and writes its import key on that booking only
+      - file: src/app/(main)/add/page.handoff.test.tsx
+        repo: web
+        name: reads nothing from memory without the import mark in the address
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-corpus.test.ts
+        repo: web
+    related: [D-DATA-133, R-DATA-128, R-DATA-140, R-DATA-141, T-BKG-16, E-DATA-181, E-DATA-182]

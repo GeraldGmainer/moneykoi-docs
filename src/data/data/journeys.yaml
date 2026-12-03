@@ -517,6 +517,45 @@ items:
         name: by hand is not offered for it
     checks: [C-DATA-167]
     related: [D-DATA-126, R-DATA-129]
+  - id: J-DATA-40
+    group: Statement PDF
+    title: Imports a bank statement PDF
+    from: any plan with a free import left, a month's statement PDF of a German or English bank
+    steps:
+      - "import › *Choose a CSV or Excel file* → the statement PDF · or share it from the bank app"
+      - "*Reading the file…* → the account found or asked · no *Columns*"
+      - "the overview: *Ready* · *Open* · *Left out* · the questions as for a CSV"
+      - "*Import bookings (n)*"
+    result: "the statement's bookings in the book · the balance compare against the closing balance on the paper · no file on the bookings"
+    note: "the same statement again → its rows *Already in the book* (D-DATA-130, D-DATA-132)"
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: way into the list import, with no Columns step
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a statement: the list import, its table read as signed rows and the closing balance in the preamble'
+    checks: [C-DATA-170, C-DATA-173]
+    related: [D-DATA-130, R-DATA-140, R-DATA-142]
+  - id: J-DATA-41
+    group: Statement PDF
+    title: A file of one new booking
+    from: a CSV export of one day with one booking, or a statement PDF with one row
+    steps:
+      - "import › *Choose a CSV or Excel file* → the file"
+      - "the booking form opens filled · the file in the files card"
+      - "check the category → *Save*"
+    result: "one booking with its file · *n of 3 free imports left* · next month's CSV finds it *Already in the book*"
+    note: "two rows, a transfer, a pending row or a new account → the overview as before (D-DATA-131) · web: the add page, without the file"
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a CSV of one new booking opens the booking form with the file and the row
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: saved, the import counts once; closed, the wizard starts again
+      - file: src/app/(main)/bookings/import/page.test.tsx
+        repo: web
+        name: a file of one new booking opens the booking form with its values and import key, never in the URL (D-DATA-131)
+    checks: [C-DATA-171, C-DATA-172, C-DATA-173]
+    related: [D-DATA-131, R-DATA-141]
   - id: J-DATA-21
     group: CSV in & out
     title: Exports bookings

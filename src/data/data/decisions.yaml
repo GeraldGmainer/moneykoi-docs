@@ -1281,3 +1281,49 @@ items:
       - offered: a) 2.3.0 once T-DATA-20 passed, switched off on a fail · b) 2.3.1 behind a switch · c) 2.3.0 with *Choose file* only
       - still not run on a device: the share sheet on Android and iPhone (T-DATA-20) · real PDFs of two banks only (T-DATA-21)
     related: [T-DATA-20, T-DATA-21, D-DATA-127, D-PLAT-41]
+  - id: D-DATA-130
+    question: "Statement PDF · a bank's PDF of many bookings: which files are read now, which later?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - Gerald asked for it on 2026-12-02: most bank PDFs hold many bookings, read them as the CSV is read · German and English banks first · African banks later (his words)
+      - **a) scans, other languages and broken text later** (Gerald, 2026-12-02) · plus every file whose balances do not add up after a real attempt, named per file
+      - offered: b) French, Italian and Portuguese headings now too · c) only scans later, every language and broken text tried now
+      - built 2026-12-02 (R-DATA-140, R-DATA-142) · 39 sample statements checked, 83 parked with their reason (R-DATA-143)
+    related: [R-DATA-140, R-DATA-142, R-DATA-143, D-DATA-131, D-DATA-132, D-DATA-133]
+  - id: D-DATA-131
+    question: "Import · a file of one booking: the booking form or the list import?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) by count, keep the key** (Gerald, 2026-12-02) · a CSV or statement PDF with exactly one new row → the booking form with the file attached · many rows → the list import · the saved booking carries the row's re-import key
+      - offered: b) by count, no key (Gerald's first wording: the next overlapping CSV would show that booking as a possible duplicate) · c) only PDFs by count, a CSV always through the list import
+      - built 2026-12-02 · R-DATA-141 · a booking PDF (one booking, no table) keeps its own way (R-DATA-128)
+    related: [R-DATA-141, R-DATA-128, D-DATA-132]
+  - id: D-DATA-132
+    question: "Import · many rows from one file: is the file kept with the bookings?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **a) no file on list imports** (Gerald, 2026-12-02, his own lean) · no migration, no shared file · a list import needs no Pro files
+      - offered: b) one shared file every booking links to (a new table on the phone and the server, deleted with its last booking, counted in the three files, Pro) · c) a copy on every booking (60 rows = 60 uploads, one of three slots on each)
+      - the booking form route of one row keeps attaching its file (D-DATA-131)
+    related: [R-DATA-140, D-DATA-131, R-BKG-73]
+  - id: D-DATA-133
+    question: "Web · how does the web read bank PDFs?"
+    status: decided
+    date: 2026-12-02
+    answer: |
+      - **c) full parity** (Gerald, 2026-12-02) · pdf.js and a rule-for-rule port of the app's readers · a statement into the web's list import · a booking PDF and any file of one new booking into the add page, filled, with the re-import key · without the file: the web has no files on a booking
+      - offered: a) every PDF into the web's list import, one row or many (recommended: the add page cannot keep the file) · b) statements only, a booking PDF read in the app
+      - built 2026-12-02 on web `main` (R-DATA-138) · the hand-off to the add page stays in memory, never in the address or the browser's storage (names and IBANs)
+    related: [R-DATA-138, D-DATA-131, E-DATA-181, E-DATA-182]
+  - id: D-DATA-134
+    question: "Statement PDF and the one-row route · ship in 2.3.0 (build 46, Dec 6)?"
+    status: open
+    answer: |
+      - both are on app `main` since 2026-12-02 (`3db242ccd`), so build 46 carries them unless held back · no switch
+      - changes for everyone: a statement PDF is read instead of *can't be read yet* · a CSV of one new row opens the booking form instead of the overview
+      - not run on a device: C-DATA-170 … 172 (T-DATA-23) · proven on 39 public sample statements, none of Gerald's own banks (T-DATA-22)
+      - the web is on web `main`, not deployed
+    related: [D-DATA-129, D-DATA-130, D-DATA-131, T-DATA-22, T-DATA-23, D-PLAT-41]

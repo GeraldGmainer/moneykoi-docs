@@ -1836,3 +1836,136 @@ items:
       - file: test/features/data_import/pdf/import_pdf_tokens_test.dart
         name: the code of another currency, before or after, in either case
     related: [R-DATA-139, D-DATA-128]
+  - id: E-DATA-174
+    group: Statement PDF
+    title: A statement row nothing gives a side
+    when: "a statement with one unsigned amount column, no *Deposits* / *Withdrawals* sections and no running balance"
+    then: |
+      - the row is left out, never guessed: money out booked as money in would be worse
+      - the statement reads short and nothing on the page says so · the balance compare after the import shows the gap
+      - none among the checked samples
+    status: known-issue
+    risk: low
+    related: [R-DATA-142]
+  - id: E-DATA-175
+    group: Statement PDF
+    title: A statement of more than 40 pages
+    when: a year's statement with daily rows runs past 40 pages
+    then: |
+      - pages after the 40th are not read · the bookings stop there, nothing says so
+      - the balance compare against the closing balance shows the gap · the bank's CSV of the year has no such limit
+    status: known-issue
+    risk: low
+    related: [R-DATA-142, R-DATA-137]
+  - id: E-DATA-176
+    group: Statement PDF
+    title: Two accounts in one statement
+    when: "a statement holding a checking and a savings part (the Bank of America sample)"
+    then: |
+      - both parts are read into the same rows and imported into one account
+      - the overview shows every row before *Import* · the balance compare does not match
+      - reading one account per part is not built
+    status: known-issue
+    risk: medium
+    related: [R-DATA-142]
+  - id: E-DATA-177
+    group: Statement PDF
+    title: A statement with no balance to check by
+    when: the paper prints neither an opening and closing balance nor a running balance
+    then: |
+      - the rows are read and imported, nothing proves they are complete · no balance compare
+      - 18 such samples are in `later/`: read, never checked
+    status: known-issue
+    risk: low
+    related: [R-DATA-142, R-DATA-143]
+  - id: E-DATA-178
+    group: Statement PDF
+    title: A credit card statement
+    when: "a statement that names a *credit limit* or a *minimum payment*"
+    then: |
+      - a purchase is money out, a payment money in, whatever sign the paper prints
+      - its closing balance is a debt, not the account's money: no balance compare
+      - imported into the account the user picks, as any file
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
+        name: 'a card statement: a purchase is money out, a payment money in, though the paper prints the payment negative'
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: 'a card statement leaves its closing balance out: it is a debt, no account balance'
+    related: [R-DATA-140, R-DATA-142]
+  - id: E-DATA-179
+    group: Statement PDF
+    title: One row that stays a list
+    when: "a file of one row that is a transfer, pending at the bank, a possible duplicate, ignored, or meant for a new account"
+    then: |
+      - the overview as before, not the booking form: the form cannot ask a transfer's other account, a duplicate's answer or create an account
+      - no file on that booking (D-DATA-132)
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a row pending at the bank, a transfer, or two rows keep the list
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: 'a new account for the file keeps the list: the form books into accounts the book has'
+    related: [R-DATA-141, D-DATA-131]
+  - id: E-DATA-180
+    group: Statement PDF
+    title: A file of one booking the booking cannot hold
+    when: the file of a one-row import is over 5 MB or of a type a booking does not take
+    then: |
+      - the booking form opens all the same, without the file, and the reason shows: *The file is larger than 5 MB* · *This file type is not supported. Images, PDF, DOCX, XLSX, ODT, TXT, CSV and EML work.*
+      - the booking saves with its re-import key
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: a file the form cannot keep still opens it, and says why
+    related: [R-DATA-141, R-BKG-74]
+  - id: E-DATA-181
+    group: Statement PDF
+    title: A statement's saved format between phone and web
+    when: "a First Direct or Halifax statement's format saved on the phone, the next statement imported on the web, or the reverse"
+    then: |
+      - not recognized as that format: the account is asked again
+      - the two PDF engines split those banks' heading words differently (Halifax: the web also sees *Money In*), and the headings are part of the format
+      - the rows read the same on both
+    status: known-issue
+    risk: low
+    related: [R-DATA-138, D-DATA-133]
+  - id: E-DATA-182
+    group: Statement PDF
+    title: "Web: a booking PDF in another currency"
+    when: on the web, a booking PDF in CHF, the book in EUR
+    then: |
+      - the add page opens without the amount: the web form keeps no other currency
+      - typed by hand · the app opens the same PDF in CHF (R-DATA-139)
+    status: known-issue
+    risk: low
+    tests:
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: 'a booking paper in another currency than the book: the form without the figure'
+    related: [R-DATA-138, R-DATA-139, D-DATA-133]
+  - id: E-DATA-183
+    group: Statement PDF
+    title: Rows missed at the start of a statement
+    when: "a statement whose first rows print the amount on a line of its own (the Scotiabank sample, Jan 3 – 8)"
+    then: |
+      - those rows are not read · the reading starts with the next row
+      - every running balance still agrees, only the opening shows the gap · the balance compare after the import shows it when the account was right before
+      - found 2026-12-03 · the sample moved to `later/` · a fix needs app and web
+    status: known-issue
+    risk: medium
+    related: [R-DATA-142, R-DATA-143, D-DATA-134]
+  - id: E-DATA-184
+    group: Statement PDF
+    title: A closing balance misread from a summary table
+    when: "the closing balance stands in a summary table, the figures a line under the headings (HDFC: *Opening Balance … Closing Bal*; Woodforest: *BALANCE FORWARD … CLOSING BALANCE*)"
+    then: |
+      - another figure is taken as the closing: HDFC 29,064.95 for the printed 7,194.94, Woodforest the forward balance · the rows are right
+      - the result's balance compare then says the book does not match the bank though it does · a correction from it in the balance check would be wrong
+      - found 2026-12-03 · both samples moved to `later/` · a fix needs app and web
+    status: known-issue
+    risk: medium
+    related: [R-DATA-140, R-DATA-142, R-DATA-90, D-DATA-134]

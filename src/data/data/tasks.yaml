@@ -215,8 +215,8 @@ items:
     detail: |
       - proven on a real file today: DKB web, Mein ELBA app · every other layout is researched (R-DATA-136)
       - a booking PDF of any other bank (own accounts, family, testers) → `moneykoi-imports/inbox/` · never into an app or web repo
-      - then the command: it reads each PDF and prints what was found, skipping those without an expectation · wrong or *No booking found* → hand the file name to an agent
-      - right → record it: the same command with `IMPORT_CORPUS_RECORD=1` in front writes `<name>.expect.json` beside the PDF, IBANs masked
+      - then hand it to an agent: it reads each file, records `<name>.expect.json` beside it (IBANs masked) and moves it to its bank's folder, or to `later/` with the reason in the corpus README
+      - the command re-reads every sorted file against its expectation · since 2026-12-02 it skips `inbox/` and `later/`: a new file shows only once sorted
       - most wanted: Sparkasse, ING, Commerzbank, N26, George, BAWAG / easybank, Bank Austria, a Swiss bank
     command: |
       cd ~/Projects/moneykoi/moneykoi-app
@@ -234,3 +234,21 @@ items:
     command: |
       cd ~/Projects/moneykoi/moneykoi-app
       TZ=Europe/Vienna .fvm/flutter_sdk/bin/flutter test test/features/data_import/corpus/import_corpus_test.dart
+  - id: T-DATA-22
+    title: Statement PDF · the own banks' statements into the private corpus
+    owner: gerald
+    detail: |
+      - the 36 checked statements are public samples (R-DATA-143) · none of the own banks: no Mein ELBA, DKB or George statement PDF yet
+      - a month's statement PDF of each own account, a credit card's too → `moneykoi-imports/inbox/` · never into an app or web repo
+      - then hand them to an agent as in T-DATA-21: read, checked against the paper's balances, recorded, sorted
+      - most wanted: Raiffeisen Mein ELBA, DKB giro and Visa, Erste George, Sparkasse
+    related: [R-DATA-143, D-DATA-130, T-DATA-21]
+  - id: T-DATA-23
+    title: Statement PDF and files of one booking · device and browser pass
+    owner: gerald
+    detail: |
+      - built 2026-12-02 (D-DATA-130, D-DATA-131) · never run on a phone or in a browser · the web build passed with the PDF reader's worker in it
+      - phone, release build: C-DATA-170 … 172 · web (`npm run dev` or after a deploy): C-DATA-173
+      - watch for: a statement read short (rows and total against the paper), the closing balance in the result against the paper (E-DATA-184), the one-row form without its file, a free import counted after ×
+      - before build 46 when D-DATA-134 keeps both in 2.3.0
+    related: [D-DATA-134, R-DATA-140, R-DATA-141, R-DATA-138]
