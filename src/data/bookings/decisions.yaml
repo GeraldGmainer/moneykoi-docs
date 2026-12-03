@@ -622,3 +622,12 @@ items:
       - b) keep the bar and add it to the ⋮ menu · two taps, hidden · c) the labelled bar under the amount · every new form ~70 dp lower
       - same day: *Split across categories* moved right under the form, above *Refund* (D-BKG-61)
     related: [D-BKG-61, R-BKG-55, C-BKG-087]
+  - id: D-BKG-78
+    question: "Booking form · *Split* and *Add file* in the ⋮ menu too? And where does *Split* go in the category picker?"
+    status: decided
+    date: 2026-12-03
+    answer: |
+      - **no ⋮ entries · in the picker *Split* becomes an icon between the search field and the view options** (Gerald, 2026-12-03) · he had not seen the last row of the list and did not want it on top
+      - the icon stays while searching · the booking form's bar under the form keeps the label, so the icon is learned there
+      - turned down: ⋮ copies of *Split* and *Add file* (hidden, a file added there lands in a card out of sight) · *Split* only in ⋮
+    related: [D-BKG-77, R-BKG-55, C-BKG-087]

@@ -1233,7 +1233,7 @@ items:
     title: One row, several bookings
     text: |
       - Pro · **laid out like the booking form's split** (D-DATA-91, 2026-11-26): *Split* with the merge button · a tile per part (category, its text, its amount) → the part's own sheet: amount, category, description, remove · *{n} left to assign* / *{n} over the total* · *Add part*
-      - **where it starts** (2026-11-27, Gerald from the phone): **in the row editor**, by *Split across categories* under the category · only then the parts and *Add part* show · the editor opens from a row that waits for a category by a tap on the row → *Edit row* (D-DATA-116, 2026-11-30; a pencil until then, R-DATA-86) · the last row of the category picker of a single row opens it on its parts · was for a day: a split icon on the row that opened the editor already on its parts · was before: only inside the editor, which a row without a category could not open
+      - **where it starts** (2026-11-27, Gerald from the phone): **in the row editor**, by *Split across categories* under the category · only then the parts and *Add part* show · the editor opens from a row that waits for a category by a tap on the row → *Edit row* (D-DATA-116, 2026-11-30; a pencil until then, R-DATA-86) · the split icon in the category picker of a single row (beside its search, since 2026-12-03; the last row before) opens it on its parts · was for a day: a split icon on the row that opened the editor already on its parts · was before: only inside the editor, which a row without a category could not open
       - a part that still waits for its category reads *Choose a category* in grey · red only said something was wrong before anything was done
       - part 1 starts with the row's **whole amount**, its text and category · *Add part* starts with what is left to assign · every part: its own amount, description, category · since 2026-11-16, before: part 1 = the rest, never typed
       - parts that do not add up: a warning, **never a block** (Gerald, 2026-11-16) · *Import* books the parts as typed → E-DATA-104 · the booking form itself insists on the exact sum
@@ -1276,8 +1276,8 @@ items:
       - Amazon and shop-less PayPal stay one line · their texts are order numbers
       - **a row without a name is a line of its own** (D-DATA-111, 2026-11-30) · was: one *No name* line, one chip booked unrelated rows
       - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · *{n} bookings ⌄* opens its bookings for a pick per row (count and caret one tap target since 2026-11-27)
-      - a line of one booking: a tap on it → *Edit row* · *Ignore* (D-DATA-116) · *Other category* → its picker, ending in *Split* · a chip still answers it
-      - an opened booking of a longer line, bank import: its picker ends in *Split across categories* · the small pencil beside its amount → the row editor (R-DATA-86, R-DATA-99) · the eye → *Ignore* (R-DATA-120)
+      - a line of one booking: a tap on it → *Edit row* · *Ignore* (D-DATA-116) · *Other category* → its picker, with the split icon beside its search · a chip still answers it
+      - an opened booking of a longer line, bank import: its picker offers *Split across categories* (the icon beside its search) · the small pencil beside its amount → the row editor (R-DATA-86, R-DATA-99) · the eye → *Ignore* (R-DATA-120)
       - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
       - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
@@ -1318,7 +1318,7 @@ items:
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: with both sides open one list holds expenses, then income, each under its header (D-DATA-109)
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: 'the triage list: a line of one booking says its date; a long press ignores it, and Other category ends in Split (D-DATA-109)'
+        name: 'the triage list: a line of one booking says its date; a long press ignores it, and Other category offers Split (D-DATA-109)'
       - file: test/features/data_import/vectors/import_flow_cases.json
         name: rows without a name never share a line (D-DATA-111)
       - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
