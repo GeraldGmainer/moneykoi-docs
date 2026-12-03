@@ -110,6 +110,8 @@ groups:
         text: "Web, after T-BKG-12 on dev · *Add booking* → Expense → *Refund* on → `80` → *Clothing* → *Add refund* → row `+$ 80.00` untinted · Summary *Clothing* falls by 80 · open it → `80`, switch on, preview `+` · change to `75` → still a refund · switch off → a 75 expense"
       - id: C-BKG-076
         text: "Web · *Clothing* 100 spent, 150 refunded → Summary row `+$ 50.00`, last, no % · waterfall steps up, closing = balance · Export CSV → `amount -80`, `signed_amount 80` · a new web book has no *Refunds*"
+      - id: C-BKG-087
+        text: "New expense → under the form: *Split into categories*, then *Refund*, then *Attachments* · the refund icon, title and switch line up with the rows of the form · tap *?* → the explanation, switch stays off · tap anywhere → it closes · the currency pill is centred on `0,00`"
   - id: files
     title: Files on a booking
     setup: "after T-BKG-15 · a real Android phone + iPhone · Android emulator 2026-12-02, release build · 077 … 080 and 082 … 084 passed there, also the update from 2.3.0 with its bookings and receipts · 081, 085 and 086 not run there"

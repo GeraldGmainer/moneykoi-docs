@@ -633,7 +633,8 @@ items:
     group: Refunds
     title: The *Refund* switch in the booking form
     text: |
-      - Expense only, right under the amount · the amount is typed as a positive figure
+      - Expense only, below the form: after *Split into categories*, before *Attachments* · the amount is typed as a positive figure
+      - a *?* beside *Refund* explains it in a tooltip · the next tap anywhere closes it
       - *Income* or *Transfer* turns it off · back to *Expense*: off
       - a refund offers no *Split* and no *Make recurring*
       - a refund in another currency: both amounts stored negative
@@ -642,7 +643,9 @@ items:
     related: [D-BKG-61, R-BKG-69]
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
-        name: the Refund switch sits under the amount of an expense only, and leaving Expense turns it off
+        name: the Refund switch sits between Split and Attachments of an expense only, and leaving Expense turns it off
+      - file: test/shared/ui/form/toggle_tile_test.dart
+        name: a tap on the help mark explains and leaves the switch alone
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: a refund offers no Split and no Make recurring, and saves negative
       - file: test/features/booking/domain/booking_refund_test.dart
@@ -654,6 +657,7 @@ items:
     title: Refunds on the web
     text: |
       - *Add booking* and the edit page: *Refund* switch under the amount in Expense mode · the button reads *Add refund* · the edit preview `+` and a *Refund* badge
+      - not like the app since 2026-12-03: the app moved the switch below the form and added a *?* (D-BKG-61)
       - on *Add booking* the switch turns off after each save and on *Reset* · a type change turns it off
       - the in-place amount edit in the list keeps a refund a refund · no *Make recurring* for a refund
       - Summary, tag page and analytics net it · a category below zero reads `+`, sorts last, no share, bar or slice
