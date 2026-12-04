@@ -289,6 +289,7 @@ items:
       - told by what is in the file, never by its name
       - date cells come in as days · amounts as Excel shows them (15 digits) · Japanese furigana left out of names
       - an `.xls` (Excel 97–2003) → *Save it in Excel as .xlsx or CSV first* · a ZIP → *Unzip it first*
+      - a photo or any other binary → *This file can't be read. Choose a CSV, Excel or PDF file.* (E-DATA-190, 2026-12-04)
       - open with / share an `.xlsx` → the import · any other ZIP → the restore
       - web: the same since 2026-11-24
     source: BOOKING_IMPORT §3, IMPORT_WEB §4

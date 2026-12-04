@@ -2006,6 +2006,7 @@ items:
       - *Rest of the expenses*: its count *Applies to 17 bookings* in the title's semi-bold → a plain subtitle like the rows above · it then stood smaller and lighter than them → their size and grey
       - a statement PDF's file row carried the CSV glyph → the PDF glyph (an Excel file the Excel one)
       - *New account*: the name field started at the sheet's edge, the help line under *Balance today* on no column → both on the rows' columns, the name behind a pencil
+      - German *Bereit* row: `13` at the end of one line, *Umbuchungen* on the next → a count stays with its noun
       - *Edit row* › *Split across categories* and the result's *Check balance* stood on columns of their own → on the rows' columns
       - *New account* with the name the app filled in: closing it asked *Unsaved changes* → asks only once something was changed
       - the file's period read *5/15 – 11/6* → *May 15 – Nov 6*
@@ -2023,6 +2024,8 @@ items:
         name: "the file row's glyph names the file's type: a bank statement PDF is no CSV"
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: the name, the type and the balance stand on one column; the help line under the titles
+      - file: test/features/data_import/ui/view_models/import_line_text_test.dart
+        name: "a count of the Ready row stays with its noun: a wrapped line never ends on the number"
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: "Split starts where the category row's icon and title start"
       - file: test/features/data_import/ui/import_pick_flows_test.dart
@@ -2074,3 +2077,20 @@ items:
     tests:
       - file: test/features/data_import/domain/import_account_finder_test.dart
         name: 'each shared case: the signal that answers, or none'
+  - id: E-DATA-190
+    group: Bank import
+    title: A photo picked in the bank import
+    when: "*Import bookings* → the picker opens in Pictures after a scan → a receipt photo (`.jpg`)"
+    then: |
+      - was: read as a table, *receipt1.jpg · 374 rows* and the column step, or *more than 10,000 rows* for a bigger photo · found on the emulator 2026-12-04
+      - fixed 2026-12-04: a file with a NUL byte in its first kilobyte (a photo, any binary) → *This file can't be read. Choose a CSV, Excel or PDF file.* · UTF-16 text starts with its byte-order mark and still reads · app and web alike
+    status: fixed
+    risk: low
+    related: [R-DATA-112]
+    tests:
+      - file: test/features/data_import/domain/import_table_reader_test.dart
+        name: "a photo is no table: refused as unreadable instead of read as hundreds of rows"
+      - file: src/app/(main)/bookings/import/lib/table-reader.test.ts
+        repo: web
+        name: "a photo is no table: refused as unreadable instead of read as hundreds of rows"
+
