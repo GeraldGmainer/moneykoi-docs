@@ -438,3 +438,11 @@ items:
       - c) hold until the import is good · no date · December roadmap slips further
       - scope (Gerald, 2026-11-30): **all 14 import fixes go into build 46** (D-DATA-101 … 114) · Dec 6 moves if they are not done
     related: [T-BKG-01, T-DATA-16, D-PLAT-23]
+  - id: D-PLAT-42
+    question: "Web · ~1.7 MB of JavaScript (gzip) on every first page load: slim it?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) lazy dialogs and fewer icon weights** (Gerald, 2026-12-04, web release QA Q-20) · quick booking, the import picker and ⌘K load on first use, fetched while idle · the domain icons ship only the weights used
+      - measured on a production build: 77–82 files, ~6 MB decoded · ~265 KB gzip the icons in six weights · ~180 KB the three languages · ~105 KB Recharts · ~95 KB the import reader, on pages that use none of them
+      - offered: b) the same plus the inactive languages loaded on demand · c) leave it, repeat visits come from the cache

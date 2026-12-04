@@ -1329,3 +1329,21 @@ items:
       - not run on a device: C-DATA-170 … 172 (T-DATA-23) · proven on 41 public sample statements, none of Gerald's own banks (T-DATA-22)
       - the web is on web `main`, not deployed
     related: [D-DATA-129, D-DATA-130, D-DATA-131, E-DATA-183, E-DATA-184, T-DATA-22, T-DATA-23, D-PLAT-41]
+  - id: D-DATA-135
+    question: "Import · with a payee and a purpose column, which text does a booking show?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) the payee first, a purpose cleaned of bank prefixes** (Gerald, 2026-12-04, web release QA Q-8) · changes D-DATA-115 · app first, the web follows with the shared vectors
+      - the payee column when the file has one and the row fills it · else the purpose without known prefixes (*Kartenzahlung*, *Card Purchase dd/mm*, *Payment Reference/E2E-Ref.*)
+      - found: George CSV *Kartenzahlung BILLA*, *Kartenzahlung* alone for a café · Chase PDF *Card Purchase 01/09* · Deutsche Bank PDF *Payment Reference/E2E-Ref. …*
+      - offered: b) payee first only (PDFs without a payee column keep the prefixes) · c) keep D-DATA-115
+    related: [D-DATA-115]
+  - id: D-DATA-136
+    question: "Web import on a phone · how does *View bookings* fit 390px?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) two-line rows on phones** (Gerald, 2026-12-04, web release QA Q-9) · name and amount, then date · category · as the ledger on a phone · the table stays from `sm`
+      - found: the row table keeps a 652px minimum · at 390px the amount and the category are off screen
+      - offered: b) scroll sideways, the name column fixed · c) leave as is

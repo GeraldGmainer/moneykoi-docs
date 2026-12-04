@@ -191,3 +191,20 @@ items:
       - gap options were: right side only · both sides (title 8 dp left of the other tabs) · keep 16
       - a) drop when too narrow · b) keep shrinking (F-53) · c) remove the greeting · d) move it into the header above the balance
     related: [D-PRIV-5, E-HOM-37]
+  - id: D-HOM-21
+    question: "Top expenses card · is a refund listed?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) refunds left out** (Gerald, 2026-12-04, web release QA Q-4) · the card lists spending only, app and web · as Analytics: a refund is never the biggest expense
+      - found: sorted by amount a refund comes last, so it showed whenever the period had fewer expenses than the card's count
+      - offered: b) keep it, marked *Refund* · c) leave as is
+    related: [D-BKG-41]
+  - id: D-HOM-22
+    question: "Web header on a phone · what gives way when the title does not fit?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **b) a smaller title on phones** (Gerald, 2026-12-04, web release QA Q-2) · the koi stays · below 640px the title one size smaller
+      - since the eye joined the header: *Dashbo…* at 360px, *Balance check history* cut at 390px · buttons 4px apart since web `7fc40be`
+      - offered: a) drop the koi on phones (recommended) · c) keep cutting the title

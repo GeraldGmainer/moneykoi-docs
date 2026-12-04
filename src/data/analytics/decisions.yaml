@@ -135,3 +135,13 @@ items:
       - today: money uses the book's format (*39,99 €* for EUR), a share the app language (*3.5%* in English) · two decimal marks on one row (device test B-U2)
       - a) keep · a percentage is not money
       - b) shares take the book's decimal mark · `formatPercent` reads the money format · touches every percentage (~40 places)
+  - id: D-ANL-17
+    question: "Refunds above the spending of a period · what do labelled totals show?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) *Net refund* without a sign** (Gerald, 2026-12-04, web release QA Q-6) · where expenses fall below zero the label reads *Net refund $8.50* · charts stop at 0 · app and web together
+      - found on the web: *EXPENSES -$8.50* · Spending map *-$8.50* beside the donut's $15.00 · receipt coverage */ -$8.50* · fixed-vs-variable axis down to −500
+      - follows the sign rules: a labelled total takes no sign · a category total in a list keeps its `+` for a net refund
+      - offered: b) $0.00, the refund not shown · c) keep −$8.50
+    related: [D-BKG-41]
