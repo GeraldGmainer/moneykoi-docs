@@ -1316,3 +1316,18 @@ items:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: part one of a booking typed in another currency opens in that currency, as every later part does
 
+  - id: E-BKG-136
+    group: Booking form
+    title: The category picker's search lost the keyboard
+    when: "category picker in groups → type a search, then clear it · or, with animations off, the bank import's *Search categories* on a payee line"
+    then: |
+      - was: clearing a search closed the keyboard as the groups came back · with animations off the import's field opened the picker without a keyboard · found on the emulator 2026-12-04
+      - fixed 2026-12-04: the search keeps the keyboard · the list of groups takes none
+    status: fixed
+    risk: low
+    related: [D-DATA-141, E-DATA-186]
+    tests:
+      - file: test/features/booking/ui/modal/category_picker_modal_test.dart
+        name: autofocusSearch focuses the search, and the grouped list loading after it leaves it there (D-DATA-141)
+      - file: test/features/booking/ui/modal/category_picker_modal_test.dart
+        name: "a cleared search keeps the keyboard: the grouped list it brings back takes no focus"
