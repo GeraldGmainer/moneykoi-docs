@@ -1331,3 +1331,16 @@ items:
         name: autofocusSearch focuses the search, and the grouped list loading after it leaves it there (D-DATA-141)
       - file: test/features/booking/ui/modal/category_picker_modal_test.dart
         name: "a cleared search keeps the keyboard: the grouped list it brings back takes no focus"
+  - id: E-BKG-137
+    group: Booking form
+    title: A double tap on the keypad's Done saved the sheet
+    when: "a sheet with an amount keypad (bank import *New account*, loan payment, split part …) → a quick double tap on *Done*"
+    then: |
+      - was: the first tap closed the keypad, the second landed on *Save*, which comes back on the same spot · found on the emulator 2026-12-04
+      - fixed 2026-12-04 (D-BKG-84): *Save* takes no tap for 300 ms after the keypad closes · a single tap on *Done* never saved
+    status: fixed
+    risk: low
+    related: [D-BKG-84]
+    tests:
+      - file: test/shared/ui/form/form_sheet_scaffold_test.dart
+        name: "a double tap on the keypad's done does not also save: SAVE waits out the double-tap window (D-BKG-84)"

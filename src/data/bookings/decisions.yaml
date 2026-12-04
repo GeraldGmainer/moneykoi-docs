@@ -674,3 +674,13 @@ items:
       - **a) *Already attached*** (Gerald, 2026-12-04, release 2.3.0 emulator round F25) · the same bytes on the booking → no copy, no slot used · the import still counts as done
       - found: a second identical copy that used a file slot
       - offered: b) hide the action · c) attach twice
+  - id: D-BKG-84
+    question: "Sheets with an amount keypad · a double tap on the keypad's *Done* also saves the sheet"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) *Save* ignores taps for 300 ms after the keypad closes** (Gerald, 2026-12-04, release 2.3.0 emulator round F53) · every keypad sheet at once: the import's *New account*, a loan payment, a contribution, a split part, an investment transfer · nobody notices the wait
+      - found: *Save* comes back where the keypad's *Done* was · two taps 80 ms and 300 ms apart closed the keypad and saved the sheet
+      - offered: b) move the keypad's *Done* off the spot · c) leave as is
+      - **built** 2026-12-04 · app `28d189deb` · the receipt review's total and item sheets swap their body on their own and are not covered
+    related: [E-BKG-137]
