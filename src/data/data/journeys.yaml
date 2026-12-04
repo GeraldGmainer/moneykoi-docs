@@ -545,7 +545,7 @@ items:
       - "the booking form opens filled · the file in the files card"
       - "check the category → *Save*"
     result: "one booking with its file · *n of 3 free imports left* · next month's CSV finds it *Already in the book*"
-    note: "two rows, a transfer, a pending row or a new account → the overview as before (D-DATA-131) · web: the add page, without the file"
+    note: "two rows, a transfer, a pending row or a new account → the overview as before (D-DATA-131) · web: the add page, a note above the form names the file (D-DATA-138), the file not attached"
     tests:
       - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
         name: a CSV of one new booking opens the booking form with the file and the row
@@ -554,6 +554,9 @@ items:
       - file: src/app/(main)/bookings/import/page.test.tsx
         repo: web
         name: a file of one new booking opens the booking form with its values and import key, never in the URL (D-DATA-131)
+      - file: src/app/(main)/add/page.handoff.test.tsx
+        repo: web
+        name: names the file in a note above the form, closable (D-DATA-138)
     checks: [C-DATA-171, C-DATA-172, C-DATA-173]
     related: [D-DATA-131, R-DATA-141]
   - id: J-DATA-21

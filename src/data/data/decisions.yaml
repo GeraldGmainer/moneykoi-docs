@@ -1356,14 +1356,16 @@ items:
     date: 2026-12-04
     answer: |
       - **a) *Nothing ready yet*, disabled** (Gerald, 2026-12-04, web release QA Q-14) · app first, the web follows · no layout shift
-      - found: *Import 0 now* disabled, app and web
+      - found: web *Import 0 now* disabled · app *Import anyway* disabled (its zero plural form) · **corrected** 2026-12-04: this line first said *Import 0 now* for the app too
       - offered: b) no button until a row is ready · c) keep *Import 0 now*
+      - **built** 2026-12-04 · app `4d63fbfee` (the zero form; de *Noch nichts bereit*, ja *まだ準備できていません*) · web `30a3886`
   - id: D-DATA-138
     question: "Web · */add* filled from a one-booking PDF says nothing about the file"
     status: decided
     date: 2026-12-04
     answer: |
       - **a) a note above the form** (Gerald, 2026-12-04, web release QA Q-18) · *Filled from <file> · check before saving* · closable · only on arrival from a file
+      - **built** 2026-12-04, web `d62a4c0` · a one-row CSV or Excel file (D-DATA-131) names its file the same way · the note closes on the first save or *Clear*, the next booking typed there is no row of the file
       - offered: b) a toast on arrival · c) nothing
     related: [D-DATA-131]
   - id: D-DATA-139
@@ -1374,6 +1376,7 @@ items:
       - **a) cut in the middle** (Gerald, 2026-12-04, web release QA Q-10) · start and end stay (period and type) · one line · the full name on hover
       - found: *George_Export_Dez…* hid the date and the type
       - offered: b) wrap to two lines · c) leave as is
+      - **built** 2026-12-04, web `b6b804d` · the last 10 characters stay · the overview title and the start screen's file
   - id: D-DATA-140
     question: "Bank import overview · a recognized file is titled with its format, the file name nowhere"
     status: decided

@@ -209,7 +209,7 @@ items:
       - **b) a smaller title on phones** (Gerald, 2026-12-04, web release QA Q-2) · the koi stays · below 640px the title one size smaller
       - since the eye joined the header: *Dashbo…* at 360px, *Balance check history* cut at 390px · buttons 4px apart since web `7fc40be`
       - offered: a) drop the koi on phones (recommended) · c) keep cutting the title
-      - **built** 2026-12-04, web `15cb99b` · fits: *Dashboard* at 360px, *Import bookings* and *Budget calculator* at 390px · **still cut**: *Balance check history* at 390px, and longer titles at 360px (only *Dashboard* checked there) · the smaller title alone does not end the cut-off
+      - **built** 2026-12-04, web `15cb99b` · fits at 390px: *Dashboard*, *Import bookings*, *Budget calculator* · **still cut**: *Balance check history* at 390px (→ D-HOM-23), and at 360px *Dashboard* by 14px · **corrected** 2026-12-04: this line first said *Dashboard* fits at 360px; the test measured before the dashboard's *Customize* button rendered, a false pass (fixed in web `1c20921`, it now waits)
   - id: D-HOM-23
     question: "Web phone header · *Balance check history* still cut at 390px after D-HOM-22 · how does a long title fit?"
     status: decided
@@ -217,4 +217,5 @@ items:
     answer: |
       - **a) a shorter title** (Gerald, 2026-12-04, web release QA Q-2 follow-up) · *Check history* · every other title checked at 360px, a shorter one where it is cut · the koi stays
       - offered: b) drop the koi below 400px · c) leave it cut
+      - **built in part** 2026-12-04, web `1c20921` · *Check history* (de *Abgleichsverlauf*), *Import formats* for *Saved import formats* · at 390px every title checked fits (seven pages, e2e `layout.mobile.spec.ts`, English only) · **at 360px still cut**, measured once the page settled: *Budget calculator* 18px, *Dashboard* 14px, *Backup & restore* 14px, *Category details* 9px, *Import bookings* 8px, *Check balances* 7px, *Learned payees* 5px, *Delete account* 1px · *Dashboard* has no shorter name, so 360px is asked again · German titles not measured
     related: [D-HOM-22]

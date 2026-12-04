@@ -639,6 +639,7 @@ items:
       - **a) money-in arrow, untinted** (Gerald, 2026-12-04, web release QA Q-17) · ↗ and a neutral pill and sign, as the ledger reads a refund `+` untinted · the word *Refund* stays
       - found: *REFUND ↘ +$23.50*, the expense arrow and the sign in the expense accent
       - offered: b) the expense look without a sign · c) leave as is
+      - **built** 2026-12-04, web `cc6734e`
     related: [D-BKG-41]
   - id: D-BKG-80
     question: "Web edit page on a phone · the preview card repeats the form under *No changes*"
@@ -647,6 +648,7 @@ items:
     answer: |
       - **a) no preview card on phones** (Gerald, 2026-12-04, web release QA Q-23) · below 640px the card goes, the save bar stays · desktop keeps the side preview
       - offered: b) the card only after a change · c) keep it
+      - **built** 2026-12-04, web `cc6734e` · e2e on a phone (`layout.mobile.spec.ts`, web `1c20921`)
   - id: D-BKG-81
     question: "Booking form with *Refund* on · the top still says *New expense* and a plain amount"
     status: decided

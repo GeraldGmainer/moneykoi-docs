@@ -6,3 +6,4 @@ items:
     answer: |
       - **a) a neutral *Leave*** (Gerald, 2026-12-04, web release QA Q-24) · red stays for what deletes · the counts stay a draft as the dialog says
       - offered: b) neutral *Keep draft and leave* · c) keep it red
+      - **built** 2026-12-04, web `c022a34` · the leave guard's button is red only where leaving loses work

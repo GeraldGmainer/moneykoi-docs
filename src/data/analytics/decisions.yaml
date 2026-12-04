@@ -144,7 +144,8 @@ items:
       - found on the web: *EXPENSES -$8.50* · Spending map *-$8.50* beside the donut's $15.00 · receipt coverage */ -$8.50* · fixed-vs-variable axis down to −500
       - follows the sign rules: a labelled total takes no sign · a category total in a list keeps its `+` for a net refund
       - offered: b) $0.00, the refund not shown · c) keep −$8.50
-      - **built** 2026-12-04 · app `a023b4b25`: Home cash flow (no *% of income spent*), Budget Book hero and calendar day, Analytics summary and KPI rows, burn rate, a category's *Spent*, a tag (no per-day), a member's *Spent*, budgets header · web `c84646a`: dashboard cash flow and *This month*, ledger Summary and calendar, KPI, burn rate, savings tooltip, Spending map, receipt coverage, fixed vs variable (bars and shares from 0), category and subcategory *Total spent*, tag, budgets · not yet: the period comparison's *Expenses* row, *Avg. daily spend*
+      - **built** 2026-12-04 · app `a023b4b25`: Home cash flow (no *% of income spent*), Budget Book hero and calendar day, Analytics summary and KPI rows, burn rate, a category's *Spent*, a tag (no per-day), a member's *Spent*, budgets header · web `c84646a`: dashboard cash flow and *This month*, ledger Summary and calendar, KPI, burn rate, savings tooltip, Spending map, receipt coverage, fixed vs variable (bars and shares from 0), category and subcategory *Total spent*, tag, budgets · not yet: the period comparison's *Expenses* row (one label over two periods: asked again) · *Avg. daily spend* → D-ANL-18
+      - burn-rate curves plotted from 0 (2026-12-04) · app `342c83839` · web `98d2ebb`, its tooltip keeps the running total and reads *Net refund* below zero
     related: [D-BKG-41]
   - id: D-ANL-18
     question: "*Avg. daily spend* when refunds exceed the period's spending"
@@ -153,6 +154,7 @@ items:
     answer: |
       - **a) a dash** (Gerald, 2026-12-04, web release QA) · `—` when the period's spending is not above zero · app and web · as the tag page drops its per-day figure
       - offered: b) *Net refund per day* · c) keep the minus
+      - **built** 2026-12-04 · app `7eb8450b8` + `2bec3c650` (also at exactly 0) · web `cd128e7`
     related: [D-ANL-17]
   - id: D-ANL-19
     question: "*What stands out* beside a refund · two share lines on two bases"
