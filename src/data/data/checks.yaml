@@ -371,7 +371,7 @@ groups:
     setup: "a statement PDF of the own bank, else one from `moneykoi-imports/statements` · a CSV export of one day with one booking · Free with imports left · T-DATA-23"
     items:
       - id: C-DATA-170
-        text: "*Choose a file* → a statement PDF → the overview with its rows, no *Columns* · count and total against the paper → *Import bookings (n)* → the result's balance compare against the paper's closing balance · the same PDF again → its rows *Already in the book*"
+        text: "*Choose a file* → a statement PDF → the overview with its rows, no *Columns* · count and total against the paper → *Import bookings (n)* → the result's balance compare against the paper's closing balance · the same PDF again → its rows *Already in the book* · into a *New account* with *Balance today* empty: the sheet's help line and the overview's account row name the paper's opening balance and day → the result *Matches the bank* (D-DATA-143)"
       - id: C-DATA-171
         text: "A CSV with exactly one new booking → the booking form filled, the CSV in the files card → *Save* → *n of 3 free imports left* → the booking opens its CSV · the same CSV again → its row *Already in the book*, no possible duplicate"
       - id: C-DATA-172
