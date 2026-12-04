@@ -252,3 +252,11 @@ items:
       - watch for: a statement read short (rows and total against the paper), the closing balance in the result against the paper (E-DATA-184), the one-row form without its file, a free import counted after ×
       - before build 46: both ship in 2.3.0 (D-DATA-134)
     related: [D-DATA-134, R-DATA-140, R-DATA-141, R-DATA-138]
+  - id: T-DATA-25
+    title: A real George export for the payee column
+    owner: gerald
+    detail: |
+      - D-DATA-135's George part waits for it: *Partnername* as the payee column, *Partner IBAN* as the counterparty's (release QA Q-7, Q-8)
+      - the bank words take only what a real export wrote (D-BANK-26) · the QA file was hand-made
+      - drop a George CSV export into `moneykoi-imports/inbox/` · then an agent records it and adds the headers, app first, web with the shared files
+    related: [D-DATA-135, D-BANK-26, R-DATA-76]

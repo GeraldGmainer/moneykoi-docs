@@ -1338,6 +1338,8 @@ items:
       - the payee column when the file has one and the row fills it · else the purpose without known prefixes (*Kartenzahlung*, *Card Purchase dd/mm*, *Payment Reference/E2E-Ref.*)
       - found: George CSV *Kartenzahlung BILLA*, *Kartenzahlung* alone for a café · Chase PDF *Card Purchase 01/09* · Deutsche Bank PDF *Payment Reference/E2E-Ref. …*
       - offered: b) payee first only (PDFs without a payee column keep the prefixes) · c) keep D-DATA-115
+      - **built in part** 2026-12-04 (Gerald re-decided: PDF prefixes now) · app `76d33b785`, web `cf80238` · *Card Purchase dd/mm* (and *With Pin*, *Recurring*, *Check*, *Debit*), *Payment Reference/E2E-Ref.* and *Kartenzahlung* are stripped from a statement row's name · *Kartenzahlung* is included because the Deutsche Bank statement writes it before every card row · the private corpus did not move (it pins raw row texts)
+      - payee first already holds wherever a payee column is recognised (D-BANK-9) · **waits**: a George CSV's *Partnername* as the payee column needs a real George export in `moneykoi-imports/inbox/` (D-BANK-26) · Deutsche Bank's tail (*31-05-2022 T19:24:08 Folgenr. 09 Verfalld.*) stays
     related: [D-DATA-115]
   - id: D-DATA-136
     question: "Web import on a phone · how does *View bookings* fit 390px?"

@@ -448,3 +448,4 @@ items:
       - offered: b) the same plus the inactive languages loaded on demand · c) leave it, repeat visits come from the cache
       - **icons built** 2026-12-04, web `c2e10b6` · every stored icon from one generated outline table in regular and bold · first load −150 KB gzip before idle, −120 KB in total
       - **lazy dialogs held back**: measured on production builds they cut 20–180 KB before idle but add 130–250 KB in total, because the bundler copies shared code into each lazy chunk (767 → 1,457 module copies) · the estimate of −400…500 KB was wrong · asked again
+      - **asked again → icons only** (Gerald, 2026-12-04) · the lazy dialogs are dropped, nothing of them landed

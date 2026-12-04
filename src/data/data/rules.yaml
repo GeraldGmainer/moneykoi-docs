@@ -600,7 +600,8 @@ items:
       - `Empfänger:` / `Auftraggeber:` → the name · `Zahlungsreferenz:` / `Verwendungszweck:` → the grey line · `IBAN …:` → the counterparty IBAN
       - card payment (no name label) → the merchant, without terminal number, `K1`, date and time · `Zahlungsreferenz: SPAR 2361 K1 21.05. 09:09 …` → `SPAR`
       - a text without labels: only IBANs + digit runs ≥ 4 go · all noise → the original stays
-      - labels from the real ELBA files (2026-11-11)
+      - a PDF statement's prefix goes too · `Card Purchase 01/09 Corner Bakery` → `Corner Bakery` · `Kartenzahlung Payment Reference/E2E-Ref. EDEKA …` → `EDEKA …` · a card return keeps *Card Purchase Return* · the whole text stays the grey line (D-DATA-135, 2026-12-04, app and web)
+      - labels from the real ELBA files (2026-11-11) · prefixes from public sample statements (Chase, Metro, PNC, Ally, Westpac, Deutsche Bank)
     source: BOOKING_IMPORT §20
     tests:
       - file: test/features/data_import/domain/import_bank_row_test.dart
@@ -609,7 +610,7 @@ items:
         name: a labelled text gives the counterparty, the reference under it and the IBAN; a card payment its merchant
       - file: test/features/data_import/domain/import_bank_row_test.dart
         name: a text without bank noise is left alone; a cleaned one keeps the cell under its name
-    related: [D-DATA-27, T-DATA-05]
+    related: [D-DATA-27, T-DATA-05, D-DATA-135]
   - id: R-DATA-77
     group: Bank import
     title: Re-import key on every imported booking
