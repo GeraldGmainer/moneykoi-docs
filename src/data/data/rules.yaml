@@ -1279,14 +1279,14 @@ items:
       - only the payees that still have an open row, most first · rows already in the book never (F1) · since 2026-11-24 (D-DATA-72), was: the *Categories* step with every payee
       - **one dense list** (D-DATA-109, 2026-11-30) · *Expenses*, then *Income*, each under a plain header · one side only → no header · was: an *Expenses · Income* switch, about 3 cards per screen
       - a line: name and total · under it **one line**: the bank's text + *{n} bookings ⌄* · a line of one booking shows its **date** there, nothing to open
-      - the chips in **one row that scrolls sideways**, then *Other category* · what they offer → R-DATA-123
+      - the chips in **one row that scrolls sideways**, then *More categories* (2026-12-04, round F45; was *Other category*, read as the category *Other* beside it) · what they offer → R-DATA-123
       - **a line = one payee and one kind of payment** (D-DATA-89, 2026-11-26) · the kind is the first three words of the bank's text, numbers, dates and month names ignored · one landlord → *Miete*, *Betriebskosten*, *Heizkosten*, each its own card · a person's *Geburtstag* and *Familienbeihilfe* apart · was: one line per payee, 57 rows of five kinds under one name
       - Amazon and shop-less PayPal stay one line · their texts are order numbers
       - **a row without a name is a line of its own** (D-DATA-111, 2026-11-30) · was: one *No name* line, one chip booked unrelated rows
       - **one tap answers the line** · it leaves the list · *Undo* on the message brings it back · *{n} bookings ⌄* opens its bookings for a pick per row (count and caret one tap target since 2026-11-27)
-      - a line of one booking: a tap on it → *Edit row* · *Ignore* (D-DATA-116) · *Other category* → its picker, with the split icon beside its search · a chip still answers it
+      - a line of one booking: a tap on it → *Edit row* · *Ignore* (D-DATA-116) · *More categories* → its picker, with the split icon beside its search · a chip still answers it
       - an opened booking of a longer line, bank import: its picker offers *Split across categories* (the icon beside its search) · the small pencil beside its amount → the row editor (R-DATA-86, R-DATA-99) · the eye → *Ignore* (R-DATA-120)
-      - *Other category* → the picker, titled *{payee} · {n} bookings* (F7)
+      - *More categories* → the picker, titled *{payee} · {n} bookings* (F7)
       - *SPAR DANKT 3013* and *Spar Dankt 3616* are one payee · a row without a payee groups by its text
       - a pick **never ticks** a row in the book · a pick teaches the payee (Pro) · Amazon and shop-less PayPal wait for their question (R-DATA-116) unless *Sort one by one* sent them here
       - bottom bar: only **Done** → the overview, where the rest choice sits (R-DATA-117) · was: *Rest into one category* pinned at the bottom
@@ -1890,7 +1890,7 @@ items:
     group: Bank import
     title: "Amazon and PayPal · one question, a default with Pro"
     text: |
-      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per marketplace**, purchases and money back together (2026-12-01; was one per side): *One category for all Amazon bookings?* · three chips · *Other category* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
+      - a marketplace (Amazon, PayPal without a shop name) is never guessed · its open rows get **one question per marketplace**, purchases and money back together (2026-12-01; was one per side): *One category for all Amazon bookings?* · three chips · *More categories* · *Sort one by one*, a card row of its own with the hint *Each booking on the list without a category* (→ the triage list, opened on its rows)
       - purchases: the book's **shopping categories first** (D-DATA-105, 2026-11-30): *Essentials* · *Electronic* · *Clothing* · a coarse book: *Personal & Shopping* · then the general chips · was: *Groceries · Dining Out · Snacks*
       - money back follows the purchases (D-DATA-105, built 2026-12-01): the answer books the credits as **refunds** in the same category, lowering that spend (D-BKG-41) · no refund question · a file of refunds only gets the same shopping chips · *Sort one by one* sends purchases and refunds to the triage list · the overview counts them as one marketplace line
       - the answer sorts every open row of it · single rows can still be changed and never change the default
@@ -2136,7 +2136,7 @@ items:
     group: Bank import
     title: What the chips of a line offer
     text: |
-      - offered, never booked by themselves · up to three, then *Other category*
+      - offered, never booked by themselves · up to three, then *More categories*
       - **what is known first** (D-DATA-90, 2026-11-26): the line's own sorted rows · what the book booked the text under · categories named in the text · the payee's other rows
       - then this import's last picks, the favourites, the most used · only behind real evidence since 2026-11-30
       - **since 2026-11-30** (D-DATA-102): bank-table words match inside compound words · *Zahnarztpraxis* → *Doctor Visit*, *Wohnungsmiete* → rent
@@ -2250,7 +2250,7 @@ items:
     text: |
       - a bank row of money in that carries an expense category is booked as a **refund**: a negative amount in that category, lowering its spend (D-BKG-41) · it reads `+` in the row, the triage card and the sample
       - an expense row never takes an income category (unchanged)
-      - a marketplace's credit: its category picker (row pill, triage *Other category*, row editor) opens on **Expenses**, the switch to Income stays · another expense category keeps it a refund, an income category makes it plain income
+      - a marketplace's credit: its category picker (row pill, triage *More categories*, row editor) opens on **Expenses**, the switch to Income stays · another expense category keeps it a refund, an income category makes it plain income
       - an ordinary payee's credit stays locked to income categories for now · every credit gets the switch in 2.3.1 (D-DATA-117, T-BKG-14)
       - a refund offers no *Split* in the row editor, as in the booking form (D-BKG-61) · a refund teaches no payee rule
       - a refund typed by hand that is found as a credit row's duplicate gives the row its category: ticked anyway, it books as a refund
