@@ -2119,3 +2119,18 @@ items:
     tests:
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: Done on an untouched balance keypad leaves the balance empty; a keyed 0 is a balance of 0 (F52)
+  - id: E-DATA-193
+    group: Bank import
+    title: Rows counted as without category that no list showed
+    when: "Bank import of a file whose own-account IBAN is remembered for the account the file goes into › overview *Without category* › the payee list"
+    then: |
+      - was: the overview counted 23 without a category, the payee list showed 18 · the 5 missing rows were transfers from an own account whose IBAN pointed at the file's own account · they were in no question either, only *Rest* or *View bookings* reached them · found on the emulator 2026-12-04
+      - fixed 2026-12-04, app + web: such a row waits for its account like any other own transfer: *Which account is this?* asks for it, and the overview counts it under transfers · a category picked for it books it as an expense or income
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/bloc/import_wizard_bank_test.dart
+        name: a row an IBAN points at the account the file goes into waits for its account, and a category pick books it as one
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: a row an IBAN points at the account the file goes into waits for its account, and a category pick books it as one
