@@ -238,4 +238,5 @@ items:
       - found: on all 33 routes at 390 and 360px · de *Sicherung & Wiederherstellung* 72px cut, *Buchungen importieren* 23px, *Buchung bearbeiten* 3px, *Gelernte Empfänger* 2px · ja ダッシュボード 9px
       - offered: b) titles on two lines · c) keep the ellipsis
       - **built** 2026-12-04, web `e566ae1` · all 33 routes measured again in both languages, nothing cut · the longest twelve pinned at 390 and 360px, e2e `layout.mobile.spec.ts`
+      - **asked again → ホーム everywhere in Japanese** (Gerald, 2026-12-04) · the header read ホーム while the tab bar, sidebar and ⌘K said ダッシュボード, two names on one phone screen · now one name, the app's · *Web ダッシュボード* still names the web product · web `d7a7baf`
     related: [D-HOM-23, D-HOM-24]

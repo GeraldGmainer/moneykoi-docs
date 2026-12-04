@@ -449,3 +449,12 @@ items:
       - **icons built** 2026-12-04, web `c2e10b6` · every stored icon from one generated outline table in regular and bold · first load −150 KB gzip before idle, −120 KB in total
       - **lazy dialogs held back**: measured on production builds they cut 20–180 KB before idle but add 130–250 KB in total, because the bundler copies shared code into each lazy chunk (767 → 1,457 module copies) · the estimate of −400…500 KB was wrong · asked again
       - **asked again → icons only** (Gerald, 2026-12-04) · the lazy dialogs are dropped, nothing of them landed
+  - id: D-PLAT-43
+    question: "Web phone · a leave question asked from a link in the menu · *Cancel* returned to the open menu, not the page"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) the menu closes as the question opens** (Gerald, 2026-12-04, web release QA) · *Cancel* lands back on the page · *Discard* / *Leave* go on to the link's page · every guard: import, budget calculator, balance check, booking forms
+      - found: after *Cancel* the menu stayed over the form, one more tap to get back
+      - offered: b) keep the menu open · c) close it on *Cancel* only
+      - **built** 2026-12-04, web `8c51a3c` · e2e `add.mobile.spec.ts`
