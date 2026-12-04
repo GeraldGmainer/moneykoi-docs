@@ -56,6 +56,20 @@ items:
     tests:
       - file: test/features/cloud_tier/claim_entry_test.dart
         name: a demo never offers it
+  - id: R-DEMO-15
+    group: Showroom
+    title: Plans are a price list
+    text: |
+      - *Choose a plan* prices every plan as a fresh phone sees it · whatever this phone bought or simulates
+      - no *Current plan* · nothing picked · no *Restore*
+      - one button: *Start a real book* → leave → setup of a free book, no account
+      - buying happens in that book · Cloud never claims the sample book
+    source: DEMO §5
+    tests:
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: "is a price list: every price as a fresh phone sees it, no current plan, nothing picked, nothing to restore"
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: its one button starts a real book, after asking to delete the sample data
   - id: R-DEMO-06
     group: Showroom
     title: Never notifies

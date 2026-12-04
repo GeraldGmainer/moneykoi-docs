@@ -30,6 +30,30 @@ items:
     tests:
       - file: test/features/auth/ui/pages/welcome_page_test.dart
         name: "coming back from onboarding no longer offers the demo: the phone has a book now"
+  - id: E-DEMO-12
+    group: Showroom
+    title: Cloud picked on the plans
+    when: a Cloud plan bought from *Choose a plan* in a demo
+    then: |
+      - no purchase · the plans are a price list · *Start a real book* leaves first
+      - before: it opened *Back up & sync* and would have uploaded the sample book to an account (fixed 2026-12-04)
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: "is a price list: every price as a fresh phone sees it, no current plan, nothing picked, nothing to restore"
+  - id: E-DEMO-13
+    group: Showroom
+    title: Phone already holds Pro
+    when: a demo on a phone with a Pro purchase or a simulated plan · both outlive *Delete all data*
+    then: |
+      - *Choose a plan* reads as a fresh phone: Pro priced, no *Current plan*
+      - before: Pro marked *Current plan* and Cloud's free trial offered (fixed 2026-12-04)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: "is a price list: every price as a fresh phone sees it, no current plan, nothing picked, nothing to restore"
   - id: E-DEMO-03
     group: Starting
     title: Started on the 1st

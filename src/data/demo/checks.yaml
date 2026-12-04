@@ -34,6 +34,8 @@ groups:
         text: Tap an invite link → *Leave the demo to join?* → confirm → invite page
       - id: C-DEMO-023
         text: Tap a `.moneykoi` file → *Leave the demo to restore?* → *Restore* page preview
+      - id: C-DEMO-025
+        text: Phone with Pro (bought or simulated) → demo → *Choose a plan* → every plan priced · no *Current plan* · nothing picked · no trial button
   - id: leaving
     title: Leaving and coming back
     items:
@@ -47,6 +49,8 @@ groups:
         text: Date +10 days → reopen → rent, salary since then appear once
       - id: C-DEMO-034
         text: Date +8 days → kill + reopen → koi a moment longer · spending up to today · same book open · PIN still asked
+      - id: C-DEMO-035
+        text: Demo → *Choose a plan* → *Start a real book* → confirm → setup opens directly, not Welcome · finish → empty free book
   - id: screenshots
     title: Store screenshots
     items:

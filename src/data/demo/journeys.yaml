@@ -35,6 +35,21 @@ items:
       - file: test/features/demo/demo_use_cases_test.dart
         name: wipes the phone and ends the demo
     checks: [C-DEMO-030, C-DEMO-031]
+  - id: J-DEMO-08
+    group: Demo
+    title: Wants a plan
+    from: "*Choose a plan* in a demo"
+    steps:
+      - "*Start a real book*"
+      - "*Leave the demo to start a book?* → *Delete sample data*"
+      - setup of a free book opens directly
+    result: free book without an account · plans bought from there
+    tests:
+      - file: test/features/monetization/ui/paywall_page_test.dart
+        name: its one button starts a real book, after asking to delete the sample data
+      - file: test/features/auth/ui/pages/welcome_page_test.dart
+        name: opened to start a book (the plans of a demo), it mints the local book and opens onboarding at once
+    checks: [C-DEMO-025, C-DEMO-035]
   - id: J-DEMO-04
     group: Links during a demo
     title: Opens an invite

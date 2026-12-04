@@ -77,3 +77,13 @@ items:
       - recommended: monthly on the 1st, like the German and Japanese books
       - also: the German book is in the red on the 25th–27th · Markus's salary moves back to the 28th once Lena's of the 25th is in
       - a raise alone (decided first, 2026-11-11) does not do it · asked again
+  - id: D-DEMO-11
+    question: What do the plans offer during a demo?
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a price list** · every plan priced · no *Current plan* · nothing sold
+      - the button leaves the demo straight into the setup of a free book, no account
+      - not: hide only Pro's *Current plan* · not: remember the plan through leaving
+      - why: Cloud from the demo opened *Back up & sync* with the sample book
+    related: [R-DEMO-15, J-DEMO-08, E-DEMO-12]
