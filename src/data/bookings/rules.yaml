@@ -77,11 +77,14 @@ items:
     title: Defaults + 20 characters
     text: |
       - new booking: last account, today
+      - nothing remembered yet → after a bank import, the account its rows went into (D-DATA-142, 2026-12-04; was the first account by name, which could be a transfer account the import made) · a user's pick is never replaced · web the same, by name
       - description cut to 20 · blank → none
-    source: BOOKING_IMPORT §13, use cases
+    source: BOOKING_IMPORT §13, §19, use cases
     tests:
       - file: test/features/booking/use_cases/use_cases_test.dart
         name: saves a booking, normalizing a blank description to null
+      - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
+        name: "the import's account becomes the one a new booking starts on, unless one is remembered already (D-DATA-142)"
   - id: R-BKG-06
     group: The booking form
     title: Creator kept on edit
