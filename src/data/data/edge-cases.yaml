@@ -2003,7 +2003,9 @@ items:
       - a line of one booking: its date stood after the bank's text, so a long ELBA or DKB text cut it off → **the date first**
       - *Ignore* on a line: the undo toast printed the bank's whole text, five lines with an IBAN → **the payee's name**
       - a search that matched no category showed only *Other category* → **No matching category** above it
-      - *Rest of the expenses*: its count *Applies to 17 bookings* in the title's semi-bold → a plain subtitle like the rows above
+      - *Rest of the expenses*: its count *Applies to 17 bookings* in the title's semi-bold → a plain subtitle like the rows above · it then stood smaller and lighter than them → their size and grey
+      - a statement PDF's file row carried the CSV glyph → the PDF glyph (an Excel file the Excel one)
+      - *New account*: the name field started at the sheet's edge, the help line under *Balance today* on no column → both on the rows' columns, the name behind a pencil
       - *Edit row* › *Split across categories* and the result's *Check balance* stood on columns of their own → on the rows' columns
       - *New account* with the name the app filled in: closing it asked *Unsaved changes* → asks only once something was changed
       - the file's period read *5/15 – 11/6* → *May 15 – Nov 6*
@@ -2016,7 +2018,11 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: 'the triage list: a search that matches no category says so, and Other category still opens the picker'
       - file: test/features/data_import/ui/widgets/import_pill_tile_test.dart
-        name: the count under the title reads as the subtitle of the rows above it
+        name: the count under the title reads as the subtitle of the group rows above it
+      - file: test/features/data_import/ui/import_booking_tile_test.dart
+        name: "the file row's glyph names the file's type: a bank statement PDF is no CSV"
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: the name, the type and the balance stand on one column; the help line under the titles
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: "Split starts where the category row's icon and title start"
       - file: test/features/data_import/ui/import_pick_flows_test.dart
@@ -2045,10 +2051,26 @@ items:
     group: Booking PDF
     title: The keypad over a form a PDF filled in
     when: "a bank's PDF of one booking, or a file of one new row → the booking form"
-    then: "the form arrived filled, but the keypad opened over it and hid everything under the amount · fixed 2026-12-04: no keypad until the amount is tapped"
+    then: "the form arrived filled, but the keypad opened over it and hid everything under the amount · fixed 2026-12-04: no keypad until the amount is tapped · the first fix missed the Home tile's PDF of one booking, fixed the same day · a PDF without a booking read, typed by hand, still opens on the keypad"
     status: fixed
     risk: low
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: "a bank PDF's filled form opens without the keypad over it; a tap on the amount opens it"
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: "a file's single row and a PDF typed by hand: the keypad stays away only where a figure was read"
     related: [R-DATA-128, R-DATA-141]
+  - id: E-DATA-189
+    group: Booking PDF
+    title: A bank's letterhead named another bank's account
+    when: "DKB *Lastschrift* PDF (letterhead *Deutsche Kreditbank AG*) · the book has *Bank* (the DKB account) and *Deutsche Bank*"
+    then: |
+      - was: *Deutsche* matched *Deutsche Bank* by name: the form opened on the wrong account, *Already in the book?* never showed and Save booked the payment a second time · found on the emulator 2026-12-04
+      - fixed 2026-12-04: *Deutsche* is a word many banks share (Deutsche Bank, Deutsche Kreditbank, Deutsche Postbank) and names no account → *Which account is this file from?* · app and web alike
+      - a Deutsche Bank file is then found by its IBAN or its bookings, else asked once
+    status: fixed
+    risk: medium
+    related: [R-DATA-114, R-DATA-128]
+    tests:
+      - file: test/features/data_import/domain/import_account_finder_test.dart
+        name: 'each shared case: the signal that answers, or none'

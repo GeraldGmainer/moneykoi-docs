@@ -505,6 +505,7 @@ items:
       - receipt, recurring link, creator and an imported booking's shop order (R-DATA-98) are not copied · the original stays as it is
       - a split purchase is copied whole, as a new purchase
       - unsaved changes on the open form → *Discard / Keep editing* first
+      - the copy closed untouched asks nothing · once changed → *Discard / Keep editing* (E-BKG-134, 2026-12-04)
       - not on a balance correction or an opening balance · not for read-only members
     source: FORMS §3, BOOKING_SPLIT §4, BOOKING_BULK §3
     related: [R-BKG-57]
@@ -517,6 +518,8 @@ items:
         name: Book again is in the bar only while one booking is selected
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: booking again says so in the title and on the save button
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: an untouched Book again copy closes without asking; once edited it asks
   - id: R-BKG-62
     group: Multi-currency
     title: One book currency, any purchase currency

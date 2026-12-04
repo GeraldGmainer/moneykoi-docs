@@ -1288,3 +1288,31 @@ items:
     tests:
       - file: test/shared/ui/form/toggle_tile_test.dart
         name: a tap on the help mark explains and leaves the switch alone
+  - id: E-BKG-134
+    group: The booking form
+    title: Closing an untouched *Book again* copy asked to discard
+    when: "*Book again* → × without a change"
+    then: |
+      - was: *Unsaved changes · The changes will be lost*, though nothing was typed and the original stays · found on the emulator 2026-12-04
+      - fixed 2026-12-04: closes without asking · after any change it asks · a forecast's *Book it now* form the same
+      - a form a bank PDF filled still asks: closing it drops the file
+    status: fixed
+    risk: low
+    related: [R-BKG-61]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: an untouched Book again copy closes without asking; once edited it asks
+  - id: E-BKG-135
+    group: Multi-currency
+    title: The first part of a foreign split showed the euro sign
+    when: "Kč 300 booking → category picker › split icon → part one's sheet"
+    then: |
+      - was: `300,00 €`, typed 100 still `€100.00`, while the form then listed `Kč100.00` and *Add part* opened in Kč · found on the emulator 2026-12-04
+      - fixed 2026-12-04: part one opens in the purchase's currency, as every later part
+    status: fixed
+    risk: low
+    related: [E-BKG-94]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: part one of a booking typed in another currency opens in that currency, as every later part does
+

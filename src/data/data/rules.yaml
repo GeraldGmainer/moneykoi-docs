@@ -1811,7 +1811,7 @@ items:
     title: Which account a file is from
     text: |
       - only for a file that names no account in a column (D-DATA-76, 2026-11-24)
-      - found, first that answers: the saved format's account · the file's own IBAN (an own IBAN learned earlier, Pro) · **3 or more** of the file's bookings already in the book on one account, and 3 times as many as on any other · the bank's word in the file name or above the header, matching exactly one account
+      - found, first that answers: the saved format's account · the file's own IBAN (an own IBAN learned earlier, Pro) · **3 or more** of the file's bookings already in the book on one account, and 3 times as many as on any other · the bank's word in the file name or above the header, matching exactly one account · *Deutsche* names none, many banks carry it (E-DATA-189, 2026-12-04)
       - never by itself into a **cash, investment or loan** account, a hidden or a foreign one
       - not found → *Which account is this file from?* · *Account ending in 1234* when the file states its IBAN · the accounts as tiles with their own icon · **nothing preselected**, no booking count · cash, investment and loan under *Other accounts* · a tap answers → question 1, else the overview (D-DATA-101)
       - **Likely** (D-DATA-103, 2026-11-30): the file names its kind (*Girokonto*, *Tagesgeld*, *Visa Kreditkarte* above the header or in the file name) · the book has exactly one account of that type → listed first, *Likely* · its type
