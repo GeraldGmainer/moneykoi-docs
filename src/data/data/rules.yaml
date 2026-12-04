@@ -339,6 +339,7 @@ items:
       - not typed → the file's opening-balance row (type *opening balance* / *Anfangssaldo* / *開始残高*), the earliest per account · its minus = a debt
       - a statement PDF: its printed opening balance, on the first row's day · a first statement into a new account ends with *Matches the bank* (D-DATA-143, 2026-12-04, app and web) · not a card statement's
       - a used opening row is no longer listed as skipped · an account only an opening row names is created too, with no bookings
+      - the account pill's sheet lists the new account the file goes into, checked · a tap reopens *New account* with its name, type and *Balance today* (2026-12-04, round F48, app; was: not listed, *New account* opened empty)
       - shown before the import (2026-12-04, app): the overview's account row reads *New in this import · opening balance 12,898.29 € on 5/3/22* until a balance is typed · the *New account* sheet's help line says an empty field takes the file's opening balance, with amount and day
       - undo deletes the account with its start
       - web: the same since 2026-11-24 · not the overview line and help line of 2026-12-04
@@ -362,6 +363,8 @@ items:
         name: a new account the file's opening balance starts names it on the pill until a balance is typed (D-DATA-143)
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: a statement's opening balance is named in the help line (D-DATA-143)
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: the new account the file goes into is listed on the account pill and reopens with its name and balance (F48)
     related: [R-DATA-33, R-DATA-41, D-DATA-69]
   - id: R-DATA-109
     group: CSV import
