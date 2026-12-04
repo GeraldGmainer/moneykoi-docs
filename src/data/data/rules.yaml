@@ -2438,7 +2438,7 @@ items:
     title: Already in the book · attach the file or book as new
     text: |
       - before the form opens the book is asked (D-DATA-121): a booking of **that account, the same side and amount, within ±3 days**
-      - found → *Already in the book?* · the booking is shown (day, text, category, account)
+      - found → *Already in the book?* · the booking is shown (day, text, category, account) · the PDF's card under *In the file*, the bookings under *In the book* (2026-12-04)
       - one found: button *Attach the file to it* · beside it *Book as new*
       - several: a tap on a row attaches the file to that one · the button books a new one
       - attached → the PDF is on that booking · *File attached to the booking* · no second booking
