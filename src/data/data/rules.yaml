@@ -753,7 +753,7 @@ items:
       - recognized by header names + delimiter + column count · no values
       - recognized → the account set, nothing asked about it · since 2026-11-24 (D-DATA-72)
       - then **question 1** when one is open, else **the overview** (D-DATA-101, 2026-11-30) · was: always the overview
-      - the overview: titled with the format's name, the account on its pill · web: the file's name since 2026-11-30 (D-DATA-114)
+      - the overview: titled with the format's name, the account on its pill · web: the file's name since 2026-11-30 (D-DATA-114) · the file's period with month names: *May 15 – Nov 6* (2026-12-04, was *5/15 – 11/6*)
       - the entry opens the file picker at once once a format exists (D-DATA-104, R-DATA-124)
       - the second month: file → overview → *Import* · *Check the columns* in the overview's ⋮
     source: BOOKING_IMPORT §12, §17
@@ -1337,7 +1337,7 @@ items:
       - read with confidence: the date and the amount found · day or month first not in doubt · 95 % of the dates and amounts read · **with a header row** the date and the amount named by their header · **without one** (Mein ELBA) a signed amount, a text and **exactly one** column that can be the amount (a balance column beside it keeps Columns)
       - **unknown headers** (2026-11-30, D-DATA-111): a signed amount, a text, exactly one amount-like column and **every** sampled date and amount read → no Columns · one row that does not read → Columns · a header file without any text column keeps Columns
       - not read → *Columns* opens by itself and asks **only** what it could not read (a missing column, or day/month first) · *Show all columns* · a mapping that reads no row shows the whole screen with *None of the rows can be read with these columns*
-      - another currency in a currency column no longer keeps *Columns*: a warning line on the overview
+      - another currency in a currency column no longer keeps *Columns*: a warning line on the overview · a statement PDF's currency the same, without a column (R-DATA-132)
       - free · simple and bank import · a saved format skips the check (Pro, R-DATA-81)
       - app + web the same (shared cases) · the invented DKB, ING, N26, Revolut, Sparkasse and Mein ELBA files read
     source: BOOKING_IMPORT §4, IMPORT_WEB §5
@@ -2024,7 +2024,7 @@ items:
       - built 2026-11-29 on the web, the phone the same day (D-DATA-99) · free · Gerald: a booking typed by hand (*St. Berthold*) that the duplicate check missed sat in *Without a category*, could not be unticked (a row without a category has no tick) and made *Import* ask about it
       - web: the eye beside the pencil on every new row of the bookings table · a line of one booking on the payee list: pencil + *Ignore* at its end
       - phone, *View bookings*: a row that waits for a category → a tap beside its pill or a long press → *Edit row* · *Ignore* (D-DATA-114, D-DATA-116, 2026-11-30) · a sorted row is simply unticked · was: an eye pill on the row
-      - phone, payee list: a line of one booking → a tap → the same sheet · both: the eye on each booking of an opened line · *{name} ignored* with *Undo*
+      - phone, payee list: a line of one booking → a tap → the same sheet · both: the eye on each booking of an opened line · *{name} ignored* with *Undo* · on the payee list the payee's name, never the bank's text (2026-12-04, E-DATA-186)
       - an ignored row: never imported · never asked (no question, no triage card, not in *Rest into one category*) · cannot be ticked, *Tick all new* skips it · leaves *New* and *Without a category*
       - a fourth tab *Ignored* (only while it holds a row) · there: no tick, *Include again* → back as a new row: ticked once it has a category, else open again · the last one included → back to *New*
       - overview: *Left out* › *Ignored* · {n} bookings → opens that tab · *Unticked* no longer counts it
@@ -2298,7 +2298,7 @@ items:
       - the import page takes a PDF like any file: *Choose file*, Android's share sheet, iOS *Open in Money Koi* (R-DATA-135) · no menu entry of its own · the same in *Import bookings* and the bank import
       - the start screen says it: *A bank's PDF becomes bookings: one booking opens with the file attached, a statement opens as a list* (since 2026-12-02)
       - read: day, amount, money out or in, the other side's name, the purpose, the account (R-DATA-130)
-      - then the **usual booking form opens filled**: date, amount, name, account, the guessed category · the PDF already in the files card
+      - then the **usual booking form opens filled**: date, amount, name, account, the guessed category · the PDF already in the files card · without the keypad over it since 2026-12-04 (a tap on the amount opens it)
       - *Save* books it · × asks before it drops the file · every field can be changed first
       - no overview, no review, no *Undo import*: the booking is an ordinary one, deleted like any other
       - a PDF is known by what is in it (`%PDF-`), not by its name
@@ -2610,6 +2610,7 @@ items:
       - no *Columns* step: the reader made the columns · *Check the columns* in the overview's menu still opens them
       - as for a CSV: the re-import key (the same statement twice → *Already in the book*) · the ±3-day duplicate check · *Undo import* · one of the three free imports · learned payees and saved formats with Pro
       - the closing balance on the paper goes into the balance compare (R-DATA-90) · not on a card statement: its balance is a debt
+      - a currency the paper names other than the book's → a warning on the overview, *The file is in GBP: amounts are imported as written, as EUR* · as a CSV's currency column, nothing converted (2026-12-04, app and web) · a `$` statement names no code (USD, AUD, CAD …) and gets none (E-DATA-187)
       - a saved format is per bank layout: two banks' statements are two formats
       - **no file on the bookings** (D-DATA-132)
       - exactly one new row → the booking form instead (R-DATA-141)
@@ -2638,6 +2639,7 @@ items:
       - *Save* → one of the three free imports · × → the import starts again, nothing counted
       - two rows or more, a transfer, a pending row, a new account, a possible duplicate → the list import as before
       - a row in another currency opens in that currency (R-DATA-139)
+      - the form opens without the keypad over it (2026-12-04), as a booking PDF's
       - web: the add page, without the file (R-DATA-138)
     source: BOOKING_IMPORT §21a
     tests:

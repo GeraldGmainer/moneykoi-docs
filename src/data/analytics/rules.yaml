@@ -131,7 +131,7 @@ items:
     text: |
       - 18 rules over the cards' own data → never contradicts a chart
       - quotas per group · thin books still get lines
-      - biggest expense = **variable** spending · never a refund · its share is of the spending before refunds, so never above 100 % (2026-12-04)
+      - biggest expense = **variable** spending · never a refund · its share is of the spending before refunds, so never above 100 %, and the sentence then says *before refunds* (2026-12-04) · web: no share line once the booking is above the net spending
     source: ANALYTICS §5
     tests:
       - file: test/features/analytics/insight_builder_test.dart

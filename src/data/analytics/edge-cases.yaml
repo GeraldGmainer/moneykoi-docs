@@ -388,10 +388,15 @@ items:
     when: "*What stands out* · €100 *Clothing* and an €80 refund in one month"
     then: |
       - was: *Clothing alone was 500 % of the period's spending* (100 of the net 20) · found on the emulator 2026-12-04
-      - fixed 2026-12-04: the share is of the spending before refunds, never above 100 %
+      - fixed 2026-12-04: the share is of the spending before refunds, never above 100 % · beside a refund the sentence says *… of the period's spending before refunds* (*91 %* under a card showing €50 read as wrong) · web: no share line once the booking is above the net
     status: fixed
     risk: low
     related: [R-ANL-10, R-BKG-69]
     tests:
       - file: test/features/analytics/insight_builder_test.dart
-        name: compares against the spending before refunds, never above 100 %
+        name: compares against the spending before refunds, never above 100 %, and says so
+      - file: test/features/analytics/use_cases/get_insights_use_case_test.dart
+        name: beside a refund, the biggest expense names its share of the spending before refunds
+      - file: src/app/(main)/analytics/lib/insights.test.ts
+        repo: web
+        name: never puts a share above 100 % when refunds took the spending below the purchase

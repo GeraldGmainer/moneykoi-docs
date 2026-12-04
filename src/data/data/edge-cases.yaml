@@ -1995,3 +1995,60 @@ items:
     tests:
       - file: test/features/data_import/ui/import_transfer_choices_test.dart
         name: a new account starts as the bank and the last four digits, of the type the text names
+  - id: E-DATA-186
+    group: Bank import
+    title: Small faults on the payee list and the overview
+    when: "the emulator round of 2026-12-04 with the real DKB and Mein ELBA files"
+    then: |
+      - a line of one booking: its date stood after the bank's text, so a long ELBA or DKB text cut it off → **the date first**
+      - *Ignore* on a line: the undo toast printed the bank's whole text, five lines with an IBAN → **the payee's name**
+      - a search that matched no category showed only *Other category* → **No matching category** above it
+      - *Rest of the expenses*: its count *Applies to 17 bookings* in the title's semi-bold → a plain subtitle like the rows above
+      - *Edit row* › *Split across categories* and the result's *Check balance* stood on columns of their own → on the rows' columns
+      - *New account* with the name the app filled in: closing it asked *Unsaved changes* → asks only once something was changed
+      - the file's period read *5/15 – 11/6* → *May 15 – Nov 6*
+      - all fixed 2026-12-04 · app (the toast, the date and the search are the phone's payee list; the web has its own)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: "the triage list: a line of one booking says its date"
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: 'the triage list: a search that matches no category says so, and Other category still opens the picker'
+      - file: test/features/data_import/ui/widgets/import_pill_tile_test.dart
+        name: the count under the title reads as the subtitle of the rows above it
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: "Split starts where the category row's icon and title start"
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: closing the sheet on the name the app filled in asks nothing; a typed one is a change
+      - file: test/features/data_import/ui/import_booking_tile_test.dart
+        name: "the file row's period leaves out this year, and keeps it for another (D-DATA-114)"
+    related: [D-DATA-109, D-DATA-114, D-DATA-102, R-DATA-120]
+  - id: E-DATA-187
+    group: Statement PDF
+    title: A statement in another currency
+    when: "a Barclays statement (GBP) or a Chase statement (`$`) into a euro book"
+    then: |
+      - was: imported 1:1 as euros without a word · found on the emulator 2026-12-04
+      - since 2026-12-04, app and web: a statement that names its currency (GBP, CHF …) gets the overview's warning, *The file is in GBP: amounts are imported as written, as EUR* · as for a CSV's currency column, nothing is converted
+      - still open: a statement printing only `$` names no code (USD, AUD, CAD …) and gets no warning · converting, or importing into a foreign account, is open for Gerald
+    status: known-issue
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: "a statement PDF's currency is reported without a column; the book's own is none"
+      - file: src/app/(main)/bookings/import/lib/currency-check.test.ts
+        repo: web
+        name: "names a statement PDF's currency without a column; the book's own or none is no warning"
+    related: [R-DATA-132]
+  - id: E-DATA-188
+    group: Booking PDF
+    title: The keypad over a form a PDF filled in
+    when: "a bank's PDF of one booking, or a file of one new row → the booking form"
+    then: "the form arrived filled, but the keypad opened over it and hid everything under the amount · fixed 2026-12-04: no keypad until the amount is tapped"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: "a bank PDF's filled form opens without the keypad over it; a tap on the amount opens it"
+    related: [R-DATA-128, R-DATA-141]

@@ -1263,7 +1263,7 @@ items:
     when: "Budget Book › Summary · a month where a refund took one category below zero (€100 *Food*, €80 refund in *Clothing*)"
     then: |
       - was: the shares were of the net expenses, so *Food* read 500 % with a bar past its end, the refund row 100 % with a full bar · app and web · found on the emulator 2026-12-04
-      - fixed 2026-12-04, app and web: the refund row has no share and no bar · the other rows' shares are of the rows above zero, *Food* 100 % · a month of refunds only shows the empty ring (E-BB-21)
+      - fixed 2026-12-04, app and web: the refund row has no share and no bar · the other rows' shares are of the rows above zero, *Food* 100 % · a month of refunds only shows the empty ring (E-BB-21) · a screen reader no longer says *0 %* for that row
     status: fixed
     risk: medium
     related: [R-BKG-69, E-BKG-106]
