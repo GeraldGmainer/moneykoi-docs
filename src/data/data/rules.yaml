@@ -1517,7 +1517,7 @@ items:
       - row editing in a panel (R-DATA-107) · existing items + what the import creates · a transfer booked once, on the paying account
       - Settings › Data Management: *Saved import formats* (every role, own) · *Learned payees* (members read)
       - *Check balance* → `/balance-check/new` · the bank's figure via sessionStorage, **never** the URL · *From the bank file* until edited
-      - result: *Matches the bank* / *Differs from the bank* above the bank's and the book's figure · *{n} rows imported earlier*, apart from the rows not selected · *{n} defaults kept* apart from *payees learned* (D-DATA-84) · *The next export can cover the whole period again…* after a finished import (D-DATA-58, 2026-11-24)
+      - result: *Matches the bank* / *Differs from the bank* above the bank's and the book's figure · *{n} rows imported earlier*, apart from the rows not selected · *Amazon: Electronics from now on* per kept default, apart from *payees learned* (D-DATA-84, named since 2026-12-04) · *The next export can cover the whole period again…* after a finished import (D-DATA-58, 2026-11-24)
       - Undo: bookings + created accounts (one a transfer question made included), categories, tags + format + learned payees and marketplace defaults + a moved opening
     source: IMPORT_WEB §4.7–§4.9, §4.12, §6
     tests:
@@ -1546,7 +1546,7 @@ items:
     text: |
       - since 2026-11-24 (D-DATA-81) · the phone's flow: the account found or asked (R-DATA-114) · the questions one at a time (R-DATA-115, R-DATA-116) · the payee list (R-DATA-103) · the rest choice (R-DATA-117) · *Send column headers* (R-DATA-118) · the same overview lines, counted the same way (shared cases)
       - was 2026-11-15 → 11-24 (D-DATA-55): every row on *Categories*, a read-only *Review* · both gone
-      - the same since 2026-11-24, decided that day: *Apply to all* never ticks (D-DATA-82) · *Nothing new in this file* + *Done* (D-DATA-83) · *{n} defaults kept* on the result (D-DATA-84) · the warning line for a file in another currency, new on the web (D-DATA-85) · `SM.` card rows are cash (T-DATA-14)
+      - the same since 2026-11-24, decided that day: *Apply to all* never ticks (D-DATA-82) · *Nothing new in this file* + *Done* (D-DATA-83) · the kept default on its own line on the result (D-DATA-84; with its category since 2026-12-04) · the warning line for a file in another currency, new on the web (D-DATA-85) · `SM.` card rows are cash (T-DATA-14)
       - **different on the web:**
       - *View bookings* is a closed section under the overview, full width · *Import bookings* stays on the page · phone: a screen of its own
       - the overview, the account question and a question at form width, centred · the payee list: one card per side, a line per payee since 2026-11-30 (D-DATA-109) · was: cards in two or three columns
@@ -1897,7 +1897,7 @@ items:
       - **Pro** (bank import): the answer is kept for the book as a **default** · the next file's Amazon rows arrive sorted, marked *Default*, its credits as refunds · no question then (D-DATA-75, 2026-11-24) · a default of the income side (only possible before 2.3.0) is never read
       - a default is weaker than anything a row knows itself: a category in the file, a learned payee, a pick, an edit, a paired duplicate or recurring payment
       - learned only from this question · never from a pill, a chip or the rest · undone with the import · shown and editable in Settings › *Learned payees* (D-DATA-44 closed so, 2026-11-24)
-      - result: ***{n} defaults kept*** on its own line · *payees learned* counts real payees only (D-DATA-84, 2026-11-24) · was: counted as learned payees
+      - result: the kept default on its own line, named with its category: ***Amazon: Electronics from now on*** · one line per marketplace and category, so Amazon's expense and refund rules into one category read once (2026-12-04, round F46; was *{n} defaults kept*, still the text when the category is not found) · *payees learned* counts real payees only (D-DATA-84, 2026-11-24) · was: counted as learned payees
       - Galaxus, AliExpress, a shop behind PayPal: ordinary payees that learn as always
     source: BOOKING_IMPORT §8a, §18
     tests:
@@ -1908,7 +1908,12 @@ items:
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
         name: 'a marketplace default is learned from its question only: written under the alias key, per side (D-DATA-75)'
       - file: test/features/data_import/ui/booking_import_page_test.dart
-        name: a marketplace default is named on its own line, never counted as a learned payee
+        name: a marketplace default is named on its own line with its category, once for both sides, never counted as a learned payee
+      - file: test/features/data_import/ui/bank_import_ui_test.dart
+        name: a marketplace's default names the marketplace and its category, not a count
+      - file: src/app/(main)/bookings/import/components/result-step.test.tsx
+        repo: web
+        name: a kept marketplace default names the marketplace and its category, once for both sides
       - file: src/app/(main)/bookings/import/components/result-step.test.tsx
         repo: web
         name: a kept marketplace default gets its own line, and payees learned counts only the real payees (D-DATA-75)

@@ -801,6 +801,7 @@ items:
       - **its own line** (Gerald, 2026-11-24) · *{n} defaults kept* · *payees learned* counts real payees only
       - turned down: inside *payees learned* (as built first) · not on the result at all
       - app `87346a2cf` + web `153fdc5`, built 2026-11-24 · R-DATA-116
+      - wording 2026-12-04 (2.3.0 emulator round F46): the line names the marketplace and its category, *Amazon: Electronics from now on* · *1 default kept* did not say what was kept
     related: [R-DATA-116, D-DATA-75]
   - id: D-DATA-85
     question: "Web import · a file in another currency than the book's: warn on the overview?"

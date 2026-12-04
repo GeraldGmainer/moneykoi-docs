@@ -227,7 +227,7 @@ groups:
       - id: C-DATA-104
         text: "DKB year file, a book with one cash account, Pro → the seven *SM.STEYR…* card rows count on the transfers line, no question · after the import they are transfers to the cash account, no expense in analytics · a book with two cash accounts → one question *Which account is this?* (T-DATA-14)"
       - id: C-DATA-105
-        text: "Pro, the Amazon question answered → result *1 default kept* on its own line, *payees learned* without it · a file that names two accounts and one new category → *2 accounts · 1 new*, *1 category · 1 new* (D-DATA-84)"
+        text: "Pro, the Amazon question answered → result *Amazon: {category} from now on* on its own line, *payees learned* without it · a file that names two accounts and one new category → *2 accounts · 1 new*, *1 category · 1 new* (D-DATA-84)"
       - id: C-DATA-107
         text: "*Bank import* and *Import bookings* → the koi, the headline and three steps (online banking vs. the other app) · the undo and *recognized* lines · free: the imports-left line · pick the DKB year file → the koi bobs, ripples and bubbles while reading · Settings › Accessibility › *Remove animations* → the koi keeps still · de, en, ja at the smallest width (D-DATA-86)"
       - id: C-DATA-108
