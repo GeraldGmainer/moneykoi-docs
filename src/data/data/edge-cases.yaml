@@ -2002,7 +2002,7 @@ items:
     then: |
       - a line of one booking: its date stood after the bank's text, so a long ELBA or DKB text cut it off → **the date first**
       - *Ignore* on a line: the undo toast printed the bank's whole text, five lines with an IBAN → **the payee's name**
-      - a search that matched no category showed only *Other category* → **No matching category** above it
+      - a search that matched no category showed only *Other category* → **No matching category** above it · since D-DATA-141 the same day the field alone opens the picker, no inline matches
       - *Rest of the expenses*: its count *Applies to 17 bookings* in the title's semi-bold → a plain subtitle like the rows above · it then stood smaller and lighter than them → their size and grey
       - a statement PDF's file row carried the CSV glyph → the PDF glyph (an Excel file the Excel one)
       - *New account*: the name field started at the sheet's edge, the help line under *Balance today* on no column → both on the rows' columns, the name behind a pencil
@@ -2017,7 +2017,7 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: "the triage list: a line of one booking says its date"
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: 'the triage list: a search that matches no category says so, and Other category still opens the picker'
+        name: 'the triage list: a payee nothing is known about shows one search field, which opens the picker ready to type (D-DATA-102, D-DATA-141)'
       - file: test/features/data_import/ui/widgets/import_pill_tile_test.dart
         name: the count under the title reads as the subtitle of the group rows above it
       - file: test/features/data_import/ui/import_booking_tile_test.dart

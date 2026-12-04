@@ -647,3 +647,28 @@ items:
     answer: |
       - **a) no preview card on phones** (Gerald, 2026-12-04, web release QA Q-23) · below 640px the card goes, the save bar stays · desktop keeps the side preview
       - offered: b) the card only after a change · c) keep it
+  - id: D-BKG-81
+    question: "Booking form with *Refund* on · the top still says *New expense* and a plain amount"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) *New refund* and a `+`** (Gerald, 2026-12-04, release 2.3.0 emulator round F7) · the title and the sign before the amount follow the switch, as the row reads after saving
+      - found: the switch sits below the fold, nothing at the top says the booking adds money back
+      - offered: b) only the `+` · c) keep as is
+    related: [D-BKG-41, D-BKG-79]
+  - id: D-BKG-82
+    question: "Split from the category picker · × on part one's sheet leaves a one-part split"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) untouched → the plain booking** (Gerald, 2026-12-04, release 2.3.0 emulator round F42) · × on a part one nobody changed undoes the split; once a part was edited, closing keeps it
+      - found: Save disabled, × asked about unsaved changes, only *Merge into one booking* led back
+      - offered: b) × always undoes the split · c) keep the split
+  - id: D-BKG-83
+    question: "*Attach the file to it* on a booking that already holds the same file"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) *Already attached*** (Gerald, 2026-12-04, release 2.3.0 emulator round F25) · the same bytes on the booking → no copy, no slot used · the import still counts as done
+      - found: a second identical copy that used a file slot
+      - offered: b) hide the action · c) attach twice

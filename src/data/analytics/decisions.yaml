@@ -154,3 +154,12 @@ items:
       - **a) a dash** (Gerald, 2026-12-04, web release QA) · `—` when the period's spending is not above zero · app and web · as the tag page drops its per-day figure
       - offered: b) *Net refund per day* · c) keep the minus
     related: [D-ANL-17]
+  - id: D-ANL-19
+    question: "*What stands out* beside a refund · two share lines on two bases"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) one base: the spending before refunds** (Gerald, 2026-12-04, release 2.3.0 emulator round F44) · the top category's line uses it too and says so · app; the web has no figures before refunds yet
+      - found: *Clothing … 56 % of the spending before refunds* beside *Food & Drink … 36 % of all spending*, together above 100 %
+      - offered: b) each line names its own base · c) keep as is
+    related: [D-ANL-17]

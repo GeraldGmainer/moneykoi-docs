@@ -1374,3 +1374,38 @@ items:
       - **a) cut in the middle** (Gerald, 2026-12-04, web release QA Q-10) · start and end stay (period and type) · one line · the full name on hover
       - found: *George_Export_Dez…* hid the date and the type
       - offered: b) wrap to two lines · c) leave as is
+  - id: D-DATA-140
+    question: "Bank import overview · a recognized file is titled with its format, the file name nowhere"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) the file name, the format under it** (Gerald, 2026-12-04, release 2.3.0 emulator round F22) · *dkb_thismonth.csv* over *DKB Giro · 1 Sep – 30 Sep · 62 bookings* · as the web titles it
+      - found: *Bank* as the title right above the account row, also *Bank*
+      - offered: b) the format as the title, the file name under it · c) keep the format name only
+    related: [D-DATA-139]
+  - id: D-DATA-141
+    question: "Bank import payee list · a line nothing is known about has a search field and an *Other category* chip for one picker"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) drop the chip** (Gerald, 2026-12-04, release 2.3.0 emulator round F3) · the search field alone opens the picker, ready to type · one control per action, more lines per screen
+      - found: ~3.5 such lines fit on a phone
+      - offered: b) the field only after a tap on the line · c) keep both
+    related: [D-DATA-102, D-DATA-109]
+  - id: D-DATA-142
+    question: "After a first bank import · which account does a new booking start on?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) the import's account** (Gerald, 2026-12-04, release 2.3.0 emulator round F5) · with no account remembered yet, the import remembers the file's account as the last used one
+      - found: *Account ending in 04*, a transfer account the import created, won by name order
+      - offered: b) the oldest own account when nothing is remembered · c) keep the name order
+  - id: D-DATA-143
+    question: "Statement PDF into a new account with *Balance today* empty · what starts the account?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) the printed opening balance** (Gerald, 2026-12-04, release 2.3.0 emulator round F26) · as a CSV's opening row (D-DATA-69) · a first statement import ends with *Matches the bank*
+      - found: the account started at 0 and the result said *Differs from the bank*
+      - offered: b) prefill *Balance today* with the closing balance · c) keep: the user types it
+    related: [D-DATA-69]

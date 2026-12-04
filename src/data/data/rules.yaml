@@ -755,7 +755,7 @@ items:
       - recognized by header names + delimiter + column count · no values
       - recognized → the account set, nothing asked about it · since 2026-11-24 (D-DATA-72)
       - then **question 1** when one is open, else **the overview** (D-DATA-101, 2026-11-30) · was: always the overview
-      - the overview: titled with the format's name, the account on its pill · web: the file's name since 2026-11-30 (D-DATA-114) · the file's period with month names: *May 15 – Nov 6* (2026-12-04, was *5/15 – 11/6*)
+      - the overview: titled with the file's name, the format leads the line under it: *DKB Giro · May 15 – Nov 6 · 62 bookings* (D-DATA-140, 2026-12-04; was the format's name) · the account on its pill · web: the file's name since 2026-11-30 (D-DATA-114) · the file's period with month names: *May 15 – Nov 6* (2026-12-04, was *5/15 – 11/6*)
       - the entry opens the file picker at once once a format exists (D-DATA-104, R-DATA-124)
       - the second month: file → overview → *Import* · *Check the columns* in the overview's ⋮
     source: BOOKING_IMPORT §12, §17
@@ -767,7 +767,7 @@ items:
       - file: test/features/data_import/domain/import_format_test.dart
         name: 'next month hashes the same: the preamble values and the rows stay out'
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: a recognized file's overview is titled with its format and names its account on the pill
+        name: a recognized file's overview is titled with the file, names its format under it and its account on the pill (D-DATA-140)
     related: [D-DATA-20, D-DATA-35, R-DATA-82, R-DATA-83, D-DATA-101, R-DATA-124]
   - id: R-DATA-82
     group: Bank import
@@ -2132,7 +2132,7 @@ items:
       - a part counts from 5 letters · payee names stay whole words · *Sparkasse* is never SPAR · the automatic guess still reads whole words
       - bank words (*Internetauftrag*, *Lastschrift*, *Datenträger* …) never offer a chip · was: *Internet & Telephone* for *Internetauftrag*
       - a clue whose category the book lacks → its group's category (gym → *Health & Wellness*) · never a guess
-      - **no clue at all → *Search categories*** + *Other category* · typed text → up to 3 matching categories as chips · was: three general chips
+      - **no clue at all → *Search categories*** alone · a tap opens the picker, ready to type (D-DATA-141, 2026-12-04; was + *Other category*, typed text → up to 3 matching chips) · was: three general chips · web: the inline search with up to 3 matching chips and *Other category* stays, a keyboard types there
       - **a card-bill line** (D-DATA-108): first chip *Transfer to {card}*, one per credit-card account of the book → its open rows become transfers, *Undo* on the message
       - the card chip: expense lines whose open rows are all bills · never the file's own account, an archived card or without Pro · web: never a foreign-currency card
       - Amazon and PayPal questions: shopping categories first (D-DATA-105, R-DATA-116)
@@ -2150,7 +2150,7 @@ items:
       - file: test/features/data_import/domain/import_category_guesser_test.dart
         name: own word names no category (D-DATA-102)
       - file: test/features/data_import/ui/booking_import_flows_test.dart
-        name: 'the triage list: a payee nothing is known about offers a search instead of chips (D-DATA-102)'
+        name: 'the triage list: a payee nothing is known about shows one search field, which opens the picker ready to type (D-DATA-102, D-DATA-141)'
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: chip makes its rows a transfer to the card, never by itself; undo opens them again (D-DATA-108)
       - file: test/features/data_import/ui/import_category_suggestions_test.dart

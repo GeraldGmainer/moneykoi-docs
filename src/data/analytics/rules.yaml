@@ -132,8 +132,13 @@ items:
       - 18 rules over the cards' own data → never contradicts a chart
       - quotas per group · thin books still get lines
       - biggest expense = **variable** spending · never a refund · its share is of the spending before refunds, so never above 100 %, and the sentence then says *before refunds* (2026-12-04) · web: no share line once the booking is above the net spending
+      - the top category's share beside a refund: of the spending before refunds too, and says so · both share lines of one card on one base (D-ANL-19, 2026-12-04) · web: both lines on the net spending, it has no figures before refunds
     source: ANALYTICS §5
     tests:
+      - file: test/features/analytics/insight_builder_test.dart
+        name: beside a refund, the share is of the spending before refunds, like the biggest expense beside it (D-ANL-19)
+      - file: test/features/analytics/use_cases/get_insights_use_case_test.dart
+        name: beside a refund, the top category's share is of the spending before refunds (D-ANL-19)
       - file: test/features/analytics/insight_builder_test.dart
         name: still has something to say with no baseline at all
       - file: test/features/analytics/insight_builder_test.dart
