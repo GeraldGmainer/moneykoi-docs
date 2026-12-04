@@ -497,3 +497,14 @@ items:
         name: emptying the tables of the book without an account, still named, is no open book
       - file: test/core/offline_first/wiper_test.dart
         name: reports itself wiping from the first table emptied until the identity is forgotten, and not after
+  - id: E-ACC-90
+    group: Sign-in
+    title: "Home loading before the account's book arrives"
+    when: "a book without an account · signing in to an existing account (email code) · Home opens while the first pull still runs"
+    then: "the book's currency lookup waits for that pull and Home shows the account's book · fixed 2026-12-04 · before, the cards loaded too early, failed with *Profile not found* and reported it to Sentry until the pull landed (MONEYKOI-APP-4E, 2.3.0)"
+    status: fixed
+    risk: medium
+    related: [E-ACC-89]
+    tests:
+      - file: test/features/currency/service/currency_query_service_test.dart
+        name: after a sign-in from the book without an account, waits for the pull that brings it
