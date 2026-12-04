@@ -2094,3 +2094,15 @@ items:
         repo: web
         name: "a photo is no table: refused as unreadable instead of read as hundreds of rows"
 
+  - id: E-DATA-191
+    group: Bank import
+    title: A cleared balance came back on the keypad
+    when: "*New account* › *Balance today* 50 → ✕ → tap the row again"
+    then: |
+      - was: the keypad opened on the cleared 50, a typed 7 became 507 · found on the emulator 2026-12-04
+      - fixed 2026-12-04: after ✕ the keypad starts empty · the same for every amount a ✕ clears: a loan payment's principal and interest, an investment transfer's fee
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: a balance cleared with the cross starts empty on the keypad again (F50)
