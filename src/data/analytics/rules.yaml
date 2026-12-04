@@ -133,8 +133,14 @@ items:
       - quotas per group · thin books still get lines
       - biggest expense = **variable** spending · never a refund · its share is of the spending before refunds, so never above 100 %, and the sentence then says *before refunds* (2026-12-04) · web: no share line once the booking is above the net spending
       - the top category's share beside a refund: of the spending before refunds too, and says so · both share lines of one card on one base (D-ANL-19, 2026-12-04) · web: both lines on the net spending, it has no figures before refunds
+      - one booking that is the whole top category, with its own share line: the category's line steps aside, the booking's line says it · was: *Clothing alone was 56 %* beside *Personal & Shopping alone takes 56 %*, the same money twice (D-ANL-21, 2026-12-04) · app and web
     source: ANALYTICS §5
     tests:
+      - file: test/features/analytics/insight_builder_test.dart
+        name: steps aside when one booking is the whole top category and its own line already says the share (D-ANL-21)
+      - file: src/app/(main)/analytics/lib/insights.test.ts
+        repo: web
+        name: steps aside when one booking is the whole top category and its own line already says the share (D-ANL-21)
       - file: test/features/analytics/insight_builder_test.dart
         name: beside a refund, the share is of the spending before refunds, like the biggest expense beside it (D-ANL-19)
       - file: test/features/analytics/use_cases/get_insights_use_case_test.dart

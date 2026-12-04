@@ -176,3 +176,13 @@ items:
       - offered: b) the label switches on this period · c) keep *Expenses −$8.50*
       - **built** 2026-12-04 · app `cfc75177e` · web `ae96367`
     related: [D-ANL-17]
+  - id: D-ANL-21
+    question: "*What stands out* · one booking is the whole top category · two lines count the same money"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) drop the category's line** (Gerald, 2026-12-04, release 2.3.0 emulator round F44) · when the booking's line says its share · the booking's line names the purchase · the next insight takes the place · app and web
+      - found: *Clothing alone was 56% of the period's spending before refunds, at 100,00 €* beside *Personal & Shopping alone takes 56% of all spending before refunds*
+      - offered: b) drop the booking's line · c) keep both
+      - **built** 2026-12-04 · app `6a1acceee` · web `bba12c6`
+    related: [D-ANL-19, R-ANL-10]
