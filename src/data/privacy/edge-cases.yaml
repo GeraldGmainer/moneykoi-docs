@@ -312,6 +312,18 @@ items:
     tests:
       - file: test/features/amount_privacy/ui/private_amount_test.dart
         name: "at a larger system text size the blur covers the figure as drawn"
+  - id: E-PRIV-55
+    group: Hide amounts
+    title: "Web chart axes stayed readable"
+    when: "web · hide amounts on · any chart with a money axis (Home, Analytics, Balance, Forecast)"
+    then: "the axis labels blur like every figure · counts, rates and names on an axis stay readable · fixed 2026-12-04, web `4fab602` · before, every money axis showed its figures (release QA)"
+    status: fixed
+    risk: medium
+    tests:
+      - file: e2e/dashboard.spec.ts
+        repo: web
+        name: "Hide amounts blurs the money axis of a chart and leaves a plain axis readable"
+    related: [R-PRIV-11]
   - id: E-PRIV-54
     group: Web error reports
     title: "Click trail named book data"

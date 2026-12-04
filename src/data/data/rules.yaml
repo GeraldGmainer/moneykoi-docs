@@ -1737,7 +1737,7 @@ items:
       - was 2026-11-24 → 11-30 (D-DATA-72): start → overview → *Import*, the questions behind a button · before: File → Columns → Accounts → Categories → Review, ~150 taps for a first year file
       - back from question 1 → the overview · back to the start, then *Next* with the same file → the overview, not the questions again
       - a returning importer skips the start: the file picker opens at once (D-DATA-104, R-DATA-124)
-      - start (2026-11-26, D-DATA-86): the koi over *Read in the bank's bookings* (simple: *Read in bookings from a file*) and *The app sorts the file and asks only what it can't tell* · a card of three steps: *Export the bookings from online banking as CSV or Excel* (simple: from the other app or spreadsheet) · *Choose that file here* · *Check, then import* with *Nothing is saved before Import* · under it *An import can be undone* · *Rows imported earlier are recognized and left out* · the free-imports line · the button · was: one sentence and a trust line over an empty screen
+      - start (2026-11-26, D-DATA-86): the koi over *Read in the bank's bookings* (simple: *Read in bookings from a file*) and *The app sorts the file and asks only what it can't tell* (web: *Money Koi sorts…*, 2026-12-04, as the web calls the phone *the app*) · a card of three steps: *Export the bookings from online banking as CSV or Excel* (simple: from the other app or spreadsheet) · *Choose that file here* · *Check, then import* with *Nothing is saved before Import* · under it *An import can be undone* · *Rows imported earlier are recognized and left out* · the free-imports line · the button · was: one sentence and a trust line over an empty screen
       - while the file is read the koi bobs on the water, a ripple under it and bubbles rising, over *Reading the file…* · still when the phone reduces motion · was: a still koi
       - asked on the way only when needed: *Columns* (R-DATA-104) · the file's account (R-DATA-114)
       - **from screen to screen the page moves** (2026-11-27, phone): the next screen comes in from the right with a short fade, back from the left · start → reading → account → overview → each question → the lists → the result · the same move as between the bottom tabs · none when the phone reduces motion · was: the screen simply swapped, also from one question to the next
@@ -2182,7 +2182,7 @@ items:
       - returning = a saved format (Pro) or an imported booking in the active book (any plan)
       - the entry opens the system file picker at once · the start screen sits behind it
       - app: Budget Book ⋮ › *Bank import* · the Home quick tile · the create menu · the home-screen widget · the reminder
-      - web: sidebar *Bank import* · key **I** · ⌘K · the bookings menu · the books card · Backup › *Import bookings*
+      - web: sidebar *Bank import* · key **I** · ⌘K · the bookings menu's *Bank import* (*Import CSV* until 2026-12-04) · the books card · Backup › *Import bookings*
       - the picker cancelled → the start screen, *Choose a file* (CSV, Excel or PDF; was *Choose a CSV or Excel file* until 2026-12-04)
       - first import → the start screen as before · a failed look at the book counts as first
       - never: locked, a member without import rights, a file already loaded
