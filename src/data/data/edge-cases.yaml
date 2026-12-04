@@ -1892,7 +1892,7 @@ items:
       - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
         name: 'a card statement: a purchase is money out, a payment money in, though the paper prints the payment negative'
       - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
-        name: 'a card statement leaves its closing balance out: it is a debt, no account balance'
+        name: 'a card statement leaves its opening and closing balance out: they are a debt, no account balance'
     related: [R-DATA-140, R-DATA-142]
   - id: E-DATA-179
     group: Statement PDF

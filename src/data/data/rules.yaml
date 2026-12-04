@@ -337,6 +337,7 @@ items:
       - *Accounts* step › card *Balance today*: one optional amount per new account · a credit card or loan takes the amount owed
       - typed → the account ends at it after the import · its start = typed − the imported rows, dated the earliest row
       - not typed → the file's opening-balance row (type *opening balance* / *Anfangssaldo* / *開始残高*), the earliest per account · its minus = a debt
+      - a statement PDF: its printed opening balance, on the first row's day · a first statement into a new account ends with *Matches the bank* (D-DATA-143, 2026-12-04, app and web) · not a card statement's
       - a used opening row is no longer listed as skipped · an account only an opening row names is created too, with no bookings
       - undo deletes the account with its start
       - web: the same since 2026-11-24
@@ -2616,7 +2617,7 @@ items:
       - its table is read row by row (R-DATA-142) → **the list import, as for a CSV**: the account found or asked, the overview, the questions, *Import*, the result
       - no *Columns* step: the reader made the columns · *Check the columns* in the overview's menu still opens them
       - as for a CSV: the re-import key (the same statement twice → *Already in the book*) · the ±3-day duplicate check · *Undo import* · one of the three free imports · learned payees and saved formats with Pro
-      - the closing balance on the paper goes into the balance compare (R-DATA-90) · not on a card statement: its balance is a debt
+      - the closing balance on the paper goes into the balance compare (R-DATA-90) · the opening balance starts a new account (D-DATA-143, R-DATA-110) · neither on a card statement: its balance is a debt
       - a currency the paper names other than the book's → a warning on the overview, *The file is in GBP: amounts are imported as written, as EUR* · as a CSV's currency column, nothing converted (2026-12-04, app and web) · a `$` statement names no code (USD, AUD, CAD …) and gets none (E-DATA-187)
       - a saved format is per bank layout: two banks' statements are two formats
       - **no file on the bookings** (D-DATA-132)
@@ -2626,7 +2627,12 @@ items:
       - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
         name: way into the list import, with no Columns step
       - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
-        name: 'a card statement leaves its closing balance out: it is a debt, no account balance'
+        name: 'a card statement leaves its opening and closing balance out: they are a debt, no account balance'
+      - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
+        name: "the printed opening balance starts a new account on the first row's day, as a CSV's opening row (D-DATA-143)"
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: "a statement's printed opening starts a new account on the first row's day, as a CSV's opening row (D-DATA-143)"
       - file: test/features/data_import/bloc/import_wizard_single_row_test.dart
         name: 'statements are two formats: the layout is in the fingerprint'
       - file: test/features/data_import/pdf/import_pdf_statement_reader_test.dart
