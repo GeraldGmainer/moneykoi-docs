@@ -17,12 +17,16 @@ items:
     text: |
       - neither follows the other · open decision (D-SET-1)
       - a switch redraws every open page at once · fixed 2026-11-09: Profile kept its labels and switched only *Member since*
-    source: PROFILE_SETTINGS §1, §4
+      - web, a reload: English for a moment, then the account's language · fixed 2026-12-04: in German or Japanese the reload threw a hydration error (web release QA)
+    source: PROFILE_SETTINGS §1, §4, SETTINGS_FORMATTING_WEB §1
     tests:
       - file: test/features/settings/config/app_locales_test.dart
         name: falls back to English for unsupported languages
       - file: test/shared/ui/settings/app_language_test.dart
         name: a language switch rebuilds const widgets on the open page and on the pages under it
+      - file: src/lib/i18n.test.tsx
+        name: hydrates the server HTML in its language, then speaks the stored profile’s, without a mismatch
+        repo: web
     related: [D-SET-1]
   - id: R-SET-03
     group: Settings

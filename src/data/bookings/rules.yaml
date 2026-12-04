@@ -20,9 +20,13 @@ items:
       - *×* with the keypad up → one tap: keypad closes and the form leaves · asks if changed · back only closes the keypad
       - iPhone: edge swipe on an unchanged form or any page → back · with changes the swipe does nothing, *×* asks (D-BKG-9)
       - a new booking or rule form opens without the last page's snackbar over its keypad
-    source: CLAUDE.md, FORMS §1–§4, §7
+      - web since 2026-12-04: leaving *Add booking*, *Enter receipt* or a booking's edit page with changes → *Unsaved changes* · *Discard* / *Cancel* · a link, the browser's back, the N key, ⌘K alike · a reload: the browser's own question · a note alone or an untouched pre-fill asks nothing · a form filled from a bank file asks until saved · was: everything typed was dropped without a word (web release QA)
+    source: CLAUDE.md, FORMS §1–§4, §7, BOOKING_ENTRY_WEB §4.5, BOOKINGS_WEB §4.10
     related: [D-BKG-9, E-BKG-27, E-BKG-29, R-BKG-54]
     tests:
+      - file: e2e/entry-back.spec.ts
+        name: Back on a new booking with an amount typed asks first; Cancel keeps it, Discard goes back
+        repo: web
       - file: test/shared/ui/form/form_save_scaffold_test.dart
         name: with an overlay open, × closes it and leaves an untouched form in the same tap
       - file: test/shared/ui/form/form_save_scaffold_test.dart
