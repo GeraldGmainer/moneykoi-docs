@@ -229,3 +229,13 @@ items:
       - offered: b) shorter names, the nav renamed too (*Home*, *Calculator*, *Backup*) · c) leave 360px cut
       - **built** 2026-12-04, web `d474747` · ten titles pinned whole at 390px (koi shown) and 360px (koi hidden), e2e `layout.mobile.spec.ts`, English only
     related: [D-HOM-22, D-HOM-23]
+  - id: D-HOM-25
+    question: "Web phone header in German and Japanese · titles still cut after D-HOM-24"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) shorter header titles** (Gerald, 2026-12-04, web release QA Q-30) · as D-HOM-23 · the header reads *Datensicherung* (backup) and *Bankimport* (the sidebar's own name) · Japanese ホーム, the app's name for Home · menu, koi and title 6px apart (was 8) · the pages keep their own names
+      - found: on all 33 routes at 390 and 360px · de *Sicherung & Wiederherstellung* 72px cut, *Buchungen importieren* 23px, *Buchung bearbeiten* 3px, *Gelernte Empfänger* 2px · ja ダッシュボード 9px
+      - offered: b) titles on two lines · c) keep the ellipsis
+      - **built** 2026-12-04, web `e566ae1` · all 33 routes measured again in both languages, nothing cut · the longest twelve pinned at 390 and 360px, e2e `layout.mobile.spec.ts`
+    related: [D-HOM-23, D-HOM-24]
