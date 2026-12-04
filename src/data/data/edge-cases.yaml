@@ -1698,7 +1698,7 @@ items:
     title: The same PDF twice
     when: a PDF already booked is chosen again
     then: |
-      - *Already in the book?* shows the first booking · *Attach the file to it* would attach the PDF a second time, *Book as new* doubles the booking
+      - *Already in the book?* shows the first booking · *Attach the file to it* says *Already attached to the booking* and adds no copy (D-BKG-83, 2026-12-04; was: the PDF a second time) · *Book as new* doubles the booking
       - no re-import key: a booking moved more than 3 days, into another account or to another amount is not found, and the form opens
     status: handled
     risk: medium

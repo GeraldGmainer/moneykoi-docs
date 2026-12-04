@@ -2444,11 +2444,16 @@ items:
       - one found: button *Attach the file to it* · beside it *Book as new*
       - several: a tap on a row attaches the file to that one · the button books a new one
       - attached → the PDF is on that booking · *File attached to the booking* · no second booking
+      - the booking (or a part of its purchase) holds this file already → *Already attached to the booking*, no copy, no file slot used · still counted as an import (D-BKG-83, 2026-12-04) · the same file = the same bytes; a file only in the cloud is not downloaded to compare, the same name and size stand in
       - counted as a match: a row a CSV import brought, a transfer on either of its accounts, a split purchase by its total, a refund as money in · not: a booking in the trash, an opening balance
       - the same PDF read twice is caught here only: a PDF booking has no re-import key
       - a booking that already holds 3 files, or a PDF over 5 MB, says so and nothing is attached (E-DATA-159, E-DATA-168)
     source: BOOKING_IMPORT §21
     tests:
+      - file: test/features/data_import/bloc/import_wizard_pdf_test.dart
+        name: a booking that holds this file already gets no copy, says so, and the import still counts (D-BKG-83)
+      - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
+        name: a file only in the cloud is not fetched
       - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart
         name: 'same account, side and amount: found, the nearest day first'
       - file: test/features/data_import/use_cases/import_pdf_use_case_test.dart

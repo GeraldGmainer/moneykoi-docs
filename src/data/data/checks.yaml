@@ -357,7 +357,7 @@ groups:
       - id: C-DATA-164
         text: "DKB PDF renamed to `umsatz.pdf` → *Choose file* → *Expense or income?*, no tile preselected → the account list without *New account* → the form with date, amount, name"
       - id: C-DATA-165
-        text: "The PDF of C-DATA-161 once more → *Already in the book?* shows the PDF under *In the file* and the booking under *In the book* → *Attach the file to it* → *File attached to the booking* · the booking now holds the file twice, no second booking"
+        text: "The PDF of C-DATA-161 once more → *Already in the book?* shows the PDF under *In the file* and the booking under *In the book* → *Attach the file to it* → *Already attached to the booking* · the booking still holds the file once, no second booking (D-BKG-83)"
       - id: C-DATA-166
         text: "Free, a fresh book · a PDF → *Save* → *2 of 3 free imports left* · the booking keeps its PDF without Pro · *Add file* on it → the paywall · close a second PDF's form with × → still 2 left"
       - id: C-DATA-167
