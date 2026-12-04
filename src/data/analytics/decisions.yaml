@@ -186,3 +186,13 @@ items:
       - offered: b) drop the booking's line · c) keep both
       - **built** 2026-12-04 · app `6a1acceee` · web `bba12c6`
     related: [D-ANL-19, R-ANL-10]
+  - id: D-ANL-22
+    question: "*What stands out* · the biggest booking has no note · how is it named?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) category and day** (Gerald, 2026-12-04, release 2.3.0 emulator round F54) · *Clothing on Dec 4 alone was 50 % …* / *Allein Kleidung am 4. Dez. …* / *12月4日の衣類だけで…* · one label for every biggest-expense line · a note still names it · app and web
+      - found: with two Clothing bookings (100 € + 20 €) *Clothing alone was 50 % … at 100,00 €* stood above *Personal & Shopping alone takes 60 %*, read as the Clothing total
+      - offered: b) *A Clothing booking …* · c) keep the category alone
+      - **built** 2026-12-04 · app `3d6801c00` · web `05e421e`
+    related: [D-ANL-21, R-ANL-10]
