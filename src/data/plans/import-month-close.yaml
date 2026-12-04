@@ -125,6 +125,11 @@ agents:
   - section: "2.3.1 · Dec 13"
   - ref: T-BKG-14
     note: "any credit can be a refund from the picker (D-DATA-117)"
+  - section: "From the 2.3.0 emulator round · Dec 4"
+  - text: "English statement payees: drop *Card Payment to*, *Card Purchase 01/09* and the like"
+  - text: "Payee list: the bank's text without ELBA's field labels under the payee"
+  - text: "A `$` statement: name which dollar, or warn as for GBP (E-DATA-187)"
+  - text: "A shared-in file: back returns to the sharing app, never over an open import"
   - section: "Feb → Apr"
   - text: "Recurring detection, Pro · import list · after contract tracker (D-REC-3)"
   - text: "Close the month: rollover, summary, synced mark (D-BUD-20, D-BUD-21)"
