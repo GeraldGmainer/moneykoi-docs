@@ -217,5 +217,15 @@ items:
     answer: |
       - **a) a shorter title** (Gerald, 2026-12-04, web release QA Q-2 follow-up) · *Check history* · every other title checked at 360px, a shorter one where it is cut · the koi stays
       - offered: b) drop the koi below 400px · c) leave it cut
-      - **built in part** 2026-12-04, web `1c20921` · *Check history* (de *Abgleichsverlauf*), *Import formats* for *Saved import formats* · at 390px every title checked fits (seven pages, e2e `layout.mobile.spec.ts`, English only) · **at 360px still cut**, measured once the page settled: *Budget calculator* 18px, *Dashboard* 14px, *Backup & restore* 14px, *Category details* 9px, *Import bookings* 8px, *Check balances* 7px, *Learned payees* 5px, *Delete account* 1px · *Dashboard* has no shorter name, so 360px is asked again · German titles not measured
+      - **built in part** 2026-12-04, web `1c20921` · *Check history* (de *Abgleichsverlauf*), *Import formats* for *Saved import formats* · at 390px every title checked fits (seven pages, e2e `layout.mobile.spec.ts`, English only) · **at 360px still cut**, measured once the page settled: *Budget calculator* 18px, *Dashboard* 14px, *Backup & restore* 14px, *Category details* 9px, *Import bookings* 8px, *Check balances* 7px, *Learned payees* 5px, *Delete account* 1px · *Dashboard* has no shorter name → D-HOM-24 · German titles not measured
     related: [D-HOM-22]
+  - id: D-HOM-24
+    question: "Web phone header at 360px · eight titles still cut after D-HOM-23, *Dashboard* has no shorter name"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) no koi below 380px** (Gerald, 2026-12-04, web release QA Q-2) · its 36px go to the title · from 380px up the koi stays
+      - found: cut at 360px once the page settled: *Budget calculator* 18px, *Dashboard* 14px, *Backup & restore* 14px, *Category details* 9px, *Import bookings* 8px, *Check balances* 7px, *Learned payees* 5px, *Delete account* 1px
+      - offered: b) shorter names, the nav renamed too (*Home*, *Calculator*, *Backup*) · c) leave 360px cut
+      - **built** 2026-12-04, web `d474747` · ten titles pinned whole at 390px (koi shown) and 360px (koi hidden), e2e `layout.mobile.spec.ts`, English only
+    related: [D-HOM-22, D-HOM-23]

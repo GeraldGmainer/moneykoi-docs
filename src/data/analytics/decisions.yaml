@@ -144,7 +144,7 @@ items:
       - found on the web: *EXPENSES -$8.50* · Spending map *-$8.50* beside the donut's $15.00 · receipt coverage */ -$8.50* · fixed-vs-variable axis down to −500
       - follows the sign rules: a labelled total takes no sign · a category total in a list keeps its `+` for a net refund
       - offered: b) $0.00, the refund not shown · c) keep −$8.50
-      - **built** 2026-12-04 · app `a023b4b25`: Home cash flow (no *% of income spent*), Budget Book hero and calendar day, Analytics summary and KPI rows, burn rate, a category's *Spent*, a tag (no per-day), a member's *Spent*, budgets header · web `c84646a`: dashboard cash flow and *This month*, ledger Summary and calendar, KPI, burn rate, savings tooltip, Spending map, receipt coverage, fixed vs variable (bars and shares from 0), category and subcategory *Total spent*, tag, budgets · not yet: the period comparison's *Expenses* row (one label over two periods: asked again) · *Avg. daily spend* → D-ANL-18
+      - **built** 2026-12-04 · app `a023b4b25`: Home cash flow (no *% of income spent*), Budget Book hero and calendar day, Analytics summary and KPI rows, burn rate, a category's *Spent*, a tag (no per-day), a member's *Spent*, budgets header · web `c84646a`: dashboard cash flow and *This month*, ledger Summary and calendar, KPI, burn rate, savings tooltip, Spending map, receipt coverage, fixed vs variable (bars and shares from 0), category and subcategory *Total spent*, tag, budgets · the period comparison's *Expenses* row → D-ANL-20 · *Avg. daily spend* → D-ANL-18
       - burn-rate curves plotted from 0 (2026-12-04) · app `342c83839` · web `98d2ebb`, its tooltip keeps the running total and reads *Net refund* below zero
     related: [D-BKG-41]
   - id: D-ANL-18
@@ -164,4 +164,14 @@ items:
       - **a) one base: the spending before refunds** (Gerald, 2026-12-04, release 2.3.0 emulator round F44) · the top category's line uses it too and says so · app; the web has no figures before refunds yet
       - found: *Clothing … 56 % of the spending before refunds* beside *Food & Drink … 36 % of all spending*, together above 100 %
       - offered: b) each line names its own base · c) keep as is
+    related: [D-ANL-17]
+  - id: D-ANL-20
+    question: "Period comparison · the *Expenses* row holds two periods under one label · how does a net refund read?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) a *Net refund* note per value** (Gerald, 2026-12-04, web release QA Q-6) · the label stays *Expenses* · a value below zero unsigned with *Net refund* under it · the change a dash unless both periods are above zero, as the net's · app and web
+      - found: *Expenses −$8.50*, a change of −108 % painted green
+      - offered: b) the label switches on this period · c) keep *Expenses −$8.50*
+      - **built** 2026-12-04 · app `cfc75177e` · web `ae96367`
     related: [D-ANL-17]
