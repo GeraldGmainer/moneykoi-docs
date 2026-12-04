@@ -374,17 +374,19 @@ items:
     title: One purchase, several categories
     text: |
       - booking form → *Split across categories*, its own button right under the form, above *Refund* · not on a transfer · gone while split
-      - also a split icon in the category picker, between search and view options, only when the picker is opened from the booking form (D-BKG-78; the last row of the list until 2026-12-03) · stays while searching · part one's sheet opens at once · not in recurring, budget, filter, quick add or scanner pickers
+      - also a split icon in the category picker, between search and view options, only when the picker is opened from the booking form (D-BKG-78; the last row of the list until 2026-12-03) · stays while searching · part one's sheet opens at once · × on it before any change → the plain booking again, *Apply* keeps the split (D-BKG-82, 2026-12-04; was: a one-part split only *Merge* undid) · not in recurring, budget, filter, quick add or scanner pickers
       - each part: category, amount, own description (else the purchase's)
       - date, account, receipt, tags = the purchase's, on every part
       - the amount on top stays the total · *Save* only when the parts match it exactly · line under the parts: *left to assign* / *over the total* · nothing once they match (since 2.2.1)
       - changing the total never rescales parts
       - Free
     source: BOOKING_SPLIT §1, §4
-    related: [J-BKG-31, E-BKG-71, D-BKG-37]
+    related: [J-BKG-31, E-BKG-71, D-BKG-37, D-BKG-82]
     tests:
       - file: test/features/booking/ui/modal/category_picker_modal_test.dart
         name: is not offered unless the caller asks for it
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the category row opens the picker with Split too; closing an untouched part one leaves the booking unsplit (D-BKG-82)
       - file: test/features/booking/domain/booking_draft_split_test.dart
         name: "three thirds and a cent validate: the sum is Decimal, never double"
       - file: test/features/booking/domain/booking_draft_split_test.dart
@@ -648,16 +650,21 @@ items:
     title: The *Refund* switch in the booking form
     text: |
       - Expense only, below the form: after *Split into categories*, before *Attachments* · the amount is typed as a positive figure
+      - switched on: the title reads *New refund* (*Edit refund*) and a `+` stands before the amount, untinted, as the row reads after saving (D-BKG-81, 2026-12-04) · web: no title, its button reads *Add refund* and the preview `+`
       - a *?* beside *Refund* explains it in a bubble above the mark, clear of the row's hint · the next tap anywhere closes it and does nothing else · it closes by itself after 10 s
       - *Income* or *Transfer* turns it off · back to *Expense*: off
       - a refund offers no *Split* and no *Make recurring*
       - a refund in another currency: both amounts stored negative
       - quick entry, the scanner, recurring rules and split parts make no refunds
     source: CATEGORY › Refunds, FORMS
-    related: [D-BKG-61, R-BKG-69]
+    related: [D-BKG-61, D-BKG-81, R-BKG-69]
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: the Refund switch sits between Split and Attachments of an expense only, and leaving Expense turns it off
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: with Refund on, the title says New refund and a plus stands before the amount (D-BKG-81)
+      - file: test/features/booking/ui/widgets/amount_display_test.dart
+        name: a refund's plus stands before the amount, never before a zero (D-BKG-81)
       - file: test/shared/ui/form/toggle_tile_test.dart
         name: a tap on the help mark explains and leaves the switch alone
       - file: test/shared/ui/form/toggle_tile_test.dart

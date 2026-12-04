@@ -99,7 +99,7 @@ items:
     steps:
       - amount = the total · pick the first category
       - "*Split across categories* (own button under the form) → part one holds the total"
-      - "or: category picker → last row *Split across categories* → part one's sheet opens with the total"
+      - "or: category picker → the split icon beside the search → part one's sheet opens with the total · × before any change → the booking unsplit again (D-BKG-82)"
       - "tap part one → lower its amount → *Apply*"
       - "*Add part* → sheet opens with the rest filled in → category → *Apply*"
       - "the parts add up (no line left) → *Save*"

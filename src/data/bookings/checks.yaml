@@ -42,7 +42,7 @@ groups:
       - id: C-BKG-056
         text: "Quick add → `Galaxus 49`, `Amazon 20`, `Sparen 50` → no category guessed, the picker asks · `Interspar 12` → Groceries (A5-2)"
       - id: C-BKG-057
-        text: "*New booking* → `42` → ✓ → picker opens → scroll to the end → *Split across categories* below *New category* → picker closes, part one's sheet shows 42 → category → *Apply* → split section with one part · same from the category row · type in the search → row gone · recurring, budget and filter pickers → no such row"
+        text: "*New booking* → `42` → ✓ → picker opens → the split icon beside the search → picker closes, part one's sheet shows 42 → category → *Apply* → split section with one part · again, then × on the untouched sheet → the plain booking, no split section, × on the form leaves without asking (D-BKG-82) · same from the category row · type in the search → the icon stays · recurring, budget and filter pickers → no icon"
       - id: C-BKG-059
         text: "Open a scanned booking → ⋮ › *Book again* → new form, today, same amount + category + tags, no receipt, keypad closed · title and button *Book again* → tap it → two rows, the old one keeps its receipt · a recurring one → the copy is not in the rule · split purchase → whole purchase copied · edit the amount first → *Discard / Keep editing* · hold a row → *Book again* in the bar · tick a second → it goes · quick entry `Mittagessen 12 Euro 80` → 12.80 · `コーヒー350円` in a yen book → 350 · dictate both once"
   - id: fixing
