@@ -2106,3 +2106,16 @@ items:
     tests:
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: a balance cleared with the cross starts empty on the keypad again (F50)
+  - id: E-DATA-192
+    group: Bank import
+    title: Done on an empty balance started the account at 0
+    when: "*New account* › tap *Balance today* → *Done* without typing"
+    then: |
+      - was: the row read 0.00 €, so the account started at 0 instead of the file's opening balance, while the help line under it still promised the opening · found on the emulator 2026-12-04
+      - fixed 2026-12-04: nothing typed → the field stays empty and the file's opening starts the account · a typed 0 is a balance of 0 · the same for every amount a ✕ clears: a loan payment's principal and interest, an investment transfer's fee
+    status: fixed
+    risk: medium
+    related: [R-DATA-110, E-DATA-191]
+    tests:
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: Done on an untouched balance keypad leaves the balance empty; a keyed 0 is a balance of 0 (F52)
