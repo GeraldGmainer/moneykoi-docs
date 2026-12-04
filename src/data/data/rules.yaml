@@ -340,7 +340,7 @@ items:
       - a statement PDF: its printed opening balance, on the first row's day · a first statement into a new account ends with *Matches the bank* (D-DATA-143, 2026-12-04, app and web) · not a card statement's
       - a used opening row is no longer listed as skipped · an account only an opening row names is created too, with no bookings
       - the account pill's sheet lists the new account the file goes into, checked · a tap reopens *New account* with its name, type and *Balance today* (2026-12-04, round F48, app; was: not listed, *New account* opened empty)
-      - shown before the import (2026-12-04, app): the overview's account row reads *New in this import · opening balance 12,898.29 € on 5/3/22* until a balance is typed · the *New account* sheet's help line says an empty field takes the file's opening balance, with amount and day
+      - shown before the import (2026-12-04, app): the overview's account row reads *New in this import · opening balance 12,898.29 € on 5/3/22* until a balance is typed, then *New in this import · balance today 100.00 €* (round F48) · the *New account* sheet's help line says an empty field takes the file's opening balance, with amount and day
       - undo deletes the account with its start
       - web: the same since 2026-11-24 · not the overview line and help line of 2026-12-04
     source: BOOKING_IMPORT §7a, IMPORT_WEB §4
@@ -360,7 +360,7 @@ items:
       - file: test/features/data_import/ui/booking_import_flows_test.dart
         name: each new account takes an optional balance for today, a liability as the amount owed (D-DATA-69)
       - file: test/features/data_import/ui/bank_import_ui_test.dart
-        name: a new account the file's opening balance starts names it on the pill until a balance is typed (D-DATA-143)
+        name: a new account names the file's opening balance it starts with on the pill, a typed balance once there is one (D-DATA-143)
       - file: test/features/data_import/ui/import_pick_flows_test.dart
         name: a statement's opening balance is named in the help line (D-DATA-143)
       - file: test/features/data_import/ui/import_pick_flows_test.dart
