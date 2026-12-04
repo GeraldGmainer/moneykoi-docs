@@ -188,3 +188,14 @@ items:
     tests:
       - file: test/features/budget_book/ui/calendar/calendar_month_grid_test.dart
         name: "a day holding only a transfer prints no 0.00"
+  - id: E-BB-21
+    group: Charts
+    title: A month of refunds only drew a blank chart
+    when: "Budget Book › Summary · a month with refunds and no purchases"
+    then: "the grey empty ring, the rows without shares · fixed 2026-12-04 · before, a tall blank area with the lone word *Expenses* read as a chart that failed to load (emulator 2026-12-04)"
+    status: fixed
+    risk: low
+    related: [R-BKG-69, E-BKG-132]
+    tests:
+      - file: test/features/budget_book/service/summary_data_generator_test.dart
+        name: a month of refunds only has nothing to draw and no shares

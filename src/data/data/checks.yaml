@@ -191,7 +191,7 @@ groups:
       - id: C-DATA-084
         text: "Web import → pencil on a row → change the amount → click beside the panel → *Discard changes?* · *Keep editing* → the panel, still with the new amount · Esc → asked again → *Discard* → the row unchanged · open it again, change nothing → a click beside closes at once · German: *Änderungen verwerfen?* · *Weiter bearbeiten* / *Verwerfen* (R-DATA-107)"
       - id: C-DATA-081
-        text: "DKB export → after *Choose a CSV or Excel file* the import opens on the overview (or on *Which account is this file from?*) · ⋮ › *Check the columns* shows the whole screen · a Mein ELBA file (no header) reads the same way since 2026-11-24 · a sheet with *01/02/2026* opens on *Columns* by itself, asking only for the date order · *Show all columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54, D-DATA-77)"
+        text: "DKB export → after *Choose a file* the import opens on the overview (or on *Which account is this file from?*) · ⋮ › *Check the columns* shows the whole screen · a Mein ELBA file (no header) reads the same way since 2026-11-24 · a sheet with *01/02/2026* opens on *Columns* by itself, asking only for the date order · *Show all columns* · without a category column *Columns* shows one plain grey line, no red box · phone and web (D-DATA-54, D-DATA-77)"
   - id: free-imports
     title: Three free imports · 2026-11-22
     setup: Free (simulator) · `import_free_used` removed in Debug › Prefs
@@ -207,7 +207,7 @@ groups:
       - id: C-DATA-092
         text: "File with *Category* + *Subcategory* (Freizeit / Kino, Freizeit / Konzert, Essen & Trinken / Bäckerei) → overview › *{n} categories · {m} new*: *New subcategory of “Freizeit”* twice, *Bäckerei* under the book's *Essen & Trinken* · import → *Freizeit* once with both subs, a booking never on *Freizeit* itself · Undo → all three gone (D-DATA-70)"
       - id: C-DATA-093
-        text: "Export a sheet from Excel or Numbers as `.xlsx` (dates, amounts with decimals, a Japanese category) → *Choose a CSV or Excel file* → the columns are detected as for the CSV, dates right, `23.40` not `23.399…`, no furigana in names · open the `.xlsx` from Files / Drive with Money Koi → the import, not the restore · an old `.xls` → *Save it in Excel as .xlsx or CSV first* · Android and iOS (D-DATA-71)"
+        text: "Export a sheet from Excel or Numbers as `.xlsx` (dates, amounts with decimals, a Japanese category) → *Choose a file* → the columns are detected as for the CSV, dates right, `23.40` not `23.399…`, no furigana in names · open the `.xlsx` from Files / Drive with Money Koi → the import, not the restore · an old `.xls` → *Save it in Excel as .xlsx or CSV first* · Android and iOS (D-DATA-71)"
   - id: import-flow
     title: Import that reads first (D-DATA-72…81)
     setup: Gerald's phone · his real DKB and Raiffeisen files · a fresh Quick-start book, then the same book again
@@ -371,7 +371,7 @@ groups:
     setup: "a statement PDF of the own bank, else one from `moneykoi-imports/statements` · a CSV export of one day with one booking · Free with imports left · T-DATA-23"
     items:
       - id: C-DATA-170
-        text: "*Choose a CSV or Excel file* → a statement PDF → the overview with its rows, no *Columns* · count and total against the paper → *Import bookings (n)* → the result's balance compare against the paper's closing balance · the same PDF again → its rows *Already in the book*"
+        text: "*Choose a file* → a statement PDF → the overview with its rows, no *Columns* · count and total against the paper → *Import bookings (n)* → the result's balance compare against the paper's closing balance · the same PDF again → its rows *Already in the book*"
       - id: C-DATA-171
         text: "A CSV with exactly one new booking → the booking form filled, the CSV in the files card → *Save* → *n of 3 free imports left* → the booking opens its CSV · the same CSV again → its row *Already in the book*, no possible duplicate"
       - id: C-DATA-172

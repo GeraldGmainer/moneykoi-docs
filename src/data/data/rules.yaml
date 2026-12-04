@@ -1333,7 +1333,7 @@ items:
     group: CSV import
     title: A file that reads never shows Columns
     text: |
-      - after *Choose a CSV or Excel file* the import reads the file and opens on **the overview** · ⋮ › *Check the columns* opens the whole screen (D-DATA-77, 2026-11-24) · the three bookings *as read* on the overview were dropped on 2026-11-26 (D-DATA-87)
+      - after *Choose a file* the import reads the file and opens on **the overview** · ⋮ › *Check the columns* opens the whole screen (D-DATA-77, 2026-11-24) · the three bookings *as read* on the overview were dropped on 2026-11-26 (D-DATA-87)
       - read with confidence: the date and the amount found · day or month first not in doubt · 95 % of the dates and amounts read · **with a header row** the date and the amount named by their header · **without one** (Mein ELBA) a signed amount, a text and **exactly one** column that can be the amount (a balance column beside it keeps Columns)
       - **unknown headers** (2026-11-30, D-DATA-111): a signed amount, a text, exactly one amount-like column and **every** sampled date and amount read → no Columns · one row that does not read → Columns · a header file without any text column keeps Columns
       - not read → *Columns* opens by itself and asks **only** what it could not read (a missing column, or day/month first) · *Show all columns* · a mapping that reads no row shows the whole screen with *None of the rows can be read with these columns*
@@ -1817,7 +1817,7 @@ items:
       - **Likely** (D-DATA-103, 2026-11-30): the file names its kind (*Girokonto*, *Tagesgeld*, *Visa Kreditkarte* above the header or in the file name) · the book has exactly one account of that type → listed first, *Likely* · its type
       - still a question: nothing ticked, one tap answers · card words win over checking words · two accounts of the kind → no tag (E-DATA-147)
       - *New account* → name, type, *Balance today* · *An account with this name already exists* only once a taken name was typed (F3)
-      - its name prefilled since 2026-11-30 (D-DATA-112): *DKB ··4050* from the file's IBAN, else *Account ending in 4050* · its type = the file's kind
+      - its name prefilled since 2026-11-30 (D-DATA-112): *DKB ··4050* from the file's IBAN, else *Account ··4050* (since 2026-12-04: *Account ending in 4050* lost its digits in the 20-character name, E-DATA-185) · its type = the file's kind
       - the overview's account pill opens the same list · a change checks the duplicates again
     source: BOOKING_IMPORT §7
     tests:
@@ -1850,7 +1850,7 @@ items:
       - **transfer question, a row with an IBAN** (D-DATA-112, 2026-11-30): savings and checking first, other types, cash last · was: the book's order, *Cash* often first
       - the text names a type (*Sparen*, *Tagesgeld*, *Depot*, *Visa* …) + one account of it → listed first, *Likely* · never chosen · a cash line keeps the book's order
       - an own transfer may be answered with **New account**: created with the import, with its *Balance today*, undone with it (D-DATA-78) · only while a row points at it
-      - its name prefilled since 2026-11-30: *DKB ··4050* by the IBAN's bank code (DKB, N26, ING, Postbank, comdirect, Erste Bank, Bank Austria, BAWAG, easybank, Wise) · else *Account ending in 4050* · its type from the word · a cash line → cash
+      - its name prefilled since 2026-11-30: *DKB ··4050* by the IBAN's bank code (DKB, N26, ING, Postbank, comdirect, Erste Bank, Bank Austria, BAWAG, easybank, Wise, Raiffeisen 34000) · else *Account ··4050* · its type from the word · a cash line → cash
       - transfer questions: Pro (bank import) · marketplace and subcategory questions: everyone
     source: BOOKING_IMPORT §8c, §12
     tests:
@@ -1927,7 +1927,7 @@ items:
     title: The rest choice on the overview
     text: |
       - **since 2026-11-30, phone and web** (D-DATA-101) · no sheet at *Import* · the choice ends the *Open* group
-      - one row per side with rest rows: *Rest of the expenses* / *Rest of the income* · *{n} bookings, on Import*
+      - one row per side with rest rows: *Rest of the expenses* / *Rest of the income* · *Applies to {n} bookings* (2026-12-04, was *{n} bookings, on Import*)
       - its pill: the book's *Other* by default · no *Other* → *Leave out* (E-DATA-145)
       - pill → a sheet: the category (→ the picker) or *Leave out* · web: a category chip, a *Leave out* button beside it
       - *Import {n} now* = the ready bookings + the rest rows of each side with a category · imports at once · 0 → disabled
@@ -2183,7 +2183,7 @@ items:
       - the entry opens the system file picker at once · the start screen sits behind it
       - app: Budget Book ⋮ › *Bank import* · the Home quick tile · the create menu · the home-screen widget · the reminder
       - web: sidebar *Bank import* · key **I** · ⌘K · the bookings menu · the books card · Backup › *Import bookings*
-      - the picker cancelled → the start screen, *Choose a CSV or Excel file*
+      - the picker cancelled → the start screen, *Choose a file* (CSV, Excel or PDF; was *Choose a CSV or Excel file* until 2026-12-04)
       - first import → the start screen as before · a failed look at the book counts as first
       - never: locked, a member without import rights, a file already loaded
       - never in the app: the simple *Import bookings*, the checklist line, open-with, share

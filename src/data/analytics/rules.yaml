@@ -80,7 +80,7 @@ items:
     text: |
       - *Avg. per day* in a running period ÷ days so far · Nov 5 → ÷ 5 (D-ANL-3)
       - weekday + day-of-month averages: only days already passed
-      - *Avg. expense* = expenses ÷ expense bookings · income left out (D-ANL-4)
+      - *Avg. expense* = expenses ÷ expense bookings · income left out (D-ANL-4) · a refund lowers the expenses but is no expense booking (2026-12-04)
       - web not yet
     source: ANALYTICS §4 Period math rules › Averages
     tests:
@@ -131,7 +131,7 @@ items:
     text: |
       - 18 rules over the cards' own data → never contradicts a chart
       - quotas per group · thin books still get lines
-      - biggest expense = **variable** spending
+      - biggest expense = **variable** spending · never a refund · its share is of the spending before refunds, so never above 100 % (2026-12-04)
     source: ANALYTICS §5
     tests:
       - file: test/features/analytics/insight_builder_test.dart

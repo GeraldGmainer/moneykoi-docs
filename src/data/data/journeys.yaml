@@ -168,7 +168,7 @@ items:
     from: owner or admin
     steps:
       - "Settings › Backup & restore › *Import bookings* (or the book card ⋮)"
-      - "*Choose a CSV or Excel file* → *Reading the file…* → the overview · *Columns* or the account only when the file does not say (R-DATA-113)"
+      - "*Choose a file* → *Reading the file…* → the overview · *Columns* or the account only when the file does not say (R-DATA-113)"
       - "a bank file → card *Open as bank import* → one tap (R-DATA-125)"
       - "no category column → categories guessed · *Sort {n} bookings* → one tap per payee · *Done* → the overview"
       - "*Import {n} now* · the rest goes where the rest choice says (R-DATA-117)"
@@ -188,7 +188,7 @@ items:
     title: First file of a bank
     from: Pro, owner or admin
     steps:
-      - "Budget Book ⋮ › *Bank import* → *Choose a CSV or Excel file*"
+      - "Budget Book ⋮ › *Bank import* → *Choose a file*"
       - "the account found, or asked · *Likely* first (R-DATA-114)"
       - "question 1 at once: own transfers, cash, Amazon (R-DATA-115)"
       - "last answer → the payee list: a tap per line (R-DATA-103)"
@@ -330,7 +330,7 @@ items:
     title: A first bank file, a year long
     from: Pro or a free import, a fresh book, *Bank import*
     steps:
-      - "*Choose a CSV or Excel file* → the year's export"
+      - "*Choose a file* → the year's export"
       - "*Reading the file…* → *Which account is this file from?* → *New account*: name, *Balance today* → save"
       - "question 1 at once: *Which account is this?* → *New account*, prefilled *DKB ··4050*"
       - "next: *One category for all Amazon bookings?* → *Essentials*"
@@ -379,7 +379,7 @@ items:
     title: A second bank
     from: a book that already imports a DKB file
     steps:
-      - "*Choose a CSV or Excel file* → the Raiffeisen export"
+      - "*Choose a file* → the Raiffeisen export"
       - "its bookings the book already holds, or the bank's name, find its account · else *Which account is this file from?*, nothing preselected, *Likely* first"
       - "transfers between the two banks: one question per account, both directions"
     result: "the second bank's rows in its own account · never the first bank's, never cash"
@@ -394,7 +394,7 @@ items:
     from: owner or admin, *Import bookings*
     steps:
       - "Settings › Backup & restore › *Import bookings*"
-      - "*Choose a CSV or Excel file* → the DKB export"
+      - "*Choose a file* → the DKB export"
       - "overview card *Open as bank import*"
       - "tap → the bank import reads it again"
       - "account · questions · payee list"
@@ -522,7 +522,7 @@ items:
     title: Imports a bank statement PDF
     from: any plan with a free import left, a month's statement PDF of a German or English bank
     steps:
-      - "import › *Choose a CSV or Excel file* → the statement PDF · or share it from the bank app"
+      - "import › *Choose a file* → the statement PDF · or share it from the bank app"
       - "*Reading the file…* → the account found or asked · no *Columns*"
       - "the overview: *Ready* · *Open* · *Left out* · the questions as for a CSV"
       - "*Import bookings (n)*"
@@ -541,7 +541,7 @@ items:
     title: A file of one new booking
     from: a CSV export of one day with one booking, or a statement PDF with one row
     steps:
-      - "import › *Choose a CSV or Excel file* → the file"
+      - "import › *Choose a file* → the file"
       - "the booking form opens filled · the file in the files card"
       - "check the category → *Save*"
     result: "one booking with its file · *n of 3 free imports left* · next month's CSV finds it *Already in the book*"

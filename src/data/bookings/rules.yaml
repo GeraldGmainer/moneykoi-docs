@@ -616,6 +616,8 @@ items:
       - every figure nets it: the category, budgets, savings rate, analytics, cash flow, Home cards · the month is the refund's own date
       - more back than spent shows the net: the category row `+€20`, *Expenses* `−€20`, pies and bars at 0
       - the row reads `+€80` in plain text, like every expense amount
+      - a row a refund took below zero has no share and no bar · the other rows' shares are of the rows above zero and still add up to 100 % · a month of refunds only shows the empty ring (2026-12-04, app and web)
+      - reopened, the keypad shows `80` with the switch on · *Book again* the same
       - old *Refunds* income bookings stay as they are · open one → expense category + *Refund* to move it (D-BKG-62)
       - new books start without *Refunds* (D-BKG-63) · a refund never rounds up into a goal
     source: CATEGORY › Refunds
@@ -625,6 +627,10 @@ items:
         name: a refund nets the spend of its category and the cash flow
       - file: test/features/booking/domain/booking_refund_test.dart
         name: an expense category with more refunded than spent reads +
+      - file: test/features/budget_book/service/summary_data_generator_test.dart
+        name: a category netted below zero by a refund keeps its row, without share or slice
+      - file: test/features/booking/view_models/booking_save_args_test.dart
+        name: a refund seeds the keypad with its positive figure, on edit and on Book again
       - file: test/features/booking/domain/booking_refund_test.dart
         name: a negative amount in an expense category is a refund, reads + and moved money in
       - file: test/features/budget_goals/use_cases/apply_round_up_use_case_test.dart
@@ -634,7 +640,7 @@ items:
     title: The *Refund* switch in the booking form
     text: |
       - Expense only, below the form: after *Split into categories*, before *Attachments* · the amount is typed as a positive figure
-      - a *?* beside *Refund* explains it in a tooltip · the next tap anywhere closes it
+      - a *?* beside *Refund* explains it in a bubble above the mark, clear of the row's hint · the next tap anywhere closes it and does nothing else · it closes by itself after 10 s
       - *Income* or *Transfer* turns it off · back to *Expense*: off
       - a refund offers no *Split* and no *Make recurring*
       - a refund in another currency: both amounts stored negative
@@ -646,6 +652,8 @@ items:
         name: the Refund switch sits between Split and Attachments of an expense only, and leaving Expense turns it off
       - file: test/shared/ui/form/toggle_tile_test.dart
         name: a tap on the help mark explains and leaves the switch alone
+      - file: test/shared/ui/form/toggle_tile_test.dart
+        name: the explanation opens above the mark
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: a refund offers no Split and no Make recurring, and saves negative
       - file: test/features/booking/domain/booking_refund_test.dart

@@ -129,5 +129,5 @@ items:
       - web 1.11.0 the same: *Refund* switch on *Add booking* and the edit page · every category total in a web list now signed like the app (D-LED-8)
       - needs T-BKG-12 on the server the build talks to
     checks: [C-BKG-069, C-BKG-070, C-BKG-071, C-BKG-072, C-BKG-073, C-BKG-074, C-BKG-075, C-BKG-076, C-BKG-087, C-LED-016]
-    related: [T-BKG-11, T-BKG-12, D-BKG-41, D-BKG-60, D-BKG-61, R-BKG-69, R-BKG-70, R-BKG-71, E-BKG-106, E-BKG-107, E-BKG-110]
+    related: [T-BKG-11, T-BKG-12, D-BKG-41, D-BKG-60, D-BKG-61, R-BKG-69, R-BKG-70, R-BKG-71, E-BKG-106, E-BKG-107, E-BKG-110, E-BKG-131, E-BKG-132, E-BKG-133, E-ANL-39, E-ANL-40, E-BB-21]
     screens: [booking form, Budget Book, Analytics, onboarding]

@@ -1244,3 +1244,47 @@ items:
     status: known-issue
     risk: medium
     related: [E-BKG-71]
+  - id: E-BKG-131
+    group: Refunds
+    title: A reopened refund showed −80
+    when: "a refund of €80 opened again, or *Book again* on it"
+    then: |
+      - was: the keypad showed `-80,00` with the switch on · typing a digit onto it (`-806`) left *Save* off with no reason given · found on the emulator 2026-12-04
+      - fixed 2026-12-04: the keypad shows `80` · saved again as a refund
+    status: fixed
+    risk: medium
+    related: [R-BKG-69, R-BKG-70]
+    tests:
+      - file: test/features/booking/view_models/booking_save_args_test.dart
+        name: a refund seeds the keypad with its positive figure, on edit and on Book again
+  - id: E-BKG-132
+    group: Refunds
+    title: A category above 100 % beside a refund
+    when: "Budget Book › Summary · a month where a refund took one category below zero (€100 *Food*, €80 refund in *Clothing*)"
+    then: |
+      - was: the shares were of the net expenses, so *Food* read 500 % with a bar past its end, the refund row 100 % with a full bar · app and web · found on the emulator 2026-12-04
+      - fixed 2026-12-04, app and web: the refund row has no share and no bar · the other rows' shares are of the rows above zero, *Food* 100 % · a month of refunds only shows the empty ring (E-BB-21)
+    status: fixed
+    risk: medium
+    related: [R-BKG-69, E-BKG-106]
+    tests:
+      - file: test/features/budget_book/service/summary_data_generator_test.dart
+        name: a category netted below zero by a refund keeps its row, without share or slice
+      - file: test/features/budget_book/service/summary_data_generator_test.dart
+        name: takes the shares from the rows above zero, not from the cash flow total
+      - file: src/app/(main)/bookings/lib/summary.test.ts
+        repo: web
+        name: "keeps a parent's own refund as a row of its own"
+  - id: E-BKG-133
+    group: Refunds
+    title: Closing the *?* explanation also tapped the row under it
+    when: "booking form · *?* beside *Refund* → the explanation → a tap on *Category* to close it"
+    then: |
+      - was: the explanation opened under the mark, over *Refund*'s own hint · the closing tap also opened the category picker · found on the emulator 2026-12-04
+      - fixed 2026-12-04: it opens above the mark · the closing tap does nothing else · gone by itself after 10 s
+    status: fixed
+    risk: low
+    related: [R-BKG-70]
+    tests:
+      - file: test/shared/ui/form/toggle_tile_test.dart
+        name: a tap on the help mark explains and leaves the switch alone

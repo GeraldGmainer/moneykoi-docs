@@ -1014,7 +1014,7 @@ items:
   - id: E-DATA-119
     group: CSV import
     title: "Start screen stayed after a file was chosen"
-    when: "*Choose a CSV or Excel file* → a file picked"
+    when: "*Choose a file* → a file picked"
     then: "*Reading the file…* with the swimming koi as soon as the picker closes · fixed 2026-11-26 · before, the start screen with a spinning button stayed ~0.5 s while the file was read"
     status: fixed
     risk: low
@@ -1497,7 +1497,7 @@ items:
     when: "*New account* from a question · *DKB ··4050* taken, or an unknown bank code"
     then: |
       - a taken name → the name field starts empty, as before
-      - an unknown bank code → *Account ending in 4050*
+      - an unknown bank code → *Account ··4050* (E-DATA-185)
     status: handled
     risk: low
     tests:
@@ -1982,3 +1982,16 @@ items:
         repo: web
         name: 'the table heading names a balance column, not the closing balance; the summary under the table does'
     related: [R-DATA-140, R-DATA-142, R-DATA-90, D-DATA-134]
+  - id: E-DATA-185
+    group: Bank import
+    title: A new account's name lost its last digits
+    when: "*New account* from a transfer question · a bank code the app does not know (e.g. Raiffeisen 34000)"
+    then: |
+      - was: *Account ending in 0414* cut to *Account ending in 04* by the 20-character name, the German *Konto mit der Endung* to no digits at all · found on the emulator 2026-12-04
+      - fixed 2026-12-04, app and web: *Account ··0414* · *Konto ··0414* · *口座 ··0414* · Raiffeisen 34000 named *Raiffeisen ··0414*
+    status: fixed
+    risk: low
+    related: [E-DATA-148, D-DATA-112]
+    tests:
+      - file: test/features/data_import/ui/import_transfer_choices_test.dart
+        name: a new account starts as the bank and the last four digits, of the type the text names
