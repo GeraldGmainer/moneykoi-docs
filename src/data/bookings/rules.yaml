@@ -614,17 +614,22 @@ items:
     text: |
       - money back goes into the purchase's expense category with the *Refund* switch · stored as a negative amount (D-BKG-41)
       - every figure nets it: the category, budgets, savings rate, analytics, cash flow, Home cards · the month is the refund's own date
-      - more back than spent shows the net: the category row `+€20`, *Expenses* `−€20`, pies and bars at 0
+      - more back than spent shows the net: the category row `+€20` · a labelled total names it: *Net refund €20*, never *Expenses −€20* (D-ANL-17, 2026-12-04, app and web) · pies, bars and shares at 0
       - the row reads `+€80` in plain text, like every expense amount
       - a row a refund took below zero has no share and no bar · the other rows' shares are of the rows above zero and still add up to 100 % · a month of refunds only shows the empty ring (2026-12-04, app and web)
       - reopened, the keypad shows `80` with the switch on · *Book again* the same
       - old *Refunds* income bookings stay as they are · open one → expense category + *Refund* to move it (D-BKG-62)
       - new books start without *Refunds* (D-BKG-63) · a refund never rounds up into a goal
     source: CATEGORY › Refunds
-    related: [D-BKG-41, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12, E-BKG-106]
+    related: [D-BKG-41, D-BKG-62, D-BKG-63, T-BKG-11, T-BKG-12, E-BKG-106, D-ANL-17]
     tests:
       - file: test/features/booking/domain/booking_refund_test.dart
         name: a refund nets the spend of its category and the cash flow
+      - file: test/features/home/ui/widgets/cash_flow_overview_test.dart
+        name: refunds above the spending read Net refund without a sign, and no share of income spent (D-ANL-17)
+      - file: src/app/(main)/dashboard/components/cash-flow-cards.test.tsx
+        name: names refunds above the spending Net refund, unsigned, with no share of income spent (D-ANL-17)
+        repo: web
       - file: test/features/booking/domain/booking_refund_test.dart
         name: an expense category with more refunded than spent reads +
       - file: test/features/budget_book/service/summary_data_generator_test.dart

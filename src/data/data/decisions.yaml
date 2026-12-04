@@ -1347,3 +1347,4 @@ items:
       - **a) two-line rows on phones** (Gerald, 2026-12-04, web release QA Q-9) · name and amount, then date · category · as the ledger on a phone · the table stays from `sm`
       - found: the row table keeps a 652px minimum · at 390px the amount and the category are off screen
       - offered: b) scroll sideways, the name column fixed · c) leave as is
+      - **built** 2026-12-04, web `9dc46e7` · below the table's width each booking is two lines: text and amount, then date, category and tools

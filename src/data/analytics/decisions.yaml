@@ -144,4 +144,5 @@ items:
       - found on the web: *EXPENSES -$8.50* · Spending map *-$8.50* beside the donut's $15.00 · receipt coverage */ -$8.50* · fixed-vs-variable axis down to −500
       - follows the sign rules: a labelled total takes no sign · a category total in a list keeps its `+` for a net refund
       - offered: b) $0.00, the refund not shown · c) keep −$8.50
+      - **built** 2026-12-04 · app `a023b4b25`: Home cash flow (no *% of income spent*), Budget Book hero and calendar day, Analytics summary and KPI rows, burn rate, a category's *Spent*, a tag (no per-day), a member's *Spent*, budgets header · web `c84646a`: dashboard cash flow and *This month*, ledger Summary and calendar, KPI, burn rate, savings tooltip, Spending map, receipt coverage, fixed vs variable (bars and shares from 0), category and subcategory *Total spent*, tag, budgets · not yet: the period comparison's *Expenses* row, *Avg. daily spend*
     related: [D-BKG-41]
