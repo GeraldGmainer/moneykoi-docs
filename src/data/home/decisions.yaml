@@ -210,3 +210,11 @@ items:
       - since the eye joined the header: *Dashbo…* at 360px, *Balance check history* cut at 390px · buttons 4px apart since web `7fc40be`
       - offered: a) drop the koi on phones (recommended) · c) keep cutting the title
       - **built** 2026-12-04, web `15cb99b` · fits: *Dashboard* at 360px, *Import bookings* and *Budget calculator* at 390px · **still cut**: *Balance check history* at 390px, and longer titles at 360px (only *Dashboard* checked there) · the smaller title alone does not end the cut-off
+  - id: D-HOM-23
+    question: "Web phone header · *Balance check history* still cut at 390px after D-HOM-22 · how does a long title fit?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) a shorter title** (Gerald, 2026-12-04, web release QA Q-2 follow-up) · *Check history* · every other title checked at 360px, a shorter one where it is cut · the koi stays
+      - offered: b) drop the koi below 400px · c) leave it cut
+    related: [D-HOM-22]

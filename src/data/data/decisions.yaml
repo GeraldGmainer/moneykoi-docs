@@ -1350,3 +1350,27 @@ items:
       - found: the row table keeps a 652px minimum · at 390px the amount and the category are off screen
       - offered: b) scroll sideways, the name column fixed · c) leave as is
       - **built** 2026-12-04, web `9dc46e7` · below the table's width each booking is two lines: text and amount, then date, category and tools
+  - id: D-DATA-137
+    question: "Import action bar · nothing ready yet · what does the button say?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) *Nothing ready yet*, disabled** (Gerald, 2026-12-04, web release QA Q-14) · app first, the web follows · no layout shift
+      - found: *Import 0 now* disabled, app and web
+      - offered: b) no button until a row is ready · c) keep *Import 0 now*
+  - id: D-DATA-138
+    question: "Web · */add* filled from a one-booking PDF says nothing about the file"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) a note above the form** (Gerald, 2026-12-04, web release QA Q-18) · *Filled from <file> · check before saving* · closable · only on arrival from a file
+      - offered: b) a toast on arrival · c) nothing
+    related: [D-DATA-131]
+  - id: D-DATA-139
+    question: "Web import overview · a long file name in the 335px pane"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) cut in the middle** (Gerald, 2026-12-04, web release QA Q-10) · start and end stay (period and type) · one line · the full name on hover
+      - found: *George_Export_Dez…* hid the date and the type
+      - offered: b) wrap to two lines · c) leave as is

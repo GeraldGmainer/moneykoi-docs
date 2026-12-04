@@ -1,0 +1,8 @@
+items:
+  - id: D-BC-1
+    question: "Web · leaving a half-filled count keeps a draft · why is *Leave* red?"
+    status: decided
+    date: 2026-12-04
+    answer: |
+      - **a) a neutral *Leave*** (Gerald, 2026-12-04, web release QA Q-24) · red stays for what deletes · the counts stay a draft as the dialog says
+      - offered: b) neutral *Keep draft and leave* · c) keep it red
