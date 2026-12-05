@@ -19,6 +19,9 @@ gerald:
   - text: "Approve the currencies post cover · koi shared with the loans post"
   - text: "IndexNow for both currencies post URLs once live"
   - text: "Google Alerts for \"Money Koi\" + \"moneykoi\" · ask each mention for a link"
+  - text: "Read + push `/ja` (S-16) · language menu, yen tools, 27 posts"
+  - text: "Japanese copy, legal pages first: a native reader before marketing in Japan"
+  - text: "After the push: IndexNow the `/ja` URLs · resubmit `sitemap.xml`"
   - text: "Push a962863 · then Request indexing + IndexNow: RKSV + 13./14. Gehalt posts"
   - section: "Growth work of 2026-11-20 (S-37)"
   - text: "Read + push it: header, /delete-account, /press, savings challenge, RKSV reader, calculator"
@@ -42,6 +45,7 @@ gerald:
   - text: "S-14 · WCAG AA contrast fix · it darkens the site"
   - text: "S-15 · /pricing in EUR only, by locale, or a switch"
   - text: "S-16 · a Japanese site · blog too?"
+    done: 2026-12-05
   - text: "S-17 · delete template leftovers, unused utilities, Nuxt README"
   - text: "S-19 · app copy using du/you in screenshots + the scan clip"
   - text: "S-20 · footer to `.eyebrow` · delete `.label`"
@@ -50,6 +54,9 @@ gerald:
   - text: "RKSV post live Dec 3 · own photo + experience lines still open (S-34)"
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
+  - text: "/ja: Japanese clips · `record.py` ja labels, Gboard Japanese layout (S-16)"
+  - text: "/ja: whole site, language menu, yen tools + templates, 27 posts (S-16)"
+    done: 2026-12-05
   - text: "Jan 2027: 13./14. Gehalt post (de + en) → 2027 tax values + `updated`"
   - text: "Before Jan 10: Arbeitnehmerveranlagung post shows 2025 values · readers then file 2026"
   - text: "Blog: sources in the RKSV post · Steuerbuch link to BMF's newest edition (a7f63a3)"
