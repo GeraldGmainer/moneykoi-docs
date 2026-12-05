@@ -16,6 +16,10 @@ gerald:
   - section: "iOS widgets"
   - text: "Decide D-HOM-4 · iOS widgets + its 6 open questions (`IOS_WIDGET_PLAN.md:479`)"
   - text: "Xcode: widget extension target · iOS 17 · App Group in the developer portal"
+  - section: "Admin App Store page"
+  - text: "Team key *Sales and Reports* → send Issuer ID, Key ID, `.p8` path"
+  - text: "Send the vendor number · Payments and Financial Reports, top left"
+  - text: "Temp Admin team key → `node scripts/asc-request-analytics.mjs` in admin → revoke key"
   - section: "Later"
   - ref: T-PLAT-12
 agents:
@@ -26,3 +30,4 @@ agents:
     note: "written 11-20 in `ios/fastlane/metadata/` · uploads with the next version (T-PLAT-35)"
     done: 2026-11-20
   - text: "WidgetKit phase 0 · after iOS is live · D-HOM-4 (`ios-widgets`)"
+  - text: "Admin › *App Store* page · sales report, analytics, reviews, ratings · like *Play Store*"
