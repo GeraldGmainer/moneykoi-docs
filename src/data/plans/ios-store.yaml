@@ -40,7 +40,10 @@ gerald:
   - text: "Xcode: widget extension target · iOS 17 · App Group in the developer portal"
   - section: "Admin App Store page"
   - text: "Team key *Sales and Reports* → send Issuer ID, Key ID, `.p8` path"
+    note: "key `TTXT5HBY3X` · in `moneykoi-admin/`, gitignored · reads the app + reviews · not Admin"
+    done: 2026-12-05
   - text: "Send the vendor number · Payments and Financial Reports, top left"
+    note: "`95085950` rejected by Apple 12-05: *Invalid vendor number* · check Sales and Trends › Reports"
   - text: "Temp Admin team key → `node scripts/asc-request-analytics.mjs` in admin → revoke key"
   - section: "Later"
   - ref: T-PLAT-12
