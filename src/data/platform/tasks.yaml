@@ -260,6 +260,24 @@ items:
       base64 -i ~/Downloads/money-koi-play-reports.json | pbcopy   # paste as GOOGLE_PLAY_SERVICE_ACCOUNT_JSON (.env.local + Vercel › Settings › Environment Variables)
       rm ~/Downloads/money-koi-play-reports.json                   # the key lives only in the env afterwards
     related: [T-PLAT-07]
+  - id: T-PLAT-51
+    title: Turn on the admin's App Store page
+    owner: gerald
+    detail: |
+      - built 2026-12-05: admin → *App Store* · first downloads, redownloads, updates per day, country and device · impressions, page views, page view → download, traffic sources · installs, deletions, active devices, crashes (opted-in devices only) · rating per storefront · reviews with reply status · read live from Apple, nothing stored, read-only
+      - 1 · done 2026-12-05: Team key `TTXT5HBY3X` (*Sales and Reports*) · reads the app and reviews · `.p8` in `moneykoi-admin/`, gitignored · `.env.local` set
+      - 2 · vendor number: `95085950` answered *Invalid vendor number* on 2026-12-05 · App Store Connect › Sales and Trends › *Reports*, top left · same number → retry once Apple files the first daily report
+      - 3 · Analytics reports start only after one request with an **Admin** key: temporary Admin team key → `.p8` into `moneykoi-admin/` → command below → revoke the key, delete its `.p8` · first reports 1–2 days later
+      - 4 · Vercel › Settings › Environment Variables (Production, key **Sensitive**): `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_PRIVATE_KEY` (base64, command), `APP_STORE_CONNECT_VENDOR_NUMBER` · redeploy
+      - 5 · open *App Store* · each part says why it is empty until Apple has its data · the first downloads: check them against App Store Connect › Sales and Trends
+      - iOS has no exact *installed now*: Apple counts deletions only for opted-in devices
+      - setup in full: `moneykoi-admin/README.md` › *App Store*
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-admin
+      export PATH="$HOME/.nvm/versions/node/v24.15.0/bin:$PATH"
+      ASC_ISSUER_ID=f4e8e096-e693-473a-8f07-eeb206e15849 ASC_KEY_ID=<admin key id> ASC_PRIVATE_KEY_PATH=./AuthKey_<admin key id>.p8 ASC_APP_ID=6829288599 node scripts/asc-request-analytics.mjs --snapshot
+      base64 -i AuthKey_TTXT5HBY3X.p8 | pbcopy   # paste as APP_STORE_CONNECT_PRIVATE_KEY on Vercel
+    related: [T-PLAT-15, T-PLAT-10]
   - id: T-PLAT-16
     title: Run the German short-description experiment
     owner: gerald
