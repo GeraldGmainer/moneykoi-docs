@@ -45,7 +45,7 @@ gerald:
   - text: "Send the vendor number · Payments and Financial Reports, top left"
     note: "`95085950` rejected by Apple 12-05: *Invalid vendor number* · check Sales and Trends › Reports"
   - ref: T-PLAT-51
-    note: "page built 12-05 · open: vendor number, Analytics request (Admin key), Vercel env"
+    note: "page built 12-05 · Analytics requested 12-05 · open: revoke Admin key, vendor number, Vercel env"
   - section: "Later"
   - ref: T-PLAT-12
 agents:
