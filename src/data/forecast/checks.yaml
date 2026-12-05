@@ -99,3 +99,8 @@ groups:
         text: "Forecast → *What's in this forecast* → accuracy row → *Forecast accuracy* · a new book: *The first comparison appears after two weeks*, no rows · a book used for over a month: today and each month end, expected vs. real, gap green above, red below · average gap on top · German + Japanese"
       - id: C-FC-039
         text: "Forecast → top bar: pencil and sliders only · *Overview · Calendar* under the title, opens on *Overview* · *Calendar* → the year, today mid-screen, date icon right of ‹ year › · swipe or tap back to *Overview* → the dashboard, horizon chips still work · *Calendar* again → same year · empty book: tabs still there · German + Japanese labels fit · 200 % font: tab labels whole"
+  - id: buffer-line
+    title: Buffer line · 2026-12-05
+    items:
+      - id: C-FC-041
+        text: "Buffer 2,000 under a line near it → Home card and forecast chart: *Buffer ⓘ* above the amber line at the right end · tap → bubble with the amount · hidden amounts → masked · line climbing to 1M+ → no amber line · German + Japanese tag fits"

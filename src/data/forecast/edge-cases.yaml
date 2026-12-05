@@ -337,3 +337,20 @@ items:
     tests:
       - file: test/features/forecast/ui/forecast_pages_test.dart
         name: "shows the page skeleton while loading, not a bare spinner (C-U14)"
+  - id: E-FC-36
+    group: Chart
+    title: Unexplained dashed line on the zero line
+    when: "a buffer far below the forecast · Home forecast card, forecast chart (a 2,000 buffer under a line that climbs to 1.4M)"
+    then: |
+      - fixed 2026-12-05 · the buffer line carries a *Buffer ⓘ* tag at its right end · a tap explains it, with the amount and where it is set
+      - a buffer line closer to the zero line than 8 px is left out, line and tag
+      - was: an unlabelled amber dashed line lying on the zero line
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: draws the guide with its tag above it at the right end
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a guide a few pixels off the zero line is left out with its tag
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a tap on the tag explains the guide
