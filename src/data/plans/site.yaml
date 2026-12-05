@@ -55,6 +55,7 @@ gerald:
   - text: "RKSV cover: approve the motif · card further left in the share image"
 agents:
   - text: "/ja: Japanese clips · `record.py` ja labels, Gboard Japanese layout (S-16)"
+    done: 2026-12-05
   - text: "/ja: whole site, language menu, yen tools + templates, 27 posts (S-16)"
     done: 2026-12-05
   - text: "Jan 2027: 13./14. Gehalt post (de + en) → 2027 tax values + `updated`"
