@@ -9,6 +9,10 @@ gerald:
   - text: "Search Console: new validation on the feeds row · request indexing · check 404 rows"
   - ref: T-PLAT-42
     note: "on 2027-01-20 · free trial ends 2027-01-23"
+  - text: "Today: read S-47 (privacy draft) · then push the site · App Store links + the iPhone post"
+    note: "built + checked 12-05: lint, typecheck, `nuxt generate` 84 pages, check-static"
+  - text: "Approve the iPhone post cover · `koi_celebrate`, shared with the Christmas post"
+  - text: "IndexNow + *Request indexing* for both iPhone post URLs once live"
   - text: "Push the site once 2.3.0 is on Play · home, hero, currencies post"
   - text: "2.3.0 slips → move the currencies post date in both files (S-43)"
   - text: "Dec 6 carries the currencies and the offline post · keep or move one"
@@ -110,6 +114,8 @@ agents:
     done: 2026-11-12
   - text: "On \"go\": `@types/node` dev dependency for typecheck"
     done: 2026-11-12
+  - text: "Blog: *Money Koi on iPhone* de + en, dated Dec 5 · iPhone backup line in the no-account post"
+    done: 2026-12-05
   - section: "App bugs found while filming"
   - text: "Quick booking: the 200 ms keyboard retry knocks down the rising keyboard"
     done: 2026-11-11
