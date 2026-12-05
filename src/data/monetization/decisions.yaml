@@ -9,7 +9,7 @@ items:
       - **yes** · Pro **€14.99** · 2026-12-26 → 2027-01-31 · then €24.99 · Gerald 2026-11-20 (site growth plan 2026-11-19)
       - no Black Friday price · this is the one discount
       - catch, accepted: Pro €14.99 + upgrade €24.99 = Cloud lifetime for €39.98, under the €49.99 launch price (D4) · after Jan 16 €14.99 + €44.99 = €59.98, under €69.99 · the €10 off passes through
-      - Play: `pro.lifetime` €14.99 (EUR) for the window · base price or a one-time-product offer · Gerald sets it before Dec 26 · other currencies his call · App Store: not live yet
+      - Play: `pro.lifetime` €14.99 (EUR) for the window · base price or a one-time-product offer · Gerald sets it before Dec 26 · other currencies his call · App Store (live since 2026-12-05): `pro.lifetime` the same window, a price schedule with €14.99 from Dec 26 and €24.99 from Feb 1 · else iPhones pay €24.99 while the site says €14.99
       - allowed: a real, time-limited store price · **never** a "was" price · no price in a store text
       - site: `proOffer` in moneykoi-site `shared/utils/plans.ts` · /pricing, home, llms.txt switch by themselves with the nightly build (site S-39) · Play not set by Dec 24 → `proOffer = null`
     related: [D3, D4, T-MON-09]

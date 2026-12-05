@@ -1,9 +1,9 @@
 # App 2.2.1, Sun 2026-11-22: the first build after 2.2.0 (43, Play 2026-11-20). Android first:
-# iOS 2.2.0 is still in review (submitted 2026-11-20 16:33) · iOS takes 2.2.1 once 2.2.0 is live.
+# iOS 2.2.0 went live 2026-12-05 · the next iOS version is 2.3.0, not 2.2.1 (Android is already there).
 # Contents not decided yet: the candidates below, from the known issues found 2026-11-18 → 11-20
 # and the roadmap bucket nov. Started at Gerald's request, 2026-11-20.
 title: "2.2.1"
-goal: "Fixes after 2.2.0 · Android Sun Nov 22 · iOS once 2.2.0 is live"
+goal: "Fixes after 2.2.0 · Android Sun Nov 22 · iOS skips to 2.3.0"
 date: 2026-11-22
 gerald:
   - section: "Decide"
@@ -25,11 +25,13 @@ gerald:
   - text: "Play live + web deployed → push `20261122120000_release_notes_app_2_2_1_web_1_10_0`"
   - section: "iOS · after 2.2.0 is live"
   - text: "2.2.0 approved and released first · steps on plan 2.2.0"
+    done: 2026-12-05
   - ref: T-PLAT-37
     note: "iOS widgets ship in this version · App Group + signing before the archive"
   - ref: T-PLAT-35
-    note: "2.2.1 is that next version · `ios metadata` before *Add for Review*"
-  - text: "`./publish.sh ios promote` → version 2.2.1 · reviewer notes by hand · *Submit for Review*"
+    note: "2.3.0 is that next version (2.2.0 live 12-05) · `ios metadata` before *Add for Review*"
+  - text: "`./publish.sh ios promote` → version 2.3.0 · reviewer notes by hand · *Submit for Review*"
+    note: "2.2.1 skipped on iOS: 2.3.0 carries its fixes · App Store version 2.3.0 = the Android build"
   - section: "After"
   - text: "Tag `v2.2.1` on the build commit · push app, docs, supabase"
   - section: "2.3.0 · next release (added 2026-11-29)"

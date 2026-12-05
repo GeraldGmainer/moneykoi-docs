@@ -30,6 +30,7 @@ gerald:
   - text: "S-06 · keep the public \"features only move down\" promise"
   - text: "S-38 · /press: keep, narrow or drop *may be used for coverage*"
   - text: "S-11 · iOS date \"end of 2026\" in roadmap, FAQ, 24 posts"
+    done: 2026-12-05
   - text: "S-12 · investing spotlights real or drawn · delete unused mocks"
   - text: "S-23 · accept the scan-clip app labels or fix the app + re-take"
   - text: "S-13 · developer \"I\" in 3 blog posts: allow or rewrite"

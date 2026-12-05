@@ -115,7 +115,7 @@ groups:
       - id: C-ACC-073
         text: Profile *Edit* → new email → *Save changes* → *Confirmation pending for …* · mail(s) arrive · follow → header + Profile show the new address, pending line gone · app signs in with it
       - id: C-ACC-074
-        text: "After the cutover: fresh Google account on the web → *Get the app*, no setup · scan the QR → Play listing · app: *Get started* → get Cloud → sign in with that account → book uploads · web *Check again* → the book opens, no second book"
+        text: "After the cutover: fresh Google account on the web → *Get the app*, no setup · scan the QR with Android → Play listing, with an iPhone → App Store · app: *Get started* → get Cloud → sign in with that account → book uploads · web *Check again* → the book opens, no second book"
 
   - id: small
     title: Small phone (Small_Phone AVD, 360×640 dp)

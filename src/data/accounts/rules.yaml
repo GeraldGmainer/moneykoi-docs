@@ -346,7 +346,7 @@ items:
       - password · Google · new address → an account (can't be blocked per client; invites need it)
       - onboarding only with a Cloud book · else → *Get the app* (R-ACC-66)
       - ≥ 1024 px: *Sign in with the app* → QR page, the phone approves
-      - under the card: *New to Money Koi?* → Google Play · QR from 1024 px
+      - under the card: *New to Money Koi?* → the App Store and Google Play (a phone sees its own store) · one QR from 1024 px, `/store` sends the phone to its store
     source: AUTH_PROFILE_WEB §1, §5
     tests:
       - file: src/app/login/page.test.tsx
@@ -360,7 +360,7 @@ items:
         name: lands on the ?next= path once the app approves the code
       - file: src/app/login/page.test.tsx
         repo: web
-        name: points a newcomer to the app on Google Play, with a code a phone can scan
+        name: points a newcomer to both stores, with one code a phone can scan
     related: [J-PRIV-30]
   - id: R-ACC-66
     group: On the web
@@ -368,7 +368,7 @@ items:
     text: |
       - unfinished setup + no Cloud book (own Cloud or a shared Cloud book) → *Get the app*, not onboarding
       - steps: install · set up the book in the app · get Cloud there, sign in with **this** address
-      - Google Play button · QR from 1024 px · *The iPhone app is on its way*
+      - App Store + Google Play buttons (a phone sees its own store) · one QR from 1024 px for both phones (since 2026-12-05)
       - **writes nothing**: the empty book lets the app's claim move the phone's book in (a filled one → `BOOK_NOT_EMPTY`, two books)
       - *Check again* asks the server fresh → Cloud → setup · *Log out*
       - no verdict / failed read → setup as before
@@ -453,7 +453,7 @@ items:
       - Apple's sheet decides: real or relay address · the name arrives once, the server fills the profile name a moment later
       - *Sign back in* remembers the provider: an Apple account goes straight to the Apple sheet
       - closing the sheet = nothing happens · no error
-      - the web keeps Google and email; an Apple account signs in there with the magic link to its (relay) address
+      - the web keeps Google and email; an Apple account signs in there with *Sign in with the app* (QR), or the magic link to its (relay) address · a relay address gets the mail only once Apple knows the sender (T-PLAT-49) · Apple on the web: D-ACC-7
     source: 03_TECHNICAL_ARCHITECTURE.md › Flavors, bundle ids and the iOS target; moneykoi-supabase 20261029120000_profile_name_after_apple_sign_in.sql
     tests:
       - file: test/features/auth/data/user_remote_source_apple_test.dart

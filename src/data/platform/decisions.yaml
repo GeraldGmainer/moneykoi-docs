@@ -77,6 +77,7 @@ items:
     answer: |
       - the target allows iPad (tablet layouts exist) · costs a 13" screenshot set per language + review on iPad
       - recommended: **keep** · the share sheet already anchors on iPad · drop only if the screenshot set is not worth a day
+      - 2026-12-05: 2.2.0 went live as a universal app, iPad included (App Store lookup) · *keep* is what ships · dropping it now removes it for iPad users
     related: [T-PLAT-10]
   - id: D-PLAT-9
     question: First person in the UI copy (*I owe*, *Owed to me*, *Can I afford this?*)

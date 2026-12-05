@@ -30,6 +30,7 @@ items:
       - fixed 2026-11-21 · on iOS the *update available* row also asks the App Store's version · it shows once the store has the newer build, and stays away when the lookup fails
       - was: *About* and the changelog on iOS showed *update available* with the store page still on the old build
       - the `upgrader` prompt stays quiet as before (it reads the store's version)
+      - **iOS 2.2.0, live 2026-12-05, predates the fix**: its *About* and changelog show *update available* for 2.2.1 / 2.3.0 and open the App Store on 2.2.0 · goes away with the next iOS version (T-PLAT-35)
     status: fixed
     risk: low
     tests:
@@ -348,3 +349,21 @@ items:
       - percentages from the number formatter already used a no-break space · only the 45 translated strings were affected
     status: fixed
     risk: low
+  - id: E-PLAT-31
+    group: Builds
+    title: "Web store links sent iPhones to Google Play"
+    when: "iPhone, no app · a book link's fallback (`/open/book`), an invite, *New to Money Koi?* on the login page, *Get the app*, or their QR codes"
+    then: |
+      - fixed 2026-12-05 · a phone gets its own store: iPhone and iPad the App Store, Android Google Play · a computer both
+      - one QR for both phones: it opens `my.moneykoi.com/store`, which sends the phone on
+      - was: Google Play only, and *The iPhone app is on its way* on *Get the app*
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/lib/play-store.test.ts
+        repo: web
+        name: sends an iPhone to the App Store and everyone else to Google Play
+      - file: src/app/invite/page.test.tsx
+        repo: web
+        name: links an iPhone only to the App Store after joining
+    related: [R-ACC-60, R-ACC-66, T-PLAT-10]

@@ -1,9 +1,28 @@
 # The open iOS tasks. Sources: platform/tasks.yaml, monetization/tasks.yaml, _IMPLEMENTATION_PLAN.md:117,213, PLAY_STORE_GROWTH_PLAN.md:67.
 title: "iOS store"
-goal: "iOS app in the App Store"
+goal: "iOS app in the App Store · live since 2026-12-05 (2.2.0) · now: catch up to Android, ratings, featuring"
 gerald:
+  - section: "Now · live since Dec 5"
+  - ref: T-PLAT-28
+    note: "**by Dec 10** · featuring nomination needs the live app"
+  - text: "D19 · App Store `pro.lifetime` €14.99 Dec 26 → Jan 31 · price schedule, €24.99 from Feb 1"
+  - ref: T-PLAT-35
+    note: "iOS 2.3.0 next · 2.2.0 lacks 2.2.1 + 2.3.0 · its update row points at an App Store on 2.2.0 (E-PLAT-03)"
+  - ref: T-PLAT-37
+    note: "before the 2.3.0 archive"
+  - ref: T-PLAT-49
+    note: "relay mail · web sign-in for *Hide my email* accounts"
+  - ref: T-PLAT-48
+    note: "site campaign links"
+  - text: "Decide D-ACC-7 · Sign in with Apple on the web"
+  - ref: T-DATA-12
+    note: "iPhone share sheet · now possible"
+  - ref: T-PLAT-25
+    note: "App Store ratings start at 0"
+  - text: "Push moneykoi-site + moneykoi-web · App Store links, iPhone copy"
+  - section: "Launch"
   - ref: T-PLAT-34
-    note: "1.19.0 rejected + canceled · 2.2.0 *Waiting for Review* since 11-20 · release step on the 2.2.0 plan"
+    note: "1.19.0 rejected + canceled · 2.2.0 resubmitted 11-29 · **live 2026-12-05**"
   - ref: T-MON-02
   - ref: T-PLAT-13
   - ref: T-MON-04
@@ -11,6 +30,7 @@ gerald:
   - ref: T-MON-31
   - ref: T-PLAT-05
   - text: "Decide D-PLAT-8 · iPad"
+    note: "2.2.0 shipped as a universal app, iPad included"
   - text: "Decide D-PLAT-5 · Cupertino look"
   - ref: T-PLAT-10
   - section: "iOS widgets"
@@ -30,4 +50,11 @@ agents:
     note: "written 11-20 in `ios/fastlane/metadata/` · uploads with the next version (T-PLAT-35)"
     done: 2026-11-20
   - text: "WidgetKit phase 0 · after iOS is live · D-HOM-4 (`ios-widgets`)"
+    note: "built 11-20, ships with iOS 2.3.0"
+  - text: "Site: App Store buttons live, the phone's own store first, every *iOS soon* line out"
+    done: 2026-12-05
+  - text: "Web: App Store on `/login`, `/get-app`, `/invite`, `/open/*` fallbacks · one QR for both phones (`/store`)"
+    done: 2026-12-05
+  - text: "Docs: iOS live across tasks, plans, rules · T-PLAT-48, T-PLAT-49, D-ACC-7 added"
+    done: 2026-12-05
   - text: "Admin › *App Store* page · sales report, analytics, reviews, ratings · like *Play Store*"

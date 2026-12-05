@@ -53,6 +53,8 @@ gerald:
     note: "products added from their list land in a draft of their own · removing the version from its draft and adding it again merged them (7 items) · submitted 11-29 00:23, all 7 *Waiting for Review*"
     done: 2026-11-29
   - text: "Apple approves → *Release this version* (manual release)"
+    note: "live 2026-12-05 09:14 UTC · 2.2.0, iPhone + iPad"
+    done: 2026-12-05
   - section: "After"
   - ref: T-PLAT-35
     note: "next iOS version · new listing text before *Add for Review* · de/ja header"

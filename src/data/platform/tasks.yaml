@@ -162,7 +162,7 @@ items:
     detail: |
       - one page per outlet: `store/press/kit.md` · pitches + facts ready
       - Kuketz only after an Exodus scan + the terms check
-      - ifun.de · appgefahren wait for iOS
+      - ifun.de · appgefahren: iOS live since 2026-12-05 · pitch with the App Store link
       - timing: first week of January · New Year budgeting peak (growth research 2026-11)
       - more DACH outlets, no kit page yet: futurezone.at · derStandard Web · Trending Topics · brutkasten · mobiFlip · GIGA · nextpit
       - angle for Austrian outlets: a solo dev's app reads RKSV receipts offline
@@ -170,7 +170,9 @@ items:
   - id: T-PLAT-10
     title: iOS launch — the Apple side
     owner: gerald
+    status: done
     detail: |
+      - **done 2026-12-05** · 2.2.0 live in the App Store, released 09:14 UTC · iPhone + iPad (universal) · en/de/ja · iOS 15.5+ · `apps.apple.com/app/id6829288599` · what follows: plan *iOS store*
       - project side done 2026-10-29: bundle id `com.psyren.moneykoi` (+ `.dev`), flavors, URL schemes, universal links, en/de/ja permission texts, privacy manifest, fastlane lanes (R-PLAT-03, R-PLAT-04)
       - App Store Connect account exists (2026-10-31) · team `97YRVYQ66A` (the project and the association file switched from `7FEWE4FPER` that day) · Xcode › Settings › Accounts: refresh, it still lists the team as a free Personal Team · signing certificates come from automatic signing, none made by hand
       - iOS sells from its first release → steps 1 and 8 gate the submission · start them first, they take days
@@ -365,7 +367,7 @@ items:
       - message 30–50 people yourself · colleagues · family · friends · hobby circles
       - ask: use it a week, then rate honestly
       - **no** reward · no "5 stars please" · Play policy, UWG Z 23c
-      - Android now · iPhone people at the iOS launch
+      - Android now · iPhone people now too: iOS live since 2026-12-05
       - plus the people already on the app · 9–11 devices in Austria
       - target: 10–20 ratings in 2 weeks · 10 by Dec 31
       - **2026-11-15: 3 friends' ratings removed by Google** · Google never says why
@@ -423,6 +425,7 @@ items:
     owner: gerald
     waitsFor: [T-PLAT-10]
     detail: |
+      - **now** · the app is live since 2026-12-05 · the Dec 10 date below is 5 days away
       - draft 2026-11-12 · `store/press/featuring.md` · Description, Type, Related Apps lock after submission → save as draft first
       - after App Review approves the app
       - ASC › Featuring › Nominations › *App Launch* · **by Dec 10** for early January
@@ -550,9 +553,10 @@ items:
     title: App Store · new listing text with the next iOS version
     owner: gerald
     detail: |
-      - App Store Connect still has the 11-01 subtitle, keywords and description · the 2.2 text (`a7e3c6954`) is in `ios/fastlane/metadata/` · 2.2.0 went to review with the old text (Gerald, 2026-11-20)
+      - App Store Connect still has the 11-01 subtitle, keywords and description · the 2.2 text (`a7e3c6954`) is in `ios/fastlane/metadata/` · 2.2.0 went to review with the old text (Gerald, 2026-11-20) · live with it since 2026-12-05
+      - the next iOS version is the current Android one (2.3.0), not 2.2.1 · iOS 2.2.0 lacks the 2.2.1 and 2.3.0 features the site and changelog already name
       - next version: `./publish.sh ios metadata` while it is still *Prepare for Submission* · once *Add for Review* puts it in a draft (*Ready for Review*), fastlane finds no version and retries for ~40 min
-      - promotional text can change any time, also while 2.2.0 is in review
+      - promotional text can change any time
       - German + Japanese product page header: the cream one from `ios/fastlane/header/<locale>/`, by hand, if not swapped on 11-20 · fastlane cannot upload headers
       - reviewer notes stay a paste: `ios/fastlane/review_notes.txt` → App Review Information › Notes · deliver would untick *Sign-in required*
     command: |
@@ -706,3 +710,26 @@ items:
       - check C-PLAT-040 on the Android phone before the next release · iPhone with the next iOS build
       - what the agent could prove: no test newly failing and no overflow with the real fonts loaded · the import screens at 360 dp in three languages · not the other screens on a real phone
       - agent emulator pass 2026-11-29 (360 dp, German and Japanese, 100 % and 130 %, light): Home tiles, a Budget Book row, the booking form, Settings, a chart tooltip, the import · nothing cut · German *Lebensmittel* tile shrinks to fit · one German `%` split across lines, fixed (E-PLAT-30)
+  - id: T-PLAT-48
+    title: App Store · campaign links for the site
+    owner: gerald
+    detail: |
+      - the site links the App Store bare since 2026-12-05 · Play links carry a campaign, App Store links don't yet
+      - App Store Connect › the app › Analytics › Acquisition › Campaigns › **+** · any name, e.g. `site` · the tab shows once the app has analytics data
+      - the generated link carries `pt=` (the provider token, one per account) · send it to an agent
+      - agent: `APP_STORE_PROVIDER_TOKEN` in moneykoi-site `shared/utils/store.ts` → every site link gets `ct=` per page · the 52 blog footers carry the bare link, a script swaps them
+      - Apple reports a campaign after 24 h and 5 first downloads
+    related:
+      - T-PLAT-10
+  - id: T-PLAT-49
+    title: Apple's private relay · let Money Koi's mails through
+    owner: gerald
+    detail: |
+      - an Apple sign-in with *Hide my email* gives the account an `@privaterelay.appleid.com` address · Apple forwards mail to it **only from registered senders**
+      - not registered → the web's magic link and code (the web has no Apple button, R-ACC-67), book invites and account mails to that address never arrive · *Sign in with the app* (QR) still works
+      - developer.apple.com › Certificates, IDs & Profiles › Services › **Sign in with Apple for Email Communication** › Configure · add the domain `moneykoi.com` and the sender `no-reply@moneykoi.com` (Resend's from-address, check it there)
+      - the domain needs SPF (Resend's DNS records cover it) · Apple shows a green check per entry
+      - then: an Apple ID with *Hide my email* signs in on the web with the email code → arrives
+    related:
+      - R-ACC-67
+      - D-ACC-7

@@ -17,6 +17,17 @@ items:
     status: decided
     answer: No · too risky for the cold-start gain
     related: [X5]
+  - id: D-ACC-7
+    question: Sign in with Apple on the web too?
+    status: open
+    date: 2026-12-05
+    answer: |
+      - today: the web has Google, email (link, code, password) and *Sign in with the app* (QR) · no Apple button (R-ACC-67)
+      - an iPhone account made with Apple reaches the web by the QR, or the email code to its (relay) address once T-PLAT-49 is done
+      - an Apple button on the web: a Services ID + return URL, and a client secret Supabase needs that Apple lets live **6 months at most** → a renewal every half year, or web sign-in breaks
+      - a web Apple sign-in hands the server no code, so the `account` function cannot revoke it at deletion (R-ACC-68 covers app sign-ins only)
+      - recommended: **not now** · T-PLAT-49 + the QR cover Apple accounts · revisit if support mail asks for it
+    related: [R-ACC-67, T-PLAT-49]
   - id: D-ACC-6
     question: After Profile sign-in + logout, does the local book open?
     status: decided

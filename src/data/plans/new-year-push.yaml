@@ -6,11 +6,12 @@ date: 2027-01-01
 gerald:
   - section: "By December 10"
   - ref: T-PLAT-10
-    note: "featuring needs the approved app"
+    note: "live 2026-12-05"
   - ref: T-PLAT-28
   - text: "RKSV post (T-PLAT-27) live Dec 3 · own receipt photo + 2–3 sentences of experience later, set `updated`"
   - section: "December"
   - text: "D19 · Play `pro.lifetime` €14.99 from Dec 26 through Jan 31 · set before Dec 26 (site S-39)"
+  - text: "D19 · App Store `pro.lifetime` €14.99 Dec 26 → Jan 31 · price schedule, €24.99 from Feb 1"
   - ref: T-PLAT-26
   - ref: T-PLAT-29
   - section: "January"
