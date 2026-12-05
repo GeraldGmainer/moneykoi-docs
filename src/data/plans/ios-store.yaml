@@ -14,12 +14,14 @@ gerald:
     note: "relay mail · web sign-in for *Hide my email* accounts"
   - ref: T-PLAT-48
     note: "site campaign links"
-  - text: "Decide D-ACC-7 · Sign in with Apple on the web"
+  - ref: T-PLAT-50
+    note: "web Apple sign-in built 12-05 (D-ACC-7) · push the web only after this"
   - ref: T-DATA-12
     note: "iPhone share sheet · now possible"
   - ref: T-PLAT-25
     note: "App Store ratings start at 0"
-  - text: "Push moneykoi-site + moneykoi-web · App Store links, iPhone copy"
+  - text: "Push moneykoi-site · App Store links, iPhone copy"
+  - text: "Push moneykoi-web after T-PLAT-50 · store links + the Apple button"
   - section: "Launch"
   - ref: T-PLAT-34
     note: "1.19.0 rejected + canceled · 2.2.0 resubmitted 11-29 · **live 2026-12-05**"

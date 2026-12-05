@@ -726,10 +726,25 @@ items:
     owner: gerald
     detail: |
       - an Apple sign-in with *Hide my email* gives the account an `@privaterelay.appleid.com` address · Apple forwards mail to it **only from registered senders**
-      - not registered → the web's magic link and code (the web has no Apple button, R-ACC-67), book invites and account mails to that address never arrive · *Sign in with the app* (QR) still works
+      - not registered → the web's magic link and code, book invites and account mails to that address never arrive · *Sign in with the app* (QR) still works
       - developer.apple.com › Certificates, IDs & Profiles › Services › **Sign in with Apple for Email Communication** › Configure · add the domain `moneykoi.com` and the sender `no-reply@moneykoi.com` (Resend's from-address, check it there)
       - the domain needs SPF (Resend's DNS records cover it) · Apple shows a green check per entry
       - then: an Apple ID with *Hide my email* signs in on the web with the email code → arrives
     related:
       - R-ACC-67
       - D-ACC-7
+  - id: T-PLAT-50
+    title: Sign in with Apple on the web · Services ID and secret
+    owner: gerald
+    detail: |
+      - the web's *Continue with Apple* is built (D-ACC-7) · until these steps it fails with an error from the server → **push moneykoi-web only after step 4**
+      - 1 · developer.apple.com › Identifiers › + › **Services IDs** · e.g. `com.psyren.moneykoi.web` · tick Sign in with Apple › Configure › primary App ID `com.psyren.moneykoi`
+      - 2 · same screen · Domains: `cwheprirreyscppmbybp.supabase.co` (prod), `dpmemqshhdnanywcvsod.supabase.co` (dev) · Return URLs: `https://<that domain>/auth/v1/callback` for each
+      - 3 · the secret: a JWT signed with the Sign in with Apple key (T-PLAT-13's `.p8`, Key ID, team `97YRVYQ66A`, the Services ID as subject) · Supabase's Apple guide has a generator · **lives 6 months at most**
+      - 4 · Supabase › Auth › Providers › Apple, dev then prod · *Client IDs*: the Services ID **first**, then `com.psyren.moneykoi,com.psyren.moneykoi.dev` (the app keeps working) · *Secret Key*: the JWT · Save
+      - 5 · check: web dev → *Continue with Apple* → Apple's page → back signed in · the same Apple ID as on the iPhone → the same account (its book shows)
+      - **renew the secret before it expires** · a calendar reminder 5 months out · an expired secret breaks only the web's Apple sign-in, the app keeps working
+    related:
+      - D-ACC-7
+      - R-ACC-67
+      - T-PLAT-13

@@ -343,7 +343,7 @@ items:
     title: "Web: same sign-in, no sign-up page"
     text: |
       - magic link (default) · email code signs in at the 6th digit
-      - password · Google · new address → an account (can't be blocked per client; invites need it)
+      - password · Apple · Google · new address → an account (can't be blocked per client; invites need it)
       - onboarding only with a Cloud book · else → *Get the app* (R-ACC-66)
       - ≥ 1024 px: *Sign in with the app* → QR page, the phone approves
       - under the card: *New to Money Koi?* → the App Store and Google Play (a phone sees its own store) · one QR from 1024 px, `/store` sends the phone to its store
@@ -447,13 +447,15 @@ items:
         name: changes the interface language right here and saves it in my settings row
   - id: R-ACC-67
     group: account
-    title: Sign in with Apple · iPhone only
+    title: Sign in with Apple · iPhone and web
     text: |
       - iPhone: *Continue with Apple* above Google and email on every sign-in surface (welcome back, restore, claim, join) · Android: Google and email
       - Apple's sheet decides: real or relay address · the name arrives once, the server fills the profile name a moment later
       - *Sign back in* remembers the provider: an Apple account goes straight to the Apple sheet
       - closing the sheet = nothing happens · no error
-      - the web keeps Google and email; an Apple account signs in there with *Sign in with the app* (QR), or the magic link to its (relay) address · a relay address gets the mail only once Apple knows the sender (T-PLAT-49) · Apple on the web: D-ACC-7
+      - web (since 2026-12-05, D-ACC-7): *Continue with Apple* above Google on the login page · the same Apple ID lands in the same account as on the iPhone · works once T-PLAT-50 is set up
+      - the web's Apple sign-in keeps no Apple token: an account that only ever used Apple on the web is deleted without a revoke at Apple (R-ACC-68)
+      - also: *Sign in with the app* (QR), or the email code to the (relay) address · a relay address gets the mail only once Apple knows the sender (T-PLAT-49)
     source: 03_TECHNICAL_ARCHITECTURE.md › Flavors, bundle ids and the iOS target; moneykoi-supabase 20261029120000_profile_name_after_apple_sign_in.sql
     tests:
       - file: test/features/auth/data/user_remote_source_apple_test.dart
@@ -463,4 +465,7 @@ items:
         name: on an iPhone Apple comes first and signs in with Apple
       - file: test/features/auth/ui/pages/welcome_page_test.dart
         name: an Apple account signs back in with Apple
-    related: [D-PLAT-6, T-PLAT-10]
+      - file: src/app/login/page.test.tsx
+        repo: web
+        name: starts Apple sign-in returning to the ?next= path
+    related: [D-PLAT-6, T-PLAT-10, D-ACC-7, T-PLAT-50]
