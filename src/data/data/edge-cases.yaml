@@ -2134,3 +2134,27 @@ items:
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: a row an IBAN points at the account the file goes into waits for its account, and a category pick books it as one
+  - id: E-DATA-194
+    group: Bank import
+    title: A booking on another account came in again as new
+    when: "Bank import of the DKB file · the rent (−704,91 €, 3 Nov) is already in the book, booked by its recurring payment on **Cash** · before 2026-12-06"
+    then: |
+      - **fixed 2026-12-06** (D-BANK-48), app + web · app `4eba02ef7` · web `c06f475`
+      - was: the duplicate and recurring checks only looked at the file's own account → the row was *New* and ticked · importing it would have booked the rent twice
+      - now: a booking on **any** account counts · *Recurring payment, already booked* or *Possible duplicate*, unticked · the file's own account is still matched first
+      - stays with its own account: a transfer (it already books both accounts), a recurring payment's due date with no booking yet, a booked bank row (found by its key)
+      - the booking keeps its wrong account · move it by hand, and fix the recurring payment's account, so the balances are right
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: 'a booking the payment made on another account: recurring; only due there: a new row'
+      - file: test/features/data_import/domain/import_duplicate_matcher_test.dart
+        name: a hand-typed booking on another account is a possible duplicate too, the own account first
+      - file: src/app/(main)/bookings/import/lib/recurring.test.ts
+        repo: web
+        name: 'a booking the payment made on another account: recurring; only due there: a new row'
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: a hand-typed booking on another account is a possible duplicate too, the own account first
+    related: [E-DATA-140, R-DATA-34, R-DATA-102]
