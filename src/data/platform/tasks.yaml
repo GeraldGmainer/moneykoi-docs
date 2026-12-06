@@ -695,7 +695,7 @@ items:
     detail: |
       - the 2.3.0 notes were written 2026-11-29 for build 45 · build 46 (Dec 6, D-PLAT-41) carries more: the import round of Nov 30 (D-DATA-101 … 114), refunds (D-BKG-60), files on a booking (D-BKG-74), a bank's PDF of one booking (D-DATA-129)
       - three places say what is new: the store text `moneykoi-app/release_notes/{en,de,ja}.txt` · the in-app changelog, server file `20261129120000_release_notes_app_2_3_0_web_1_11_0.sql` (applied, Gerald 2026-12-06) · the release page, now `releases/2.4.0.yaml`
-      - **prepared 2026-12-06 as app 2.4.0 (46) + web 1.12.0** (D-PLAT-44) · store text rewritten · new server file `20261206120000_release_notes_app_2_4_0_web_1_12_0.sql` deletes the applied app 2.3.0 row and inserts app 2.4.0 + web 1.12.0 · release page `releases/2.4.0.yaml` · read the text before it goes out
+      - **prepared 2026-12-06 as app 2.4.0 (46) + web 1.12.0** (D-PLAT-44) · store text rewritten · new server file `20261206120000_release_notes_app_2_4_0_web_1_12_0.sql` inserts app 2.4.0 + web 1.12.0, only what is new since build 45 · release page `releases/2.4.0.yaml` · read the text before it goes out
       - then, in this order: the server files on prod (T-BKG-12, T-BKG-15) · build 46 from `main` · tag `v2.4.0` on the version commit · the web deploy · the 2.4.0 notes file once Play shows 2.4.0 live
       - pushes: app `main` · docs `main` · supabase `develop` (prod as every migration) · nothing of 2026-12-02/03 is pushed yet
     related: [D-PLAT-41, D-PLAT-44, D-BKG-74, D-DATA-129]
