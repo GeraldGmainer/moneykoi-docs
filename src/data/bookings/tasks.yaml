@@ -101,7 +101,7 @@ items:
     detail: |
       - D-DATA-117: a credit row's category picker (row pill, triage *Other category*, row editor) gets the Expenses / Income switch the marketplace credits have, **opening on Income**
       - an expense category books it as a refund (`ImportReviewRow.isRefund` → `-amount`, already built in T-BKG-13) · app + web
-      - after build 46 is cut: 2.3.1, Dec 13
+      - after build 46 (2.4.0, published 2026-12-06): the next release, Dec 13
       - D-DATA-105: an Amazon or PayPal credit takes the category given to that marketplace's purchases and lowers that spend · no refund question
       - today the review drops a category of the other side (`import_review_builder.dart:146`) and writes a credit as a positive income · app + web + shared vectors
       - the duplicate check already treats a typed refund as the bank's credit row (E-BKG-108)
