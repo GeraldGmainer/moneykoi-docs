@@ -1,9 +1,9 @@
 # App 2.2.1, Sun 2026-11-22: the first build after 2.2.0 (43, Play 2026-11-20). Android first:
-# iOS 2.2.0 went live 2026-12-05 · the next iOS version is 2.3.0, not 2.2.1 (Android is already there).
+# iOS 2.2.0 went live 2026-12-05 · the next iOS version is 2.4.0 (D-PLAT-44), not 2.2.1 or 2.3.0.
 # Contents not decided yet: the candidates below, from the known issues found 2026-11-18 → 11-20
 # and the roadmap bucket nov. Started at Gerald's request, 2026-11-20.
 title: "2.2.1"
-goal: "Fixes after 2.2.0 · Android Sun Nov 22 · iOS skips to 2.3.0"
+goal: "Fixes after 2.2.0 · Android Sun Nov 22 · iOS skips to 2.4.0"
 date: 2026-11-22
 gerald:
   - section: "Decide"
@@ -29,9 +29,9 @@ gerald:
   - ref: T-PLAT-37
     note: "iOS widgets ship in this version · App Group + signing before the archive"
   - ref: T-PLAT-35
-    note: "2.3.0 is that next version (2.2.0 live 12-05) · `ios metadata` before *Add for Review*"
-  - text: "`./publish.sh ios promote` → version 2.3.0 · reviewer notes by hand · *Submit for Review*"
-    note: "2.2.1 skipped on iOS: 2.3.0 carries its fixes · App Store version 2.3.0 = the Android build"
+    note: "2.4.0 is that next version (2.2.0 live 12-05, D-PLAT-44) · `ios metadata` before *Add for Review*"
+  - text: "`./publish.sh ios promote` → version 2.4.0 · reviewer notes by hand · *Submit for Review*"
+    note: "2.2.1 and 2.3.0 skipped on iOS: 2.4.0 carries their fixes · App Store version 2.4.0 = the Android build"
   - section: "After"
   - text: "Tag `v2.2.1` on the build commit · push app, docs, supabase"
   - section: "2.3.0 · next release (added 2026-11-29)"
@@ -44,10 +44,10 @@ gerald:
   - ref: T-DATA-15
     note: "German, Japanese, 360 dp, 130 %, light: agent emulator 2026-11-29 · TalkBack and the phone left"
   - text: "Check the 2.2.1 changelog row is on prod (push not ticked above)"
-  - text: "iOS: App Group + signing (T-PLAT-37) before the 2.3.0 archive"
+  - text: "iOS: App Group + signing (T-PLAT-37) before the 2.4.0 archive"
   - ref: T-PLAT-40
-    note: "floors only once 2.3.0 is fully rolled out on Play and live on the App Store"
-  - text: "Tag `v2.3.0` on the build commit · push app, docs, supabase"
+    note: "floors only once 2.4.0 is fully rolled out on Play and live on the App Store"
+  - text: "Tag `v2.4.0` on the version commit · push app, docs, supabase"
   - ref: T-BKG-03
     note: "after the release"
 agents:

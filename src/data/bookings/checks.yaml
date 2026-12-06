@@ -54,6 +54,10 @@ groups:
         text: "Web: select across pages · *select all N* · bulk tag/edit/delete · mixed sides → no category · iPhone: no checkboxes · hold a row → ticked, bar shows, no callout menu · tap another → ticked, not opened · scrolling never selects · clear → a tap opens again"
       - id: C-BKG-058
         text: "App, *Bookings*: hold a row → check, tabs slide down, action bar up · hold + drag down past the screen edge → list scrolls, rows tick · day header → whole day · *Tags* → add one, remove one → *Save* → rows show it · *Undo* · mixed income + expense → *Category* greyed, tap explains · *Delete* → *Undo* · back → selection ends, no *press back again* · *Search* `AMZN` → ☑ → *More* › *Description* → *Amazon*"
+      - id: C-BKG-088
+        text: "Web › Bookings · click a row's date, account, category, description, labels and amount → each edits in place → *Changes saved* toast · from `sm` up · the pencil opens the booking"
+      - id: C-BKG-089
+        text: "Web · *Add booking* → type an amount → click *Dashboard* → leave question → *Cancel* keeps the input · the same on edit, receipt, budget calculator, balance check and a running backup · untouched form → no question"
   - id: search
     title: Search
     items:

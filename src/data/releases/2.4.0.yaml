@@ -1,11 +1,13 @@
-# App 2.3.0 and web 1.11.0, prepared 2026-11-29 from the release notes
-# (moneykoi-supabase 20261129120000_release_notes_app_2_3_0_web_1_11_0.sql). One item per note,
-# app first (1–7), web after (8–11). Build 46 from main on Dec 6, not the tag's 45 (D-PLAT-41). Server first: min_version, multi_currency, order_ref on
-# prod before the build or the web deploy ships (T-PLAT-40, T-BKG-01, T-DATA-16).
+# App 2.4.0 and web 1.12.0, prepared 2026-12-06 from the release notes
+# (moneykoi-supabase 20261206120000_release_notes_app_2_4_0_web_1_12_0.sql). Build 46 from main,
+# first planned as 2.3.0 (D-PLAT-41), ships as 2.4.0 (D-PLAT-44); this page was 2.3.0.yaml.
+# One item per note: app 2.4.0 (1–10, bank PDFs split out of *Bank import*), web 1.12.0 (11–15),
+# then web 1.11.0 (16–19, deployed, still to test). Server first: refund_amount and attachment on
+# prod before the build or the web deploy ships (T-BKG-12, T-BKG-15).
 # Every test step is a check in its area (ticks are shared with the area's *What to test* page).
-version: 2.3.0
+version: 2.4.0
 status: testing
-source: From the release notes (2026-11-29) · app 2.3.0 items 1–7, web 1.11.0 items 8–11 · ticks shared with each area's *What to test*
+source: From the release notes (2026-12-06) · app 2.4.0 items 1–10, web 1.12.0 items 11–15, web 1.11.0 items 16–19 · ticks shared with each area's *What to test*
 items:
   - n: 1
     title: Multiple currencies
@@ -18,6 +20,28 @@ items:
     related: [T-BKG-01, D-BKG-23, D-BKG-55, D-BKG-56, D-BKG-57, D-BKG-58, E-BKG-94, E-BKG-95, E-BKG-98, E-BKG-99, E-BKG-103, E-BKG-104]
     screens: [booking form, account form, Accounts, transfer form, split, bulk move, quick entry]
   - n: 2
+    title: Refunds · money back lowers the spending
+    area: bookings
+    what: |
+      - *Refund* switch of an expense, below the form, with a *?* that explains it · the row reads `+€80` · the category's spend, budgets and savings rate net it
+      - no *Split*, no *Make recurring* for a refund · new books start without *Refunds*
+      - the import: a marketplace's credits follow its purchases' answer, an exported refund comes back as one (T-BKG-13)
+      - needs T-BKG-12 on the server the build talks to
+    checks: [C-BKG-069, C-BKG-070, C-BKG-071, C-BKG-072, C-BKG-073, C-BKG-074, C-BKG-087]
+    related: [T-BKG-11, T-BKG-12, T-BKG-13, D-BKG-41, D-BKG-60, D-BKG-61, R-BKG-69, R-BKG-70, R-BKG-71, E-BKG-106, E-BKG-107, E-BKG-110, E-BKG-131, E-BKG-132, E-BKG-133, E-ANL-39, E-ANL-40, E-BB-21]
+    screens: [booking form, Budget Book, Analytics, onboarding]
+  - n: 3
+    title: Attachments · up to 3 files on a booking
+    area: bookings
+    what: |
+      - Pro · *Attachments* › *Add file* · camera, gallery, file · photos, PDF, Word, Excel, text, email · 5 MB each
+      - kept on the phone · Cloud syncs them · replaces *Attach receipt* on an existing booking
+      - not in a backup file yet (R-DATA-127)
+      - needs T-BKG-15 on the server the build talks to
+    checks: [C-BKG-077, C-BKG-078, C-BKG-079, C-BKG-080, C-BKG-081, C-BKG-082, C-BKG-083, C-BKG-084, C-BKG-085, C-BKG-086]
+    related: [D-BKG-74, D-BKG-64, T-BKG-15, T-PRIV-07, R-DATA-127, D-PLAT-44]
+    screens: [booking form, file viewer, paywall]
+  - n: 4
     title: Bank import · improved workflow
     area: data
     what: |
@@ -32,7 +56,17 @@ items:
     checks: [C-DATA-094, C-DATA-095, C-DATA-096, C-DATA-097, C-DATA-098, C-DATA-103, C-DATA-104, C-DATA-105, C-DATA-107, C-DATA-108, C-DATA-109, C-DATA-110, C-DATA-111, C-DATA-112, C-DATA-113, C-DATA-115, C-DATA-116, C-DATA-117, C-DATA-118, C-DATA-119, C-DATA-122, C-DATA-129, C-DATA-130, C-DATA-131, C-DATA-132, C-DATA-133, C-DATA-134, C-DATA-135, C-DATA-136, C-DATA-137, C-DATA-138, C-DATA-139, C-DATA-140, C-DATA-141, C-DATA-142, C-DATA-143, C-DATA-157, C-DATA-158, C-DATA-159, C-DATA-160]
     related: [D-PLAT-41, T-DATA-15, D-DATA-72, D-DATA-81, D-DATA-88, D-DATA-92, D-DATA-93, D-DATA-94, T-DATA-16, D-DATA-95, R-DATA-98, D-DATA-101, D-DATA-102, D-DATA-103, D-DATA-104, D-DATA-105, D-DATA-106, D-DATA-108, D-DATA-109, D-DATA-110, D-DATA-111, D-DATA-112, D-DATA-113, D-DATA-114, D-DATA-115, D-DATA-116, T-DATA-18, T-BKG-13, R-DATA-126]
     screens: [import start, overview, account question, triage list, view bookings, row editor, result]
-  - n: 3
+  - n: 5
+    title: Bank PDFs · one booking or a statement
+    area: data
+    what: |
+      - a booking PDF, chosen or shared from the bank app → the booking form filled, the PDF attached · *Already in the book?* gets the file instead
+      - a statement PDF → its table row by row into the bank import · a CSV of one new row → the booking form
+      - one of the three free imports · German and English statements · in the notes as part of *Bank import*
+    checks: [C-DATA-161, C-DATA-162, C-DATA-163, C-DATA-164, C-DATA-165, C-DATA-166, C-DATA-167, C-DATA-168, C-DATA-169, C-DATA-170, C-DATA-171, C-DATA-172]
+    related: [D-DATA-129, D-DATA-134, T-DATA-20, T-DATA-21, T-DATA-23, R-DATA-128, R-DATA-136, R-DATA-139, R-DATA-140, R-DATA-143, D-DATA-121, D-DATA-124]
+    screens: [import start, share sheet, booking form, overview]
+  - n: 6
     title: Import from other apps · Excel, subcategories, transfers, three free imports
     area: data
     what: |
@@ -42,7 +76,7 @@ items:
     checks: [C-DATA-090, C-DATA-091, C-DATA-092, C-DATA-093]
     related: [D-DATA-65, R-DATA-109, R-DATA-110, R-DATA-111, R-DATA-112]
     screens: [import start, accounts in the file, categories in the file, result, paywall]
-  - n: 4
+  - n: 7
     title: Bank import on Home · quick tile, widget
     area: home
     what: |
@@ -53,7 +87,7 @@ items:
     checks: [C-HOM-040, C-HOM-041, C-HOM-042, C-DATA-135]
     related: [R-HOM-15, R-HOM-20, T-PLAT-37, D-DATA-104, R-DATA-124]
     screens: [Home quick row, Android widget list, iOS widget gallery]
-  - n: 5
+  - n: 8
     title: Hide amounts · toggle on Home
     area: privacy
     what: |
@@ -62,7 +96,7 @@ items:
     checks: [C-PRIV-013, C-PRIV-014]
     related: [D-PRIV-5, D-HOM-20, E-PRIV-13]
     screens: [Home, Settings, widget]
-  - n: 6
+  - n: 9
     title: Export sheet · scope cards, save and share
     area: budget-book
     what: |
@@ -71,7 +105,7 @@ items:
     checks: [C-BB-011]
     related: [R-BB-20, D-DATA-18]
     screens: [Budget Book export sheet]
-  - n: 7
+  - n: 10
     title: Fixes · bug fixes
     area: platform
     what: |
@@ -83,8 +117,47 @@ items:
     checks: [C-BKG-059, C-SET-028, C-PLAT-038, C-PLAT-039, C-PLAT-040, C-ANL-019, C-HOM-039]
     related: [D-ACC-2, E-ACC-31, R-OFF-21, R-SET-47, R-PLAT-37, D-PLAT-35, T-PLAT-40, D-PLAT-40, R-PLAT-39, R-ANL-44, D-HOM-20, E-PLAT-30]
     screens: [booking form, widget, quick entry, drawer, Settings, update required]
-  - n: 8
-    title: "Web · bank import like the app"
+  - n: 11
+    title: "Web 1.12.0 · refunds"
+    area: bookings
+    what: |
+      - *Refund* switch on *Add booking* and the edit page · netted in every web sum · every category total in a list signed like the app (D-LED-8)
+    checks: [C-BKG-075, C-BKG-076, C-LED-016]
+    related: [T-BKG-12, D-BKG-41, D-LED-8]
+    screens: [add booking, edit booking, summary, analytics]
+  - n: 12
+    title: "Web 1.12.0 · bank PDFs"
+    area: data
+    what: |
+      - drop a statement PDF → the bank import's overview · a file of one new booking → *Add booking* filled, with its import key
+    checks: [C-DATA-173]
+    related: [D-DATA-134]
+    screens: [import, add booking]
+  - n: 13
+    title: "Web 1.12.0 · editing in the list"
+    area: bookings
+    what: |
+      - from `sm` up: date, account, category, description, labels and amount edit in the row · *Changes saved* toast · the pencil opens the booking
+    checks: [C-BKG-088]
+    screens: [bookings]
+  - n: 14
+    title: "Web 1.12.0 · sign in with Apple"
+    area: accounts
+    what: |
+      - *Continue with Apple* above Google on `/login` · live once T-PLAT-50 is set up
+    checks: [C-ACC-088]
+    related: [D-ACC-7, T-PLAT-50]
+    screens: [login]
+  - n: 15
+    title: "Web 1.12.0 · unsaved input"
+    area: bookings
+    what: |
+      - add, receipt and edit ask before unsaved input is left · the budget calculator, the balance check and a running backup too · a phone's menu closes as the question opens (D-PLAT-43)
+    checks: [C-BKG-089]
+    related: [D-PLAT-43]
+    screens: [add booking, edit booking, budget calculator, balance check, backup]
+  - n: 16
+    title: "Web 1.11.0 · bank import like the app"
     area: data
     what: |
       - start screen, overview, questions, triage list · two panes on a wide page
@@ -94,8 +167,8 @@ items:
     checks: [C-DATA-099, C-DATA-100, C-DATA-101, C-DATA-102, C-DATA-106, C-DATA-114, C-DATA-123, C-DATA-124, C-DATA-144, C-DATA-145, C-DATA-146, C-DATA-147, C-DATA-148, C-DATA-149, C-DATA-150, C-DATA-151, C-DATA-152, C-DATA-153]
     related: [D-DATA-101, D-DATA-102, D-DATA-103, D-DATA-104, D-DATA-105, D-DATA-107, D-DATA-108, D-DATA-109, D-DATA-110, D-DATA-111, D-DATA-112, D-DATA-114, D-DATA-115, R-DATA-106]
     screens: [import start, overview, triage list, bookings table]
-  - n: 9
-    title: "Web · multiple currencies, shown"
+  - n: 17
+    title: "Web 1.11.0 · multiple currencies, shown"
     area: bookings
     what: |
       - originals and rates under the book amount · native balances with *≈*
@@ -103,8 +176,8 @@ items:
     checks: [C-BKG-068]
     related: [T-BKG-01, T-BKG-02, D-BKG-35]
     screens: [ledger, booking detail, accounts]
-  - n: 10
-    title: "Web · backups (Amazon order row not in the notes)"
+  - n: 18
+    title: "Web 1.11.0 · backups (Amazon order row not in the notes)"
     area: data
     what: |
       - order row on the booking · click copies and opens · CSV column
@@ -112,22 +185,11 @@ items:
     checks: [C-DATA-120, C-DATA-121]
     related: [T-DATA-16, T-DATA-17]
     screens: [booking detail, backup, restore]
-  - n: 11
-    title: "Web · hide amounts in the header"
+  - n: 19
+    title: "Web 1.11.0 · hide amounts in the header"
     area: privacy
     what: |
       - one eye right of the page's buttons · survives a reload · no Settings row
     checks: [C-PRIV-015]
     related: [D-PRIV-5]
     screens: [header, settings]
-  - n: 12
-    title: "Refunds lower spending (not in the notes yet, added Dec 1)"
-    area: bookings
-    what: |
-      - *Refund* switch of an expense, below the form, with a *?* that explains it · the row reads `+€80` · the category's spend, budgets and savings rate net it
-      - no *Split*, no *Make recurring* for a refund · new books start without *Refunds*
-      - web 1.11.0 the same: *Refund* switch on *Add booking* and the edit page · every category total in a web list now signed like the app (D-LED-8)
-      - needs T-BKG-12 on the server the build talks to
-    checks: [C-BKG-069, C-BKG-070, C-BKG-071, C-BKG-072, C-BKG-073, C-BKG-074, C-BKG-075, C-BKG-076, C-BKG-087, C-LED-016]
-    related: [T-BKG-11, T-BKG-12, D-BKG-41, D-BKG-60, D-BKG-61, R-BKG-69, R-BKG-70, R-BKG-71, E-BKG-106, E-BKG-107, E-BKG-110, E-BKG-131, E-BKG-132, E-BKG-133, E-ANL-39, E-ANL-40, E-BB-21]
-    screens: [booking form, Budget Book, Analytics, onboarding]

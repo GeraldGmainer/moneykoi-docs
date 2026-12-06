@@ -459,3 +459,13 @@ items:
       - found: after *Cancel* the menu stayed over the form, one more tap to get back
       - offered: b) keep the menu open · c) close it on *Cancel* only
       - **built** 2026-12-04, web `8c51a3c` · e2e `add.mobile.spec.ts`
+  - id: D-PLAT-44
+    question: "Build 46 · ship it as 2.3.0 or as 2.4.0?"
+    status: decided
+    date: 2026-12-06
+    answer: |
+      - **b) 2.4.0+46 on Android and iOS** (Gerald, 2026-12-06) · 2.3.0 never reaches a store · Play production stays 2.2.1, App Store 2.2.0 until then
+      - the applied app 2.3.0 changelog row is deleted by the 2.4.0 notes file, its items open the 2.4.0 row · web 1.11.0 row stays, web 1.12.0 added
+      - tag `v2.3.0` stays on build 45, a version no store shipped · decisions that say "2.3.0 (build 46)" mean 2.4.0
+      - offered: a) 2.3.0+46 as D-PLAT-41 planned, refunds and files folded into its notes (recommended) · c) 2.4.0 as a normal bump if 2.3.0 had already been submitted
+    related: [D-PLAT-41, T-PLAT-47, T-PLAT-35]
