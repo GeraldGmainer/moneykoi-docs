@@ -153,6 +153,7 @@ items:
       - `./publish.sh ios testflight` · build + release notes → TestFlight internal testers
       - `./publish.sh ios promote` · the same build → the App Store version · submit for review in App Store Connect
       - `./publish.sh ios appstore` skips TestFlight · `ios metadata` = listing text alone
+      - both stores in one go, Android first: `./publish.sh all test` = `internal` + `ios testflight` · `./publish.sh all prod` = `production` + `ios appstore`, skips internal testing and TestFlight, asks once up front · an Android failure stops before iOS
       - the build runs outside fastlane's bundler, so Flutter's `pod install` works without CocoaPods in the Gemfile (first run 2026-10-31)
     source: app README.md (Publish to the App Store), ios/fastlane/Fastfile
     related: [T-PLAT-10]
