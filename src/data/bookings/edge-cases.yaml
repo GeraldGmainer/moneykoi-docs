@@ -479,13 +479,20 @@ items:
     group: On the web
     title: Deleting one booking from its row menu
     when: "⋯ → *Delete* on a row"
-    then: a dialog of the app's own names the booking, its date and amount · *Cancel* keeps it · before 2026-11-12 the browser's own confirm box asked
+    then: |
+      - since 2026-12-07: deletes at once · *Undo* in the toast (D-BKG-87)
+      - rule's booking or split part: app's own dialog names it · *Cancel* keeps it
+      - before 2026-11-12 the browser's own confirm box asked
     status: fixed
     risk: low
     tests:
       - file: src/app/(main)/bookings/components/bookings-table.test.tsx
         repo: web
-        name: does nothing when the confirm is cancelled
+        name: deletes one booking at once, without a dialog, and offers Undo
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: asks first for a booking a recurring rule made, and Cancel keeps it
+    related: [D-BKG-87, R-BKG-79]
   - id: E-BKG-62
     group: Web
     title: Receipt lines off by a fraction of a cent
@@ -1406,7 +1413,16 @@ items:
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: a booking from a recurring rule still asks before it deletes
-    related: [D-BKG-86, R-BKG-31]
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: asks first for a booking a recurring rule made, and Cancel keeps it
+      - file: src/app/(main)/bookings/[id]/page.test.tsx
+        repo: web
+        name: asks first for a booking a recurring rule made, and Cancel keeps it
+      - file: e2e/bookings.spec.ts
+        repo: web
+        name: asks before deleting a booking a recurring rule made, and Cancel keeps it
+    related: [D-BKG-86, D-BKG-87, R-BKG-31]
   - id: E-BKG-142
     group: Web
     title: A refund pushed web shares past 100 %
@@ -1441,3 +1457,26 @@ items:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: landscape holds the Save bar to the two columns, not the window (T14)
     related: [E-BKG-90]
+  - id: E-BKG-144
+    group: Web
+    title: Web Undo of a linked booking
+    when: "web *Undo* · booking linked to a goal, loan, investment or files"
+    then: |
+      - booking back as a new row · amount, receipt, tags kept
+      - goal/loan/investment link stays on the deleted row
+      - attached files gone · the delete removed them
+    status: by-design
+    risk: medium
+    tests:
+      - file: src/app/(main)/bookings/services/booking-restore.service.test.ts
+        repo: web
+        name: never sends the server stamps, the deleted stamp, merchant_name or the embeds
+    related: [R-BKG-31, D-BKG-87]
+  - id: E-BKG-145
+    group: Web
+    title: Web Undo, then phone Trash
+    when: "web delete → *Undo* · later the phone's Trash restores it too"
+    then: "two copies · the phone's Trash still holds the deleted row"
+    status: known-issue
+    risk: low
+    related: [R-BKG-31, D-BKG-87]

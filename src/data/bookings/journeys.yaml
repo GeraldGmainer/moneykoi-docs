@@ -49,7 +49,10 @@ items:
         name: a single booking deletes at once without a dialog and offers undo
       - file: test/features/trash/get_trash_entries_use_case_test.dart
         name: pairs each mapped booking with its own deletion stamp
-    checks: [C-BKG-020]
+      - file: e2e/bookings.spec.ts
+        repo: web
+        name: deletes a booking from the row menu at once, and Undo brings it back as a new row
+    checks: [C-BKG-020, C-BKG-090]
   - id: J-BKG-11
     group: Fixing
     title: Bulk-edits on the web

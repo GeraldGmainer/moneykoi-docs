@@ -706,9 +706,18 @@ items:
     related: [R-BKG-79, E-BKG-141, J-BKG-10]
   - id: D-BKG-87
     question: "Web · single delete without a dialog? The web has **no** *Undo* and no Trash"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **b) build a web *Undo* first** (Gerald, 2026-12-07) · then the dialog goes, as D-BKG-86
+      - turned down: a) keep the web's dialog for now · c) drop it now, no *Undo*
+      - **built** 2026-12-07 · web `eb43b16` · *Undo* = a new row (R-BKG-31) · no server change
+    related: [D-BKG-86, R-BKG-79, D-BKG-88]
+  - id: D-BKG-88
+    question: "Web · deleting one part of a split purchase · only that part, or the whole purchase?"
     status: open
     answer: |
-      - D-BKG-86 drops the app's dialog because *Undo* + Trash catch a slip
-      - web: row menu + edit page delete at once → only the phone's Trash restores
-      - a) keep the web's dialog until the web has *Undo* (recommended) · b) build a web *Undo* first · c) drop it now
-    related: [D-BKG-86]
+      - app: the form deletes **every** part, after *Delete split booking?*
+      - web: lists parts apart · deletes only the clicked part, after a dialog that says so
+      - a) web deletes every part, as the app · *Undo* brings all back (recommended) · b) keep: only that part, until the web shows the group (T-BKG-06) · c) web offers no delete for a split part, the app does it
+    related: [D-BKG-87, R-BKG-79, T-BKG-06]
