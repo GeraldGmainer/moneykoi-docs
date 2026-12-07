@@ -508,6 +508,22 @@ items:
     tests:
       - file: test/features/currency/service/currency_query_service_test.dart
         name: after a sign-in from the book without an account, waits for the pull that brings it
+  - id: E-ACC-92
+    group: Sign-in
+    title: "Google or Apple sheet closed, or Apple refuses"
+    when: "iPhone · Google's sign-in page closed with *Done* before it loaded · or Apple's sheet ends with an error other than a cancel"
+    then: |
+      - Google closed: back to the page, no error · fixed 2026-12-07 · was *We couldn’t open Google sign-in* and a Sentry report (MONEYKOI-APP-4H, 2.2.0)
+      - Apple error: *Apple sign-in didn’t finish. Try again or sign in with email.* · the report names Apple's error code · was the Google text (MONEYKOI-APP-4J, 2.2.0)
+      - Apple's error code was never logged before: why that user's sheet failed is still unknown
+    status: fixed
+    risk: low
+    related: [E-ACC-02]
+    tests:
+      - file: test/features/auth/bloc/auth_cubit_test.dart
+        name: a closed Google sheet goes back to the initial state without an error
+      - file: test/features/auth/data/user_remote_source_apple_test.dart
+        name: an Apple error other than a cancel fails with its code in the report
   - id: E-ACC-91
     group: On the web
     title: "A link opened signed out landed on Home"
