@@ -204,7 +204,7 @@ items:
       - **a) no comparison before the book began** (Gerald, 2026-12-07, emulator round G13) · first booking after the earlier period's first day → no % · no *more than last period* insight · the card says *No full earlier period to compare*
       - every comparison: KPI header · comparison card · *Rising & falling costs* · insights · favourite categories · Home *Cash flow* trend
       - book-wide first booking · Analytics has no account scope
-      - **built** 2026-12-07 in the app · web open: its analytics files carry another session's uncommitted work
+      - **built** 2026-12-07 · app `7d08fe835` · web `785c88e`: Analytics asks without the uncovered earlier period · Home *Cash flow* drops its pill
     related: [R-ANL-45, E-ANL-42]
   - id: D-ANL-24
     question: "A credit card in credit · under *Liabilities*?"
@@ -214,5 +214,5 @@ items:
       - **the sign decides the group** (Gerald, 2026-12-07, emulator round G15) · a liability account above 0 → listed and summed with the assets
       - Analytics › Accounts + Net worth + Home *Net worth* agree
       - still owing or at 0 → *Liabilities*, as before · net worth unchanged
-      - **built** 2026-12-07 in the app · web open: its Accounts totals come from the server, which splits by type
+      - **built** 2026-12-07 · app `3dd25603c` · web `eca264e`: regrouped in the browser, no server change · web *Accounts* page totals too, its *Credit & loans* subtotal in credit no longer says *Owed*
     related: [R-ANL-03, E-ANL-43]

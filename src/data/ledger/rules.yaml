@@ -256,7 +256,7 @@ items:
     title: Web accounts in three groups
     text: |
       - *Cash & bank* · *Savings & investments* · *Credit & loans*, a subtotal each
-      - credit subtotal = what is **owed**
+      - credit subtotal = what is **owed** · a section in credit → its balance, no *Owed* (D-ANL-24)
       - hidden accounts last in their group, counted · empty groups not shown
       - app list stays flat
     source: moneykoi-web account-groups.ts, ACCOUNTS_WEB (decided 2026-11-12)
@@ -264,3 +264,6 @@ items:
       - file: src/app/(main)/accounts/lib/account-groups.test.ts
         repo: web
         name: sorts the seven types into three groups
+      - file: src/app/(main)/accounts/lib/account-groups.test.ts
+        repo: web
+        name: reads a credit section in credit as its balance, not as owed (G15)

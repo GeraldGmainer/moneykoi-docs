@@ -426,12 +426,18 @@ items:
         name: so no more than last period insight
       - file: test/features/analytics/ui/widgets/period_comparison_card_test.dart
         name: a book that starts inside the baseline says there is no full earlier period
+      - file: src/app/(main)/analytics/components/overview/period-comparison-card.test.tsx
+        name: a book that starts inside the baseline says there is no full earlier period
+        repo: web
+      - file: src/app/(main)/analytics/components/spending/category-delta-card.test.tsx
+        name: lists no movers and says there is no full earlier period
+        repo: web
     related: [D-ANL-23, R-ANL-45]
   - id: E-ANL-43
     group: Numbers
     title: Credit card in credit
     when: "a credit card at +$4,096.86 · Analytics › Accounts, Home *Net worth*"
-    then: "listed and summed with *Assets* · own pie slice · fixed 2026-12-07 · before, under *Liabilities*, the groups disagreed with Home (G15) · app only so far"
+    then: "listed and summed with *Assets* · own pie slice · fixed 2026-12-07 · before, under *Liabilities*, the groups disagreed with Home (G15) · web the same"
     status: fixed
     risk: medium
     related: [D-ANL-24]
@@ -440,3 +446,12 @@ items:
         name: a liability account in credit is listed and summed with the assets (G15)
       - file: test/features/analytics/use_cases/get_net_worth_series_use_case_test.dart
         name: a liability account in credit counts with the assets, so Home and Accounts agree (G15)
+      - file: src/app/(main)/analytics/services/analytics.service.test.ts
+        name: lists and sums a liability account in credit with the assets, a card still owing stays a liability (G15)
+        repo: web
+      - file: src/app/(main)/analytics/components/accounts/account-balance-card.test.tsx
+        name: lists a credit card in credit with the assets, with its own bar and slice, and no liabilities group (G15)
+        repo: web
+      - file: src/app/(main)/dashboard/components/net-worth-allocation.test.tsx
+        name: counts a credit card in credit with the assets (G15)
+        repo: web

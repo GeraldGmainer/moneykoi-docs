@@ -34,10 +34,17 @@ items:
       - cards + loans owing → *Liabilities*
       - a card or loan **in credit** → *Assets* (D-ANL-24)
       - net worth = sum of all balances
-    source: ANALYTICS §2 (Assets vs. liabilities)
+      - web: the same on Analytics, Home and the *Accounts* totals
+    source: ANALYTICS §2 (Assets vs. liabilities) · web ACCOUNTS_WEB §4.2
     tests:
       - file: test/features/analytics/use_cases/get_account_balances_use_case_test.dart
         name: a liability account still owing stays with the liabilities, and a paid-off one at zero too
+      - file: src/app/(main)/accounts/lib/account-totals.test.ts
+        name: keeps a card or loan still owing, or paid off at zero, with the liabilities
+        repo: web
+      - file: src/app/(main)/accounts/lib/account-totals.test.ts
+        name: counts a card in credit with the assets, not as a negative debt (G15)
+        repo: web
   - id: R-ANL-04
     group: Numbers
     title: Net worth incl. investments · app
@@ -299,8 +306,8 @@ items:
       - first booking after the earlier period's first day → no % · no comparative insight
       - comparison card + *Rising & falling costs*: *No full earlier period to compare*
       - *Same period last year* needs the book a year back · Home *Cash flow* the same
-      - web: not yet (D-ANL-23)
-    source: ANALYTICS › Period math rules · HOME_CARDS §6.2
+      - web: the same on Analytics and Home *Cash flow* (D-ANL-23)
+    source: ANALYTICS › Period math rules · HOME_CARDS §6.2 · web ANALYTICS_WEB §4.4 · DASHBOARD_WEB §4.14
     checks: [C-ANL-020]
     tests:
       - file: test/features/analytics/analytics_period_math_test.dart
@@ -311,4 +318,16 @@ items:
         name: shows no income or expense percent
       - file: test/features/home/use_cases/get_cash_flow_use_case_test.dart
         name: has no trends and no comparison, like Analytics
+      - file: src/app/(main)/analytics/lib/period.test.ts
+        name: is dropped when the first booking is after the baseline start
+        repo: web
+      - file: src/app/(main)/analytics/hooks/use-analytics.test.tsx
+        name: asks the overview without a baseline and flags it, so no comparison is shown
+        repo: web
+      - file: src/app/(main)/analytics/hooks/use-analytics.test.tsx
+        name: needs the book a year back for same period last year
+        repo: web
+      - file: src/app/(main)/dashboard/components/cash-flow-cards.test.tsx
+        name: has no trend pills, like Analytics
+        repo: web
     related: [D-ANL-23, E-ANL-42]
