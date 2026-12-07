@@ -443,7 +443,11 @@ items:
       - a recurring rule's *Next: 2027-01-01* · was *Next: 2027-01…*
       - the budget calculator's category: on a phone under the row, across the amount's column too · was *No mat…* / *Keine p…* beside the amount
       - the figures strip on *Accounts* and *Recurring*: a long label takes two lines, hyphenated in German · was *Nettovermög…*, *Verbindlichke…*, *Nächste 30 T…* · the three figures stay on one line
-      - still cut: the payoff order's reason on a 360 px phone in German (*Kein Zinssatz hinterle…*, 6 px), an analytics tile's label (*Ø Ausgaben pro Ta…*, *Biggest expe…*)
+      - fixed 2026-12-07 (web `e21dbdb`, Gerald's pick *wrap, keep figures in line*) · an analytics tile's label takes two lines, hyphenated in German · was *Ø Ausgaben pro Ta…*, *Biggest expe…* · the values of a row of tiles stay on one line
+      - the same commit · the biggest booking's *Weekly shop · Groceries* wraps between its parts · was *Weekly shop · Grocer…*
+      - fixed 2026-12-07 (web `26589d6`, Gerald's pick *wrap both lines*) · the forecast's *Tiefpunkt am 2026-12-07* on two lines, the date whole · the two figures below stay level · was *Tiefpunkt am 2026-12-0…*
+      - fixed 2026-12-07 (web `0c22193`) · a donut's centre label shrinks to fit, in German at every width: *GESAMTAUSGABEN*, *GESAMTVERMÖGEN* · was *GESAMTAUSGA…*
+      - still cut: the payoff order's reason on a 360 px phone in German (*Kein Zinssatz hinterle…*, 6 px) · waits on open loans work
     status: fixed
     risk: low
     tests:
@@ -453,6 +457,18 @@ items:
       - file: src/components/shared/stat-strip.test.tsx
         repo: web
         name: lets a long label wrap instead of cutting it, each cell on the strip’s three rows
+      - file: src/app/(main)/analytics/components/section-card.test.tsx
+        repo: web
+        name: wraps a long label instead of cutting it, the tile a subgrid of its grid’s rows
+      - file: src/app/(main)/analytics/components/overview/kpi-card.test.tsx
+        repo: web
+        name: labels the biggest expense by description and category, with a dash when there is none
+      - file: e2e/layout.mobile.spec.ts
+        repo: web
+        name: the forecast hero wraps a German label before the date and keeps its two figures level
+      - file: src/lib/breakdown-donut.test.ts
+        repo: web
+        name: "fits the uppercase centre label by its wider letters: a German one shrinks, an English one keeps 11px"
   - id: E-PLAT-36
     group: Web
     title: "Date picker read out in English"
@@ -467,3 +483,21 @@ items:
         repo: web
         name: "%s: the month buttons and the selected day are named in it"
     related: [E-PLAT-33]
+  - id: E-PLAT-37
+    group: Web
+    title: "German or Japanese that fails to load"
+    when: "web · German or Japanese picked, or the saved language at sign-in, while the network drops (they load on first use, D-PLAT-42)"
+    then: |
+      - fixed 2026-12-07 (web `7b63d06`, Gerald's pick *retry, plus a message*) · a message in the language still shown: *Couldn't load the language. Please try again.* · the page stays usable in it
+      - loads again when the language is picked again, or by itself once the browser is back online
+      - was: stayed English with no word until a reload
+    status: fixed
+    risk: low
+    tests:
+      - file: src/lib/i18n.load.test.tsx
+        repo: web
+        name: keeps the language on screen, says so in it, and loads again when picked again
+      - file: src/lib/i18n.load.test.tsx
+        repo: web
+        name: tries again when the connection comes back
+    related: [D-PLAT-42, E-PLAT-33]

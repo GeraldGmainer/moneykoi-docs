@@ -455,3 +455,18 @@ items:
       - file: src/app/(main)/dashboard/components/net-worth-allocation.test.tsx
         name: counts a credit card in credit with the assets (G15)
         repo: web
+  - id: E-ANL-44
+    group: Web
+    title: Biggest movers on a phone without names
+    when: "web · Analytics › Spending · *Biggest movers* on a phone (360–430 px), any language"
+    then: "each row names its category · the bar sits under the name, the change and % beside it · from 640 px one line as before · fixed 2026-12-07 (web `e21dbdb`) · before, the bar and the figures left the name no room: only the icons at 360–390 px, *Gr…* at 430 px"
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/analytics/components/spending/category-delta-card.test.tsx
+        repo: web
+        name: drops the bar under the name on a phone, so the name keeps the line
+      - file: e2e/layout.mobile.spec.ts
+        repo: web
+        name: every category in Biggest movers keeps its name
+    related: [E-PLAT-35]
