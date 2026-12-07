@@ -144,7 +144,7 @@ items:
     group: Loans
     title: "Payment: principal + interest"
     text: |
-      - split → principal reduces the balance
+      - split → principal reduces the balance · interest pre-filled from the rate (R-BUD-52)
       - principal + interest = payment, always: one portion typed → the other filled with the rest · the one typed last stands · a portion above the payment → Save refused
       - both portions on the app keypad (no OS number pad)
       - no split → whole amount · over-payment = settled
@@ -154,6 +154,25 @@ items:
         name: 'the hybrid rule: the principal portion reduces the balance when entered, the full amount otherwise'
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: keying the principal fills the interest with the rest, so the split always adds up
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: with a rate the split opens with one month of interest on the outstanding
+  - id: R-BUD-52
+    group: Loans
+    title: Debt-free date counts the interest
+    text: |
+      - rate set → annuity: payment covers the month's interest first
+      - no rate or 0 % → outstanding ÷ monthly payment, as before
+      - payment ≤ month's interest → *Payment below the interest*, no date
+      - split switched on → interest = one period at the rate
+    source: BUDGET_GOALS §4 (LoanMath), LOANS_WEB §3
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: a payment that never covers the monthly interest has no debt-free date
   - id: R-BUD-51
     group: Loans
     title: Payoff + debt strategy

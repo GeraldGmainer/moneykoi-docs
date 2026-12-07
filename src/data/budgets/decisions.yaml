@@ -74,3 +74,14 @@ items:
       - computed from bookings, never stored · app + web in the same release
       - part of *Close {month}* · no longer tied to accent colors
     related: [D-BUD-20]
+  - id: D-BUD-22
+    question: "*Debt-free by* · with the interest rate?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **annuity math when a rate is set** (Gerald, 2026-12-07) · no rate → as before · app + website, shared test cases
+      - $5,000 at 4.5 % and $200 a month → 27 months · before: 25, the rate ignored
+      - payment ≤ one month's interest → *Payment below the interest*, no date
+      - payoff sheet, interest saved and the split's interest default follow the same math
+      - source: emulator round 2026-12-07, T2
+    related: [R-BUD-52, E-BUD-58]

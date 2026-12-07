@@ -296,3 +296,19 @@ items:
     then: "the values end at the card's right edge, under *TOTAL LENT* · fixed 2026-11-21 (device test D-U7, round-2 C3)"
     status: fixed
     risk: low
+  - id: E-BUD-58
+    group: Loans
+    title: Debt-free date ignored the rate
+    when: "$5,000 at 4.5 % · $200 a month"
+    then: "27 months in app + website · fixed 2026-12-07 · before, 25: interest ignored (emulator round T2)"
+    status: fixed
+    risk: medium
+    related: [D-BUD-22]
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
+      - file: test/features/budget_goals/ui/sheets/loan_payoff_sheet_test.dart
+        name: a payment below the monthly interest says so instead of a debt-free date
