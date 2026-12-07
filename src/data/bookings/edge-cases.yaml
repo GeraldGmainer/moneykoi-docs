@@ -1356,3 +1356,20 @@ items:
     tests:
       - file: test/features/booking/ui/modal/grouped_category_list_test.dart
         name: the picker controls drawn above the list stay in the semantics tree (emulator round G1)
+  - id: E-BKG-139
+    group: Web
+    title: A full description pushed the web list's amounts off-screen
+    when: "web booking list on a phone or tablet · a booking with a 20-character description (Japanese, or *Supermarkt Einkauf W* at 768px)"
+    then: |
+      - was: the table grew wider than its pane and every amount, not just that row's, slid out of view to the right · found in a Chrome check 2026-12-07
+      - fixed 2026-12-07: below 1024px the description takes the room the other columns leave and is cut with *…* · from 1024px the columns keep their widths
+      - still open: a full description with two tag pills can widen the table at 1024–1279px
+    status: fixed
+    risk: medium
+    tests:
+      - file: e2e/bookings.spec.ts
+        repo: web
+        name: a full 20-character description is cut in its column, every amount stays in the pane
+      - file: e2e/layout.mobile.spec.ts
+        repo: web
+        name: a full 20-character description is cut, every amount stays on the screen

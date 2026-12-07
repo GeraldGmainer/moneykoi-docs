@@ -355,3 +355,10 @@ items:
       - file: test/features/home/view_models/investments_glance_chart_test.dart
         name: "a recorded value is carried back to the range start, not left out before it"
     related: [D-INV-14]
+  - id: E-INV-36
+    group: Web
+    title: "Position name squeezed to one letter on a phone"
+    when: "web position page on a phone"
+    then: "*Add transaction* is the plus alone below 640px and the name reads whole · fixed 2026-12-07 · before, back link, button and menu left *B* of *Bitcoin* (Chrome check)"
+    status: fixed
+    risk: low

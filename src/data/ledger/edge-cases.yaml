@@ -251,3 +251,10 @@ items:
     then: "each amount is a bone until the totals land · fixed 2026-11-21 · before, every category showed ¥0 for the first frames, read as real data (device test C-U19)"
     status: fixed
     risk: low
+  - id: E-LED-29
+    group: On the web
+    title: "Net worth cut on a phone"
+    when: "web `/accounts` on a phone · net worth or assets of five digits (`$ 34,825.25`)"
+    then: "the strip's figures step one size down in a narrow cell and read whole · fixed 2026-12-07 · before, *$ 34,825....* at 390px · six digits still cut at 360px (Chrome check)"
+    status: fixed
+    risk: low
