@@ -288,3 +288,23 @@ items:
         name: a series past twelve months puts the year on its month labels
       - file: test/shared/ui/chart/chart_x_labels_test.dart
         name: labels with a year thin out to what fits the width
+  - id: R-ANL-45
+    group: Numbers
+    title: No comparison before the book began
+    text: |
+      - first booking after the earlier period's first day → no % · no comparative insight
+      - comparison card + *Rising & falling costs*: *No full earlier period to compare*
+      - *Same period last year* needs the book a year back · Home *Cash flow* the same
+      - web: not yet (D-ANL-23)
+    source: ANALYTICS › Period math rules · HOME_CARDS §6.2
+    checks: [C-ANL-020]
+    tests:
+      - file: test/features/analytics/analytics_period_math_test.dart
+        name: is dropped when the first booking is after the baseline start
+      - file: test/features/analytics/analytics_period_math_test.dart
+        name: is kept when the first booking is on the baseline start day, whatever its time
+      - file: test/features/analytics/use_cases/get_analytics_kpi_use_case_test.dart
+        name: shows no income or expense percent
+      - file: test/features/home/use_cases/get_cash_flow_use_case_test.dart
+        name: has no trends and no comparison, like Analytics
+    related: [D-ANL-23, E-ANL-42]

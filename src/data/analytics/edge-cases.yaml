@@ -410,3 +410,20 @@ items:
     tests:
       - file: test/features/analytics/use_cases/get_account_flows_use_case_test.dart
         name: a transfer is a flow on both accounts but not in the income and expense totals
+  - id: E-ANL-42
+    group: Numbers
+    title: One-year import, last 12 months
+    when: "a year of bank bookings imported → *Last 12 months*"
+    then: "no % · *No full earlier period to compare* · before 2026-12-07 *Expenses ↑ 932 %* (G13)"
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/analytics/use_cases/get_period_comparison_use_case_test.dart
+        name: says there is no full earlier period and queries no totals
+      - file: test/features/analytics/use_cases/get_category_deltas_use_case_test.dart
+        name: a book that starts inside the previous period shows no movers and says so
+      - file: test/features/analytics/use_cases/get_insights_use_case_test.dart
+        name: so no more than last period insight
+      - file: test/features/analytics/ui/widgets/period_comparison_card_test.dart
+        name: a book that starts inside the baseline says there is no full earlier period
+    related: [D-ANL-23, R-ANL-45]

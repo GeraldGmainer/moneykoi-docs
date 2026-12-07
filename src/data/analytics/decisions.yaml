@@ -196,3 +196,13 @@ items:
       - offered: b) *A Clothing booking …* · c) keep the category alone
       - **built** 2026-12-04 · app `3d6801c00` · web `05e421e`
     related: [D-ANL-21, R-ANL-10]
+  - id: D-ANL-23
+    question: "A book younger than the earlier period · *Last 12 months* after a one-year import reads *Expenses ↑ 932 %*"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **a) no comparison before the book began** (Gerald, 2026-12-07, emulator round G13) · first booking after the earlier period's first day → no % · no *more than last period* insight · the card says *No full earlier period to compare*
+      - every comparison: KPI header · comparison card · *Rising & falling costs* · insights · favourite categories · Home *Cash flow* trend
+      - book-wide first booking · Analytics has no account scope
+      - **built** 2026-12-07 in the app · web open: its analytics files carry another session's uncommitted work
+    related: [R-ANL-45, E-ANL-42]
