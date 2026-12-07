@@ -312,3 +312,16 @@ items:
         name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
       - file: test/features/budget_goals/ui/sheets/loan_payoff_sheet_test.dart
         name: a payment below the monthly interest says so instead of a debt-free date
+  - id: E-BUD-59
+    group: Loans
+    title: Typing after the prefilled installment
+    when: "*Log payment* opens with $250 · 300 typed"
+    then: "$300 · fixed 2026-12-07 · before, the sheet opened at 0; a prefill would have read 250300 (emulator round T3)"
+    status: fixed
+    risk: medium
+    related: [D-BUD-23]
+    tests:
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: the first digit typed replaces the prefilled installment instead of appending to it
+      - file: test/shared/bloc/calculator_cubit_test.dart
+        name: a seed not armed to replace appends the digit typed, as every other keypad does

@@ -173,6 +173,22 @@ items:
         name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
       - file: test/features/budget_goals/loan_math_test.dart
         name: a payment that never covers the monthly interest has no debt-free date
+  - id: R-BUD-53
+    group: Loans
+    title: Log payment starts at the installment
+    text: |
+      - opens on the form with the installment · Save = one tap
+      - first digit typed → replaces it, never appends
+      - untouched → closes without a question
+      - no installment or 0 → empty, keypad open
+    source: BUDGET_GOALS §7 (Log payment), FORMS §7c
+    tests:
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: opens on the form with the installment, and Save logs it in one tap
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: an untouched prefilled sheet has no change to discard
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: without an installment the sheet opens empty on the keypad
   - id: R-BUD-51
     group: Loans
     title: Payoff + debt strategy

@@ -85,3 +85,13 @@ items:
       - payoff sheet, interest saved and the split's interest default follow the same math
       - source: emulator round 2026-12-07, T2
     related: [R-BUD-52, E-BUD-58]
+  - id: D-BUD-23
+    question: "*Log payment* · prefill the installment?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **opens with the installment** (Gerald, 2026-12-07) · Save logs it in one tap
+      - first digit typed replaces the amount · only this field
+      - closing untouched asks nothing · no installment → empty, as before
+      - source: emulator round 2026-12-07, T3
+    related: [R-BUD-53, E-BUD-59]
