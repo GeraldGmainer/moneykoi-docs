@@ -154,7 +154,7 @@ items:
       - one day picked → a tap moves it · *Apply* always on
       - a second day → *Another day* first · then taps add and remove
       - *One day only* → keeps the earliest · *Reset* → the 1st
-      - web: every tap still toggles (D-REC-4)
+      - web the same since 2026-12-07 · the last day can't be removed (no *Apply*) · no *Reset*
     source: RECURRING §3
     checks: [C-REC-011]
     tests:
@@ -162,4 +162,7 @@ items:
         name: a second day needs another day first, then taps add and remove days
       - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
         name: reset returns to the default day and to one day
+      - file: src/app/(main)/recurring/components/recurrence-editor.test.tsx
+        repo: web
+        name: a second day needs "Another day" first, then taps add and remove days
     related: [D-REC-4, E-REC-15, E-REC-16]

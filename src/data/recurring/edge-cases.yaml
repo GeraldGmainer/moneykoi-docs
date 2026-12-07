@@ -130,6 +130,7 @@ items:
       - day 1 only · one tap · since 2026-12-07 (N5, D-REC-4)
       - morning of 2026-12-07 (G17): tap 7 off, then tap 1
       - before: rent booked on the 1st **and** the 7th
+      - web: the same since 2026-12-07 · before, tap 7 did nothing, so the web always saved both
     status: fixed
     risk: high
     tests:
@@ -137,6 +138,12 @@ items:
         name: with one day, a tap moves it, so a payday is one tap and never doubles
       - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
         name: with one day, tapping it again keeps it, so Apply never goes off
+      - file: src/app/(main)/recurring/components/recurrence-editor.test.tsx
+        repo: web
+        name: with one day, a tap moves it, so a payday is one tap and never doubles
+      - file: src/app/(main)/recurring/components/recurrence-editor.test.tsx
+        repo: web
+        name: with one day, tapping it again keeps it
     related: [D-REC-4, R-REC-16]
   - id: E-REC-16
     group: Editor
@@ -150,4 +157,10 @@ items:
         name: an existing multi-day rule opens with another day on and keeps its days
       - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
         name: one day only keeps the earliest day, the last day only when no other is picked
+      - file: src/app/(main)/recurring/components/recurrence-editor.test.tsx
+        repo: web
+        name: a rule with several days opens with "One day only", keeps its days and stays there down to one day
+      - file: src/app/(main)/recurring/components/recurrence-editor.test.tsx
+        repo: web
+        name: '"One day only" keeps the earliest day, "Last day" only when no other is picked'
     related: [D-REC-4, R-REC-16]
