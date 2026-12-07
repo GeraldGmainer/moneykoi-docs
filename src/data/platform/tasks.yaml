@@ -140,6 +140,8 @@ items:
       - D-PLAT-3 clears the upload check · Data safety + deletion URL first (T-PRIV-03, site S-04)
       - then `fastlane production` ships listing + build · from then on the repo **is** the listing
       - steps in order: `STORE_LISTING_AI_CONTEXT.md` §15a
+      - 2026-12-07, app `cfb2df243`: de full description says *keine Bankanbindung* (line 50) · 3,996 / 4,000
+      - *Ohne Bankzugang* stays in the first lines + the short description · up with the next `promote` / `metadata`
     command: |
       cd android
       fastlane supply init --metadata_path /tmp/play-listing \
@@ -162,7 +164,8 @@ items:
     detail: |
       - one page per outlet: `store/press/kit.md` · pitches + facts ready
       - Kuketz only after an Exodus scan + the terms check
-      - ifun.de · appgefahren: iOS live since 2026-12-05 · pitch with the App Store link
+      - ifun.de · appgefahren: pitches **ready** 2026-12-07 · App Store live since 2026-12-05
+      - every pitch names both stores + carries the App Store link · app `4c8809e23`
       - timing: first week of January · New Year budgeting peak (growth research 2026-11)
       - more DACH outlets, no kit page yet: futurezone.at · derStandard Web · Trending Topics · brutkasten · mobiFlip · GIGA · nextpit
       - angle for Austrian outlets: a solo dev's app reads RKSV receipts offline
@@ -297,6 +300,8 @@ items:
       - written 2026-11-09: `store/custom-listings/at/` · short description *Kassabons von SPAR, BILLA, HOFER und Lidl werden direkt am Handy gelesen.* · full description with the scanner first · screenshots of `de-DE`, `03_scan` first
       - after the experiment: a country with its own listing leaves the main listing's experiment
       - steps in the folder's README · `fastlane` never touches it: a `de-DE` text change has to be pasted again
+      - text 2026-12-07, app `29512839c`, `cfb2df243`: three free CSV imports, then Pro · *keine Bankanbindung* · 3,986 / 4,000
+      - Gerald pastes it into the Play Console **by hand**
   - id: T-PLAT-18
     title: Post the Reddit round
     owner: gerald
@@ -405,6 +410,7 @@ items:
       - own phone + home network · a few days apart · one sentence on what was used
       - one retry per person at most · repeated posts can block the reviewer
       - in-app review card live since 2.1.0 · 3 bookings on 2 days · R-SET-47
+      - asks after a form save **or a saved scan** · app `da7e43689`, after build 46 · D-SET-6
       - → people already on the app get asked without a message
       - iOS: App Store ratings start at **0** · Play ratings don't carry over
       - TestFlight testers rate only from the App Store version
@@ -415,9 +421,11 @@ items:
       - drafts 2026-11-12 · `store/press/emails.md` · 21, one per outlet · Kuketz takes no pitch email → forum post draft
       - lists that already rank: drei.at *Top 7 Haushaltsbuch-Apps 2026* · geldhelden.org · sparweise.de · finanzwissen.de · financer.de · reisetopia.de
       - resource pages: finanznavi.gv.at · konsument.at · budgetberatung.at
-      - iosapps.de once the App Store has the app
+      - iosapps.de **sendable** now · App Store live since 2026-12-05 · their contact form, #10
       - offer free Pro to test · **no** review duty · coverage labeled *Anzeige*
       - free Pro **decided** 2026-12-07 · by hand in admin · D-PLAT-46 · the emails can go
+      - drafts updated 2026-12-07, app `4c8809e23`: both stores + App Store links · free Pro per D-PLAT-46
+      - not the Kuketz post (#11) · an Android review
       - ~15 emails · an agent drafts each · Gerald sends from `support@moneykoi.com`
       - no rival named in the email · `STORE_LISTING_AI_CONTEXT.md` §6.4
       - more outlets from the site growth plan 2026-11-19: Handelsblatt (app comparison) · finanzrocker.net · finanz-junkie.de · florinplus.de · mystipendium.de · deinhandy.de · t-online · Stiftung Warentest / Finanztest, for its next Haushaltsbuch-app test · ÖH (student budget pages) · Mietervereinigung · no drafts yet
@@ -469,6 +477,8 @@ items:
       - AlternativeTo lists rivals by name → D-PLAT-20 first
       - one evening · an agent drafts each text
       - updated 2026-11-22 · lead **no ads · offline first · private** · *no bank login* gone
+      - updated 2026-12-07, app `4c8809e23` · platform lines: Android · iPhone · iPad · Web · App Store link added
+      - widget lines stay Android's · the iPhone has no widgets yet
       - **Austrian first**: WKO Firmen A-Z website field · HEROLD free entry · German texts in the file
       - then DACHstartups · StartuPage · EUACC · Dealroom · then the six above
   - id: T-PLAT-30
@@ -583,6 +593,8 @@ items:
       - next version: `./publish.sh ios metadata` while it is still *Prepare for Submission* · once *Add for Review* puts it in a draft (*Ready for Review*), fastlane finds no version and retries for ~40 min
       - promotional text can change any time
       - German + Japanese product page header: the cream one from `ios/fastlane/header/<locale>/`, by hand, if not swapped on 11-20 · fastlane cannot upload headers
+      - 2026-12-07, app `29512839c`, `cfb2df243`: description de/en/ja · three free CSV imports, then Pro: unlimited imports, bank formats
+      - de keywords: *kassenzettel* → *scanner,bank* · 98 / 100 bytes · both live with the iOS 2.4.0 submission
       - 2.4.0: reviewer notes a paste, `ios/fastlane/review_notes.txt` → App Review Information › Notes · from the next version `promote` sends them with the account and submits (D-PLAT-45, T-PLAT-52)
     command: |
       cd ~/Projects/moneykoi/moneykoi-app
