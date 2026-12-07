@@ -2142,7 +2142,7 @@ items:
       - **fixed 2026-12-06** (D-BANK-48), app + web · app `4eba02ef7` · web `c06f475`
       - was: the duplicate and recurring checks only looked at the file's own account → the row was *New* and ticked · importing it would have booked the rent twice
       - now: a booking on **any** account counts · *Recurring payment, already booked* or *Possible duplicate*, unticked · the file's own account is still matched first
-      - stays with its own account: a transfer (it already books both accounts), a recurring payment's due date with no booking yet, a booked bank row (found by its key)
+      - stays with its own account: a transfer (it already books both accounts), a file row the import books as a transfer (E-DATA-195), a recurring payment's due date with no booking yet, a booked bank row (found by its key)
       - the booking keeps its wrong account · move it by hand, and fix the recurring payment's account, so the balances are right
     status: fixed
     risk: medium
@@ -2157,4 +2157,93 @@ items:
       - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
         repo: web
         name: a hand-typed booking on another account is a possible duplicate too, the own account first
-    related: [E-DATA-140, R-DATA-34, R-DATA-102]
+    related: [E-DATA-140, R-DATA-34, R-DATA-102, E-DATA-195]
+  - id: E-DATA-195
+    group: Bank import
+    title: An ATM withdrawal counted as already in the book because of cash spent
+    when: "Bank import · an ATM withdrawal of 50 € from Giro, suggested as a transfer to **Cash** · the book has 50 € spent in cash on Cash within 3 days, or a recurring payment that booked 50 € on Cash within 7 days (cash rent) · before 2026-12-07"
+    then: |
+      - **fixed 2026-12-07** (D-BANK-48 amended, Gerald), app + web · app `37b697794` · web `d23b9aa`
+      - was: the any-account check of E-DATA-194 paired the withdrawal with the cash expense → *Possible duplicate* or *Recurring payment, already booked*, unticked · not imported, so Giro stayed 50 € off and Cash never got the 50 €
+      - now: a row the import books as a transfer, either way (money out or in), pairs only with bookings on its own account · a row still waiting for *Which account is this?* too
+      - *Not a transfer* on the row makes it a plain row again: it pairs on any account as before
+      - unchanged: a booking on the row's own account (a hand-typed transfer or expense on Giro) still marks it
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_review_bank_test.dart
+        name: a transfer row pairs on its own account only, both ways; a plain row on any
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: a transfer row pairs a booking the payment made on its own account only
+      - file: test/features/data_import/domain/import_duplicate_matcher_test.dart
+        name: a transfer row stays with its own account; a plain row still pairs on another
+      - file: src/app/(main)/bookings/import/lib/bank-import.test.ts
+        repo: web
+        name: a transfer row pairs on its own account only, both ways; a plain row on any
+      - file: src/app/(main)/bookings/import/lib/recurring.test.ts
+        repo: web
+        name: a transfer row pairs a booking the payment made on its own account only
+    related: [E-DATA-194, R-DATA-102]
+  - id: E-DATA-196
+    group: On the web
+    title: A typed booking took the bank row's key
+    when: "web · a file of one booking → the add page · *Reset*, or saved as a transfer · then a booking typed by hand"
+    then: |
+      - was: the file's re-import key stayed for the next booking typed · the next bank file then skipped the real row as *Already in the book*
+      - fixed 2026-12-07: *Reset* drops the key · the next booking is no row of the file
+      - the file's row saved as a transfer keeps its key, as in the app
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/add/page.handoff.test.tsx
+        repo: web
+        name: "drops the import key on Reset: the next booking typed is no row of the file"
+      - file: src/app/(main)/add/page.handoff.test.tsx
+        repo: web
+        name: keeps the import key on a bank row saved as a transfer, as the app does
+    related: [R-DATA-141, J-DATA-41]
+  - id: E-DATA-197
+    group: On the web
+    title: Import after a failed account re-check
+    when: "web import · the file's account changed · its re-check fails (offline, a server error)"
+    then: |
+      - was: *Import* stayed on with the old account's review · the rows went into the old account
+      - fixed 2026-12-07: *Import* off until a re-check goes through · a move between screens clears the error, not the hold
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/bookings/import/lib/wizard.test.ts
+        repo: web
+        name: an account change holds Import until its re-check went through
+    related: [R-DATA-114, R-DATA-106]
+  - id: E-DATA-198
+    group: On the web
+    title: PDFs unreadable until a reload
+    when: "web · the PDF reader failed to load once (offline, a new deploy since the page opened)"
+    then: |
+      - was: every later PDF of the visit read as empty, until a reload
+      - fixed 2026-12-07: the next PDF loads the reader again
+    status: fixed
+    risk: low
+    tests:
+      - file: src/app/(main)/bookings/import/lib/pdf/pdf-reader.test.ts
+        repo: web
+        name: pdf.js loads once; a load that failed (offline, a deploy since) is tried again for the next PDF
+    related: [R-DATA-138]
+  - id: E-DATA-199
+    group: On the web
+    title: The result named a format not saved
+    when: "web import · the bookings written · saving the format or a learned payee fails"
+    then: |
+      - was: the result still said *Format saved: {name}* / *{n} payees learned*
+      - fixed 2026-12-07: each named only once its write went through · the import stays finished · Undo still takes both back
+    status: fixed
+    risk: low
+    tests:
+      - file: src/app/(main)/bookings/import/components/result-step.test.tsx
+        repo: web
+        name: names the saved format and the learned payees only once their writes went through
+      - file: src/app/(main)/bookings/import/services/import.service.test.ts
+        repo: web
+        name: "a payee rule write that fails stays recorded for Undo but is not confirmed: the result names no payee"
+    related: [R-DATA-97, R-DATA-88]
