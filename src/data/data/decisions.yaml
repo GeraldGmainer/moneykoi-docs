@@ -1413,3 +1413,12 @@ items:
       - found: the account started at 0 and the result said *Differs from the bank*
       - offered: b) prefill *Balance today* with the closing balance · c) keep: the user types it
     related: [D-DATA-69]
+  - id: D-DATA-144
+    question: "Import · a bank file in another currency with no currency column (DKB: *Betrag (€)*) into a dollar book: warn, convert or block?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **warn, the user may still import** (Gerald, 2026-12-07, emulator round N15) · the overview's currency line, now also from a column header (`Betrag (€)`, `Amount (EUR)`) or a balance above the table (`1.079,78 €`) · app and web
+      - found: 771 euro rows imported as dollars without a word
+      - turned down: convert at today's rate · block the import until the account is in that currency
+    related: [R-DATA-36, E-DATA-200, D-DATA-85]

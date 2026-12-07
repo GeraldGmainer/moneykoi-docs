@@ -2247,3 +2247,25 @@ items:
         repo: web
         name: "a payee rule write that fails stays recorded for Undo but is not confirmed: the result names no payee"
     related: [R-DATA-97, R-DATA-88]
+  - id: E-DATA-200
+    group: CSV import
+    title: A euro bank file in a dollar book, without a word
+    when: "a DKB export (*Betrag (€)*, *Kontostand …: 1.079,78 €*) or N26 (*Amount (EUR)*) into a USD book"
+    then: |
+      - fixed 2026-12-07, app and web · the overview warns *Column “Betrag (€)” says EUR: amounts are imported as written, as USD* · Import still works (D-DATA-144)
+      - a balance line alone: *The file is in EUR…* · a euro book: no line
+      - was: 771 rows imported as dollars, no warning: only a currency column was read (emulator round N15)
+      - still open: amounts with a sign in the rows (`-4,80 €`) are not read for it
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: "DKB's export in a dollar book: the amount column's euro sign is reported"
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: a balance above the table names the file's currency when no header does
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: a dollar or yen sign is the book's own in every dollar or yen book, and named as written in any other
+      - file: src/app/(main)/bookings/import/lib/currency-check.test.ts
+        repo: web
+        name: "DKB's export in a dollar book: the amount column's euro sign is reported"
+    related: [R-DATA-36, D-DATA-144, E-DATA-187]

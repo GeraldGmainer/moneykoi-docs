@@ -470,10 +470,18 @@ items:
     text: |
       - currency column ignored · all in the book's currency
       - a currency column naming another code → one warning on *Columns* (2026-11-03) · nothing converted
+      - since 2026-12-07 also a currency in a column header (`Betrag (€)`, `Amount (EUR)`, `Umsatz in EUR`) or a figure with a currency above the table (DKB's balance line) · the overview line, never a block (D-DATA-144) · app and web
+      - `$` and `¥` count as the book's own in every dollar or yen book · a sign in the rows' amounts is not read
     source: BOOKING_IMPORT §5
     tests:
       - file: test/features/data_import/domain/import_currency_check_test.dart
         name: a currency column naming another code is reported with its header
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: a currency in a column header warns in another book, never in its own (N15)
+      - file: src/app/(main)/bookings/import/lib/currency-check.test.ts
+        repo: web
+        name: a currency in a column header warns in another book, never in its own (N15)
+    related: [D-DATA-144]
   - id: R-DATA-37
     group: CSV import
     title: Limits
