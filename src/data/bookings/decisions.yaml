@@ -233,17 +233,22 @@ items:
       - **new native balance columns** · current_balance keeps its meaning (booked value in the book currency)
   - id: D-BKG-37
     question: Split · parts typed with a remainder line, or part one always takes the rest?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **leave both** (Gerald, 2026-12-07) · nothing to build
+      - offered: b) the form's part one takes the rest · c) the import types every part
       - built: every part is typed · a line shows what is left or over · *Save* only on an exact match (the plan's §3.2)
       - the bank import does it the other way since 2026-11-11: part one is always the rest, never typed
       - the remainder line was kept because *Split by receipt items* must show a discount instead of hiding it in part one
-      - to decide: leave both, or move one to the other's way
     related: [R-BKG-55]
   - id: D-BKG-38
     question: Split · the plan's open points, built as recommended. Keep?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **keep all as built** (Gerald, 2026-12-07) · live since 2.1.0 · the web grouping T-BKG-06 follows it
+      - offered: b) split becomes Pro · c) round-up per line again
       - **Free** (catalog) · no lock
       - **round-up once per purchase**, on the total · this also changed scanned receipts: before, one round-up per line
       - **new itemized scans group in the ledger** under one header · old scans stay as they are · split bank rows group too
@@ -254,9 +259,11 @@ items:
     related: [R-BKG-57, R-SCN-07, R-BUD-41]
   - id: D-BKG-39
     question: Split · where does a purchase description go when every part has its own?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - today: the purchase description lives only on parts without their own · no purchase row · an edit no part reads is not stored (E-BKG-77)
+      - **a) leave it** (Gerald, 2026-12-07) · E-BKG-77 by design · nothing to build
+      - before: the purchase description lives only on parts without their own · no purchase row · an edit no part reads is not stored (E-BKG-77)
       - scans: the header shows the receipt's shop, so a scan reads right without one
       - a) leave it · rename the shop in the receipt section
       - b) a scan stores the shop on every part not renamed on the review page · item names stay on the receipt only, not on the bookings · no lookup needed

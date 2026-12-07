@@ -35,7 +35,9 @@ gerald:
   - ref: T-PLAT-05
   - text: "Decide D-PLAT-8 · iPad"
     note: "2.2.0 shipped as a universal app, iPad included"
+    done: 2026-12-07
   - text: "Decide D-PLAT-5 · Cupertino look"
+    done: 2026-12-07
   - ref: T-PLAT-10
   - section: "iOS widgets"
   - text: "Decide D-HOM-4 · iOS widgets"

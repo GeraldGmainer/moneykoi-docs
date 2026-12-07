@@ -659,7 +659,7 @@ items:
     title: Description on top when every part has its own
     when: split where no part reads the purchase description (each scanned line named · or 2 parts with 2 different names) · the description on top changed · *Save*
     then: no part takes it, so it is not stored · the header keeps the shop or *Split* · rename the shop in the receipt section instead · no purchase row exists to hold it (decision D-BKG-39)
-    status: known-issue
+    status: by-design
     risk: low
     related: [E-BKG-76, D-BKG-39]
   - id: E-BKG-78

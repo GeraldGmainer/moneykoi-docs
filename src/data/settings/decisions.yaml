@@ -1,12 +1,12 @@
 items:
   - id: D-SET-1
     question: App follows the account's language?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - 1: app also writes its pick
-      - 2: app follows web picks + writes its own
-      - 3: leave it the web's
-      - no decision yet
+      - **both ways** (Gerald, 2026-12-07) · app follows the web's pick + writes its own · not built · T-SET-03
+      - one language per account · R-SET-01 lists it as shared
+      - offered: b) app writes, web follows · c) leave it the web's
   - id: D-SET-2
     question: Feedback without an account · how to reply?
     status: decided

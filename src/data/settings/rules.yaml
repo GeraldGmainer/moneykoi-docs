@@ -15,7 +15,7 @@ items:
     group: Settings
     title: "Language: app per device, web per account"
     text: |
-      - neither follows the other · open decision (D-SET-1)
+      - neither follows the other · both ways decided, not built (D-SET-1)
       - a switch redraws every open page at once · fixed 2026-11-09: Profile kept its labels and switched only *Member since*
       - web, a reload: English for a moment, then the account's language · fixed 2026-12-04: in German or Japanese the reload threw a hydration error (web release QA)
       - web since 2026-12-07: German and Japanese load on first use · the login page may stay English a moment longer (D-PLAT-42)

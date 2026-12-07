@@ -1,5 +1,12 @@
 # Source: moneykoi-supabase/supabase/migrations/20261021120000_feedback_without_account.sql.
 items:
+  - id: T-SET-03
+    title: App follows the account's language
+    owner: ai
+    detail: |
+      - D-SET-1, decided 2026-12-07 · both ways
+      - the app takes the account's language from the server + writes its own pick back
+      - no account → stays per device · web unchanged · R-SET-02 changes when built
   - id: T-SET-02
     title: Push the changelog punctuation fix
     owner: gerald

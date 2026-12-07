@@ -2,11 +2,12 @@
 items:
   - id: D-ACC-1
     question: Fix the late-commit cursor gap?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - fix: cap `sync_all`'s cursor below the oldest open transaction
-      - or a few seconds behind `statement_timestamp()`
-      - no decision yet
+      - **cursor lags a few seconds** behind server time (Gerald, 2026-12-07) · not built · T-OFF-07
+      - a few seconds of rows come down twice
+      - offered: b) cap below the oldest open transaction · c) leave it
     related: [E-ACC-32]
   - id: D-ACC-2
     question: Deliver a peer's edit of a just-pushed row? (O4)

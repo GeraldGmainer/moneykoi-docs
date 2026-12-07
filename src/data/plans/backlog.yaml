@@ -41,6 +41,13 @@ agents:
     note: "prio high · build this week, by Sun Nov 22"
   - text: "Web loans: payment covers nearest installment (D-BUD-24) + capped prefill (D-BUD-23)"
     done: 2026-12-07
+  - section: "Decided 2026-12-07"
+  - ref: T-BKG-06
+    note: "unblocked · T-BKG-05 done · split rules kept (D-BKG-38)"
+  - ref: T-OFF-07
+  - ref: T-SET-03
+  - ref: T-BOOK-07
+    note: "after the Dec 13 release"
   - section: "Files on a booking · decided 2026-12-02"
   - ref: T-DATA-19
     note: "next · a backup carries the files"

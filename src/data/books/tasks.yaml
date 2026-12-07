@@ -76,3 +76,10 @@ items:
       supabase functions deploy send-book-invite
       psql "$PROD_DATABASE_URL" -c "select convalidated from pg_constraint where conname = 'book_invite_role_check';"
     related: [T-BOOK-02, E-BOOK-14]
+  - id: T-BOOK-07
+    title: Book switch on the phone first
+    owner: ai
+    detail: |
+      - D-BOOK-7, decided 2026-12-07 · **after** the Dec 13 release
+      - the phone switches first → then the server call + realtime restart · figures in < 1 s instead of 5–8 s
+      - reorders a tested sequence · E-BOOK-25's tests stay green · a new device check

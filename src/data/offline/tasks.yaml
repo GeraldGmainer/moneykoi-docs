@@ -80,3 +80,11 @@ items:
     command: |
       psql "$PROD_DATABASE_URL" -c "select email, raw_app_meta_data->>'provider' as provider, created_at from auth.users where raw_app_meta_data ? 'tenant_id' and (raw_user_meta_data->>'tenant_id' is null or raw_user_meta_data->>'profile_id' is null);"
       psql "$PROD_DATABASE_URL" -c "update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) || jsonb_strip_nulls(jsonb_build_object('tenant_id', raw_app_meta_data->>'tenant_id', 'profile_id', raw_app_meta_data->>'profile_id')) where raw_app_meta_data ? 'tenant_id' and (raw_user_meta_data->>'tenant_id' is null or raw_user_meta_data->>'profile_id' is null);"
+  - id: T-OFF-07
+    title: Sync cursor lags a few seconds
+    owner: ai
+    detail: |
+      - D-ACC-1, decided 2026-12-07 · fixes E-ACC-32
+      - `sync_all` caps every cursor a few seconds behind server time · lag ≥ the longest server write
+      - rows inside the lag come down twice · check the app merges them by id
+      - new migration in `moneykoi-supabase` + its tests · deploy = Gerald pushes `main`

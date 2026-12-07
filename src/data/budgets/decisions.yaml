@@ -10,8 +10,11 @@ items:
     answer: Open (BUDGET_GOALS §5b, D14) · no recommendation
   - id: D-BUD-15
     question: Savings-goal calculator and Christmas preset — Free?
-    status: open
-    answer: "Built ungated inside the Free goal form (2026-10-24) · recommendation: Free, like goals · Rule 1 makes it final"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **Free** (Gerald, 2026-12-07) · closed as shipped
+      - built ungated inside the Free goal form (2026-10-24)
   - id: D-BUD-16
     question: "Budget calculator: the *50/30/20* start lands on 48/25/28"
     status: decided

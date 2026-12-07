@@ -42,8 +42,10 @@ items:
     related: [T-PLAT-07, T-PLAT-08]
   - id: D-PLAT-5
     question: A Cupertino look on iOS?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **no fork** (Gerald, 2026-12-07) · closed as shipped
       - recommended: **no fork** · the app is its own design (KoiScaffold, cards, Inter), not stock Material · Apple reviews behavior, not widget style
       - a Cupertino tree doubles widgets, 10k tests, screenshots, docs
       - done 2026-10-29 without a fork: dark system sheets + keyboard + status bar, a tap on empty space closes the keyboard, the launch screen centred, music keeps playing through the onboarding clips (R-PLAT-03, C-PLAT-015–017)
@@ -73,8 +75,10 @@ items:
     related: [T-PLAT-10, T-PLAT-12]
   - id: D-PLAT-8
     question: Ship on iPad too?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **keep iPad** (Gerald, 2026-12-07) · closed as shipped
       - the target allows iPad (tablet layouts exist) · costs a 13" screenshot set per language + review on iPad
       - recommended: **keep** · the share sheet already anchors on iPad · drop only if the screenshot set is not worth a day
       - 2026-12-05: 2.2.0 went live as a universal app, iPad included (App Store lookup) · *keep* is what ships · dropping it now removes it for iPad users
@@ -120,9 +124,12 @@ items:
 
   - id: D-PLAT-16
     question: "JWT Phase D: what share of installs must carry the new key first?"
-    status: open
-    date: 2026-11-09
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **≥ 98 % + 7 clean days** (Gerald, 2026-12-07) · not met by Dec 20 → last week of December
+      - offered: Dec 20 whatever the share · wait for Supabase's cutoff
+      - asked 2026-11-09
       - Phase D cuts off every install built without the publishable key (T-PLAT-21)
       - suggested: ≥ 98 % of active installs on a build with the key (Play Console) and Sentry `supabase_key` = `legacy` only on those stragglers for 7 days
       - and if it is not met on Dec 20: Supabase's end-of-2026 cutoff wins anyway · or Phase D waits until the last week of December
@@ -130,8 +137,11 @@ items:
 
   - id: D-PLAT-13
     question: CI on pull requests too?
-    status: open
+    status: dropped
+    date: 2026-12-07
     answer: |
+      - **no** (Gerald, 2026-12-07) · 0 PR merges in 1,135 app commits since Sep 1
+      - offered: add `pull_request` · CI on every branch push
       - today: CI runs on a push to `main` / `develop` only · a PR gets **no** CI
       - yes → add `pull_request` to `.github/workflows/dart.yml` · doubles the runs on a PR branch
       - source: codebase hygiene plan §2 (deleted 2026-11-07)
@@ -247,8 +257,10 @@ items:
       - the store listings said カテゴリー · changed to カテゴリ in the 2.2 listing (2026-11-20)
   - id: D-PLAT-23
     question: Build 2.1.0 from the tag `v2.1.0` or from today's `main`?
-    status: open
+    status: dropped
+    date: 2026-12-07
     answer: |
+      - **closed as shipped** (Gerald, 2026-12-07) · 2.1.0 went out with split inside
       - `main` = tag `v2.1.0` + 7 commits (2026-11-14): split transactions (local migration v28), A5-1, A5-2, I5-6, plan files
       - `./publish.sh` builds the working tree · from `main`, split ships inside 2.1.0
       - split needs its server migration on prod **first** (T-BKG-05) · without it the server refuses every booking push
