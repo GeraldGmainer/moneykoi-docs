@@ -186,7 +186,7 @@ items:
     tests:
       - file: src/app/(main)/accounts/page.test.tsx
         repo: web
-        name: says the load failed and offers a retry, never "No accounts found."
+        name: says the load failed and offers a retry, never "No accounts found
   - id: E-LED-22
     group: Categories
     title: "Same subcategory name under another parent"

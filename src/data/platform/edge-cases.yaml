@@ -371,3 +371,46 @@ items:
         repo: web
         name: "sends a signed-out computer to /login: sign-in, the QR code and both stores"
     related: [R-ACC-60, R-ACC-66, T-PLAT-10]
+  - id: E-PLAT-32
+    group: Web
+    title: "Back asked twice before leaving"
+    when: "web · *Add booking*, *Enter receipt* or a new balance check with changes · the page's own *Back* → *Discard* / *Leave*"
+    then: |
+      - was: the same question came a second time
+      - fixed 2026-12-07: one answer leaves the page
+    status: fixed
+    risk: low
+    tests:
+      - file: src/lib/navigation/leave-guard.test.tsx
+        repo: web
+        name: a back link confirmed steps back once, without asking a second time
+    related: [R-BKG-02, D-PLAT-43, D-BC-1]
+  - id: E-PLAT-33
+    group: Web
+    title: "Web words and formats apart from the app"
+    when: "web in German or Japanese, or a browser in another language than the app"
+    then: |
+      - fixed 2026-12-07 · the web now says and writes what the app does
+      - a book: 帳簿, was ブック · *booking* / *Buchung*, was *transaction* / *Transaktion* (D-PLAT-26) · *Einnahme*, was *Einkommen*
+      - loans: *Borrowed* / *Lent* · *Geliehen* / *Verliehen* · was *I owe* / *Owed to me* · *Ich schulde* / *Mir geschuldet* (D-PLAT-9)
+      - Home card *Accounts* / *Konten* / 口座 · was *My Accounts* / *Meine Konten*
+      - error messages in the app's language · a server's English only in the console
+      - percent *12%* en/ja · *12 %* de, no-break space (as E-PLAT-30)
+      - chart dates in the app's language: *Januar*, not the Austrian *Jänner* · English month first
+      - counts grouped by the app's language, not the browser's · one-sentence hints without a period
+    status: fixed
+    risk: low
+    tests:
+      - file: src/lib/intl-locale.test.ts
+        repo: web
+        name: names January the German way, not the Austrian
+      - file: src/lib/intl-locale.test.ts
+        repo: web
+        name: "writes the sign as the app does: tight in English and Japanese, a no-break space in German"
+      - file: src/lib/intl-locale.test.ts
+        repo: web
+        name: groups digits by the app language
+      - file: src/lib/localized-error.test.ts
+        repo: web
+        name: "never shows a raw server or code message: logs it and falls back"
+    related: [R-PLAT-24, D-PLAT-9, D-PLAT-10, D-PLAT-26, R-SET-40, R-SET-45, E-PLAT-30]

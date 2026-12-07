@@ -1407,3 +1407,24 @@ items:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: a booking from a recurring rule still asks before it deletes
     related: [D-BKG-86, R-BKG-31]
+  - id: E-BKG-142
+    group: Web
+    title: A refund pushed web shares past 100 %
+    when: "web label page *By category* · *Categories* · a category's page · one category a net refund"
+    then: |
+      - was: shares of the net total → *Clothing* 100 beside a *Shoes* refund of 60 read 250 % · a subcategory netted below zero read *No spend yet*
+      - fixed 2026-12-07: shares of the rows above zero, as the ledger Summary and the app's label page · the refund row has none · the rest add up to 100 %
+      - a subcategory that is a net refund reads *Net refund*
+    status: fixed
+    risk: medium
+    tests:
+      - file: src/app/(main)/tags/lib/tag-summary.test.ts
+        repo: web
+        name: "shares the rows above zero, as the Summary: a net refund has none and the rest add up to 100 %"
+      - file: src/app/(main)/categories/[id]/page.test.tsx
+        repo: web
+        name: "shares the rows above zero: a sibling"
+      - file: src/app/(main)/categories/page.structure.test.tsx
+        repo: web
+        name: "shares the rows above zero: a net refund pushes no other card past 100 %"
+    related: [E-BKG-132, R-BKG-69]

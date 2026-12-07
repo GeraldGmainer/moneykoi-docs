@@ -18,7 +18,8 @@ items:
       - neither follows the other · open decision (D-SET-1)
       - a switch redraws every open page at once · fixed 2026-11-09: Profile kept its labels and switched only *Member since*
       - web, a reload: English for a moment, then the account's language · fixed 2026-12-04: in German or Japanese the reload threw a hydration error (web release QA)
-    source: PROFILE_SETTINGS §1, §4, SETTINGS_FORMATTING_WEB §1
+      - web since 2026-12-07: German and Japanese load on first use · the login page may stay English a moment longer (D-PLAT-42)
+    source: PROFILE_SETTINGS §1, §4, SETTINGS_FORMATTING_WEB §1, §5
     tests:
       - file: test/features/settings/config/app_locales_test.dart
         name: falls back to English for unsupported languages
@@ -27,7 +28,10 @@ items:
       - file: src/lib/i18n.test.tsx
         name: hydrates the server HTML in its language, then speaks the stored profile’s, without a mismatch
         repo: web
-    related: [D-SET-1]
+      - file: src/lib/i18n-dictionaries.test.ts
+        name: has English built in, and German only once it has loaded
+        repo: web
+    related: [D-SET-1, D-PLAT-42]
   - id: R-SET-03
     group: Settings
     title: Month starts 1–28
