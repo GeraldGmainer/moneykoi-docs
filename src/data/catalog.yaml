@@ -380,7 +380,7 @@
   tier: pro
   docs: analytics
   note: from receipt items · own basket vs. a year ago · food inflation beside it (R-ANL-41 – R-ANL-43) · phase 5 (shrinkflation, *cheaper at*) not built · `plan_later/PERSONAL_INFLATION_PLAN.md`
-  since: built 2026-11-14 · not released yet
+  since: 2.2.0 (built 2026-11-14)
   web: missing
   webNote: the web shows no price card in v1
 
@@ -698,7 +698,7 @@
   area: app
   tier: free
   note: System · Light · Dark · per device · launch screen, koi header and camera frame stay dark (R-SET-48, R-SET-49)
-  since: built 2026-11-14 · not released yet
+  since: 2.2.0 (built 2026-11-14)
   web: missing
   webNote: the web dashboard is dark only
   docs: settings

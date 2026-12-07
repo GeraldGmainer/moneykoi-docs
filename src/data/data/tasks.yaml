@@ -105,6 +105,7 @@ items:
     owner: gerald
     detail: |
       - one CSV each · own accounts or testers · into `moneykoi-imports/<bank>/` + `.expect.json` (its README)
+      - the CAMT.053 / MT940 export of the same account next to the CSV · gate of the statement-file reader (`STATEMENT_IMPORT_PLAN.md`)
       - Erste / Sparkasse (George) · Bank Austria · BAWAG / easybank: do they differ? · N26 · bankdirekt · Advanzia, if it exports CSV
       - DKB: the Visa and the savings export are still missing
       - unlocks: the bank's name in copy, its site export guide, the cleaner's words (D-PLAT-33)

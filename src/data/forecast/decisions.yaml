@@ -1,10 +1,11 @@
 items:
   - id: D-FC-1
-    question: Setup coach, nudges, scorecard, per-account
+    question: Setup coach, nudges, depth
     status: open
     answer: |
-      - not built · parked in `plan_later/FORECAST_PLAN.md`
-      - accuracy data already recorded daily
+      - not built · `plan_later/FORECAST_PLAN.md` (trimmed 2026-12-07)
+      - scorecard built 2026-11-13
+      - per-account: *Accounts that count* already forecasts a subset
   - id: D-FC-3
     question: Recurring · one row or two?
     status: decided
