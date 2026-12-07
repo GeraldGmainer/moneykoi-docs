@@ -358,6 +358,18 @@ items:
         name: a booking deleted, imported or pulled without a form save draws nothing
       - file: test/main/ui/widgets/shell_create_button_test.dart
         name: "never on the first frame; drawn above the + once the SnackBar of a form save is gone, and written as shown"
+  - id: E-HOM-40
+    group: Getting started
+    title: Review card and quick-add bubble after one save
+    when: "review card asked after a save · quick-add bubble due too"
+    then: "the card alone · the bubble stays due and waits for a later launch"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a launch that asked for the store review card keeps the hint for a later launch, still due
+      - file: test/features/store_review/review_prompt_test.dart
+        name: "askedThisLaunch: set by the ask itself, never by a quiet launch or a skipped ask (the quick-add hint reads it)"
   - id: E-HOM-39
     group: Getting started
     title: Scan item after saving a scan

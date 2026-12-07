@@ -319,7 +319,7 @@ items:
     title: Just-in-time hints
     text: |
       - one sentence + one action · shown once, never twice · each retired by using the feature
-      - quick add: after the 3rd form entry, once its message is gone, a bubble above **+** · hold + → *Quick entry* · never after a delete, an import or a sync
+      - quick add: after the 3rd form entry, once its message is gone, a bubble above **+** · hold + → *Quick entry* · never after a delete, an import or a sync · not in a launch that asked for the review card (D-SET-6)
       - make recurring: a saved entry in a fixed-cost category (rent, insurance) → snackbar *Make recurring*
       - scan: 5 form entries and no scan → one line under the amount of a new entry
       - calendar: 3rd Budget Book open with ≥ 7 entries → chip above the tabs
@@ -333,4 +333,6 @@ items:
         name: a rule already in that category retires it; one elsewhere does not
       - file: test/main/ui/widgets/shell_create_button_test.dart
         name: never on the first frame; drawn above the + once the SnackBar of a form save is gone, and written as shown
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a launch that asked for the store review card keeps the hint for a later launch, still due
     related: [R-HOM-40]
