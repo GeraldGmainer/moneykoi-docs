@@ -33,3 +33,13 @@ items:
       - after an import: a list on the result · *{n} recurring payments found* → tick → *Add as recurring payments*
       - Free: one Pro line with the count · ships right after the contract tracker · `SMART_RECURRING_PLAN.md`
     related: [D-REC-2]
+  - id: D-REC-4
+    question: "*Days of the month* · a tap adds a day, so *7, 15* books a bill twice a month"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **a) one day: a tap moves it · a second day needs *Another day*** (Gerald, 2026-12-07, emulator round N5) · multi-day rules stay possible
+      - a rule with several days opens with the toggle on · *One day only* keeps the earliest
+      - *Reset* → the 1st, one day
+      - **built** 2026-12-07 in the app · web: its inline grid still toggles, locale files held by another session
+    related: [R-REC-16, E-REC-15, E-REC-16]

@@ -147,3 +147,19 @@ items:
       - file: test/features/recurring_booking/recurring_due_schedule_test.dart
         name: falls back to the global default when the rule has none
     related: [R-NTF-10]
+  - id: R-REC-16
+    group: Rules and bookings
+    title: One payday is one tap
+    text: |
+      - one day picked → a tap moves it · *Apply* always on
+      - a second day → *Another day* first · then taps add and remove
+      - *One day only* → keeps the earliest · *Reset* → the 1st
+      - web: every tap still toggles (D-REC-4)
+    source: RECURRING §3
+    checks: [C-REC-011]
+    tests:
+      - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
+        name: a second day needs another day first, then taps add and remove days
+      - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
+        name: reset returns to the default day and to one day
+    related: [D-REC-4, E-REC-15, E-REC-16]
