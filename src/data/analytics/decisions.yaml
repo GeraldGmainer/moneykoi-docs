@@ -206,3 +206,13 @@ items:
       - book-wide first booking · Analytics has no account scope
       - **built** 2026-12-07 in the app · web open: its analytics files carry another session's uncommitted work
     related: [R-ANL-45, E-ANL-42]
+  - id: D-ANL-24
+    question: "A credit card in credit · under *Liabilities*?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **the sign decides the group** (Gerald, 2026-12-07, emulator round G15) · a liability account above 0 → listed and summed with the assets
+      - Analytics › Accounts + Net worth + Home *Net worth* agree
+      - still owing or at 0 → *Liabilities*, as before · net worth unchanged
+      - **built** 2026-12-07 in the app · web open: its Accounts totals come from the server, which splits by type
+    related: [R-ANL-03, E-ANL-43]

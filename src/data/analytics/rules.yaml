@@ -31,9 +31,13 @@ items:
     group: Numbers
     title: Debts shown, never re-signed
     text: |
-      - cards + loans grouped as liabilities
+      - cards + loans owing → *Liabilities*
+      - a card or loan **in credit** → *Assets* (D-ANL-24)
       - net worth = sum of all balances
-    source: ANALYTICS §2
+    source: ANALYTICS §2 (Assets vs. liabilities)
+    tests:
+      - file: test/features/analytics/use_cases/get_account_balances_use_case_test.dart
+        name: a liability account still owing stays with the liabilities, and a paid-off one at zero too
   - id: R-ANL-04
     group: Numbers
     title: Net worth incl. investments · app

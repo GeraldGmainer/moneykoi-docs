@@ -427,3 +427,16 @@ items:
       - file: test/features/analytics/ui/widgets/period_comparison_card_test.dart
         name: a book that starts inside the baseline says there is no full earlier period
     related: [D-ANL-23, R-ANL-45]
+  - id: E-ANL-43
+    group: Numbers
+    title: Credit card in credit
+    when: "a credit card at +$4,096.86 · Analytics › Accounts, Home *Net worth*"
+    then: "listed and summed with *Assets* · own pie slice · fixed 2026-12-07 · before, under *Liabilities*, the groups disagreed with Home (G15) · app only so far"
+    status: fixed
+    risk: medium
+    related: [D-ANL-24]
+    tests:
+      - file: test/features/analytics/use_cases/get_account_balances_use_case_test.dart
+        name: a liability account in credit is listed and summed with the assets (G15)
+      - file: test/features/analytics/use_cases/get_net_worth_series_use_case_test.dart
+        name: a liability account in credit counts with the assets, so Home and Accounts agree (G15)
