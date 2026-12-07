@@ -99,8 +99,8 @@
   name: Loans
   area: money
   tier: free
-  web: partial
-  webNote: reminders stay on the phone · no installment prefill (D-BUD-23) · a payment covers no installment yet (D-BUD-24)
+  web: parity
+  webNote: reminders stay on the phone
   docs: budgets
   note: borrowed/lent · payments · payoff strategy
 - id: balance-check

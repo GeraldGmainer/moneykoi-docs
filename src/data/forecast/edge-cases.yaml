@@ -358,10 +358,13 @@ items:
     group: Forecast
     title: Paid installment still expected today
     when: "loan created + paid today · Forecast day sheet, *Safe to spend*"
-    then: "nothing expected today · next one next month, as the loan page says · fixed 2026-12-07"
+    then: "nothing expected today · next one next month, as the loan page says · fixed 2026-12-07 in the app and on the web"
     status: fixed
     risk: medium
     related: [D-BUD-24, R-FC-12]
     tests:
       - file: test/features/forecast/forecast_engine_test.dart
+        name: "a payment logged on the due date covers it: nothing is expected today, the next installment stays"
+      - file: src/app/(main)/forecast/lib/forecast-engine.test.ts
+        repo: web
         name: "a payment logged on the due date covers it: nothing is expected today, the next installment stays"

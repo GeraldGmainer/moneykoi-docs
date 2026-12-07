@@ -76,6 +76,12 @@ items:
         name: "a payment logged on the due date covers it: nothing is expected today, the next installment stays"
       - file: test/features/forecast/forecast_engine_test.dart
         name: "a payment covers the installment nearest its date: an early one drops the coming installment"
+      - file: src/app/(main)/forecast/lib/forecast-engine.test.ts
+        repo: web
+        name: "a payment covers the installment nearest its date: an early one drops the coming installment"
+      - file: src/app/(main)/forecast/lib/forecast-engine.test.ts
+        repo: web
+        name: a covered installment does not count toward the ones left to pay
   - id: R-FC-14
     group: The line
     title: Income and bills switch separately

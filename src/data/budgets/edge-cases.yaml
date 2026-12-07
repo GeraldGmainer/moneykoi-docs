@@ -300,7 +300,7 @@ items:
     group: Loans
     title: Debt-free date ignored the rate
     when: "$5,000 at 4.5 % · $200 a month"
-    then: "27 months · fixed 2026-12-07 in the app, web pending · before, 25: interest ignored (emulator round T2)"
+    then: "27 months · fixed 2026-12-07 in the app and on the web · before, 25: interest ignored (emulator round T2)"
     status: fixed
     risk: medium
     related: [D-BUD-22]
@@ -309,6 +309,9 @@ items:
         name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
       - file: test/features/budget_goals/ui/sheets/loan_payoff_sheet_test.dart
         name: a payment below the monthly interest says so instead of a debt-free date
+      - file: src/app/(main)/loans/components/payoff-sheet.test.tsx
+        repo: web
+        name: says the payment is below the interest instead of a debt-free date
   - id: E-BUD-59
     group: Loans
     title: Typing after the prefilled installment
@@ -324,6 +327,12 @@ items:
         name: so the last payment closes the loan
       - file: test/shared/bloc/calculator_cubit_test.dart
         name: a seed not armed to replace appends the digit typed, as every other keypad does
+      - file: src/app/(main)/loans/components/payment-sheet.test.tsx
+        repo: web
+        name: the first key typed replaces the prefill instead of adding to it
+      - file: src/app/(main)/loans/components/payment-sheet.test.tsx
+        repo: web
+        name: replaces it too when the caret sits at its end
   - id: E-BUD-60
     group: Loans
     title: Late payment and the next installment
@@ -336,4 +345,10 @@ items:
       - file: test/features/budget_goals/loan_math_test.dart
         name: a late payment covers the installment before it, and the next one stays open
       - file: test/features/forecast/forecast_engine_test.dart
+        name: an early one drops the coming installment, a late one keeps it
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: a late payment covers the installment before it, and the next one stays open
+      - file: src/app/(main)/forecast/lib/forecast-engine.test.ts
+        repo: web
         name: an early one drops the coming installment, a late one keeps it

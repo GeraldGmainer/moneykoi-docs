@@ -164,12 +164,19 @@ items:
       - no rate or 0 % → outstanding ÷ monthly payment, as before
       - payment ≤ month's interest → *Payment below the interest*, no date
       - split switched on → interest = one period at the rate
-    source: BUDGET_GOALS §4 (LoanMath), LOANS_WEB §3
+      - web the same since 2026-12-07 · its split has no interest default
+    source: BUDGET_GOALS §4 (LoanMath), LOANS_WEB §3, §4.3
     tests:
       - file: test/features/budget_goals/loan_math_test.dart
         name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
       - file: test/features/budget_goals/loan_math_test.dart
         name: a payment that never covers the monthly interest has no debt-free date
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
+      - file: src/app/(main)/loans/[id]/page.test.tsx
+        repo: web
+        name: says the payment is below the interest instead of a debt-free date
   - id: R-BUD-53
     group: Loans
     title: Log payment starts at the installment
@@ -179,7 +186,8 @@ items:
       - untouched → closes without a question
       - no installment or 0 → empty, keypad open
       - less left than the installment → prefills what is left
-    source: BUDGET_GOALS §7 (Log payment), FORMS §7c
+      - web the same since 2026-12-07 · no keypad: focus selects the amount, the first key replaces it
+    source: BUDGET_GOALS §7 (Log payment), FORMS §7c, LOANS_WEB §4.7
     tests:
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: opens on the form with the installment, and Save logs it in one tap
@@ -189,6 +197,12 @@ items:
         name: an untouched prefilled sheet has no change to discard
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: without an installment the sheet opens empty on the keypad
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: is what is left when that is less than the installment, so the last payment closes the loan
+      - file: src/app/(main)/loans/components/payment-sheet.test.tsx
+        repo: web
+        name: "opens with the prefill, and Save sends it as it is"
   - id: R-BUD-54
     group: Loans
     title: A payment covers its nearest installment
@@ -197,7 +211,8 @@ items:
       - *Next payment* = first due date no payment covers · today included
       - covered → no reminder · no Forecast line
       - *missed* = last due date uncovered one day after it
-    source: BUDGET_GOALS §4 (covering rule), §7b · FORECAST §5.3
+      - web the same since 2026-12-07 for *Next payment* and Forecast · it sends no reminders
+    source: BUDGET_GOALS §4 (covering rule), §7b · FORECAST §5.3 · LOANS_WEB §4.3
     related: [D-BUD-24, R-FC-12]
     tests:
       - file: test/features/budget_goals/loan_math_test.dart
@@ -214,6 +229,18 @@ items:
         name: an installment paid early is not reminded; the reminder moves to the next open due date
       - file: test/features/budget_goals/use_cases/schedule_reminders_use_case_test.dart
         name: a payment nearer the installment before does not pay the one after, so that one is still missed
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: a payment exactly between two due dates covers the earlier one
+      - file: src/app/(main)/loans/[id]/page.test.tsx
+        repo: web
+        name: the one after the coming installment an early payment covers
+      - file: src/app/(main)/dashboard/components/loans-glance.test.tsx
+        repo: web
+        name: the next payment skips an installment a payment already covers
+      - file: src/app/(main)/loans/services/loans.service.test.ts
+        repo: web
+        name: hands each loan the dates of its live payments with an amount
   - id: R-BUD-51
     group: Loans
     title: Payoff + debt strategy
