@@ -694,3 +694,21 @@ items:
       - replaces the E-BKG-25 rule from 2026-10-23: an other-type chip switched the form type
       - **built** 2026-12-07 · the web's chips were already per side
     related: [E-BKG-25, R-LED-08]
+  - id: D-BKG-86
+    question: "Deleting **one** booking · *Delete booking?* dialog, then *Undo*, then 30 days in Trash"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **a) single delete → *Booking deleted* · *Undo*, no dialog** (Gerald, 2026-12-07, emulator round G4) · Trash stays
+      - still asks: bulk delete · a split purchase · a booking a rule made
+      - a rule's booking: the delete skips that date for good · *Undo* brings it back unlinked
+      - **built** 2026-12-07 in the app · web: D-BKG-87
+    related: [R-BKG-79, E-BKG-141, J-BKG-10]
+  - id: D-BKG-87
+    question: "Web · single delete without a dialog? The web has **no** *Undo* and no Trash"
+    status: open
+    answer: |
+      - D-BKG-86 drops the app's dialog because *Undo* + Trash catch a slip
+      - web: row menu + edit page delete at once → only the phone's Trash restores
+      - a) keep the web's dialog until the web has *Undo* (recommended) · b) build a web *Undo* first · c) drop it now
+    related: [D-BKG-86]

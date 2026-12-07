@@ -274,6 +274,20 @@ items:
       - not receipts, accounts, categories, rules, goals, loans, shopping
     source: TRASH §4a, §8
     related: [R-INV-42]
+  - id: R-BKG-79
+    group: Trash
+    title: One booking deletes without asking
+    text: |
+      - ⋮ → *Delete* → *Booking deleted* · *Undo* · since 2026-12-07
+      - **asks**: bulk delete · split purchase · a rule's booking
+      - web: still asks, no *Undo* there
+    source: TRASH §1
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a single booking deletes at once without a dialog and offers undo
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a split purchase still asks before it deletes every part
+    related: [D-BKG-86, D-BKG-87]
 
   # Search
   - id: R-BKG-40

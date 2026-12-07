@@ -1396,3 +1396,14 @@ items:
     tests:
       - file: test/main/ui/widgets/shell_create_button_test.dart
         name: from any other tab a new booking is dated today, never into the month the budget book was left on (emulator round G20)
+  - id: E-BKG-141
+    group: Booking form
+    title: Deleting a rule's booking
+    when: ⋮ → *Delete* on a booking a recurring rule made
+    then: "*Delete booking?* asks first · that date is skipped for good · *Undo* → back unlinked"
+    status: by-design
+    risk: medium
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a booking from a recurring rule still asks before it deletes
+    related: [D-BKG-86, R-BKG-31]
