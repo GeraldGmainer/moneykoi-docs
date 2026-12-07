@@ -70,3 +70,11 @@ items:
       - applies to turning a method off and to *Change PIN*
       - source: iOS simulator round, IOS-8-3
       - built 2026-11-03 · R-PRIV-08
+  - id: D-PRIV-11
+    question: "MCP server: what may AI assistants do, and when?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - read-only · OAuth via Supabase Auth's OAuth 2.1 server (beta) · Cloud books only
+      - December's main item · built 2026-12-07 · R-PRIV-44
+      - not chosen: read + write · a personal API token instead of OAuth

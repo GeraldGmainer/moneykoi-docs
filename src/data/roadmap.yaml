@@ -18,6 +18,9 @@
   title: Dec 13 → Dec 20
   goal: Pro content before the paywall
   items:
+    - ref: ai-connector
+      size: M
+      why: December's main item · Gerald 2026-12-07 · read-only + OAuth (D-PRIV-11) · built, waits for T-PRIV-08
     - ref: T-BKG-14
       why: any import credit can be a refund (D-DATA-117) · the release after 2.4.0
     - ref: T-DATA-19

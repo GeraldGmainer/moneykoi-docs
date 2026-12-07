@@ -365,3 +365,61 @@ items:
       - photos stay on the phone · Cloud book → book storage
       - files attached to a booking: the same · R-BKG-76
     source: 01_OVERVIEW, OFFLINE_TIER §7
+  # AI assistants (MCP)
+  - id: R-PRIV-44
+    group: AI assistants
+    title: Read-only, Cloud books only
+    text: |
+      - an AI assistant reads · **never** writes
+      - books in `cloud_tenants` only · the web's gate
+      - reads: books · accounts · categories · bookings · spending · overview · budgets · goals
+      - figures from the Analytics + budget RPCs · match the app
+    source: moneykoi-supabase supabase/functions/mcp/README.md
+    tests:
+      - file: supabase/functions/mcp/tools_test.ts
+        repo: supabase
+        name: "cloud gate: a book without Cloud is refused by every book tool"
+      - file: supabase/functions/mcp/tools_test.ts
+        repo: supabase
+        name: "cloud gate: no Cloud at all"
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "tools/list: every tool is marked read-only"
+    related: [D-PRIV-11, R-PRIV-45]
+  - id: R-PRIV-45
+    group: AI assistants
+    title: Allowed on a consent page
+    text: |
+      - the assistant sends the browser to `my.moneykoi.com/oauth/consent`
+      - signed out → login → back to the consent
+      - shows: who asks · what it reads · **return host** · data goes to that app
+      - *Allow* / *Deny* · earlier consent → straight back
+    source: moneykoi-web AUTH_PROFILE_WEB §4.11
+    tests:
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: names the client, what it reads and where the browser returns
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: "signed out → to the login"
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: a client without a name is
+    related: [R-PRIV-44, R-PRIV-46]
+  - id: R-PRIV-46
+    group: AI assistants
+    title: Disconnect ends access at once
+    text: |
+      - web Settings › Privacy & Security › *Connected apps*
+      - per account · *Disconnect* asks first
+      - every token checked with GoTrue → a revoked one fails on the next call
+      - data already read stays with that app
+    source: moneykoi-web AUTH_PROFILE_WEB §4.11 · mcp/index.ts
+    tests:
+      - file: src/app/(main)/settings/connected-apps/page.test.tsx
+        repo: web
+        name: Disconnect asks first, then revokes that client and reloads
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "auth: a refused token"
+    related: [R-PRIV-45]

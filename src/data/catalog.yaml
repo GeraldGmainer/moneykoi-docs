@@ -598,6 +598,15 @@
   feature: webDashboard
   note: follows the book · free member of a Cloud book can use it
   docs: privacy
+- id: ai-connector
+  name: AI assistants read Cloud books · MCP
+  area: web
+  tier: cloud
+  status: planned
+  note: read-only · Claude, ChatGPT, any MCP client · OAuth consent on the web · built 2026-12-07, not deployed (T-PRIV-08)
+  web: web-only
+  webNote: consent page + *Connected apps* on the web only · the app has no entry
+  docs: privacy
 - id: web-import-drop-paste
   name: Drop or paste a bank file anywhere
   area: web

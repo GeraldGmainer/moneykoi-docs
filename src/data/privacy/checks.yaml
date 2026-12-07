@@ -71,3 +71,19 @@ groups:
     items:
       - id: C-PRIV-043
         text: "Web 1.10.0 deployed after T-PLAT-33 → console `setTimeout(() => { throw new Error('sentry test') })` → lands in `moneykoi-web`, readable stack, no personal data · *Error reports* off → reload → repeat → nothing arrives · log out → still off (R-PRIV-43)"
+  - id: mcp
+    title: AI assistants · MCP
+    setup: After T-PRIV-08 · one account with a Cloud book, one with a free book only
+    items:
+      - id: C-PRIV-050
+        text: "claude.ai › add connector with the `mcp` URL → browser opens `/oauth/consent` · client name + `claude.ai` as return host"
+      - id: C-PRIV-051
+        text: "Signed out on the web → login → back on the consent → *Allow* → claude.ai shows *Connected*"
+      - id: C-PRIV-052
+        text: "Ask *what did I spend on groceries last month?* → total matches app Analytics for that month"
+      - id: C-PRIV-053
+        text: "Ask it to add a booking → it says it cannot · app shows no new booking"
+      - id: C-PRIV-054
+        text: "Free-only account connects → *list_books* says no Cloud book · no data shown"
+      - id: C-PRIV-055
+        text: "Web *Connected apps* → *Disconnect* Claude → next question in claude.ai asks to sign in again"

@@ -86,3 +86,22 @@ items:
       - Apple label: add *Other User Content* · *Photos or Videos* covers the pictures · answer the follow-up questions as for receipt photos
       - site privacy policy, en + de: name files attached to a booking where receipt photos are named
       - answer sheet: `STORE_LISTING_AI_CONTEXT.md` §8 · iPhone camera text changed: it no longer says photos stay on the device
+  - id: T-PRIV-08
+    title: "MCP server: enable OAuth, deploy, connect"
+    owner: gerald
+    detail: |
+      - 1 · Supabase prod › Authentication › URL Configuration: Site URL = `https://my.moneykoi.com`? · if `moneykoi.com` → **stop**, ask: it moves every auth email link
+      - 2 · deploy the web first (`/oauth/consent`, *Connected apps*)
+      - 3 · Authentication › **OAuth Server**: enable · Authorization Path `/oauth/consent` · dynamic client registration **on**
+      - 4 · push `moneykoi-supabase` → CI deploys `mcp` · or by hand (command)
+      - 5 · push the site's privacy policy (S-48 in `moneykoi-site/.agents/OPEN_DECISIONS.md`) together
+      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 055
+    command: |
+      # 4 · by hand instead of the push
+      cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
+      supabase functions deploy mcp --project-ref cwheprirreyscppmbybp
+
+      # 6 · a client
+      curl -s https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp/oauth-protected-resource
+      claude mcp add --transport http money-koi https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp
+    related: [D-PRIV-11, R-PRIV-44]
