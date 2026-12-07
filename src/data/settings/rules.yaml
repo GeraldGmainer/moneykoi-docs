@@ -296,12 +296,15 @@ items:
     related: [E-PLAT-03, T-PLAT-10]
   - id: R-SET-47
     group: Support
-    title: The store's review card, after a saved booking
+    title: The store's review card, after a booking or scan
     text: |
       - a booking saved through the form, back on the main page → Google's / Apple's own review card, about 1.5 s later
+      - **a scan too** (Gerald, 2026-12-07): receipt saved from the scanner → main page → card · same rules below · never over the scan result
+      - never after quick entry, an edit, a hand-entered receipt (*Add receipt*) · nor a form opened from a forecast item, the shopping list or an import
       - **no question before it**: Google and Apple forbid *Do you like the app?* and any route around the card · unhappy users have *Feedback* in Settings
-      - only after real use: ≥ 3 bookings, and a later day than the first booking saved through the form on this phone (D-SET-6) · 22:00 → 09:00 the next day counts · booking dates don't: a receipt backdated on day one is no return · never in the demo
-      - imported, restored or synced bookings alone never ask: the clock starts at the first form save on this phone
+      - only after real use: ≥ 3 bookings, and a later day than the first form or scanner save on this phone (D-SET-6) · 22:00 → 09:00 the next day counts · booking dates don't: a receipt backdated on day one is no return · never in the demo
+      - a scan counts one booking per receipt line · a 3-line receipt alone reaches 3 · the later day still needs a second save
+      - imported, restored or synced bookings alone never ask: the clock starts at the first form or scanner save on this phone
       - never in a launch that showed a getting-started hint · the first 14 days after setup are allowed otherwise
       - never in a launch that showed an update, the paywall or the usage-statistics ask · at most once per launch
       - at most every 120 days, 3 times per install · the store may still show nothing (its own quota) · the app never learns whether a review was left
@@ -326,9 +329,15 @@ items:
         name: "the return counts calendar days: a late first save and a morning save the next day, across the spring DST change"
       - file: test/features/store_review/review_prompt_test.dart
         name: the first save is stamped once, behind no gate
+      - file: test/features/booking/ui/pages/add_receipt_page_flow_test.dart
+        name: a saved scan stamps the first save and asks once the main page is back, after the delay
+      - file: test/features/booking/ui/pages/add_receipt_page_flow_test.dart
+        name: a page pushed over the main page before the delay ends keeps the card away
+      - file: test/features/booking/ui/pages/add_receipt_page_flow_test.dart
+        name: backing out of the review neither stamps nor asks
       - file: test/core/constants/app_urls_test.dart
         name: "iOS rating opens the App Store's review form, not the listing"
-    related: [R-SET-43, C-SET-016, D-SET-6]
+    related: [R-SET-43, C-SET-016, C-SET-029, D-SET-6]
   - id: R-SET-46
     group: Settings
     title: Privacy & legal links terms, privacy policy and imprint

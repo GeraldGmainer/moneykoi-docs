@@ -35,6 +35,8 @@ groups:
         text: About → *Price data sources* → metal, crypto, exchange-rate rows · each opens its provider's site · German + Japanese titles
       - id: C-SET-016
         text: "Review card (R-SET-47): internal-track build, not a debug one · a fresh install · 3 bookings today (one backdated to yesterday) → no card · next day (or the device date moved) one more save · restart the app, so no getting-started hint showed in this launch · save a booking → Home, then Play's card · a second save in the same launch → nothing · Settings → *Rate Money Koi* → the Play page · the drawer's *Rate Money Koi* (under *Settings*) too · iOS: TestFlight shows no card; the row opens the App Store's review form"
+      - id: C-SET-029
+        text: "Review card after a scan (R-SET-47): internal-track build · fresh install · scan + save a 3-item receipt → no card · next day restart the app · *Quick entry* + *Add receipt* saves → no card · scan + save a receipt → *Receipt saved to the budget book* on Home, then Play's card · never over the scan result"
       - id: C-SET-017
         text: "Release build: *Quick Start* → *Create budget book* → Home shows the starting balance and the *Getting started* card at once, no *0,00 €* for seconds (AND-1-5)"
       - id: C-SET-018
