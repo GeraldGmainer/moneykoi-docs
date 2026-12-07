@@ -90,15 +90,15 @@ items:
     title: "MCP server: enable OAuth, deploy, connect"
     owner: gerald
     detail: |
-      - 1 · Supabase prod › Authentication › URL Configuration: Site URL = `https://my.moneykoi.com`? · if `moneykoi.com` → **stop**, ask: it moves every auth email link
+      - 1 · Supabase prod › Authentication › URL Configuration: Site URL = `https://my.moneykoi.com`? · if `moneykoi.com` → **stop**, ask: it moves every auth email link · Redirect URLs hold `https://my.moneykoi.com/**`? · a Google or Apple sign-in on the consent page comes back to `/oauth/consent?authorization_id=…`
       - 2 · deploy the web first (`/oauth/consent`, *Connected apps*)
       - 3 · Authentication › **OAuth Server**: enable · Authorization Path `/oauth/consent` · dynamic client registration **on**
-      - 4 · push `moneykoi-supabase` → CI runs `db push` (`20261207120000_mcp_rate_limit.sql`) then deploys `mcp` · without the migration every tool call is refused · or by hand (command)
+      - 4 · push `moneykoi-supabase` `develop` (3 commits) · that deploys nothing: CI's prod job runs on `main`, still the 2024 commit on GitHub · so by hand (command): `db push` (`20261207120000_mcp_rate_limit.sql`), then deploy `mcp` · without the migration every tool call is refused
       - 5 · push the site's privacy policy (S-48 in `moneykoi-site/.agents/OPEN_DECISIONS.md`) together
-      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 057
+      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 059
       - emergency: kill switch (command) · R-PRIV-48
     command: |
-      # 4 · by hand instead of the push
+      # 4 · by hand: the push alone deploys nothing
       cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
       supabase link --project-ref cwheprirreyscppmbybp && supabase db push
       supabase functions deploy mcp --project-ref cwheprirreyscppmbybp
@@ -121,7 +121,7 @@ items:
     detail: |
       - 2-factor on Supabase · GitHub · Cloudflare · Google · RevenueCat · Resend · a taken-over login beats any app hardening
       - Supabase › Authentication › Attack Protection: leaked-password protection on
-      - Sentry alert on errors of the `mcp` function · none set up yet
+      - `mcp` errors: Sentry can't see them · no edge function reports to Sentry · Supabase › Edge Functions › `mcp` › Logs weekly · `refused an untrusted OAuth client` · `rate limit for` · `failed:`
   - id: T-PRIV-10
     title: Before the MCP goes public
     owner: gerald
