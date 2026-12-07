@@ -6,8 +6,11 @@ items:
     answer: Free · settled
   - id: D-BUD-14
     question: Website deep link into the in-app calculator
-    status: open
-    answer: Open (BUDGET_GOALS §5b, D14) · no recommendation
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **no deep link** · the site's calculator links to the store listing (Gerald, 2026-12-07)
+      - offered: a deep link carrying the numbers · drop the button
   - id: D-BUD-15
     question: Savings-goal calculator and Christmas preset — Free?
     status: decided

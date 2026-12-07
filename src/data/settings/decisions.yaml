@@ -62,3 +62,12 @@ items:
       - a phone that already picked *System*, *Light* or *Dark* keeps it
       - German label *Design*, the Android term (*Dunkles Design*), not *Erscheinungsbild* (Gerald)
     related: [R-SET-48]
+  - id: D-SET-8
+    question: Who owns the app's colors · accent colors or the koi pond?
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **accent colors** · a Pro setting (Gerald, 2026-12-07) · pond themes are pond artwork only, never app colors
+      - neither is built · `plan_later/PLUS_LOCAL_FEATURES_PLAN.md` §3.6 D5
+      - offered: the pond owns themes · the pond drops themes
+    related: [D-HOM-26]

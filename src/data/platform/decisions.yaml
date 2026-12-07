@@ -238,6 +238,7 @@ items:
     status: open
     date: 2026-11-11
     answer: |
+      - **revisit at the Feb 1 review** with install numbers (Gerald, 2026-12-07)
       - **can skip for now** · build once there is traffic
       - sample data as the default first run · demo today waits behind a Welcome button
       - *Partner:in einladen* right after the first budget

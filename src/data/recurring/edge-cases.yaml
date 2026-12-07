@@ -164,3 +164,11 @@ items:
         repo: web
         name: '"One day only" keeps the earliest day, "Last day" only when no other is picked'
     related: [D-REC-4, R-REC-16]
+  - id: E-REC-17
+    group: Rules and bookings
+    title: Resume books the paused days
+    when: a rule paused for weeks · then resumed
+    then: every date since the last booking is booked at once · skip decided (D-REC-6)
+    status: known-issue
+    risk: medium
+    related: [D-REC-6]

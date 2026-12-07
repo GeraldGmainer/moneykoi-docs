@@ -3,8 +3,11 @@
 items:
   - id: Q-BOOK-1
     question: How does an invite reach *Join {book}* on a local book?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **the web invite page's *Open in app* carries the invite** (Gerald, 2026-12-07) · web only · T-BOOK-08
+      - offered: the app claims `/invite` · paste only
       - Join opens when an invite link reaches the app
       - but `/invite` opens the browser · app claims only `/open/book`, `/open/family`, legacy scheme
       - paste is on the Book page, hidden for local books

@@ -4,6 +4,7 @@ title: "New Year push"
 goal: "iOS live · first ratings · found when January budgets start"
 date: 2027-01-01
 gerald:
+  - text: "Feb 1: decide D-PLAT-21 growth features with the install numbers"
   - section: "By December 10"
   - ref: T-PLAT-10
     note: "live 2026-12-05"

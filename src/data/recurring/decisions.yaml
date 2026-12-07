@@ -50,3 +50,12 @@ items:
     answer: |
       - **Pro, as `feature.dart` and the paywall already say** (Gerald, 2026-12-07) · the plan had recommended Free
       - not built · `plan_later/SUBSCRIPTION_CHECKUP_PLAN.md` D1
+  - id: D-REC-6
+    question: Resume a paused rule · book the paused days?
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **skip them** (Gerald, 2026-12-07) · the next date counts from the resume · not built · T-REC-01
+      - today the generator books every day since `last_generated_date` (E-REC-17)
+      - offered: ask on resume · keep booking every day
+    related: [E-REC-17]

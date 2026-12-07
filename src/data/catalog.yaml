@@ -472,13 +472,6 @@
   note: picked once per saved format · Android first, verified bank apps only (D-DATA-61) · waits for T-DATA-11
   web: app-only
   docs: data
-- id: bank-sync
-  name: Bank connection as an option
-  area: data
-  tier: cloud
-  status: planned
-  note: kept as an option, no plan · CSV import + manual entry stay · tier and provider open (D-DATA-64)
-  docs: data
 - id: book-export
   name: Whole-book ZIP export
   area: data

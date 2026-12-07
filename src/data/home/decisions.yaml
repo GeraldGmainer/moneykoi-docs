@@ -1,8 +1,11 @@
 items:
   - id: D-HOM-1
     question: Drag cards on Home itself?
-    status: open
-    answer: Not built · editor first, measure the ask (D9)
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **no** · the card editor only (Gerald, 2026-12-07) · closed
+      - no request on record · editor first was D9
   - id: D-HOM-2
     question: Net-worth card
     status: decided

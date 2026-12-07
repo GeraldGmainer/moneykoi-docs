@@ -1,8 +1,11 @@
 items:
   - id: D-INV-1
     question: Currency → non-currency transfer (JPY → BTC)?
-    status: open
-    answer: Allowed today · no decision yet
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **allowed** · closed as built (Gerald, 2026-12-07)
+      - decided 2026-10-16 in `INVESTMENTS_AI_CONTEXT.md` · passes the count-onto-count rule
   - id: D-INV-2
     question: Which currencies can be held?
     status: decided
@@ -15,25 +18,32 @@ items:
     answer: As an exchange rate everywhere · web same
   - id: D-INV-4
     question: Everyone sees everyone's investments?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **yes, all members see all positions** (Gerald, 2026-12-07) · nothing to build
       - writes: owner/admin (2026-08-10)
-      - all members see all positions
-      - only a *private* flag would fix it · not decided
+      - private holdings → the person's own book
+      - offered: a private flag per position · a hint in shared books
   - id: D-INV-5
     question: '"Refresh prices now" button?'
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - none for now · "as of" is shown
-      - later maybe a throttled server refresh · shared quota
+      - **no button** · "as of" stays (Gerald, 2026-12-07)
+      - prices come from a server fetch with a shared quota
+      - offered: a throttled server refresh · pull-to-refresh as Pro
   - id: D-INV-6
     question: Price alerts, portfolio digest
     status: decided
     answer: Not built · needs push
   - id: D-INV-7
     question: Tax reporting
-    status: open
-    answer: Out of scope so far
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **out of scope** (Gerald, 2026-12-07) · closed
+      - offered: a *Later* idea · a yearly gains CSV as Pro
   - id: D-INV-8
     question: Deleting a position — Undo and Trash?
     status: decided

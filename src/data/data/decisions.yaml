@@ -617,11 +617,14 @@ items:
       - opening the attachment from the mail app already works (open-with)
   - id: D-DATA-64
     question: Bank connection · offer one as an option?
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - today: **no** bank connection · CSV import + manual entry
+      - **no** (Gerald, 2026-12-07) · off the roadmap · CSV import + manual entry stay
+      - offered: keep as a *Later* idea · research providers + cost
+      - before: **no** bank connection · CSV import + manual entry
       - moneykoi.com home + footer no longer say *No bank login* (Gerald, 2026-11-22) · read as a missing feature
-      - kept on the roadmap as an idea · *Later*
+      - was on the roadmap as an idea · *Later*
       - needs a licensed account-information provider (PSD2) · costs per connection
       - the server would receive bank data · same objection as D-DATA-63
       - open: tier · provider · app + web

@@ -57,8 +57,10 @@ items:
       - the terms check reads it (S-25 of the site, T-MON-05)
   - id: D-PRIV-8
     question: "Self-hosting: your data, your server?"
-    status: open
+    status: dropped
+    date: 2026-12-07
     answer: |
+      - **dropped** (Gerald, 2026-12-07) · local mode already keeps everything on the phone
       - idea from the Trello board
       - no plan yet · decide if it is worth one
   - id: D-PRIV-10

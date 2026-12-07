@@ -1,0 +1,9 @@
+# Source: moneykoi-supabase/supabase/functions/materialize-recurring/index.ts · RECURRING_BOOKINGS_AI_CONTEXT.md.
+items:
+  - id: T-REC-01
+    title: Resume skips the paused days
+    owner: ai
+    detail: |
+      - D-REC-6, decided 2026-12-07 · fixes E-REC-17
+      - today `materialize-recurring` expands from `last_generated_date` up to today · a resume books every paused day
+      - on resume the next date counts from today · app + server + the local-mode generator · tests in each

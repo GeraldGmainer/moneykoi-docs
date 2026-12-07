@@ -6,6 +6,7 @@ items:
       - local book, no account
       - try: email link · chat link · paste → which opens *Join {book}*?
       - answers Q-BOOK-1 · the Join page is open to all since 2026-10-21 (T-MON-20), so this is live
+      - Q-BOOK-1 decided 2026-12-07 · test once T-BOOK-08 is built
   - id: T-BOOK-02
     title: Close the invite role hole
     owner: ai
@@ -83,3 +84,11 @@ items:
       - D-BOOK-7, decided 2026-12-07 · **after** the Dec 13 release
       - the phone switches first → then the server call + realtime restart · figures in < 1 s instead of 5–8 s
       - reorders a tested sequence · E-BOOK-25's tests stay green · a new device check
+  - id: T-BOOK-08
+    title: Web invite opens Join in the app
+    owner: ai
+    detail: |
+      - Q-BOOK-1, decided 2026-12-07 · web only, no app release
+      - today the Android *Open in app* opens `/open/family` without the token · the app cannot show *Join {book}*
+      - the app already reads `com.psyren.moneykoi://invite?token=…` on Android + iOS (`book_link_builder.dart`) · the button sends that, iOS too
+      - then Gerald's device test T-BOOK-01

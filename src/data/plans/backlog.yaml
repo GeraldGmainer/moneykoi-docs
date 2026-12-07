@@ -17,13 +17,16 @@ gerald:
   - text: "C-ACC-003 still says \"delete category → rule paused\"?"
   - section: "Decide"
   - text: "Resuming a paused rule books every paused day · keep?"
+    done: 2026-12-07
   - text: "Budgets cannot be paused · intended?"
   - text: "All-data ZIP became Pro in `528ad26c3` · you had confirmed it free"
+    done: 2026-12-07
   - text: "Backup build choices: reminder off by default · tile hidden without Pro · passphrase ≥ 8 (IP:826)"
   - text: "Period anchor: a \"last day of the month\" anchor · the year page's grouping (IP:1046)"
   - text: "Attachments wait for the local image store? (ATTACHMENTS decision #6)"
     done: 2026-12-02
   - text: "`equipped_theme` clash: themes vs koi pond (PLUS_LOCAL §3.6 D5)"
+    done: 2026-12-07
   - text: "Subscription check-up tier: plan says Free, `feature.dart` says Pro"
     done: 2026-12-07
   - text: "Accessibility plan counts on a lawyer hour · roadmap says no lawyer"
@@ -48,6 +51,8 @@ agents:
   - ref: T-SET-03
   - ref: T-BOOK-07
     note: "after the Dec 13 release"
+  - ref: T-REC-01
+  - ref: T-BOOK-08
   - section: "Files on a booking · decided 2026-12-02"
   - ref: T-DATA-19
     note: "next · a backup carries the files"

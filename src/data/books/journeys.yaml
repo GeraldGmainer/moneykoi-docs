@@ -103,7 +103,7 @@ items:
     status: waiting
     note: |
       - open on every phone since 2026-10-21 (T-MON-20) · developer mode only 2026-10-16 → 2026-10-21
-      - how an https invite reaches the app: open (Q-BOOK-1)
+      - how an https invite reaches the app: the web page's *Open in app*, not built (Q-BOOK-1, T-BOOK-08)
       - with a Cloud account the own book uploads too
     tests:
       - file: test/features/book/ui/widgets/book_deep_link_listener_test.dart
