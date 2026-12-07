@@ -43,3 +43,10 @@ items:
       - *Reset* → the 1st, one day
       - **built** 2026-12-07 in the app · web `9624e69` the same day: its inline grid · the last day stays (no *Apply*) · no *Reset*
     related: [R-REC-16, E-REC-15, E-REC-16]
+  - id: D-REC-5
+    question: "*Subscription check-up* · Free or Pro?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **Pro, as `feature.dart` and the paywall already say** (Gerald, 2026-12-07) · the plan had recommended Free
+      - not built · `plan_later/SUBSCRIPTION_CHECKUP_PLAN.md` D1
