@@ -1373,3 +1373,15 @@ items:
       - file: e2e/layout.mobile.spec.ts
         repo: web
         name: a full 20-character description is cut, every amount stays on the screen
+  - id: E-BKG-140
+    group: Booking form
+    title: A new booking took the Budget Book's month from another tab
+    when: "Budget Book left on October · Home (or Analytics, the getting-started card) → **+** → new booking"
+    then: |
+      - was: dated Oct 31, the last day of the month left open in the Budget Book · found on the emulator 2026-12-07 (G20)
+      - fixed 2026-12-07: dated today · only **+** on the Budget Book tab dates a booking into the month on screen
+    status: fixed
+    risk: high
+    tests:
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: from any other tab a new booking is dated today, never into the month the budget book was left on (emulator round G20)
