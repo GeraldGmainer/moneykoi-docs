@@ -400,3 +400,13 @@ items:
       - file: src/app/(main)/analytics/lib/insights.test.ts
         repo: web
         name: never puts a share above 100 % when refunds took the spending below the purchase
+  - id: E-ANL-41
+    group: Numbers
+    title: Busiest accounts' percentages
+    when: "Analytics › *Busiest accounts* with several accounts"
+    then: "each account shows its share of all turnover, so the percentages add up to 100 % · before 2026-12-07 the top account read 100 % and the others were measured against it (100 / 20 / 3.8 / 0.2 = 124 %, emulator round T5) · app only, the web has no such card"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/analytics/use_cases/get_account_flows_use_case_test.dart
+        name: a transfer is a flow on both accounts but not in the income and expense totals

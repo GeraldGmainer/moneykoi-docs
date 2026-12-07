@@ -86,3 +86,13 @@ items:
       - file: src/app/(main)/shopping/lib/bump-quantity.test.ts
         repo: web
         name: moves both ends of a range
+  - id: E-SHP-09
+    group: Lists
+    title: Reload in a book without sync
+    when: "a book on the phone only (no account) · shopping lists overview or a list's ⋮"
+    then: "no *Reload*: it asks the server, so it did nothing there · a Cloud book keeps it · fixed 2026-12-07 (emulator round T13)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/shopping_list/ui/widgets/shopping_detail_menu_test.dart
+        name: a book without sync offers no reload from the server

@@ -358,3 +358,13 @@ items:
         name: a booking deleted, imported or pulled without a form save draws nothing
       - file: test/main/ui/widgets/shell_create_button_test.dart
         name: "never on the first frame; drawn above the + once the SnackBar of a form save is gone, and written as shown"
+  - id: E-HOM-39
+    group: Getting started
+    title: Scan item after saving a scan
+    when: "Getting started open · a scanned receipt saved"
+    then: "*Scan a receipt* is ticked as soon as Home shows again · before 2026-12-07 it stayed open (*4 of 5*) until a tab switch (emulator round N16)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/getting_started/bloc/getting_started_cubit_test.dart
+        name: a scan counted after its booking event ticks the scan item without a tab switch (emulator round N16)
