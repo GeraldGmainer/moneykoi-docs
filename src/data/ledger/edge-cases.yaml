@@ -258,3 +258,19 @@ items:
     then: "the strip's figures step one size down in a narrow cell and read whole · fixed 2026-12-07 · before, *$ 34,825....* at 390px · six digits still cut at 360px (Chrome check)"
     status: fixed
     risk: low
+  - id: E-LED-30
+    group: On the web
+    title: "Next year's booking in this year's trend"
+    when: "web category activity · *All* or a 12-month view · a booking dated next year (scheduled ahead)"
+    then: |
+      - filed under its own year's month · *All* runs to it · fixed 2026-12-07
+      - was: a January 2027 booking added to January 2026's bar
+    status: fixed
+    risk: low
+    tests:
+      - file: src/app/(main)/categories/lib/activity.test.ts
+        repo: web
+        name: "never files a booking from another year under this year's month"
+      - file: src/app/(main)/categories/[id]/activity/page.test.tsx
+        repo: web
+        name: "\"All\" runs to a booking scheduled past today, so the trend files it in its own year"

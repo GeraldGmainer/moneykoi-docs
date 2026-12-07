@@ -447,7 +447,7 @@ items:
       - the same commit · the biggest booking's *Weekly shop · Groceries* wraps between its parts · was *Weekly shop · Grocer…*
       - fixed 2026-12-07 (web `26589d6`, Gerald's pick *wrap both lines*) · the forecast's *Tiefpunkt am 2026-12-07* on two lines, the date whole · the two figures below stay level · was *Tiefpunkt am 2026-12-0…*
       - fixed 2026-12-07 (web `0c22193`) · a donut's centre label shrinks to fit, in German at every width: *GESAMTAUSGABEN*, *GESAMTVERMÖGEN* · was *GESAMTAUSGA…*
-      - still cut: the payoff order's reason on a 360 px phone in German (*Kein Zinssatz hinterle…*, 6 px) · waits on open loans work
+      - fixed 2026-12-07 (web `3e78d57`) · the payoff order's reason wraps, hyphenated in German · was *Kein Zinssatz hinterle…* on a 360 px phone
     status: fixed
     risk: low
     tests:
@@ -469,6 +469,9 @@ items:
       - file: src/lib/breakdown-donut.test.ts
         repo: web
         name: "fits the uppercase centre label by its wider letters: a German one shrinks, an English one keeps 11px"
+      - file: src/app/(main)/loans/strategy/page.test.tsx
+        repo: web
+        name: wraps a long reason instead of cutting it
   - id: E-PLAT-36
     group: Web
     title: "Date picker read out in English"

@@ -508,3 +508,27 @@ items:
     tests:
       - file: test/features/currency/service/currency_query_service_test.dart
         name: after a sign-in from the book without an account, waits for the pull that brings it
+  - id: E-ACC-91
+    group: On the web
+    title: "A link opened signed out landed on Home"
+    when: "web · a bookmarked or shared page (`/bookings?type=income`) opened signed out · or a session that ended by itself (expired, signed out in another tab)"
+    then: |
+      - after the sign-in, back on that page, with its filters · fixed 2026-12-07 (Gerald's pick *return to the link*)
+      - *Log out* still starts on Home after the next sign-in
+      - was: every sign-in landed on Home, the link was lost
+    status: fixed
+    risk: low
+    related: [E-ACC-50]
+    tests:
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: asks the login page to come back to the link a signed-out visitor opened
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: comes back to the page after a session that ended by itself
+      - file: src/app/(main)/layout.test.tsx
+        repo: web
+        name: "starts a Log out fresh on Home: the SIGNED_OUT it fires asks for no way back"
+      - file: e2e/booking-lifecycle.spec.ts
+        repo: web
+        name: returns to the page that was asked for
