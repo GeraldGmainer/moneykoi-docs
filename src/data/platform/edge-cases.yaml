@@ -356,6 +356,7 @@ items:
     then: |
       - fixed 2026-12-05 · a phone gets its own store: iPhone and iPad the App Store, Android Google Play · a computer both
       - one QR for both phones: it opens `my.moneykoi.com/store`, which sends the phone on
+      - a book link's fallback on a computer, signed out: the login page (sign-in, the QR code, both stores) since 2026-12-07 · was Google Play's web listing
       - was: Google Play only, and *The iPhone app is on its way* on *Get the app*
     status: fixed
     risk: medium
@@ -366,4 +367,7 @@ items:
       - file: src/app/invite/page.test.tsx
         repo: web
         name: links an iPhone only to the App Store after joining
+      - file: src/app/open/book/page.test.tsx
+        repo: web
+        name: "sends a signed-out computer to /login: sign-in, the QR code and both stores"
     related: [R-ACC-60, R-ACC-66, T-PLAT-10]

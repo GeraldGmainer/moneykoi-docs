@@ -1363,7 +1363,7 @@ items:
     then: |
       - was: the table grew wider than its pane and every amount, not just that row's, slid out of view to the right · found in a Chrome check 2026-12-07
       - fixed 2026-12-07: below 1024px the description takes the room the other columns leave and is cut with *…* · from 1024px the columns keep their widths
-      - still open: a full description with two tag pills can widen the table at 1024–1279px
+      - with tags, 1024–1365px: 1024–1279 shows one tag pill and *+1* for the rest · up to 1365 a description wider than 12rem is cut (20 Japanese or capital letters; *Supermarkt Einkauf W* stays whole) · from 1366 the full text and two pills
     status: fixed
     risk: medium
     tests:
@@ -1373,6 +1373,9 @@ items:
       - file: e2e/layout.mobile.spec.ts
         repo: web
         name: a full 20-character description is cut, every amount stays on the screen
+      - file: e2e/bookings.spec.ts
+        repo: web
+        name: a full description is cut at 12rem up to 1365px and shows one tag pill up to 1279px, its amount stays in the pane
   - id: E-BKG-140
     group: Booking form
     title: A new booking took the Budget Book's month from another tab
