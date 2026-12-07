@@ -482,6 +482,7 @@ items:
     then: |
       - since 2026-12-07: deletes at once · *Undo* in the toast (D-BKG-87)
       - rule's booking or split part: app's own dialog names it · *Cancel* keeps it
+      - split part: *Delete split booking?* · every part goes · *Undo* brings all back (D-BKG-88)
       - before 2026-11-12 the browser's own confirm box asked
     status: fixed
     risk: low
@@ -492,7 +493,10 @@ items:
       - file: src/app/(main)/bookings/components/bookings-table.test.tsx
         repo: web
         name: asks first for a booking a recurring rule made, and Cancel keeps it
-    related: [D-BKG-87, R-BKG-79]
+      - file: src/app/(main)/bookings/components/bookings-table.test.tsx
+        repo: web
+        name: asks first for a part of a split purchase, then deletes every part of it
+    related: [D-BKG-87, D-BKG-88, R-BKG-79]
   - id: E-BKG-62
     group: Web
     title: Receipt lines off by a fraction of a cent

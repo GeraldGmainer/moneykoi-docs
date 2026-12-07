@@ -266,11 +266,15 @@ items:
       - goal/loan links not restored
       - recurring comes back unlinked · rule won't redo that date
       - web *Undo*: the same · attached files not restored
+      - web *Undo* of a split purchase: every part back in one write · still one split purchase (D-BKG-88)
     source: TRASH §4 · BOOKINGS_WEB §4.8
     tests:
       - file: src/app/(main)/bookings/services/booking-restore.service.test.ts
         repo: web
         name: copies what the booking was under a new id
+      - file: src/app/(main)/bookings/services/booking-restore.service.test.ts
+        repo: web
+        name: brings every part of a split purchase back in one insert, sharing their split group
       - file: src/app/(main)/bookings/services/booking-restore.service.test.ts
         repo: web
         name: "brings a rule's booking back unlinked"
@@ -289,7 +293,7 @@ items:
       - ⋮ → *Delete* → *Booking deleted* · *Undo* · since 2026-12-07
       - **asks**: bulk delete · split purchase · a rule's booking
       - web the same since 2026-12-07 · *Undo* 8 s · no Trash
-      - web: a split part deletes alone (D-BKG-88) · bulk has no *Undo*
+      - web: a split part deletes every part, *Undo* brings all back (D-BKG-88) · bulk has no *Undo*
     source: TRASH §1 · BOOKINGS_WEB §4.8
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
@@ -304,7 +308,13 @@ items:
         name: deletes at once without asking, refreshes derived caches, offers Undo and returns to the list
       - file: src/app/(main)/bookings/components/bookings-table.test.tsx
         repo: web
-        name: asks first for a part of a split purchase, and deletes only that part
+        name: asks first for a part of a split purchase, then deletes every part of it
+      - file: src/app/(main)/bookings/[id]/page.test.tsx
+        repo: web
+        name: asks first for a part of a split purchase, then deletes every part of it
+      - file: src/app/(main)/bookings/hooks/use-delete-booking.test.tsx
+        repo: web
+        name: Undo brings every part back, each with its own tags
       - file: src/app/(main)/bookings/hooks/use-delete-booking.test.tsx
         repo: web
         name: Undo brings the booking back as a new row with the tags it carried

@@ -715,9 +715,11 @@ items:
     related: [D-BKG-86, R-BKG-79, D-BKG-88]
   - id: D-BKG-88
     question: "Web · deleting one part of a split purchase · only that part, or the whole purchase?"
-    status: open
+    status: decided
+    date: 2026-12-07
     answer: |
-      - app: the form deletes **every** part, after *Delete split booking?*
-      - web: lists parts apart · deletes only the clicked part, after a dialog that says so
-      - a) web deletes every part, as the app · *Undo* brings all back (recommended) · b) keep: only that part, until the web shows the group (T-BKG-06) · c) web offers no delete for a split part, the app does it
+      - **a) web deletes every part, as the app** (Gerald, 2026-12-07) · *Undo* brings all back, still one split purchase
+      - still asks first: *Delete split booking?* · *Every part of this split purchase is deleted*
+      - turned down: b) keep: only that part, until the web shows the group (T-BKG-06) · c) web offers no delete for a split part, the app does it
+      - **built** 2026-12-07 · web `85db22e` · no server change
     related: [D-BKG-87, R-BKG-79, T-BKG-06]
