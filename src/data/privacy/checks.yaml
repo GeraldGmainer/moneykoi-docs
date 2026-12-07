@@ -87,3 +87,7 @@ groups:
         text: "Free-only account connects → *list_books* says no Cloud book · no data shown"
       - id: C-PRIV-055
         text: "Web *Connected apps* → *Disconnect* Claude → next question in claude.ai asks to sign in again"
+      - id: C-PRIV-056
+        text: "Register a client with redirect `https://example.com/cb` (POST `/auth/v1/oauth/clients/register`) → its authorize link → *App not approved* · only *Deny*"
+      - id: C-PRIV-057
+        text: "`MCP_DISABLED=1` set → claude.ai question fails at once · unset → works again"

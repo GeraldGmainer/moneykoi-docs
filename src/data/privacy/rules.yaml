@@ -423,3 +423,38 @@ items:
         repo: supabase
         name: "auth: a refused token"
     related: [R-PRIV-45]
+  - id: R-PRIV-47
+    group: AI assistants
+    title: Trusted AI apps only
+    text: |
+      - return address on claude.ai · claude.com · chatgpt.com · or the user's own computer
+      - any other → consent shows *App not approved* · **Deny** only
+      - server refuses that app's tokens too · the app's own login token as well
+      - new AI app = code change in web + server
+    source: moneykoi-supabase mcp/README.md › Hardening · moneykoi-web AUTH_PROFILE_WEB §4.11
+    tests:
+      - file: supabase/functions/mcp/allowlist_test.ts
+        repo: supabase
+        name: "allowlist: look-alikes, subdomains, http and tricks are refused"
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "hardening: a token of an untrusted OAuth client"
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "hardening: an app or web session token"
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: an untrusted return address → no Allow, only Deny
+    related: [D-PRIV-12, R-PRIV-45]
+  - id: R-PRIV-48
+    group: AI assistants
+    title: Kill switch
+    text: |
+      - secret `MCP_DISABLED=1` → every request refused · no redeploy
+      - unset → on again · command in T-PRIV-08
+    source: moneykoi-supabase mcp/README.md › Hardening
+    tests:
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "hardening: the kill switch answers 503 to everything"
+    related: [D-PRIV-12]

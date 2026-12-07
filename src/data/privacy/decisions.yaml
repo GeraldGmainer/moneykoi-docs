@@ -78,3 +78,11 @@ items:
       - read-only · OAuth via Supabase Auth's OAuth 2.1 server (beta) · Cloud books only
       - December's main item · built 2026-12-07 · R-PRIV-44
       - not chosen: read + write · a personal API token instead of OAuth
+  - id: D-PRIV-12
+    question: "MCP server: how to keep phishing clients out?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - trusted AI apps only: claude.ai · claude.com · chatgpt.com · loopback · R-PRIV-47
+      - OAuth tokens only · kill switch `MCP_DISABLED`
+      - not chosen: + per-user opt-in + access log + rate limit · ship as built

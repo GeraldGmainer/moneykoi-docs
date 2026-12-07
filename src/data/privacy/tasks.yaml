@@ -95,7 +95,8 @@ items:
       - 3 · Authentication › **OAuth Server**: enable · Authorization Path `/oauth/consent` · dynamic client registration **on**
       - 4 · push `moneykoi-supabase` → CI deploys `mcp` · or by hand (command)
       - 5 · push the site's privacy policy (S-48 in `moneykoi-site/.agents/OPEN_DECISIONS.md`) together
-      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 055
+      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 057
+      - emergency: kill switch (command) · R-PRIV-48
     command: |
       # 4 · by hand instead of the push
       cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
@@ -104,4 +105,15 @@ items:
       # 6 · a client
       curl -s https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp/oauth-protected-resource
       claude mcp add --transport http money-koi https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp
+
+      # emergency · switch the MCP server off, then on again
+      supabase secrets set MCP_DISABLED=1 --project-ref cwheprirreyscppmbybp
+      supabase secrets unset MCP_DISABLED --project-ref cwheprirreyscppmbybp
     related: [D-PRIV-11, R-PRIV-44]
+  - id: T-PRIV-09
+    title: Lock down the admin accounts
+    owner: gerald
+    detail: |
+      - 2-factor on Supabase · GitHub · Cloudflare · Google · RevenueCat · Resend · a taken-over login beats any app hardening
+      - Supabase › Authentication › Attack Protection: leaked-password protection on
+      - Sentry alert on errors of the `mcp` function · none set up yet
