@@ -346,3 +346,15 @@ items:
       - file: test/features/home/ui/screens/home_tab_test.dart
         name: the greeting starts where every tab title starts and may run to 8 dp before the eye
     related: [D-HOM-20]
+  - id: E-HOM-38
+    group: Getting started
+    title: Quick-add bubble after a delete
+    when: "3rd entry saved through the form · then a booking deleted, imported or pulled"
+    then: "the bubble above **+** opens only after a new booking saved through the form, 3.5 s later once its message is gone · a delete, an import or a sync never opens it · before 2026-12-07 the 3rd save rarely showed it and the next delete did, over the *Undo* of *Booking deleted* (emulator round G3)"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a booking deleted, imported or pulled without a form save draws nothing
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: "never on the first frame; drawn above the + once the SnackBar of a form save is gone, and written as shown"
