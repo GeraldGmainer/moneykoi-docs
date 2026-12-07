@@ -300,7 +300,7 @@ items:
     group: Loans
     title: Debt-free date ignored the rate
     when: "$5,000 at 4.5 % · $200 a month"
-    then: "27 months in app + website · fixed 2026-12-07 · before, 25: interest ignored (emulator round T2)"
+    then: "27 months · fixed 2026-12-07 in the app, web pending · before, 25: interest ignored (emulator round T2)"
     status: fixed
     risk: medium
     related: [D-BUD-22]
