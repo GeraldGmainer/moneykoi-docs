@@ -18,11 +18,12 @@ gerald:
   - ref: T-PLAT-09
     note: "first week of January"
   - text: "r/FinanzenAT: *Monatsabschluss Jänner* post · rules first"
+  - text: "Apple Ads Jan 2–31 · €30–50 · only once the App Store has ≥ 10 ratings (D-PLAT-19)"
   - section: "Can skip for now"
   - ref: T-PLAT-30
     note: "most time, least certain · 1–2 clips for Reddit + press instead"
-  - text: "Decide D-PLAT-19 · €50 or €100 · Apple Ads after iOS + App Store ratings"
-  - text: "Apple Ads Jan 2–31 · only if D-PLAT-19 says yes"
+  - text: "D-PLAT-19 decided 2026-12-07 · Apple Ads €30–50 · AT + DE · exact match"
+    done: 2026-12-07
   - text: "Push the other T-PLAT-27 pages · 17 posts live, check indexing instead"
   - text: "Read the drafts in `store/press/` · fill the `[Gerald: …]` gaps"
     sub:

@@ -184,9 +184,13 @@ items:
   # Growth research 2026-11-11: moneykoi-app/.agents/reports/growth-research-2026-11.md
   - id: D-PLAT-19
     question: Spend a €50 or €100 test budget?
-    status: open
-    date: 2026-11-11
+    status: decided
+    date: 2026-12-07
     answer: |
+      - **Apple Ads in January** (Gerald, 2026-12-07) · €30–50 · AT + DE · Jan 2–31 · exact match *haushaltsbuch* · *haushaltsbuch app* · *kassenbon scanner*
+      - **only once the App Store has ≥ 10 ratings** · not in December (0 ratings, Christmas week)
+      - not chosen: Apple Ads now · an Austrian creator reel
+      - research, 2026-11-11:
       - **can skip for now** · €30 buys ~10 taps at finance prices · too few to learn from
       - research: ads at €50 = **measurement**, not growth
       - ~€30 Apple Ads · AT + DE · Jan 2–31 · needs iOS live
