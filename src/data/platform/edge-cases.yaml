@@ -414,3 +414,18 @@ items:
         repo: web
         name: "never shows a raw server or code message: logs it and falls back"
     related: [R-PLAT-24, D-PLAT-9, D-PLAT-10, D-PLAT-26, R-SET-40, R-SET-45, E-PLAT-30]
+  - id: E-PLAT-34
+    group: Screen & layout
+    title: "Snackbars across a whole tablet"
+    when: "tablet or a wide window · any message at the bottom (*Payment recorded*, *Setup complete*, an Undo)"
+    then: |
+      - fixed 2026-12-07 · the bar is at most as wide as the page column (600 dp), centred · in landscape centred beside the side menu
+      - phones unchanged
+      - was: one line spread over the whole 1600 px screen while the page was a 600 dp column (tablet emulator round, T7)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/common/snack_bar_column_test.dart
+        name: on a tablet a snackbar is held to the content column, centred (T7)
+      - file: test/shared/ui/common/snack_bar_column_test.dart
+        name: on a phone a snackbar keeps the phone inset on both sides

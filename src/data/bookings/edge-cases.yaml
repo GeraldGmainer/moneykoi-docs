@@ -1428,3 +1428,16 @@ items:
         repo: web
         name: "shares the rows above zero: a net refund pushes no other card past 100 %"
     related: [E-BKG-132, R-BKG-69]
+  - id: E-BKG-143
+    group: Booking form
+    title: "Tablet landscape: Save as wide as the screen"
+    when: "tablet in landscape · *New booking* (fields left, keypad right)"
+    then: |
+      - fixed 2026-12-07 · *Save* spans the two columns, centred under them
+      - was: the button ran across the whole screen, far past both columns (tablet emulator round, T14)
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: landscape holds the Save bar to the two columns, not the window (T14)
+    related: [E-BKG-90]
