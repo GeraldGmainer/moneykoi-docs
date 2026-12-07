@@ -384,6 +384,9 @@ items:
       - file: src/lib/navigation/leave-guard.test.tsx
         repo: web
         name: a back link confirmed steps back once, without asking a second time
+      - file: e2e/entry-back.spec.ts
+        repo: web
+        name: Back on a typed booking, discarded, goes back once without asking again
     related: [R-BKG-02, D-PLAT-43, D-BC-1]
   - id: E-PLAT-33
     group: Web
@@ -429,3 +432,38 @@ items:
         name: on a tablet a snackbar is held to the content column, centred (T7)
       - file: test/shared/ui/common/snack_bar_column_test.dart
         name: on a phone a snackbar keeps the phone inset on both sides
+  - id: E-PLAT-35
+    group: Web
+    title: "Text cut off with … on a phone"
+    when: "web · a phone (360–390 px), any language, worst in German · the cut ones below"
+    then: |
+      - fixed 2026-12-07 (web `1c17bce`) · these lines wrap now, between their parts, instead of ending in *…*
+      - a loan payment's *Principal $ 400.00 · Interest $ 100.00* · was *Principal $ 400.00 · Inte…*
+      - a forecast month's *Low $ 36,873 · 2027-01-01* · was the date cut
+      - a recurring rule's *Next: 2027-01-01* · was *Next: 2027-01…*
+      - the budget calculator's category: on a phone under the row, across the amount's column too · was *No mat…* / *Keine p…* beside the amount
+      - the figures strip on *Accounts* and *Recurring*: a long label takes two lines, hyphenated in German · was *Nettovermög…*, *Verbindlichke…*, *Nächste 30 T…* · the three figures stay on one line
+      - still cut: the payoff order's reason on a 360 px phone in German (*Kein Zinssatz hinterle…*, 6 px), an analytics tile's label (*Ø Ausgaben pro Ta…*, *Biggest expe…*)
+    status: fixed
+    risk: low
+    tests:
+      - file: src/app/(main)/loans/components/payment-row.test.tsx
+        repo: web
+        name: wraps the split line between principal and interest, never inside one
+      - file: src/components/shared/stat-strip.test.tsx
+        repo: web
+        name: lets a long label wrap instead of cutting it, each cell on the strip’s three rows
+  - id: E-PLAT-36
+    group: Web
+    title: "Date picker read out in English"
+    when: "web in German or Japanese · a screen reader on any date picker (a booking's date, a range, the balance check's day)"
+    then: |
+      - fixed 2026-12-07 (web `b0ffad0`) · the month buttons and days are named in the app's language: *Zum nächsten Monat*, *Heute, Montag, 7. Dezember 2026, ausgewählt* · 次の月へ, 今日、…、選択済み
+      - was: *Go to the Next Month*, *Today, Montag, 7. Dezember 2026, selected* · the month and day names were already right
+    status: fixed
+    risk: low
+    tests:
+      - file: src/components/ui/calendar.test.tsx
+        repo: web
+        name: "%s: the month buttons and the selected day are named in it"
+    related: [E-PLAT-33]
