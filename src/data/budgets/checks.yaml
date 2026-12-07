@@ -27,6 +27,10 @@ groups:
     items:
       - id: C-BUD-040
         text: Split payment → balance −principal · over-payment settled · 2 debts → avalanche/snowball
+      - id: C-BUD-045
+        text: "Loan due today, unpaid → *Next payment* today · *Log payment* → next month · Forecast day sheet: no *Loan* today (D-BUD-24)"
+      - id: C-BUD-046
+        text: "$250 installment, $120 left → *Log payment* opens at $120 · Save → *Paid off* (D-BUD-23)"
   - id: planner
     title: Budget calculator
     items:

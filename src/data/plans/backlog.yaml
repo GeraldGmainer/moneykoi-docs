@@ -38,6 +38,7 @@ gerald:
 agents:
   - ref: T-PLAT-32
     note: "prio high · build this week, by Sun Nov 22"
+  - text: "Web loans: payment covers nearest installment (D-BUD-24) + capped prefill (D-BUD-23)"
   - section: "Files on a booking · decided 2026-12-02"
   - ref: T-DATA-19
     note: "next · a backup carries the files"

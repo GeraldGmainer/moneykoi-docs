@@ -65,11 +65,17 @@ items:
     title: Loan installment counted once
     text: |
       - a rule that books it wins
+      - a logged payment covers its nearest installment → not expected again
       - borrowed → line down · lent → line up
     source: FORECAST §5.3
+    related: [D-BUD-24, R-BUD-54]
     tests:
       - file: test/features/forecast/forecast_engine_test.dart
         name: a recurring rule that already books the installment wins; the loan is not charged twice
+      - file: test/features/forecast/forecast_engine_test.dart
+        name: "a payment logged on the due date covers it: nothing is expected today, the next installment stays"
+      - file: test/features/forecast/forecast_engine_test.dart
+        name: "a payment covers the installment nearest its date: an early one drops the coming installment"
   - id: R-FC-14
     group: The line
     title: Income and bills switch separately

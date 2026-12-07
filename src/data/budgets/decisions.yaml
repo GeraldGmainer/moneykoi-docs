@@ -50,8 +50,9 @@ items:
       - **every payment since the installment before fell due** · paying early is paying
       - a payment on that earlier due date belongs to the earlier installment
       - built 2026-11-17 · before, only payments on or after the due date counted, so an early payer got *missed*
+      - **narrowed 2026-12-07 by D-BUD-24** · a payment pays the installment **nearest** its date
       - source: bug hunt 60
-    related: [E-BUD-54]
+    related: [E-BUD-54, D-BUD-24]
   - id: D-BUD-20
     question: Monthly closing · what is *Close {month}*?
     status: decided
@@ -94,6 +95,21 @@ items:
       - **opens with the installment** (Gerald, 2026-12-07) · Save logs it in one tap
       - first digit typed replaces the amount · only this field
       - closing untouched asks nothing · no installment → empty, as before
+      - **less left than the installment → prefills what is left** (Gerald, 2026-12-07) · $250 installment, $120 left → $120
+      - the last payment closes the loan exactly
       - **built** 2026-12-07 in the app · web open: *Log payment* there still opens empty
       - source: emulator round 2026-12-07, T3
     related: [R-BUD-53, E-BUD-59]
+  - id: D-BUD-24
+    question: Which installment does a logged payment cover?
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **the one whose due date is nearest the payment's date** (Gerald, 2026-12-07)
+      - Dec 9 → covers Dec 7 · Jan 7 stays expected · Dec 7 → covers Dec 7
+      - one rule for Forecast, *Next payment* and the loan reminders · exact tie → the earlier one
+      - rejected: "since the previous due date" · a late payment dropped the next one + its reminder
+      - rejected: "match in order"
+      - **built** 2026-12-07 in the app · web open: blocked by another session's open loan + forecast edits
+      - source: emulator round 2026-12-07, T12
+    related: [R-BUD-54, E-BUD-60, E-FC-37, R-FC-12, D-BUD-19]

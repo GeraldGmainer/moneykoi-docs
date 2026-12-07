@@ -178,14 +178,42 @@ items:
       - first digit typed → replaces it, never appends
       - untouched → closes without a question
       - no installment or 0 → empty, keypad open
+      - less left than the installment → prefills what is left
     source: BUDGET_GOALS §7 (Log payment), FORMS §7c
     tests:
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: opens on the form with the installment, and Save logs it in one tap
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: with less outstanding than the installment the sheet opens with what is left
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: an untouched prefilled sheet has no change to discard
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: without an installment the sheet opens empty on the keypad
+  - id: R-BUD-54
+    group: Loans
+    title: A payment covers its nearest installment
+    text: |
+      - payment → covers the due date **nearest** it · tie → the earlier one
+      - *Next payment* = first due date no payment covers · today included
+      - covered → no reminder · no Forecast line
+      - *missed* = last due date uncovered one day after it
+    source: BUDGET_GOALS §4 (covering rule), §7b · FORECAST §5.3
+    related: [D-BUD-24, R-FC-12]
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: a late payment covers the installment before it, and the next one stays open
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: a payment exactly between two due dates covers the earlier one
+      - file: test/features/budget_goals/ui/loans/loan_detail_header_test.dart
+        name: next payment is today while today is unpaid, and the next due date once a payment covers it
+      - file: test/features/home/view_models/glance_cards_test.dart
+        name: the next due date skips an installment a payment already covers
+      - file: test/features/budget_goals/use_cases/schedule_reminders_use_case_test.dart
+        name: a loan paid on its due date is reminded on the next due date, not today
+      - file: test/features/budget_goals/use_cases/schedule_reminders_use_case_test.dart
+        name: an installment paid early is not reminded; the reminder moves to the next open due date
+      - file: test/features/budget_goals/use_cases/schedule_reminders_use_case_test.dart
+        name: a payment nearer the installment before does not pay the one after, so that one is still missed
   - id: R-BUD-51
     group: Loans
     title: Payoff + debt strategy

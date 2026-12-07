@@ -265,10 +265,10 @@ items:
     group: Loans
     title: "Early installment reported as missed"
     when: "borrowed loan · installment paid a few days before its due date"
-    then: "the reminder says *due*, not *missed* · a payment counts once the installment before fell due (D-BUD-19) · fixed 2026-11-17 (bug hunt 60)"
+    then: "the reminder says *due*, not *missed* · the payment covers its nearest due date (D-BUD-24) · fixed 2026-11-17 (bug hunt 60)"
     status: fixed
     risk: low
-    related: [D-BUD-19]
+    related: [D-BUD-19, D-BUD-24]
     tests:
       - file: test/features/budget_goals/use_cases/schedule_reminders_use_case_test.dart
         name: "an installment paid a few days before its due date is not reported as missed"
@@ -313,12 +313,27 @@ items:
     group: Loans
     title: Typing after the prefilled installment
     when: "*Log payment* opens with $250 · 300 typed"
-    then: "$300 · fixed 2026-12-07 · before, the sheet opened at 0; a prefill would have read 250300 (emulator round T3)"
+    then: "$300 · fixed 2026-12-07 · before, the sheet opened at 0; a prefill would have read 250300 (emulator round T3) · $120 left → opens at $120, not $250"
     status: fixed
     risk: medium
     related: [D-BUD-23]
     tests:
       - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
         name: the first digit typed replaces the prefilled installment instead of appending to it
+      - file: test/features/budget_goals/ui/sheets/add_payment_sheet_test.dart
+        name: so the last payment closes the loan
       - file: test/shared/bloc/calculator_cubit_test.dart
         name: a seed not armed to replace appends the digit typed, as every other keypad does
+  - id: E-BUD-60
+    group: Loans
+    title: Late payment and the next installment
+    when: "installment due Dec 7 · paid Dec 9"
+    then: "covers Dec 7 · Jan 7 still expected, reminded and *Next payment* (D-BUD-24)"
+    status: by-design
+    risk: medium
+    related: [D-BUD-24, R-BUD-54]
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: a late payment covers the installment before it, and the next one stays open
+      - file: test/features/forecast/forecast_engine_test.dart
+        name: an early one drops the coming installment, a late one keeps it
