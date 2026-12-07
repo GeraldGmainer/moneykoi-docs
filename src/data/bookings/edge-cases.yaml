@@ -1344,3 +1344,15 @@ items:
     tests:
       - file: test/shared/ui/form/form_sheet_scaffold_test.dart
         name: "a double tap on the keypad's done does not also save: SAVE waits out the double-tap window (D-BKG-84)"
+  - id: E-BKG-138
+    group: Booking form
+    title: The category picker's top was silent for TalkBack
+    when: "TalkBack on · category picker in groups (booking form, bank import's *Search categories*)"
+    then: |
+      - was: the sheet's title, *Income* / *Expense* toggle and search were left out of the screen reader's tree, so a TalkBack user could neither search nor switch the type · found on the emulator 2026-12-07 (G1)
+      - fixed 2026-12-07: every control of the sheet is read out
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/booking/ui/modal/grouped_category_list_test.dart
+        name: the picker controls drawn above the list stay in the semantics tree (emulator round G1)
