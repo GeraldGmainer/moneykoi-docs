@@ -488,3 +488,18 @@ items:
       - when the approved version goes live stays the version page's *App Store Version Release* setting
       - **built** 2026-12-07 · first real run with the version after 2.4.0 (T-PLAT-52)
     related: [R-PLAT-04, T-PLAT-52, T-PLAT-34, T-PLAT-35]
+  - id: D-PLAT-46
+    question: "Free Pro for reviewers and press · how is it given?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **by hand, in moneykoi-admin** (Gerald, 2026-12-07) · reviewers, press, list and resource pages
+      - **never** tied to a review, a rating or coverage
+      - a text that came from free Pro → the outlet labels it *Anzeige*
+      - the button: *Users* › the account › *Cloud plan* › *Grant Cloud* · *Until* optional
+      - Cloud carries every Pro feature · the reviewer signs in first, sends the account email
+      - admin has **no** Pro-only grant · *Sales* only counts grants: *Pro by grant*, *Cloud by grant*
+      - the app picks it up on its next start, sign-in or resume
+      - replaces T-PLAT-26's open *Play promo code?* · unblocks the press emails
+      - source: admin `users/[id]/entitlement-card.tsx` · `sales/sales-view.tsx:148,267` · `admin_set_cloud_entitlement`
+    related: [T-PLAT-26, T-PLAT-09]

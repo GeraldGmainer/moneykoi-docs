@@ -166,6 +166,8 @@ items:
       - timing: first week of January · New Year budgeting peak (growth research 2026-11)
       - more DACH outlets, no kit page yet: futurezone.at · derStandard Web · Trending Topics · brutkasten · mobiFlip · GIGA · nextpit
       - angle for Austrian outlets: a solo dev's app reads RKSV receipts offline
+      - free Pro to test **decided** 2026-12-07 · by hand in admin · D-PLAT-46
+    related: [D-PLAT-46]
 
   - id: T-PLAT-10
     title: iOS launch — the Apple side
@@ -415,10 +417,11 @@ items:
       - resource pages: finanznavi.gv.at · konsument.at · budgetberatung.at
       - iosapps.de once the App Store has the app
       - offer free Pro to test · **no** review duty · coverage labeled *Anzeige*
-      - how to give Pro: Play promo code? · check first
+      - free Pro **decided** 2026-12-07 · by hand in admin · D-PLAT-46 · the emails can go
       - ~15 emails · an agent drafts each · Gerald sends from `support@moneykoi.com`
       - no rival named in the email · `STORE_LISTING_AI_CONTEXT.md` §6.4
       - more outlets from the site growth plan 2026-11-19: Handelsblatt (app comparison) · finanzrocker.net · finanz-junkie.de · florinplus.de · mystipendium.de · deinhandy.de · t-online · Stiftung Warentest / Finanztest, for its next Haushaltsbuch-app test · ÖH (student budget pages) · Mietervereinigung · no drafts yet
+    related: [D-PLAT-46]
   - id: T-PLAT-27
     title: Draft the site pages the research found missing
     owner: ai
