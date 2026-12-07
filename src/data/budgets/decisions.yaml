@@ -83,7 +83,7 @@ items:
       - $5,000 at 4.5 % and $200 a month → 27 months · before: 25, the rate ignored
       - payment ≤ one month's interest → *Payment below the interest*, no date
       - payoff sheet, interest saved and the split's interest default follow the same math
-      - **built** 2026-12-07 in the app · web written, not committed: its loans and locale files carry another session's uncommitted work
+      - **built** 2026-12-07 in the app · web open: written, then taken out until another session's loans and locale edits are committed
       - source: emulator round 2026-12-07, T2
     related: [R-BUD-52, E-BUD-58]
   - id: D-BUD-23

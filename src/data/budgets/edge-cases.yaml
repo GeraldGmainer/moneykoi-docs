@@ -307,9 +307,6 @@ items:
     tests:
       - file: test/features/budget_goals/loan_math_test.dart
         name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
-      - file: src/app/(main)/loans/lib/loan-math.test.ts
-        repo: web
-        name: "debt-free by counts the interest: 5,000 at 4.5 % and 200 a month is 27 months out"
       - file: test/features/budget_goals/ui/sheets/loan_payoff_sheet_test.dart
         name: a payment below the monthly interest says so instead of a debt-free date
   - id: E-BUD-59
