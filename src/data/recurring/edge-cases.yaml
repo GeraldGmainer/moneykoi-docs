@@ -122,3 +122,13 @@ items:
     tests:
       - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
         name: "the day grid stays put when the skip hint appears, so a quick second tap lands where aimed (device test A-U2)"
+  - id: E-REC-15
+    group: Editor
+    title: Moving the only payday
+    when: "Repeats › *Days of the month* · day 7 selected · tap 7, then tap 1"
+    then: "day 1 only · with no day selected *Apply* is off · fixed 2026-12-07 · before, the only day could not be removed, so the first tap did nothing and the second added a day: rent booked on the 1st **and** the 7th (emulator round G17)"
+    status: fixed
+    risk: high
+    tests:
+      - file: test/features/recurring_booking/ui/widgets/month_day_picker_sheet_test.dart
+        name: "the only day moves with two taps, off then on, and never doubles (emulator round G17)"
