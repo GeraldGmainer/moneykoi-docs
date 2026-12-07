@@ -711,6 +711,7 @@
   name: Koi pond (gamification)
   area: app
   tier: free
+  note: XP, streaks, badges and a koi collection · awarded on the phone in every plan, no account needed (D-HOM-26) · `plan_later/GAMIFICATION_PLAN.md`
   status: planned
 - id: setup-flow
   name: Personalized setup with starting balances
