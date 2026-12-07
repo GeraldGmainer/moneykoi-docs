@@ -468,3 +468,14 @@ items:
       - 2.4.0 carries everything since `v2.3.0`: refunds, files on a booking, bank PDFs, the import round of Nov 30 · notes name only that (Gerald, 2026-12-06)
       - the app 2.3.0 changelog row stays · decisions that say "2.3.0 (build 46)" mean 2.4.0
     related: [D-PLAT-41, T-PLAT-47, T-PLAT-35]
+  - id: D-PLAT-45
+    question: "iOS · should `promote` and `appstore` submit for review by themselves, like Play?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **a) yes, with the App Review account from `ios/fastlane/.env`** (Gerald, 2026-12-07) · `review_notes.txt` + `ASC_REVIEW_USER` / `ASC_REVIEW_PASSWORD` go up with the version, then the submit · without the account the lane stops before uploading
+      - why the account: deliver unticks *Sign-in required* when it sends notes without it · a version in review without the sign-in → the 11-20 kind of rejection
+      - offered: b) flip the switch only and trust App Store Connect to copy the last version's review info · c) keep the click in App Store Connect
+      - when the approved version goes live stays the version page's *App Store Version Release* setting
+      - **built** 2026-12-07 · first real run with the version after 2.4.0 (T-PLAT-52)
+    related: [R-PLAT-04, T-PLAT-52, T-PLAT-34, T-PLAT-35]

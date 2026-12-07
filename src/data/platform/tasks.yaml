@@ -576,7 +576,7 @@ items:
       - next version: `./publish.sh ios metadata` while it is still *Prepare for Submission* · once *Add for Review* puts it in a draft (*Ready for Review*), fastlane finds no version and retries for ~40 min
       - promotional text can change any time
       - German + Japanese product page header: the cream one from `ios/fastlane/header/<locale>/`, by hand, if not swapped on 11-20 · fastlane cannot upload headers
-      - reviewer notes stay a paste: `ios/fastlane/review_notes.txt` → App Review Information › Notes · deliver would untick *Sign-in required*
+      - 2.4.0: reviewer notes a paste, `ios/fastlane/review_notes.txt` → App Review Information › Notes · from the next version `promote` sends them with the account and submits (D-PLAT-45, T-PLAT-52)
     command: |
       cd ~/Projects/moneykoi/moneykoi-app
       ./publish.sh ios metadata
@@ -766,3 +766,14 @@ items:
       - D-ACC-7
       - R-ACC-67
       - T-PLAT-13
+  - id: T-PLAT-52
+    title: App Review account into ios/fastlane/.env · before the next iOS promote
+    owner: gerald
+    detail: |
+      - `./publish.sh ios promote` and `ios appstore` now submit for review by themselves (D-PLAT-45) · they stop before uploading until the account is there
+      - add to `ios/fastlane/.env` (gitignored, next to `ASC_KEY_ID`): `ASC_REVIEW_USER=` the review account's email · `ASC_REVIEW_PASSWORD=` its password
+      - optional, only if App Store Connect ever refuses the submit for missing contact data: `ASC_REVIEW_FIRST_NAME`, `ASC_REVIEW_LAST_NAME`, `ASC_REVIEW_PHONE`, `ASC_REVIEW_EMAIL` · unset ones stay as App Store Connect has them
+      - before `promote`: screenshots (`./publish.sh ios screenshots`) and the product page header · `promote` submits right after its upload
+      - first run: check App Store Connect › the version › App Review Information shows *Sign-in required* ticked, the account and the notes · the version reads *Waiting for Review*
+      - a new in-app purchase still goes in by hand: deliver refuses a submission that already holds items it did not add
+    related: [D-PLAT-45, R-PLAT-04, T-PLAT-35]

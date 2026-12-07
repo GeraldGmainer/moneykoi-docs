@@ -10,6 +10,8 @@ gerald:
     note: "iOS 2.3.0 next · 2.2.0 lacks 2.2.1 + 2.3.0 · its update row points at an App Store on 2.2.0 (E-PLAT-03)"
   - ref: T-PLAT-37
     note: "before the 2.3.0 archive"
+  - ref: T-PLAT-52
+    note: "before the next `ios promote` · it submits for review by itself now (D-PLAT-45)"
   - ref: T-PLAT-49
     note: "relay mail · web sign-in for *Hide my email* accounts"
   - ref: T-PLAT-48
