@@ -684,3 +684,13 @@ items:
       - offered: b) move the keypad's *Done* off the spot · c) leave as is
       - **built** 2026-12-04 · app `28d189deb` · the receipt review's total and item sheets swap their body on their own and are not covered
     related: [E-BKG-137]
+  - id: D-BKG-85
+    question: "Category picker on *Income* · *Favorites* and *Recents* offer expense categories"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **a) chips follow the type toggle** (Gerald, 2026-12-07, emulator round G2) · *Income* → only income chips · *Expense* → only expense chips · no silent type switch · app + web
+      - found: one tap on *Dining Out* turned a salary into a $2,500 expense
+      - replaces the E-BKG-25 rule from 2026-10-23: an other-type chip switched the form type
+      - **built** 2026-12-07 · the web's chips were already per side
+    related: [E-BKG-25, R-LED-08]

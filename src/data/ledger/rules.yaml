@@ -92,12 +92,16 @@ items:
     title: The picker
     text: |
       - income/expense toggle · favorites + 10 recent as chips
+      - chips **only** of the toggle's type · since 2026-12-07
       - grouped or flat · relevance or A–Z, remembered
       - search: flat + ranked
     source: CATEGORY §7
     tests:
       - file: test/features/booking/bloc/category_picker_cubit_test.dart
-        name: an expense-only picker offers no income favorite or recent
+        name: an expense picker offers no income favorite or recent
+      - file: test/features/booking/bloc/category_picker_cubit_test.dart
+        name: switching to income swaps the chips to income ones, no expense chip is left
+    related: [D-BKG-85, E-BKG-25]
 
   # Fixed or variable
   - id: R-LED-10

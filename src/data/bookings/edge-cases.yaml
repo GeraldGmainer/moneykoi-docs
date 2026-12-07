@@ -118,13 +118,21 @@ items:
   - id: E-BKG-25
     group: Booking form
     title: Favorite of the other type
-    when: "*New Income* → picker → an expense favorite or recent"
-    then: form switches to *Expense* with that category · before 2026-10-23 it saved an expense under *Income*
+    when: "*New Income* → picker → *Favorites* / *Recents*"
+    then: |
+      - only income chips · rule changed 2026-12-07 (D-BKG-85, G2)
+      - 2026-10-23 → 2026-12-07: an expense chip switched the form to *Expense*
+      - before 2026-10-23: saved an expense under *Income*
     status: fixed
     risk: high
     tests:
+      - file: test/features/booking/bloc/category_picker_cubit_test.dart
+        name: an income picker offers no expense favorite or recent
+      - file: test/features/booking/bloc/category_picker_cubit_test.dart
+        name: switching to income swaps the chips to income ones, no expense chip is left
       - file: test/features/booking/ui/modal/category_picker_modal_interaction_test.dart
-        name: a pick of the other type switches the form type before reporting the category
+        name: a stray pick of the other type still switches the form type before reporting the category
+    related: [D-BKG-85]
   - id: E-BKG-26
     group: Booking form
     title: Back or a tap as the keypad opens
