@@ -452,6 +452,9 @@ items:
       - **asked again → icons only** (Gerald, 2026-12-04) · the lazy dialogs are dropped, nothing of them landed
       - **languages on demand** (Gerald, 2026-12-07) · English built in · German and Japanese load on first use · −115 KB gzip on an English first load
       - German or Japanese, a first visit to the login page: English a moment longer · the app's pages wait under the splash (R-SET-02)
+      - **chrome icons: measure, then slim** (Gerald, 2026-12-07) · measured on a production build: 140 icons of buttons, menus and headers in all six weights, 221 KB gzip over 67 chunks, 22–37 KB a page · offered: b) switch them to Lucide (a visible style change) · c) leave it
+      - **built** 2026-12-07, web `ebdf869` · each icon from a generated module in the four weights drawn (regular, bold, fill, duotone) · the same look · 9–16 KB gzip less a page, 94 KB over all chunks · e2e 342 of 342
+      - one import per icon: a single table, or a file re-exporting the icons, put all 140 on every page (+12…48 KB a page, measured)
   - id: D-PLAT-43
     question: "Web phone · a leave question asked from a link in the menu · *Cancel* returned to the open menu, not the page"
     status: decided
