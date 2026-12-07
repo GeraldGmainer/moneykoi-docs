@@ -91,3 +91,7 @@ groups:
         text: "Register a client with redirect `https://example.com/cb` (POST `/auth/v1/oauth/clients/register`) → its authorize link → *App not approved* · only *Deny*"
       - id: C-PRIV-057
         text: "`MCP_DISABLED=1` set → claude.ai question fails at once · unset → works again"
+      - id: C-PRIV-058
+        text: "After three questions in claude.ai → SQL editor: one `internal.mcp_rate` row for the account · `day_count` ≈ the tool calls"
+      - id: C-PRIV-059
+        text: "Ask for spending since 2015 → the AI splits it into ≤ 5-year calls or says the limit"

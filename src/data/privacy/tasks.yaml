@@ -93,14 +93,19 @@ items:
       - 1 · Supabase prod › Authentication › URL Configuration: Site URL = `https://my.moneykoi.com`? · if `moneykoi.com` → **stop**, ask: it moves every auth email link
       - 2 · deploy the web first (`/oauth/consent`, *Connected apps*)
       - 3 · Authentication › **OAuth Server**: enable · Authorization Path `/oauth/consent` · dynamic client registration **on**
-      - 4 · push `moneykoi-supabase` → CI deploys `mcp` · or by hand (command)
+      - 4 · push `moneykoi-supabase` → CI runs `db push` (`20261207120000_mcp_rate_limit.sql`) then deploys `mcp` · without the migration every tool call is refused · or by hand (command)
       - 5 · push the site's privacy policy (S-48 in `moneykoi-site/.agents/OPEN_DECISIONS.md`) together
       - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 057
       - emergency: kill switch (command) · R-PRIV-48
     command: |
       # 4 · by hand instead of the push
       cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
+      supabase link --project-ref cwheprirreyscppmbybp && supabase db push
       supabase functions deploy mcp --project-ref cwheprirreyscppmbybp
+
+      -- 4 · after the push, read-only (SQL editor): the counter exists, busiest users today
+      select user_id, day_count, last_call_at from internal.mcp_rate
+      where day_start = (now() at time zone 'Europe/Vienna')::date order by day_count desc limit 20;
 
       # 6 · a client
       curl -s https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp/oauth-protected-resource
@@ -117,3 +122,13 @@ items:
       - 2-factor on Supabase · GitHub · Cloudflare · Google · RevenueCat · Resend · a taken-over login beats any app hardening
       - Supabase › Authentication › Attack Protection: leaked-password protection on
       - Sentry alert on errors of the `mcp` function · none set up yet
+  - id: T-PRIV-10
+    title: Before the MCP goes public
+    owner: gerald
+    waitsFor: [T-PRIV-08]
+    detail: |
+      - web release for `/oauth/consent` + *Connected apps*: `prepare-release` in moneykoi-web · version bump + changelog migration
+      - store forms: the app itself sends nothing new · Play + Apple likely unchanged · user-started transfer to an AI app · check the answer sheet anyway
+      - Supabase › Usage: edge function invocations + database load after week 1 · limits in R-PRIV-50
+      - privacy policy S-48 pushed with it · terms §10 already: no liability for decisions from app data
+      - optional: site FAQ *Connect Claude or ChatGPT* · the URL + *only Cloud books, read-only*

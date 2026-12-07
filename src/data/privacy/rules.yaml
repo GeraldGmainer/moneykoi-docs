@@ -474,3 +474,23 @@ items:
         repo: supabase
         name: "cloud gate: no Cloud at all"
     related: [D-PRIV-13, R-PRIV-44]
+  - id: R-PRIV-50
+    group: AI assistants
+    title: Usage limits per user
+    text: |
+      - 30 tool calls a minute · 600 a day · the AI says how long to wait
+      - analytics range ≤ **5 years** · 100 bookings per call · paging ≤ 10,000
+      - counter fails → refused · junk tokens refused before any server work
+      - counters only · no content stored · gone with the account
+    source: moneykoi-supabase mcp/README.md › Limits · 20261207120000_mcp_rate_limit.sql
+    tests:
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "limits: over the minute → a tool error with the wait, nothing read"
+      - file: supabase/functions/mcp/handler_test.ts
+        repo: supabase
+        name: "limits: the count failing → refused, never let through"
+      - file: supabase/functions/mcp/tools_test.ts
+        repo: supabase
+        name: "limits: analytics range at most 5 years, deep paging capped"
+    related: [R-PRIV-44, T-PRIV-08]
