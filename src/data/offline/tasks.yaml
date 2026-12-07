@@ -62,6 +62,7 @@ items:
     owner: gerald
     detail: |
       - build with the load probe, open the large book, run C-OFF-040…043 (local and Cloud book)
+      - from a build with local database 32 (2026-12-07, D-OFF-5): the update writes index statistics, so earlier numbers are not comparable
       - paste the `[load]` lines for an agent to compare with D-OFF-2
       - steps: `moneykoi-app/tool/perf/README.md`
     command: |

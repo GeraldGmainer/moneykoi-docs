@@ -42,7 +42,8 @@ items:
       - decided 2026-11-18 · both measured first, fixed only if they show
       - index: if the whole-book read or a budget window costs > ~20 ms, a query hint, no migration
       - Cloud book: if the re-read after the next pull is visible in C-OFF-042, small pulls patch the list too
-    related: [C-OFF-040, C-OFF-042]
+      - index part replaced 2026-12-07 by D-OFF-5 (statistics, not a hint)
+    related: [C-OFF-040, C-OFF-042, D-OFF-5]
   - id: D-OFF-4
     question: What does the loading bar do while the network is dead?
     status: decided
@@ -52,3 +53,13 @@ items:
       - retries and timings unchanged · only the bar
       - not chosen: bar only for work the user waits on (pull-to-refresh, first load) · hide while offline + fewer retries (the bar never showed while the phone reported offline anyway)
     related: [R-OFF-72, E-OFF-47]
+  - id: D-OFF-5
+    question: Should the phone keep index statistics so large books pick the right index?
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **yes · local database version 32** runs SQLite's `ANALYZE` once on update (sampled, quick on any book size)
+      - without it every booking query took the deleted-rows index and walked the whole book · with it the month reads take the date indexes (month cash flow 3.8 → 0.3 ms on 19 000 bookings, emulator)
+      - a fresh install has nothing to analyze yet · the app catches up once on a later start when the book holds 500+ bookings
+      - not chosen: a query hint per read (D-OFF-3) · no change until the phone numbers (T-OFF-05)
+    related: [D-OFF-3, T-OFF-05, C-OFF-040]
