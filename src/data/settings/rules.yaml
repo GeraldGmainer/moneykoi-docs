@@ -370,7 +370,7 @@ items:
       - switches at once · no restart · the open page and the back stack stay
       - **this phone only**: never synced, each device its own · kept through sign-out and leaving the demo
       - free in every plan
-    source: THEME_AI_CONTEXT.md §1 · LIGHT_THEME_PLAN.md §6
+    source: THEME_AI_CONTEXT.md §0 · §1
     tests:
       - file: test/features/settings/domain/theme_controller_test.dart
         name: starts dark until a mode is chosen, even on a light phone
