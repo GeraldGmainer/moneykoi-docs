@@ -86,3 +86,11 @@ items:
       - trusted AI apps only: claude.ai · claude.com · chatgpt.com · loopback · R-PRIV-47
       - OAuth tokens only · kill switch `MCP_DISABLED`
       - not chosen: + per-user opt-in + access log + rate limit · ship as built
+  - id: D-PRIV-13
+    question: "MCP: own Cloud required, or the book's?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - the book's · keeps the paywall line *Everyone in a Cloud book gets every feature*
+      - not chosen: own Cloud required · per book without billing grace
+      - R-PRIV-49

@@ -458,3 +458,19 @@ items:
         repo: supabase
         name: "hardening: the kill switch answers 503 to everything"
     related: [D-PRIV-12]
+  - id: R-PRIV-49
+    group: AI assistants
+    title: Cloud counts per book
+    text: |
+      - owner's Cloud active or in billing grace → book readable
+      - lapsed → refused on the next call · no Cloud book → nothing
+      - free member of a paid book → that book readable · as on the web
+    source: moneykoi-supabase mcp/tools.ts resolveBook · internal.cloud_status
+    tests:
+      - file: supabase/functions/mcp/tools_test.ts
+        repo: supabase
+        name: "cloud gate: a book without Cloud is refused by every book tool"
+      - file: supabase/functions/mcp/tools_test.ts
+        repo: supabase
+        name: "cloud gate: no Cloud at all"
+    related: [D-PRIV-13, R-PRIV-44]
