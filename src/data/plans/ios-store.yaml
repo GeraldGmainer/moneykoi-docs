@@ -38,8 +38,12 @@ gerald:
   - text: "Decide D-PLAT-5 · Cupertino look"
   - ref: T-PLAT-10
   - section: "iOS widgets"
-  - text: "Decide D-HOM-4 · iOS widgets + its 6 open questions (`IOS_WIDGET_PLAN.md:479`)"
+  - text: "Decide D-HOM-4 · iOS widgets"
+    note: "phases 0–2 built · budget, goal, shopping, category: `plan_later/IOS_WIDGET_PLAN.md`, not scheduled"
+    done: 2026-11-20
   - text: "Xcode: widget extension target · iOS 17 · App Group in the developer portal"
+    note: "target built by script · the portal App Group is T-PLAT-37"
+    done: 2026-11-20
   - section: "Admin App Store page"
   - text: "Team key *Sales and Reports* → send Issuer ID, Key ID, `.p8` path"
     note: "key `TTXT5HBY3X` · in `moneykoi-admin/`, gitignored · reads the app + reviews · not Admin"
