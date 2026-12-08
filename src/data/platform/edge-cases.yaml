@@ -537,7 +537,7 @@ items:
       - cause: build 47 was the first one made with Xcode 27 (installed 2026-12-06) · an app built with the iOS 27 SDK does not launch without UIScene · Apple's automated review: *The app crashed on launch* (2026-12-07)
       - 2.2.0 in the store was built with Xcode 26.4 and runs on iOS 27 · build 46 too, but it never reached review
       - the simulator did not show it: the debug build and iOS 18.5 launch either way
-      - not proven on iOS 27: no crash log from Apple, no iOS 27 device or simulator here · C-PLAT-041 on a phone is the proof
+      - proven 2026-12-08 on Gerald's iPhone, iOS 27.2.1: build 47 from TestFlight crashes in UIKit's `_UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption` while the scene is created · build 48 starts
     status: fixed
     risk: high
     related: [T-PLAT-53, D-PLAT-44]

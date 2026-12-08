@@ -793,6 +793,7 @@ items:
       - 1 · copy the real `.env.prod` and `ios/fastlane/.env` from `moneykoi-app.release-2.4.0` into the new worktree · it holds `.env.example` copies only, a build from them ships without keys
       - 2 · `./publish.sh ios testflight` from the worktree · install 48 from TestFlight on the iPhone · C-PLAT-041
       - 3 · passes → `./publish.sh ios promote 48` attaches build 48 to the 2.4.0 version and submits (D-PLAT-45 · needs T-PLAT-52's review account) · or pick build 48 in App Store Connect and *Resubmit to App Review*
+      - 2026-12-08: 48 starts on the iPhone (iOS 27.2.1) · in App Store Connect the submission holds 2.4.0 (48), *Ready for Review* · left: *Resubmit to App Review*
       - crashes on the phone → Settings › Privacy & Security › Analytics & Improvements › Analytics Data › `Runner-…` to the agent
     command: |
       cd ~/Projects/moneykoi/moneykoi-app.release-2.4.0-uiscene
