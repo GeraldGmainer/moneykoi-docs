@@ -108,3 +108,25 @@ items:
       - first: the numbers of a release build (C-SCN-039) · every pass so far was a debug build
       - then, measured on recorded passes (`moneykoi-receipts/live/`, replay test): read only the band of the picture that is new · a smaller picture · exposure against blur
       - done when: a pass twice as fast reads the 57-position receipt as surely as the slow one
+  - id: T-SCN-12
+    title: Before the first shared receipt is read
+    owner: gerald
+    detail: |
+      - Anthropic API key or Team plan · commercial terms carry the DPA + SCC (Anthropic Ireland, Limited) · inputs not used for training
+      - read the site's S-30 legal draft (privacy §4, terms §8) · push it with or before the app release
+      - Play Console *Data safety* + App Store *App Privacy*: Photos and Purchases → add the new purpose
+      - App Store 5.1.2(i): the in-app ask names Anthropic as the AI that reads the photos
+      - never lawyer-read (site S-25): Art. 9 wording · no year cap on storage · a removed app leaves photos no one can trace
+  - id: T-SCN-13
+    title: Opt-in receipt sharing for scanner development
+    owner: ai
+    detail: |
+      - the site's privacy §4 promises exactly this · a different build → change the text first (D-SCN-31)
+      - switch in Settings › Privacy & legal, off by default · one neutral ask, e.g. after the first misread · consent text: 14+, health purchases, Anthropic named · nothing locked behind it
+      - sent: photo + recognized text + scanner result with the review's corrections + app version + device model · no account, user ID, email or other book data · a random per-installation share ID
+      - only scans made on that device · never photos of other book members
+      - blacked out on the phone before upload: card numbers, IBAN, customer + loyalty numbers, on the photo **and** in the text · `DumpRedaction` patterns + ML Kit text boxes
+      - own storage in Supabase, apart from the book bucket · works without an account
+      - switch off = withdrawal · server copies deleted at once · the developer's copies within 30 days
+      - corpus: shared photos stay out of git (history cannot be rewritten) and out of backups kept longer than 30 days · test fixtures from a shared receipt use made-up rows, never its date or branch
+      - site copy changes with the release: home FAQ, FAQ *How can the scanner be private?*, `/scanner` *No cloud reading* (site S-30)

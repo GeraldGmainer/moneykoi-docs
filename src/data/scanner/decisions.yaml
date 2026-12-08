@@ -280,3 +280,14 @@ items:
       - c) keep opening every link once per scan
       - why: all 7 link QRs in the 146 corpus receipts are feedback surveys (BILLA joe club ×5, McDonald's ×2), none held receipt data · each one sent a request to the survey site and paused the QR reading up to 4 s
     related: [E-SCN-02, E-SCN-87, R-SCN-02]
+  - id: D-SCN-31
+    question: "Scanner: may users' receipts be used to develop it?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **yes, opt-in only** (Gerald): a switch in Settings › Privacy & legal, off by default · the app asks once, Yes and No alike · from then on every scan on that device is shared, blacked out
+      - Claude reads shared receipts on **commercial terms** only (API key or Team plan · DPA, no training) · never on a personal plan
+      - not lawful, so not offered: consent inside the terms (GDPR Art. 7(2), 7(4)) · a switch that starts on (Recital 32, CJEU *Planet49*) · photos already in the cloud (consent is not retroactive) · health data on pharmacy receipts needs explicit consent (Art. 9)
+      - also weighed: per receipt after a misread · the switch without the ask · photos by email
+      - legal text drafted on the site: privacy §2, §4, §10, §11 + terms §8, status 08.12.2026 (moneykoi-site S-30) · live with or before the app release, never after
+    related: [T-SCN-12, T-SCN-13]

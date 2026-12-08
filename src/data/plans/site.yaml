@@ -20,6 +20,7 @@ gerald:
   - text: "IndexNow for both currencies post URLs once live"
   - text: "Google Alerts for \"Money Koi\" + \"moneykoi\" · ask each mention for a link"
   - text: "Read + push `/ja` (S-16) · language menu, yen tools, 27 posts"
+  - text: "Read the S-30 legal draft · live with or before the sharing release"
   - text: "Japanese copy, legal pages first: a native reader before marketing in Japan"
   - text: "After the push: IndexNow the `/ja` URLs · resubmit `sitemap.xml`"
   - text: "Push a962863 · then Request indexing + IndexNow: RKSV + 13./14. Gehalt posts"
@@ -33,6 +34,7 @@ gerald:
   - text: "S-44 · Household tab shot (demo has no members page) · features roadmap link"
     done: 2026-12-01
   - text: "S-30 · receipts for scanner training: per receipt, a toggle, or none"
+    done: 2026-12-07
   - text: "S-05 · show or hide the *Lifetime* definition on /pricing"
   - text: "S-06 · keep the public \"features only move down\" promise"
   - text: "S-38 · /press: keep, narrow or drop *may be used for coverage*"

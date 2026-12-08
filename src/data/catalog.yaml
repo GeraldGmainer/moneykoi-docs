@@ -406,6 +406,14 @@
   web: parity
   webNote: shown on the receipt card
   docs: scanner
+- id: scanner-sharing
+  name: Share receipts to improve the scanner
+  area: scanner
+  tier: free
+  status: planned
+  web: app-only
+  docs: scanner
+  note: opt-in, off by default · blacked out on the phone · switch off deletes them (D-SCN-31, T-SCN-13)
 
 # Data in & out
 - id: csv-import

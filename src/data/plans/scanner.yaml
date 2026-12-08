@@ -2,6 +2,8 @@
 title: "Scanner accuracy"
 goal: "80 % book-ready on stills: met · hover reads long receipts on a phone (debug build) · left: release build, iPhone, a fast pass"
 gerald:
+  - ref: T-SCN-12
+    note: "before the first shared receipt is read · D-SCN-31"
   - ref: T-SCN-02
     note: "HOFER + PENNY still at zero"
   - ref: T-SCN-01
@@ -40,6 +42,7 @@ gerald:
   - ref: T-SCN-08
   - ref: T-SCN-09
 agents:
+  - ref: T-SCN-13
   - text: "Fix rounds on the emulator scorecard · two run 2026-11-13 · next: missing rows, discounts"
     sub:
       - text: "regressions + SPAR + LIDL rounds 2026-11-13 · emulator 104/95 → 109/99 (SCANNER §4.41–§4.46)"
