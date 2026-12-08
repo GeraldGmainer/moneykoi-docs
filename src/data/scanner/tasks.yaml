@@ -114,9 +114,12 @@ items:
     command: |
       cd moneykoi-supabase
       supabase db push                              # 20261208150000_receipt_share.sql
-      supabase functions deploy receipt-share
+      supabase functions deploy receipt-share       # closed: stores nothing yet
+      # only after every point below is done:
+      supabase secrets set RECEIPT_SHARE_OPEN=1
     detail: |
-      - server first: the migration + the `receipt-share` function (command) · before the app release, else every share answers 404 and is dropped
+      - the function is **closed until the secret is set** (D-SCN-32) · a push to `main` deploys it closed · the app can ship first: it shows no question and no switch until it reads *open* (at most a day after the secret)
+      - closing again: `supabase secrets unset RECEIPT_SHARE_OPEN` · switching off still deletes while closed
       - Anthropic API key or Team plan · commercial terms carry the DPA + SCC (Anthropic Ireland, Limited) · inputs not used for training
       - read the site's S-30 legal draft (privacy §4, terms §8) · push it with or before the app release
       - Play Console *Data safety* + App Store *App Privacy*: Photos and Purchases → add the new purpose

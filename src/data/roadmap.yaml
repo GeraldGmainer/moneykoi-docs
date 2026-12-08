@@ -88,7 +88,7 @@
     - ref: voice-input
       why: decided 2026-11-18 · on the phone only, no cloud AI (D-BKG-44) · no plan yet
     - ref: scanner-sharing
-      why: built 2026-12-08 · opt-in (D-SCN-31) · ships once the server, the legal text and the store forms are done (T-SCN-12)
+      why: built 2026-12-08 · opt-in (D-SCN-31) · the app may ship first; it stays hidden until the server is opened after the legal text and the store forms (T-SCN-12, D-SCN-32)
     - ref: goal-planned-payment
       why: decided 2026-11-21 (D-FC-24) · the goal_id column exists · app + web · no plan yet
     - ref: booking-templates

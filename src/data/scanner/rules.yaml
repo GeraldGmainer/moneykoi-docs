@@ -490,7 +490,9 @@ items:
     title: Receipts are shared for scanner development only after a yes
     text: |
       - off by default, per phone · nothing is shared until a yes (D-SCN-31)
-      - **the question**: once, after a scan whose review corrected the total, a price, a name or a line (a category pick does not count) · *Share* shares that receipt and every later scan · *No thanks* or a swipe away → never asked again
+      - every plan, Free included, with or without an account · no share is linked to a plan or an account · one store for all (D-SCN-32)
+      - **only while the server is open**: the phone asks the server at most once a day · closed or never answered → no question, no switch, nothing sent · a phone that already said yes keeps the switch, so it can still switch off
+      - **the question**: once, after the first scan whose review corrected the total, a price, a name or a line (a category pick does not count), or after the 3rd saved scan if none needed a correction · *Share* shares that receipt and every later scan · *No thanks* or a swipe away → never asked again
       - **Settings** › *Privacy & legal* › *Share receipts for the scanner*: on opens the same text first · off deletes everything shared from that phone on the server
       - shared: the photos with card numbers, IBANs and loyalty numbers blacked out on the phone, the recognized text (those lines replaced), the scanner's reading and the saved result, app version, system, language · no account, user id or book data
       - offline or failed → that receipt is not shared, nothing queued · switching off offline → erased at the next launch online
@@ -500,8 +502,16 @@ items:
     tests:
       - file: test/features/receipt_share/ui/receipt_share_prompt_test.dart
         name: "undecided after a corrected scan: asks once, a yes grants and shares this receipt"
-      - file: test/features/receipt_share/ui/receipt_share_prompt_test.dart
-        name: a scan read right is not a reason to ask
+      - file: test/features/receipt_share/use_cases/receipt_share_use_case_test.dart
+        name: a scan read right asks only from the third saved scan
+      - file: test/features/receipt_share/use_cases/receipt_share_use_case_test.dart
+        name: "closed on the server: never asks"
+      - file: test/features/receipt_share/use_cases/receipt_share_use_case_test.dart
+        name: "closed, a granted share is not sent"
+      - file: test/features/settings/ui/pages/privacy_settings_page_test.dart
+        name: "receipt sharing closed on the server: no switch to offer"
+      - file: test/features/settings/ui/pages/privacy_settings_page_test.dart
+        name: "receipt sharing closed after a yes: the switch stays, so it can be switched off"
       - file: test/features/receipt_share/ui/receipt_share_prompt_test.dart
         name: "declined once: never asked again"
       - file: test/features/receipt_share/use_cases/receipt_share_use_case_test.dart

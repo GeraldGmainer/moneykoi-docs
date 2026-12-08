@@ -100,8 +100,12 @@ groups:
     title: Receipt sharing (opt-in)
     items:
       - id: C-SCN-047
-        text: "Fresh install, sharing never answered · scan a receipt, correct its total or an item, Save → on the main page the sheet *Share receipts to improve the scanner* with *From this receipt on…*, the whole text naming Claude by Anthropic, *No thanks* and *Share* the same size · no review card in that launch · *No thanks* → a later corrected scan never asks again (R-SCN-37)"
+        text: "Fresh install, sharing never answered, server open · scan a receipt, correct its total or an item, Save → on the main page the sheet *Share receipts to improve the scanner* with *From this receipt on…*, the whole text naming Claude by Anthropic, *No thanks* and *Share* the same size · no review card in that launch · *No thanks* → a later corrected scan never asks again (R-SCN-37)"
       - id: C-SCN-048
         text: "Sharing on · scan a card-paid receipt with the masked card number and a loyalty number in view → in Supabase, `receipt_share` has one row under the phone's share id, its photo in `receipt-shares` shows black bars over both numbers, items and amounts readable · the same in flight mode → nothing arrives, nothing later either (R-SCN-37)"
       - id: C-SCN-049
         text: "Privacy & legal › *Share receipts for the scanner* off → the rows and photos of that share id are gone from Supabase · off in flight mode → gone after the next launch online · on again → a new share id (R-SCN-37)"
+      - id: C-SCN-050
+        text: "Fresh Free install without an account, server open · three scans saved without touching the review → after the 3rd the sharing sheet opens · *Share* → that receipt arrives in `receipt_share` (R-SCN-37, D-SCN-32)"
+      - id: C-SCN-051
+        text: "Server closed (`RECEIPT_SHARE_OPEN` unset), fresh install · a corrected scan → no sheet · Privacy & legal shows no *Share receipts for the scanner* · set the secret, relaunch the next day → the switch is there (R-SCN-37)"

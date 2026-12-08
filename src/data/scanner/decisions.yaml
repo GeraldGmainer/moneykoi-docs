@@ -291,3 +291,14 @@ items:
       - also weighed: per receipt after a misread · the switch without the ask · photos by email
       - legal text drafted on the site: privacy §2, §4, §10, §11 + terms §8, status 08.12.2026 (moneykoi-site S-30) · live with or before the app release, never after
     related: [T-SCN-12, T-SCN-13]
+  - id: D-SCN-32
+    question: "Receipt sharing: for Free users too, in their own bucket, and when does it go live?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **every plan, Free included** (Gerald): it already was · no plan gate, since a share is not a paid feature
+      - **one bucket** for all: no share is linked to an account or a plan, so a Free bucket would change nothing for privacy and would need the plan sent (a privacy text change)
+      - **ask after the first corrected scan or the 3rd saved scan**, still once · was: only after a corrected scan, so a phone whose scans read right was never asked
+      - **server switch, closed by default**: nothing offered or stored until `RECEIPT_SHARE_OPEN=1` · set only after the privacy text, the store forms and Anthropic's commercial terms (T-SCN-12)
+      - also weighed: ask after the first scan (asks before any trust, a No is final) · a build flag (needs a release to switch on)
+    related: [D-SCN-31, T-SCN-12, R-SCN-37]
