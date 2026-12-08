@@ -495,6 +495,7 @@ items:
       - **the question**: once, after the first scan whose review corrected the total, a price, a name or a line (a category pick does not count), or after the 3rd saved scan if none needed a correction · *Share* shares that receipt and every later scan · *No thanks* or a swipe away → never asked again
       - **Settings** › *Privacy & legal* › *Share receipts for the scanner*: on opens the same text first · off deletes everything shared from that phone on the server
       - shared: the photos with card numbers, IBANs and loyalty numbers blacked out on the phone, the recognized text (those lines replaced), the scanner's reading and the saved result, app version, system, language · no account, user id or book data
+      - **in the background**: starts a moment after the main page is back · nothing waits for it, no message, no spinner · photos leave as JPEGs of at most 3000 px, a photo that will not fit 4 MB is left out
       - offline or failed → that receipt is not shared, nothing queued · switching off offline → erased at the next launch online
       - a receipt typed by hand is never shared · the review's *Upload photos* switch is Cloud backup and has nothing to do with it
     source: RECEIPT_SHARE §1–§4
