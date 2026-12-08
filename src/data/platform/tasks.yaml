@@ -637,6 +637,7 @@ items:
       - 5 people · a fresh install · Welcome → *Quick start* → first booking · a stopwatch
       - all ≤ 3 minutes → *In 3 Minuten startklar* may ship (D-PLAT-32)
       - same session as the hallway test (plan store-growth)
+      - by Dec 20 · where people hesitate → the Dec 27 onboarding fixes (roadmap, Gerald 2026-12-08)
   - id: T-PLAT-39
     title: "Reddit: ask for bank CSV header lines"
     owner: gerald

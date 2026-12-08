@@ -31,6 +31,15 @@
     - ref: saved-views
       why: Budget Book power users · Pro
 
+- id: dec27
+  title: Dec 27
+  goal: A smoother first run before the January traffic
+  items:
+    - ref: T-PLAT-38
+      why: Gerald 2026-12-08 · 5 timed first runs + the hallway test · by Dec 20 · they show what to fix
+    - ref: onboarding
+      why: fix what the test finds · remove steps, no helper dialogs (D-HOM-13) · before the Dec 26 launch price
+
 - id: jan
   title: Jan 2027
   goal: Regular prices · Jan 17
