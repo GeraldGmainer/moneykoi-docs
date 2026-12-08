@@ -470,3 +470,26 @@ items:
         repo: web
         name: every category in Biggest movers keeps its name
     related: [E-PLAT-35]
+  - id: E-ANL-45
+    group: Numbers
+    title: "Bookings a month: empty months in the average"
+    when: "Analytics › Habits › *How many bookings a month* · a book younger than the 12 months shown"
+    then: "the average counts from the first month with a booking · a quiet month after it still counts · fixed 2026-12-08 (iOS simulator round) · before, the empty months ahead of the book counted too: 362 bookings over 7 months read *30 a month*, now *52*"
+    status: fixed
+    risk: low
+    related: [E-ANL-34]
+    tests:
+      - file: test/features/analytics/transaction_count_series_test.dart
+        name: the average counts the months from the first booking on, an empty month after it still counts
+  - id: E-ANL-46
+    group: Numbers
+    title: "Card title wrapped beside a short badge"
+    when: "a card with a badge in its header · e.g. *Average spend per day* · *Right now*"
+    then: "the title takes the row the badge leaves · a badge stops at half the row · fixed 2026-12-08 (iOS simulator round) · before, title and badge got half each, so *Average spend per / day* broke onto two lines beside a short badge"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/card/card_header_test.dart
+        name: a short badge leaves the title the rest of the row
+      - file: test/shared/ui/card/card_header_test.dart
+        name: a long badge stops at half the row

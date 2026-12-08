@@ -504,3 +504,21 @@ items:
         repo: web
         name: tries again when the connection comes back
     related: [D-PLAT-42, E-PLAT-33]
+  - id: E-PLAT-38
+    group: Screen & layout
+    title: "Rows inset twice inside cards and sheets"
+    when: "iPhone 16e · a list inside a card or a bottom sheet"
+    then: |
+      - fixed 2026-12-08 (iOS simulator round) · the card or the sheet pads the rows, the row itself no more
+      - rows now in line with their own dividers and the card or sheet title: Accounts, Categories, *Edit category* (*Hide*, *Spent*, *Sub-categories*), Home *Top expenses* and *Upcoming*, Tips & features, *Opens first*, every option sheet (*Appearance*, reminders, *Start of week*, date format, currency, language, display unit, app-lock timeout)
+      - was: 8–16 pt further in on both sides than the title above them
+      - notes under or above a card (inbox, trash, export) sit on the card edge like section labels · was 12 pt off it
+      - Settings, its sub-pages and Tips scroll down to the home-indicator area · was a hard cut 16 pt above it, where the page padding sat around the list
+      - *Data management* lost a divider under its title (hidden *Sync problems* row) · split's *Add part* and the bulk *Tags* names line up with the rows above them · the Book filter count with the sheet
+      - onboarding › *Where does the money live?*: the *Starting balance* row starts with the account name, its icon centred under the account's disc · was 16 pt to the left
+    status: fixed
+    risk: low
+    related: [E-PLAT-04, R-PLAT-32]
+    tests:
+      - file: test/shared/ui/settings/modal_selection_test.dart
+        name: the row brings no side inset, so it lines up with its host title

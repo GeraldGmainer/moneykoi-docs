@@ -96,3 +96,16 @@ items:
     tests:
       - file: test/features/shopping_list/ui/widgets/shopping_detail_menu_test.dart
         name: a book without sync offers no reload from the server
+  - id: E-SHP-10
+    group: Items
+    title: "List screen: add bar, name column, steppers"
+    when: "a shopping list open on a phone"
+    then: |
+      - fixed 2026-12-08 (iOS simulator round)
+      - the *Add an item…* bar runs edge to edge in the page colour, so no seam above the home indicator · was a box inset 12 pt on each side
+      - a book without other members shows no empty avatar slot · names start at the row edge · was ~47 pt of blank space before every name
+      - the − buttons of *12*, *2×* and *1 gal* line up in one column
+      - the lists overview: rows in line with their dividers · was 16 pt further in
+      - the swipe hint has the group cards' edges · was 4 pt wider on each side
+    status: fixed
+    risk: low
