@@ -378,3 +378,15 @@ groups:
         text: "A file of one booking → the booking form → × → discard → the import's start again · no free import counted · a CSV with that row and a transfer → the overview, as before"
       - id: C-DATA-173
         text: "Web · drop a statement PDF on the import → the overview with its rows · a CSV of one new booking → the add page filled, no file, the address without the booking's values → *Save* → the same CSV again → *Already in the book*"
+  - id: account-import-ids
+    title: IBAN and card digits on the account
+    setup: "Pro · a checking account and a credit-card account · a DKB Giro CSV and a DKB Visa CSV from `moneykoi-imports`, renamed so the name carries no bank word · no saved format for either"
+    items:
+      - id: C-DATA-174
+        text: "Checking account → *IBAN* → one wrong digit → *Not a valid IBAN*, *Save* off · the right IBAN → *Save* → reopen: only *•••• 3000* · switch the type to *Cash* → no IBAN row"
+      - id: C-DATA-175
+        text: "*Choose file* → the Giro CSV → the overview names the checking account of C-DATA-174, nothing asked · the credit card → *Card number, last 4 digits* → paste the whole card number → only its last 4 stay → the Visa CSV → the card account, nothing asked (D-DATA-145)"
+      - id: C-DATA-176
+        text: "Free · the IBAN and card digits save, the hint says *with Pro* · the Giro CSV → *Which account is this file from?* as before"
+      - id: C-DATA-177
+        text: "Web · the same account's sheet shows *•••• 3000* and the card digits typed on the phone · empty the IBAN → *Save changes* → the phone's form shows no IBAN after a sync"

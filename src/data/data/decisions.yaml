@@ -397,6 +397,16 @@ items:
       - b) learn like any payee · next month every Amazon row arrives with the last category
       - **narrowed by D-DATA-75** (Gerald, 2026-11-23): still no learning per row · instead one question per marketplace and side, its answer kept as the book's default with Pro · built 2026-11-24 (R-DATA-116)
     related: [R-DATA-98, R-DATA-100, D-DATA-75, R-DATA-116]
+  - id: D-DATA-145
+    question: "Accounts · type the IBAN or the card number on the account, so the bank import finds it?"
+    status: decided
+    date: 2026-12-07
+    answer: |
+      - **IBAN: kept as a fingerprint, shown masked** (Gerald, 2026-12-07) · optional *IBAN* on the account form (not on cash), app and web · keyed hash + last 4 in the formats document the import already reads (D-BANK-11) · shown as *•••• 3000* · replaced or removed, never shown in full again
+      - **card: its last 4 digits only** · *Card number, last 4 digits* on credit cards · a statement that prints the number masked (*1234********5678*) names that account first · a whole card number is never stored (PCI DSS)
+      - **everyone may type them, only Pro imports use them** · Gerald: "for free users, it is just a optional input field"
+      - offered for the IBAN: in full on this phone only · in full and synced (store listing, data safety and privacy policy rewritten) · for the card: later, after a real card file · no card field
+    related: [D-DATA-45, D-DATA-76, R-DATA-144, R-DATA-114]
   - id: D-DATA-45
     question: "Bank import · remember an own account's IBAN from a row made a transfer?"
     status: decided

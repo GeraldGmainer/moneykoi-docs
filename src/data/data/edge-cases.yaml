@@ -2269,3 +2269,35 @@ items:
         repo: web
         name: "DKB's export in a dollar book: the amount column's euro sign is reported"
     related: [R-DATA-36, D-DATA-144, E-DATA-187]
+  - id: E-DATA-201
+    group: Bank import
+    title: An IBAN typed before signing in, into an account that already has saved formats
+    when: "a phone without an account saves an IBAN or card digits on an account, then signs in to an account whose saved bank formats exist already"
+    then: |
+      - the server's formats document wins: the phone's IBAN and card digits are gone after the sign-in · the form shows them empty · type them again
+      - the same holds for own IBANs the phone's imports learned (D-DATA-45)
+      - a fix needs a server change that merges `ownIbans` and `ownCards` on sign-in (open, D-DATA-145)
+    status: known-issue
+    risk: low
+    related: [R-DATA-144, D-DATA-145]
+  - id: E-DATA-202
+    group: Bank import
+    title: An older app build on a second device writes the formats
+    when: "a second phone on a build from before the account IBAN saves a bank format or learns an own IBAN"
+    then: |
+      - that build drops the card digits and the *typed* mark when it writes the formats document
+      - the account form then shows no IBAN and no card digits · the import still finds the account by that IBAN, as a learned one
+      - gone once every device runs the new build
+    status: known-issue
+    risk: low
+    related: [R-DATA-144]
+  - id: E-DATA-203
+    group: Bank import
+    title: A shared book · the IBAN one member typed
+    when: "two members of a shared book import into the same account"
+    then: |
+      - the IBAN and card digits are kept per person, as saved formats and learned IBANs are · the other member sees empty fields and types their own
+      - a file header's IBAN saved with a format names its account before one typed on the form
+    status: by-design
+    risk: low
+    related: [R-DATA-144, D-DATA-145]
