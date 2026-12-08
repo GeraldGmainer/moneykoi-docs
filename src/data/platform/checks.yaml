@@ -105,3 +105,8 @@ groups:
     items:
       - id: C-PLAT-040
         text: "Dev release build from main → one typeface on every screen: app bar titles, the bottom bar's labels, buttons, pills, tabs, the *Expenses · Income* switch of the import, text fields, chart tooltips (long-press a bar in Analytics) · nothing cut or wrapped that was whole before: Home quick tiles, a Budget Book row with a long category, the booking form, a Settings row with a value, the import's *Choose a category* pill beside the split icon · German and Japanese · text size 100 % and 130 % · the smallest phone · iPhone the same (D-PLAT-40)"
+  - id: uiscene
+    title: UIScene life cycle · 2026-12-08
+    items:
+      - id: C-PLAT-041
+        text: "iPhone on iOS 27, 2.4.0+48 from TestFlight (built with Xcode 27) → cold start → welcome screen, no crash · a `.moneykoi` file in Files → *Open with* Money Koi, app closed and app open → Backup & restore with the file each time · a balance widget tap → Home · *Export everything* → the save sheet opens · a reminder while the app is open shows as a banner · iPad the same launch (E-PLAT-39)"

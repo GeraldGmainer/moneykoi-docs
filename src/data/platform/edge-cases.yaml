@@ -528,3 +528,19 @@ items:
         name: rows and their dividers start with the title, not a row inset further in
       - file: test/shared/ui/common/list_section_test.dart
         name: off a card it starts with the rows on the page gutter
+  - id: E-PLAT-39
+    group: App start
+    title: "iOS 2.4.0+47 crashed on launch in App Review"
+    when: "iOS build made with Xcode 27 · any iPhone or iPad on iOS 27"
+    then: |
+      - fixed 2026-12-08 · the app runs on the UIScene life cycle · ships as 2.4.0+48 (T-PLAT-53)
+      - cause: build 47 was the first one made with Xcode 27 (installed 2026-12-06) · an app built with the iOS 27 SDK does not launch without UIScene · Apple's automated review: *The app crashed on launch* (2026-12-07)
+      - 2.2.0 in the store was built with Xcode 26.4 and runs on iOS 27 · build 46 too, but it never reached review
+      - the simulator did not show it: the debug build and iOS 18.5 launch either way
+      - not proven on iOS 27: no crash log from Apple, no iOS 27 device or simulator here · C-PLAT-041 on a phone is the proof
+    status: fixed
+    risk: high
+    related: [T-PLAT-53, D-PLAT-44]
+    tests:
+      - file: test/ios/ios_project_test.dart
+        name: the app runs on the UIScene life cycle and registers its plugins with the implicit engine

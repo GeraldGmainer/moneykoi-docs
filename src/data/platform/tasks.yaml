@@ -785,6 +785,19 @@ items:
       - D-ACC-7
       - R-ACC-67
       - T-PLAT-13
+  - id: T-PLAT-53
+    title: iOS 2.4.0+48 · build, test on a phone, submit · after the 12-07 launch-crash rejection
+    owner: gerald
+    detail: |
+      - the fix: branch `release/2.4.0-uiscene` (worktree `moneykoi-app.release-2.4.0-uiscene`) = `release/2.4.0` (+47, the font fix) + the UIScene life cycle + version 2.4.0+48 · the same fix is on `main` (E-PLAT-39)
+      - 1 · copy the real `.env.prod` and `ios/fastlane/.env` from `moneykoi-app.release-2.4.0` into the new worktree · it holds `.env.example` copies only, a build from them ships without keys
+      - 2 · `./publish.sh ios testflight` from the worktree · install 48 from TestFlight on the iPhone · C-PLAT-041
+      - 3 · passes → `./publish.sh ios promote 48` attaches build 48 to the 2.4.0 version and submits (D-PLAT-45 · needs T-PLAT-52's review account) · or pick build 48 in App Store Connect and *Resubmit to App Review*
+      - crashes on the phone → Settings › Privacy & Security › Analytics & Improvements › Analytics Data › `Runner-…` to the agent
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app.release-2.4.0-uiscene
+      ./publish.sh ios testflight
+    related: [E-PLAT-39, T-PLAT-52, D-PLAT-45]
   - id: T-PLAT-52
     title: App Review account into ios/fastlane/.env · before the next iOS promote
     owner: gerald
