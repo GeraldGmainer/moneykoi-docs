@@ -407,6 +407,7 @@ items:
       - **everyone may type them, only Pro imports use them** · Gerald: "for free users, it is just a optional input field"
       - offered for the IBAN: in full on this phone only · in full and synced (store listing, data safety and privacy policy rewritten) · for the card: later, after a real card file · no card field
       - **2026-12-08: learned IBANs on the form too** · the account's IBANs from imports (D-DATA-45, card bills included) listed masked and removable · offered: typed only · a read-only line
+      - **2026-12-08: a saved format's header IBAN as a read-only row** · changed with its format · offered: leave as is · removable from the form
       - **2026-12-08: the sign-in merge keeps them** · server migration merges own IBANs and card digits (E-DATA-201) · offered: leave as known issue · the app re-saves after the sign-in
     related: [D-DATA-45, D-DATA-76, R-DATA-144, R-DATA-114, E-DATA-201]
   - id: D-DATA-45
