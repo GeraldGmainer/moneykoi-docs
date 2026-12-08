@@ -261,3 +261,19 @@ items:
       - the bank words take only what a real export wrote (D-BANK-26) · the QA file was hand-made
       - drop a George CSV export into `moneykoi-imports/inbox/` · then an agent records it and adds the headers, app first, web with the shared files
     related: [D-DATA-135, D-BANK-26, R-DATA-76]
+  - id: T-DATA-26
+    title: Apply the migration that keeps own IBANs and card digits on sign-in
+    owner: gerald
+    detail: |
+      - `20261208120000_import_formats_own_entries.sql` · written 2026-12-08, **not applied** · one `CREATE OR REPLACE` of `internal.merge_import_formats`, safe to re-run
+      - fixes E-DATA-201: a phone's typed or learned IBANs and card digits survive a sign-in into an account with saved formats (D-DATA-145)
+      - checked on a throwaway Postgres: `supabase/tests/manual/import_formats_own_entries.sql` passes, and fails on the old function · never run against dev or prod
+      - no app or web change waits for it · never `db reset`
+    command: |
+      # 1 local
+      cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
+      supabase migration up
+      psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/tests/manual/import_formats_own_entries.sql   # NOTICE: all checks passed
+      # 2 prod: push main (CI runs db push), then
+      psql "$PROD_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/manual/import_formats_own_entries.sql
+    related: [E-DATA-201, D-DATA-145]

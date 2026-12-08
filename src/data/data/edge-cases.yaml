@@ -2276,7 +2276,7 @@ items:
     then: |
       - the server's formats document wins: the phone's IBAN and card digits are gone after the sign-in · the form shows them empty · type them again
       - the same holds for own IBANs the phone's imports learned (D-DATA-45)
-      - a fix needs a server change that merges `ownIbans` and `ownCards` on sign-in (open, D-DATA-145)
+      - fix written 2026-12-08: `20261208120000_import_formats_own_entries.sql` merges both, the server's entry winning per IBAN or card account · **not applied yet** (T-DATA-26) · until then as above
     status: known-issue
     risk: low
     related: [R-DATA-144, D-DATA-145]

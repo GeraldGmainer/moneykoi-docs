@@ -406,7 +406,9 @@ items:
       - **card: its last 4 digits only** · *Card number, last 4 digits* on credit cards · a statement that prints the number masked (*1234********5678*) names that account first · a whole card number is never stored (PCI DSS)
       - **everyone may type them, only Pro imports use them** · Gerald: "for free users, it is just a optional input field"
       - offered for the IBAN: in full on this phone only · in full and synced (store listing, data safety and privacy policy rewritten) · for the card: later, after a real card file · no card field
-    related: [D-DATA-45, D-DATA-76, R-DATA-144, R-DATA-114]
+      - **2026-12-08: learned IBANs on the form too** · the account's IBANs from imports (D-DATA-45, card bills included) listed masked and removable · offered: typed only · a read-only line
+      - **2026-12-08: the sign-in merge keeps them** · server migration merges own IBANs and card digits (E-DATA-201) · offered: leave as known issue · the app re-saves after the sign-in
+    related: [D-DATA-45, D-DATA-76, R-DATA-144, R-DATA-114, E-DATA-201]
   - id: D-DATA-45
     question: "Bank import · remember an own account's IBAN from a row made a transfer?"
     status: decided

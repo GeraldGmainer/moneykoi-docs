@@ -390,3 +390,5 @@ groups:
         text: "Free · the IBAN and card digits save, the hint says *with Pro* · the Giro CSV → *Which account is this file from?* as before"
       - id: C-DATA-177
         text: "Web · the same account's sheet shows *•••• 3000* and the card digits typed on the phone · empty the IBAN → *Save changes* → the phone's form shows no IBAN after a sync"
+      - id: C-DATA-178
+        text: "An account a CSV taught an IBAN (*Make it a transfer* to it) → its form lists *IBAN from an import* with the last 4 · × → *Save* → *Undo* → listed again · × → *Save* → the next import asks for that transfer again · web: the same list, × → *Save changes*"

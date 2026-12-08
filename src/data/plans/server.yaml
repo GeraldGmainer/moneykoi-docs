@@ -14,6 +14,7 @@ gerald:
   - ref: T-ACC-01
   - ref: T-DATA-04
   - ref: T-DATA-07
+  - ref: T-DATA-26
   - ref: T-ANL-01
   - ref: T-PRIV-01
   - ref: T-PRIV-06

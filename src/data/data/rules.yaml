@@ -2798,6 +2798,8 @@ items:
       - IBAN: checked (mod 97) · kept as a fingerprint + last 4, never in full · shown as *•••• 3000* · a new one replaces it · an emptied field removes it · what imports learned for the account stays
       - card: 4 digits · a pasted card number keeps its last 4 · never more of the number
       - a type change that hides a field removes what it held (checking → cash drops the IBAN)
+      - IBANs the import learned for the account (D-DATA-45) listed below, masked: *IBAN from an import*, *IBAN from a card bill* · on every type · × or a tap takes one off, gone with *Save* · *Undo* in the app puts it back · then the import asks for it again (2026-12-08)
+      - a saved format's header IBAN is not listed: it belongs to the format
       - **everyone may type them · only an import with Pro reads them** · the web always does: every web book is Cloud, which includes Pro
       - the import: the file's masked card number → that account, before the saved format (R-DATA-114) · the file's IBAN or a row's counterparty IBAN → that account, as a learned one (D-DATA-45)
       - per person: another member of a shared book does not see them
@@ -2817,4 +2819,11 @@ items:
       - file: src/app/(main)/accounts/components/account-form-sheet.test.tsx
         repo: web
         name: shows card digits on a credit card only, and keeps the last 4 of a pasted number
+      - file: test/features/account/ui/pages/account_save_page_test.dart
+        name: are listed masked; a tap takes one off, the save drops it, and undo puts it back
+      - file: test/features/data_import/use_cases/account_import_ids_use_case_test.dart
+        name: an IBAN an import learned or moved meanwhile is never touched
+      - file: src/app/(main)/accounts/components/account-form-sheet.test.tsx
+        repo: web
+        name: lists the IBANs imports learned, masked, on any type; one taken off is named in the save
     related: [R-DATA-114, D-DATA-145, R-LED-40]
