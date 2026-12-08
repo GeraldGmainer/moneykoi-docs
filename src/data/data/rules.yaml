@@ -718,7 +718,7 @@ items:
       - an imported due row is a **plain booking**, not tied to the payment
       - summary lines count **unticked** rows only · a ticked row leaves its line
       - a row for an account the import creates · never
-      - web: the same since 2026-11-12, category and summary since 2026-11-13 · due after today: **not yet**, still ticked
+      - web: the same since 2026-11-12, category and summary since 2026-11-13, due after today since 2026-12-08
     source: BOOKING_IMPORT §9c, IMPORT_WEB §4
     tests:
       - file: test/features/data_import/domain/import_recurring_test.dart
@@ -731,6 +731,9 @@ items:
         name: starts unticked in the recurring group and names the day the payment books it
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: a due date today or earlier keeps the tick; so does a paused payment
+      - file: src/app/(main)/bookings/import/lib/recurring.test.ts
+        repo: web
+        name: starts unticked in the recurring group and names the day the payment books it
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: 'two payments of a similar amount on one day: the row goes to the one it names'
       - file: test/features/data_import/domain/import_recurring_test.dart

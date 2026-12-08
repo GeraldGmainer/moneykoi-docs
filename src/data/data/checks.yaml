@@ -400,5 +400,7 @@ groups:
     items:
       - id: C-DATA-180
         text: "A recurring income due in 1–7 days · a CSV with that amount a few days before → *View bookings* → *Already in the book* → the row unticked under the recurring header, *Recurring payment books it on* the due day · a paused payment → ticked, *not booked yet*"
+      - id: C-DATA-182
+        text: "The Bank Direkt CSV in English → rows named *MCDONALDS 35*, *FA Österreich*, the own name · no *Payment reference* or *Client:* titles · web: the same file, the same names"
       - id: C-DATA-181
         text: "A CSV with two own transfers out, no payee column → *Which account did the money go to?* · *2 bookings* · both bank texts in full · 4 such rows → 3 shown, *Show 1 more*"

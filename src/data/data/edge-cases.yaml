@@ -2309,10 +2309,27 @@ items:
       - was: ticked, *Recurring payment, not booked yet* → imported · the payment booked it again on the 9th
       - now: **unticked** · *Recurring payment books it on {date}* · the payment books it on its day
       - ticked by hand → imported, and the payment still books it: twice
-      - app only · web: still ticked
+      - app and web alike
     status: fixed
     risk: medium
     tests:
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: starts unticked in the recurring group and names the day the payment books it
     related: [R-DATA-102]
+  - id: E-DATA-205
+    group: Bank import
+    title: Mein ELBA export in English
+    when: "ELBA set to English · *Recipient:*, *Client:*, *Payment reference:*, *Purpose of use:*"
+    then: |
+      - was: the whole text was the name · titles like *Payment reference*, *Client: FA*
+      - now: read like the German labels · counterparty, reference, IBAN · a card's merchant
+      - *Client IBAN* / *Client BIC*: inferred, not yet seen in a file
+      - a card row's tail after the time: unknown · check a real export
+      - earlier imports still match: the key hashes the raw text
+      - app and web alike
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/data_import/fixtures/bank_fixtures_test.dart
+        name: 'the English labels read like the German ones: counterparty, reference, IBAN, a card payment its merchant'
+    related: [R-DATA-105]
