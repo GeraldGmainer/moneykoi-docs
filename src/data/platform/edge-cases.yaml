@@ -512,8 +512,10 @@ items:
       - fixed 2026-12-08 (iOS simulator round) · the card or the sheet pads the rows, the row itself no more
       - rows now in line with their own dividers and the card or sheet title: Accounts, Categories, *Edit category* (*Hide*, *Spent*, *Sub-categories*), Home *Top expenses* and *Upcoming*, Tips & features, *Opens first*, every option sheet (*Appearance*, reminders, *Start of week*, date format, currency, language, display unit, app-lock timeout)
       - was: 8–16 pt further in on both sides than the title above them
-      - notes under or above a card (inbox, trash, export) sit on the card edge like section labels · was 12 pt off it
-      - Settings, its sub-pages and Tips scroll down to the home-indicator area · was a hard cut 16 pt above it, where the page padding sat around the list
+      - notes under or above a card (inbox, trash, export, *Erase book data*, *Export everything*, sync problems) sit on the card edge like section labels · was 12 pt off it
+      - every list page and form scrolls down to the home-indicator area (Settings and its sub-pages, Tips, Accounts, Trash, Notifications, plans, Profile, Feedback, *Edit category*, *Edit account*, recurring payments, balance checks, category activity, import formats and payees, …) · was a hard cut 16 pt above it, where the page padding sat around the list
+      - record sheets (*Add money*, *Add payment*, a split's *Part*, a price, a transfer, an import row): rows and dividers start with the sheet title and *Save* · were 16 pt further in
+      - section labels outside a card (Search, onboarding *Categories*) start with the rows below them; Profile's *Language* and *Security & data* sit on the card edge · were 4 pt off
       - *Data management* lost a divider under its title (hidden *Sync problems* row) · split's *Add part* and the bulk *Tags* names line up with the rows above them · the Book filter count with the sheet
       - onboarding › *Where does the money live?*: the *Starting balance* row starts with the account name, its icon centred under the account's disc · was 16 pt to the left
     status: fixed
@@ -522,3 +524,7 @@ items:
     tests:
       - file: test/shared/ui/settings/modal_selection_test.dart
         name: the row brings no side inset, so it lines up with its host title
+      - file: test/shared/ui/form/form_sheet_scaffold_test.dart
+        name: rows and their dividers start with the title, not a row inset further in
+      - file: test/shared/ui/common/list_section_test.dart
+        name: off a card it starts with the rows on the page gutter
