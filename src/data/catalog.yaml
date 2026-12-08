@@ -413,7 +413,7 @@
   status: planned
   web: app-only
   docs: scanner
-  note: opt-in, off by default · blacked out on the phone · switch off deletes them (D-SCN-31, T-SCN-13)
+  note: built on main 2026-12-08 · opt-in, off by default · asked once after a corrected scan · blacked out on the phone · switch off deletes them (R-SCN-37, D-SCN-31) · ships once T-SCN-12 is done
 
 # Data in & out
 - id: csv-import

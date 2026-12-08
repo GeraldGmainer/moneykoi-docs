@@ -111,7 +111,12 @@ items:
   - id: T-SCN-12
     title: Before the first shared receipt is read
     owner: gerald
+    command: |
+      cd moneykoi-supabase
+      supabase db push                              # 20261208150000_receipt_share.sql
+      supabase functions deploy receipt-share
     detail: |
+      - server first: the migration + the `receipt-share` function (command) · before the app release, else every share answers 404 and is dropped
       - Anthropic API key or Team plan · commercial terms carry the DPA + SCC (Anthropic Ireland, Limited) · inputs not used for training
       - read the site's S-30 legal draft (privacy §4, terms §8) · push it with or before the app release
       - Play Console *Data safety* + App Store *App Privacy*: Photos and Purchases → add the new purpose
@@ -120,7 +125,12 @@ items:
   - id: T-SCN-13
     title: Opt-in receipt sharing for scanner development
     owner: ai
+    status: done
     detail: |
+      - **built 2026-12-08**: app `lib/features/receipt_share/` (contract `RECEIPT_SHARE_AI_CONTEXT.md`) · supabase `receipt-share` function + `20261208150000_receipt_share.sql` · rule R-SCN-37, checks C-SCN-047–049
+      - changed from the plan: the receipt the app asks about is shared too after a yes · no device model (no device-info package) → system + language · the site's privacy text says the same
+      - not built: the corpus side (a git-ignored inbox for shared photos) · the developer's script to fetch shares
+      - as planned on 2026-12-07:
       - the site's privacy §4 promises exactly this · a different build → change the text first (D-SCN-31)
       - switch in Settings › Privacy & legal, off by default · one neutral ask, e.g. after the first misread · consent text: 14+, health purchases, Anthropic named · nothing locked behind it
       - sent: photo + recognized text + scanner result with the review's corrections + app version + device model · no account, user ID, email or other book data · a random per-installation share ID

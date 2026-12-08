@@ -96,3 +96,12 @@ groups:
         text: "The hints, checked 2026-11-18 on the Nothing 3a: frame red and three taps when too fast · orange *Slower* · no text on a normal scan · open after the last changes: *Slower* gone with the next normal reading · arrow on to the end before any yellow mark · *Keep going up to the store name* on a scan from the foot · the discount note in the review"
       - id: C-SCN-046
         text: "McDonald's receipt (QR under the store name) · start on that QR → shop *McDonald's* and the date at once, hint to go down to the total · on to *INNEN TOTAL* and hold still → ends, one *Dining* booking at the printed total · a McDonald's QR that carries amounts ends the scan on the QR alone · BILLA with its joe club survey QR in view: rows keep ticking, no pause, online and in flight mode alike (E-SCN-87, D-SCN-30)"
+  - id: share
+    title: Receipt sharing (opt-in)
+    items:
+      - id: C-SCN-047
+        text: "Fresh install, sharing never answered · scan a receipt, correct its total or an item, Save → on the main page the sheet *Share receipts to improve the scanner* with *From this receipt on…*, the whole text naming Claude by Anthropic, *No thanks* and *Share* the same size · no review card in that launch · *No thanks* → a later corrected scan never asks again (R-SCN-37)"
+      - id: C-SCN-048
+        text: "Sharing on · scan a card-paid receipt with the masked card number and a loyalty number in view → in Supabase, `receipt_share` has one row under the phone's share id, its photo in `receipt-shares` shows black bars over both numbers, items and amounts readable · the same in flight mode → nothing arrives, nothing later either (R-SCN-37)"
+      - id: C-SCN-049
+        text: "Privacy & legal › *Share receipts for the scanner* off → the rows and photos of that share id are gone from Supabase · off in flight mode → gone after the next launch online · on again → a new share id (R-SCN-37)"
