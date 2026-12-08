@@ -712,11 +712,13 @@ items:
       - match: same side · same account first, then a booking the payment made on **any other account** (since 2026-12-06, D-BANK-48; a transfer, a file row booked as a transfer (since 2026-12-07, E-DATA-195) and a due date stay with their own account) · amount **±1 %** · date **±7 days** for a payment once a month or less often, **±3 days** for anything more frequent (since 2026-11-29, D-DATA-97; was ±3 for all) · the text only breaks a tie
       - the payment **booked it already** → *Recurring payment, already booked* · unticked · in a closed group of its own since 2026-11-15 (D-DATA-53), before: main list · own summary line, *already in this book from recurring payments*
       - **due but not booked** (set up later, paused, booking deleted) → stays **ticked** · grey *Recurring payment, not booked yet*
+      - **due after today**, payment active → **unticked** · in the recurring group · *Recurring payment books it on {date}* (2026-12-08, E-DATA-204)
+      - due today or paused → ticked as before · the server books today's within the hour
       - the row takes the **payment's category** · a recurring transfer makes it a transfer · a file category, a learned payee, a pick or an edit wins · never learned as a payee rule
       - an imported due row is a **plain booking**, not tied to the payment
       - summary lines count **unticked** rows only · a ticked row leaves its line
       - a row for an account the import creates · never
-      - web: the same since 2026-11-12, category and summary since 2026-11-13
+      - web: the same since 2026-11-12, category and summary since 2026-11-13 · due after today: **not yet**, still ticked
     source: BOOKING_IMPORT §9c, IMPORT_WEB §4
     tests:
       - file: test/features/data_import/domain/import_recurring_test.dart
@@ -725,6 +727,10 @@ items:
         name: an amount 1 % off still matches, more than 1 % does not
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: keeps the tick and says recurring
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: starts unticked in the recurring group and names the day the payment books it
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: a due date today or earlier keeps the tick; so does a paused payment
       - file: test/features/data_import/domain/import_recurring_test.dart
         name: 'two payments of a similar amount on one day: the row goes to the one it names'
       - file: test/features/data_import/domain/import_recurring_test.dart
@@ -1403,7 +1409,10 @@ items:
       - **a credit card's bill is never a transfer** (D-DATA-88, Gerald 2026-11-26) · *Kreditkartenabrechnung*, *Kartenabrechnung*, *Visa-Abrechnung*, *Mastercard-Abrechnung*, *Credit card statement* … · an ordinary row on the triage list, to sort or to split (R-DATA-99) · its line offers the chip *Transfer to {card}* since 2026-11-30 (D-DATA-108, R-DATA-123) · also when the other side is the own name or its IBAN an own account's · no guess and no learned payee: what the card paid for changes every month · was until 2026-11-26: a transfer to the book's only credit card account
       - a book that keeps the card as an account: *Make it a transfer* in the row editor **once** · remembered per book since 2026-11-27 (D-DATA-93): the next bills with that IBAN arrive as transfers to that account, nothing asked · *Not a transfer* on such a bill forgets it · only a bill teaches this, never the card's own file or another row to the card · a bill without an IBAN in the file stays by hand · app + web, the phone and the browser read the same remembered entry · was: by hand per bill, 12 a year
       - one **question** per counterparty account: own transfers by its IBAN, else by the person, **both directions in one** (F8) · cash per direction · cash → the book's only cash account is answered without a question
-      - *Which account is this?* · *{n} bookings with {name} ··{last4}* · two of its rows · the book's accounts, never the file's own · their order and *Likely* → R-DATA-115 · *New account* (R-DATA-115) · *Not a transfer*, hint *Sorted as an expense or income* → the rows stay expenses or income on the file's account and go back to the payees (R-DATA-103)
+      - headline by direction (2026-12-08): money out → *Which account did the money go to?* · money in → *… come from?* · both → *Which account is this?*
+      - *{n} bookings with {name} ··{last4}* · no payee and no IBAN → only *{n} bookings*: the name was the whole bank text
+      - its rows in a card · **whole bank text**, never cut · 3 shown, *Show {n} more*
+      - then the book's accounts, never the file's own · their order and *Likely* → R-DATA-115 · *New account* (R-DATA-115) · *Not a transfer*, hint *Sorted as an expense or income* → the rows stay expenses or income on the file's account and go back to the payees (R-DATA-103)
       - a row still without its account stays out · it is never booked as an expense by a guess · the rest choice never takes it
       - the overview lists each such line under *Open*: *{name} ··4050* · *{n} bookings* · *Choose an account* → the question's list (D-DATA-112, 2026-11-30)
       - under *Import {n} now*: *{n} transfers without an account aren't imported* while any waits · was: left out without a word
@@ -1413,6 +1422,8 @@ items:
       - app: Pro (bank import) · web: always · the words are one shared list
     source: BOOKING_IMPORT §8c, IMPORT_WEB §4.24, §5
     tests:
+      - file: test/features/data_import/ui/booking_import_page_test.dart
+        name: money in asks where it came from; a line without a payee is counted, and every booking shows its whole text
       - file: test/features/data_import/domain/import_transfer_lines_test.dart
         name: 'each shared case: own, cash or none, and a card bill is never a transfer'
       - file: test/features/data_import/domain/import_transfer_lines_test.dart

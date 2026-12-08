@@ -394,3 +394,11 @@ groups:
         text: "An account a DKB Giro CSV with a saved format found → its form shows *IBAN from a saved import format*, *•••• 4050*, the format's name below · tap → *Saved import formats* · web: the same row, a click opens the formats"
       - id: C-DATA-178
         text: "An account a CSV taught an IBAN (*Make it a transfer* to it) → its form lists *IBAN from an import* with the last 4 · × → *Save* → *Undo* → listed again · × → *Save* → the next import asks for that transfer again · web: the same list, × → *Save changes*"
+  - id: import-round-2026-12-08
+    title: Import round · phone · 2026-12-08
+    setup: "Pro · a bank CSV of the own bank · a recurring income in the book"
+    items:
+      - id: C-DATA-180
+        text: "A recurring income due in 1–7 days · a CSV with that amount a few days before → *View bookings* → *Already in the book* → the row unticked under the recurring header, *Recurring payment books it on* the due day · a paused payment → ticked, *not booked yet*"
+      - id: C-DATA-181
+        text: "A CSV with two own transfers out, no payee column → *Which account did the money go to?* · *2 bookings* · both bank texts in full · 4 such rows → 3 shown, *Show 1 more*"

@@ -2301,3 +2301,18 @@ items:
     status: by-design
     risk: low
     related: [R-DATA-144, D-DATA-145]
+  - id: E-DATA-204
+    group: Bank import
+    title: Bank paid before the recurring payment's day
+    when: "bank row on the 7th · recurring payment due the 9th · imported the 8th"
+    then: |
+      - was: ticked, *Recurring payment, not booked yet* → imported · the payment booked it again on the 9th
+      - now: **unticked** · *Recurring payment books it on {date}* · the payment books it on its day
+      - ticked by hand → imported, and the payment still books it: twice
+      - app only · web: still ticked
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/features/data_import/domain/import_recurring_test.dart
+        name: starts unticked in the recurring group and names the day the payment books it
+    related: [R-DATA-102]
