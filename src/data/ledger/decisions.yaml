@@ -130,6 +130,7 @@ items:
       - **guess when the text is done** (Gerald, 2026-12-09) · new bookings only · same guess as quick booking
       - only while no category was picked by hand · a saved guess teaches nothing · edits never re-guess
       - also weighed: learned texts only · keep the opening guess alone · built 2026-12-09 · E-LED-43
+      - the picker opens before the text → answers text-first only · **kept as built** (Gerald, 2026-12-09)
     related: [R-LED-54, E-LED-43, E-LED-44]
   - id: D-LED-20
     question: Shopping list · use the learned categories for a new item?
