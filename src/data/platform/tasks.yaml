@@ -786,6 +786,19 @@ items:
       - D-ACC-7
       - R-ACC-67
       - T-PLAT-13
+  - id: T-PLAT-54
+    title: Ship the feature-flag removal · admin first, then the table drop
+    owner: gerald
+    detail: |
+      - why: no client ever read `feature_flags` · app, web and edge functions never query it · the `maintenance_mode` kill switch changed nothing
+      - the remote lever that works: the minimum-version floor (admin › App versions)
+      - 1 · push `moneykoi-admin` `main` → Vercel drops the *Feature flags* page
+      - 2 · push `moneykoi-supabase` `develop` (dev), then `main` (prod, CI runs `db push`) · `20261209120000_drop_feature_flags.sql`
+      - order matters little: an admin still on the old page only shows an error
+      - old `flag.*` rows stay in the audit log
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-admin && git push
+      cd ../moneykoi-supabase && git push origin develop
   - id: T-PLAT-53
     title: iOS 2.4.0+48 · build, test on a phone, submit · after the 12-07 launch-crash rejection
     owner: gerald

@@ -87,7 +87,8 @@
     - {repo: supabase, file: supabase/migrations/20251017000006_sync.sql}
     - {repo: supabase, file: supabase/migrations/20261015140000_changelog_app_and_web.sql}
     - {repo: supabase, file: supabase/migrations/20261013200000_usage_stats.sql}
-  checked: 2026-10-17
+    - {repo: supabase, file: supabase/migrations/20261209120000_drop_feature_flags.sql}
+  checked: 2026-12-09
 
 # Offline-first — shown in this order on /offline/how-it-works/
 - id: offline-overview
