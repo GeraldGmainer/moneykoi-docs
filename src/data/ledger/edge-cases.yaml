@@ -401,3 +401,30 @@ items:
       - file: test/shared/categorization/everyday_words_test.dart
         name: German gas is no guess in a starter book, never fuel or a utilities sibling
     related: [R-LED-52, R-LED-53, D-LED-16]
+  - id: E-LED-41
+    group: Learned categories
+    title: Old scanner pick, category renamed
+    when: scanner pick from 2.4.0 · its category renamed later
+    then: |
+      - fixed 2026-12-09 · the update ties the pick to its category → follows the rename
+      - same name in two books → stays a name · *Not in this book* after a rename
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: once tied it follows a rename, where a name alone would be orphaned
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: the same name in two books stays a name
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: 'the text is listed in word case: the old pref kept only capitals'
+    related: [D-LED-17, R-LED-51]
+  - id: E-LED-42
+    group: Learned categories
+    title: "*Forget*, same guess again"
+    when: text forgotten · an earlier booking carries the same text
+    then: |
+      - that booking still suggests its category · the dialog says so
+      - wrong pick → change the row's category instead
+    status: by-design
+    risk: low
+    related: [D-LED-18, R-LED-50]

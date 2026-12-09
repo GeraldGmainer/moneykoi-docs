@@ -374,7 +374,7 @@ items:
       - claim → the phone's picks move to the account · the account's pick wins a clash
       - deleted book → picks stay · *Delete account*, *Delete all data* → gone
       - `.moneykoi` file: the book's picks travel · the phone's own pick wins
-      - update: the scanner's old picks move in, to the first profile opened
+      - update: the scanner's old picks move in, tied to their category
     source: CATEGORIZATION §3 · BACKUP §4g · OFFLINE_TIER §9
     tests:
       - file: test/core/offline_first/claim/local_book_retenanter_test.dart

@@ -50,7 +50,7 @@ groups:
       - id: C-LED-022
         text: "Second book of the account: learned text → same-named category · none there → guess as before, list says *Not in this book*"
       - id: C-LED-023
-        text: "Update over a phone with scanner picks: they show under *Learned categories* · the scanner still uses them"
+        text: "Update over a phone with scanner picks: listed under *Learned categories* · scanner uses them · rename the category → the pick follows"
       - id: C-LED-024
         text: "Bank import: a row whose whole text was hand-picked arrives with that category · Amazon rows stay open"
       - id: C-LED-025

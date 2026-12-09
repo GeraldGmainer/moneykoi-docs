@@ -15,8 +15,8 @@ gerald:
   - text: "Re-test B2, B3, B6 · fixed 2026-10-28, never re-tested (`2026-10-19_offline_tier_device_test.md:104`)"
   - text: "Lost session · *Sign back in* after a delete · delete next to another account's books"
   - text: "C-ACC-003 still says \"delete category → rule paused\"?"
-  - text: "Learned categories on a phone · C-LED-017 to C-LED-025 · database v33"
-  - text: "Category guessing by language · C-LED-026, C-LED-028, C-LED-029 · web after its deploy · C-LED-027"
+  - text: "Learned categories on a phone · C-LED-017 to C-LED-025 · database v33 · emulator ✅ 2026-12-09, not C-LED-021 + C-LED-022 (need an account)"
+  - text: "Category guessing by language · C-LED-026, C-LED-028, C-LED-029 · emulator ✅ 2026-12-09 · web after its deploy · C-LED-027"
   - section: "Decide"
   - text: "*Erdgas*, *gas bill*, German *Gas* land on *Strom* or *Internet & Telephone* · where should they go? (D-LED-16)"
     done: 2026-12-09

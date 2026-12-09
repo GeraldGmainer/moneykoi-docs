@@ -104,3 +104,21 @@ items:
       - *Erdgas*, *gas bill*, *Müllabfuhr*, *GIS*, German *Gas* · before: *Strom* or *Internet & Telephone*, saved without a marker
       - app + web · built 2026-12-09 · R-LED-53
     related: [E-LED-40, R-LED-52, R-LED-53]
+  - id: D-LED-17
+    question: Scanner picks from before the update · what happens to them?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **tied to their category** (Gerald, 2026-12-09) · when one category on the phone has the name, in the open book
+      - then a rename no longer orphans them · listed in normal case, not capitals
+      - same name in two books → stays a name · built 2026-12-09 · E-LED-41
+    related: [E-LED-41, R-LED-51]
+  - id: D-LED-18
+    question: "*Forget* removes the pick, the guess stays the same · change?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **say it in the dialog** (Gerald, 2026-12-09) · behaviour stays
+      - an earlier booking with the text still suggests its category · both confirm dialogs name that
+      - wrong pick → change the row's category · built 2026-12-09 · E-LED-42
+    related: [E-LED-42, R-LED-50]
