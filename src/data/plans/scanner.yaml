@@ -1,6 +1,6 @@
 # Sources: SCANNER_ACCURACY_PLAN.md §0, §7, §9, §13, moneykoi-receipts/OPEN_QUESTIONS.md:11-44 + README.md:175-223, scanner/tasks.yaml.
 title: "Scanner accuracy"
-goal: "80 % book-ready on stills: met · hover reads long receipts on a phone (debug build) · left: release build, iPhone, a fast pass"
+goal: "80 % book-ready on stills: 83 %, every chain at 75 % but TEDi (73 %) · hover reads long receipts on a phone (debug build) · left: release build, iPhone, a fast pass"
 gerald:
   - ref: T-SCN-12
     note: "before the first shared receipt is read · D-SCN-31"
@@ -8,13 +8,18 @@ gerald:
     note: "HOFER + PENNY still at zero"
   - ref: T-SCN-01
   - section: "Corpus questions"
-  - text: "Coffee and tea: Groceries or Water & Drink"
+  - text: "Coffee and tea: Groceries or Water & Drink → Water & Drink · D-SCN-34"
+    done: 2026-12-09
   - text: "`Benjamin Blümchen` line: keep Groceries or name a category"
   - text: "Refund bigger than the biggest line: option a, b or c · c assumed"
-  - text: "Single route: category from parsed items (JET) or from the venue"
+  - text: "Single route: category from parsed items (JET) or from the venue → the largest article at a drugstore or petrol station · D-SCN-33"
+    done: 2026-12-09
   - text: "Keep or drop the insurance + postage receipts"
-  - text: "Basket discount: divide by the printed SUMME · yes assumed"
-  - text: "Identify `SI FLASCHE 0` · `SPAR SCHOKOSTUECKE` · `MILKA DONUT`"
+  - text: "Basket discount: divide by the printed SUMME → yes · D-SCN-35"
+    done: 2026-12-09
+  - text: "Identify `SI FLASCHE 0`"
+  - text: "`SPAR SCHOKOSTUECKE` → baking, Groceries · `MILKA DONUT` 4-pack → Snacks · chocolate raisins → Snacks · TEDi `Loopy` → Leisure · an attraction → one Leisure line"
+    done: 2026-12-09
   - text: "`inbox/duplicates`: bin or keep"
   - section: "Capture rework (hover scanner)"
   - ref: T-SCN-04

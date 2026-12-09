@@ -312,3 +312,30 @@ items:
       - why: none of the 3 Müller receipts in the corpus is mainly beauty, and a Coca-Cola alone at a petrol station is a drink · the corpus books the product since 2026-09-26
       - also weighed: Müller read item by item like OBI (more lines to review) · keep the shop's category
     related: [R-SCN-04]
+  - id: D-SCN-34
+    question: "Coffee and tea: Groceries or Water & Drink?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **Water & Drink** (Gerald, as he said in September): beans, ground coffee, capsules, pads, tea bags · *Water & Drink* is everything you drink but alcohol and milk
+      - stays elsewhere: coffee cream (*Groceries*), coffee filters and tea lights (*Essentials*), a teaspoon or tea strainer (*Household*), a coffee at a café (*Dining*)
+      - also weighed: keep *Groceries*, as the pantry · only ready-to-drink coffee and tea to *Water & Drink*
+    related: [R-SCN-04]
+  - id: D-SCN-35
+    question: "A basket discount: spread over the items read, or over the printed sum?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **over the printed sum before the discount** (Gerald): each item read takes exactly the share it has on the paper · an item the reader missed keeps its share instead of pushing a cent or two onto every other one
+      - before: spread over the items read, so the items always added up to the total but every price was off when one was missing
+      - also weighed: the printed percent off each item (rounding leaves a cent over, and a fixed-amount discount needs the old rule anyway)
+    related: [R-SCN-36]
+  - id: D-SCN-36
+    question: "A price read wrong beside its printed count: repair it from count × unit price?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **only when the receipt then adds up** (Gerald): count × unit price is one more repair the total check may take · never when another repair fits too
+      - why: a unit price can be the misread figure as well · the printed total decides which of the two is right
+      - also weighed: always trust count × unit price · leave the price as read
+    related: [E-SCN-91]

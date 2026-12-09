@@ -985,3 +985,26 @@ items:
         name: header misreads resolve to the canonical merchant
       - file: test/features/receipt/domain/services/receipt_data_extractor_test.dart
         name: a long total label two letters off is still the label (avanti_20261024_A)
+  - id: E-SCN-91
+    group: Reading
+    title: A price read wrong beside its printed count
+    when: "LIDL · a count and a unit price on the item's row (*… x 2*) · the price beside it read with one digit wrong"
+    then: "**count × unit price** when that makes the receipt add up to its total · the line is marked as repaired in the review · fixed 2026-12-09 · before, the total check found no repair and the review showed a mismatch"
+    status: fixed
+    risk: low
+    related: [D-SCN-36]
+    tests:
+      - file: test/features/receipt/domain/services/receipt_reconciler_test.dart
+        name: a printed count x unit repairs its line only when the receipt then adds up (lidl_20261001_A)
+      - file: test/features/receipt/domain/parsers/quantity_reader_test.dart
+        name: a printed count that does not explain the price read says how far off it is (lidl_20261001_A)
+  - id: E-SCN-92
+    group: Reading
+    title: A tax sum whose % was not read
+    when: "Müller · *ZU BEZAHLEN* with the total · lower down the tax block's *Summe 20%\\** read as *Summe 20\\**"
+    then: "the total stays the *ZU BEZAHLEN* figure · fixed 2026-12-09 · before, the tax amount became the total on a photo"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/receipt/domain/services/receipt_data_extractor_test.dart
+        name: a per-rate tax sum whose % was not read is still no total (mueller_20261013_A)
