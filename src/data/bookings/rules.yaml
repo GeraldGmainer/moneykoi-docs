@@ -112,6 +112,8 @@ items:
         name: a tap on the guess keeps the text and opens the picker to change the category
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: someone who writes no descriptions gets only the category picker, and saving counts the booking
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the description row shows the guess too; a tap on it opens the category picker from the card
       - file: test/features/booking/service/description_prompt_service_test.dart
         name: a describer who skips a few coffees in a row keeps the sheet
       - file: test/features/booking/service/description_prompt_service_test.dart
