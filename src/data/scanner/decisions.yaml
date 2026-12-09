@@ -304,10 +304,11 @@ items:
     related: [D-SCN-31, T-SCN-12, R-SCN-37]
   - id: D-SCN-33
     question: "Müller and other one-line shops: the shop's category or the basket's?"
-    status: open
+    status: decided
     date: 2026-12-09
     answer: |
-      - today: a Müller receipt is one **Beauty** line, whatever was bought
-      - none of the 3 Müller receipts in the corpus is mainly beauty · the truth files book the larger product's category (decided 2026-09-26: the product, not the venue), so all 3 fail on the category
-      - options: the one-line route reads the items and books the largest one's category · Müller read item by item like OBI · keep Beauty
+      - **one line, the largest article's category** (Gerald) · at a drugstore (dm, BIPA, Rossmann, Müller) or a petrol station · no article read, or that one without a category → the shop's category (*Beauty*, *Transport*)
+      - a Baumarkt, IKEA or pharmacy still books the shop (*Household*, *Health*), as the category rubric says for the whole receipt there
+      - why: none of the 3 Müller receipts in the corpus is mainly beauty, and a Coca-Cola alone at a petrol station is a drink · the corpus books the product since 2026-09-26
+      - also weighed: Müller read item by item like OBI (more lines to review) · keep the shop's category
     related: [R-SCN-04]
