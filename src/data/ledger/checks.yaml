@@ -56,6 +56,10 @@ groups:
       - id: C-LED-025
         text: "*Learned categories* in light + dark, en / de / ja: rows, empty page, both confirm dialogs read right"
       - id: C-LED-026
-        text: "App in English → quick booking *gas 40* → *Fuel* · app in German → *Gas 40* → not *Tanken* · English app + German receipt → lines still get categories"
+        text: "Quick booking *gas 40* · app in English → *Fuel* · app in German → no category guessed"
       - id: C-LED-027
         text: "Web, after its deploy · quick entry *bus 2* → *Public Transit* · *coffee 3* → *Water & Drink* · *price list* → no guess"
+      - id: C-LED-028
+        text: "Quick booking *Erdgas 60* in a starter book → no category guessed · pick one, save → *Erdgas 70* → the picked one"
+      - id: C-LED-029
+        text: "App in English · scan a German receipt → lines get categories as before"

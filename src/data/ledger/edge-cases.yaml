@@ -391,11 +391,13 @@ items:
     title: "*Gas* in a German app"
     when: German app · or Japanese app on a German phone · *Gas 80*
     then: |
-      - the energy bill, not *Tanken* · no gas starter category → *Strom*
-      - English starter book → *Internet & Telephone* · open, D-LED-16 · web: always fuel
-    status: known-issue
+      - the energy bill, not *Tanken* · starter book → **no guess**, picked by hand
+      - book with *Nebenkosten* or *Gas* → that one · web: always fuel
+    status: by-design
     risk: low
     tests:
       - file: test/shared/categorization/everyday_words_test.dart
         name: gas is fuel in English, the energy bill in German
-    related: [R-LED-52, D-LED-16]
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: German gas is no guess in a starter book, never fuel or a utilities sibling
+    related: [R-LED-52, R-LED-53, D-LED-16]

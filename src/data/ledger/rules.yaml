@@ -413,3 +413,22 @@ items:
       - file: test/shared/categorization/everyday_words_test.dart
         name: every other prompt answers the same in a German app
     related: [R-LED-46, R-BKG-14, R-SCN-10]
+  - id: R-LED-53
+    group: Built-in words
+    title: Utilities words without a starter category
+    text: |
+      - *Erdgas*, *gas bill*, *Müllabfuhr*, German *Gas* → **no guess**
+      - book has *Nebenkosten*, *Gas*, *Heizung* → that category
+      - picked by hand once → remembered
+      - *Strom* and *Internet* words keep their own category
+    source: CATEGORIZATION §4 · D-LED-16
+    tests:
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: 'starter book: no guess, never Electricity or Internet & Telephone'
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: 'book with a utilities category of its own: that one answers'
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: 'starter book: electricity and internet words keep their own category'
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: German gas is no guess in a starter book, never fuel or a utilities sibling
+    related: [R-LED-52, R-LED-46, R-BKG-14]
