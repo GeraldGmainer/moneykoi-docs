@@ -63,3 +63,7 @@ groups:
         text: "Quick booking *Erdgas 60* in a starter book → no category guessed · pick one, save → *Erdgas 70* → the picked one"
       - id: C-LED-029
         text: "App in English · scan a German receipt → lines get categories as before"
+      - id: C-LED-030
+        text: "New booking · close keypad and picker · write a learned text first → its category fills in · save → no new row under *Learned categories*"
+      - id: C-LED-031
+        text: "Shopping list · add an item whose text was hand-picked in a booking → lands in that category's group"

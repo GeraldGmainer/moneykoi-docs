@@ -339,3 +339,12 @@ items:
       - why: a unit price can be the misread figure as well · the printed total decides which of the two is right
       - also weighed: always trust count × unit price · leave the price as read
     related: [E-SCN-91]
+  - id: D-SCN-37
+    question: Corrected item names were one list for the whole phone · keep?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **move to the account** (Gerald, 2026-12-09) · phone database, like the learned categories
+      - sign-out keeps them · another account reads none · claim, delete and backup as the picks
+      - also weighed: clear on account switch · keep phone-wide · built 2026-12-09 · E-SCN-93
+    related: [R-SCN-10, E-SCN-93, R-LED-48]

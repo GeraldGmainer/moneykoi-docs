@@ -46,10 +46,13 @@ items:
     title: Categorized once, when added
     text: |
       - matched to expense categories on add
+      - a text hand-picked in a booking → that category first (R-LED-54)
       - then it's yours: drag, edit sheet
       - dropped into *Uncategorized* → stays
     source: SHOPPING_LIST §3
     tests:
+      - file: test/features/shopping_list/domain/services/shopping_item_categorizer_test.dart
+        name: lands in the picked category, before the built-in word
       - file: test/features/shopping_list/domain/services/shopping_item_categorizer_test.dart
         name: resolve skips an income category of the same name
   - id: R-SHP-20

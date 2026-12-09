@@ -1008,3 +1008,17 @@ items:
     tests:
       - file: test/features/receipt/domain/services/receipt_data_extractor_test.dart
         name: a per-rate tax sum whose % was not read is still no total (mueller_20261013_A)
+  - id: E-SCN-93
+    group: Review
+    title: Two accounts on one phone, one name fix
+    when: account A fixes *M0lch Frisch* → *Milch Frisch* · sign out · account B scans the same receipt
+    then: "B reads the misread, A finds its fix again after signing back in · fixed 2026-12-09 (D-SCN-37) · before, B got A's spelling · the update hands the old fixes to the first profile opened"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: another account reads none and the first finds its own again
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: the old pref moves in for whoever opens the app first, and the pref is gone
+      - file: test/core/offline_first/claim/local_book_retenanter_test.dart
+        name: a misread both fixed keeps the account

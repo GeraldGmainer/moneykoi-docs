@@ -16,6 +16,7 @@ gerald:
   - text: "Lost session · *Sign back in* after a delete · delete next to another account's books"
   - text: "C-ACC-003 still says \"delete category → rule paused\"?"
   - text: "Learned categories on a phone · C-LED-017 to C-LED-025 · database v33 · emulator ✅ 2026-12-09, not C-LED-021 + C-LED-022 (need an account)"
+  - text: "Form guess, shopping list, scanner name fixes · C-LED-030, C-LED-031, C-SCN-052 · a phone already on v33 needs a reinstall"
   - text: "Category guessing by language · C-LED-026, C-LED-028, C-LED-029 · emulator ✅ 2026-12-09 · web after its deploy · C-LED-027"
   - section: "Decide"
   - text: "*Erdgas*, *gas bill*, German *Gas* land on *Strom* or *Internet & Telephone* · where should they go? (D-LED-16)"

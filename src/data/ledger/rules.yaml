@@ -392,6 +392,27 @@ items:
       - file: test/shared/categorization/personal/learned_category_store_test.dart
         name: move in for whoever opens the app first, and the pref is gone
     related: [R-DATA-13, R-ACC-04]
+  - id: R-LED-54
+    group: Learned categories
+    title: The form and the shopping list read it too
+    text: |
+      - new booking · text written before a category → guessed (D-LED-19)
+      - a hand-picked category is never replaced · a saved guess teaches nothing
+      - shopping list · new item → its hand-picked category first (D-LED-20)
+      - moving an item inside the list teaches nothing
+    source: CATEGORIZATION §2, §3 · SHOPPING_LIST §3
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: that guess saved as it stands teaches nothing
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a category picked by hand is never replaced, not even asked about
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: an edit, a form opened inside a category and a transfer never ask for a guess
+      - file: test/features/shopping_list/domain/services/shopping_item_categorizer_test.dart
+        name: lands in the picked category, before the built-in word
+      - file: test/features/shopping_list/domain/services/shopping_item_categorizer_test.dart
+        name: a pick whose category is not in this book falls back to the built-in word
+    related: [R-LED-47, R-SHP-11, D-LED-19, D-LED-20]
   - id: R-LED-52
     group: Built-in words
     title: Every language is read

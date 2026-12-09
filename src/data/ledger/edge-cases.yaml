@@ -428,3 +428,31 @@ items:
     status: by-design
     risk: low
     related: [D-LED-18, R-LED-50]
+  - id: E-LED-43
+    group: Learned categories
+    title: "Form: the category picker comes first"
+    when: new booking · amount → *=* → the category picker opens before any text
+    then: |
+      - a category picked there is by hand → a later text changes nothing
+      - the guess answers only when the text is written first, or the picker was closed
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a category picked by hand is never replaced, not even asked about
+    related: [D-LED-19, R-LED-54]
+  - id: E-LED-44
+    group: Learned categories
+    title: "Form: a guess that fits nothing"
+    when: new booking · text whose guess is none, or an income word on an expense form
+    then: |
+      - the category stays as it is · the form never switches expense ↔ income by itself
+      - another text → the form's own guess follows it · never a hand-picked one
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a text without a guess leaves it, and neither teaches
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a guess from the other side is dropped
+    related: [D-LED-19, R-LED-54]

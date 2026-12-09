@@ -304,10 +304,15 @@ items:
     title: The scanner learns
     text: |
       - category fixes remembered **per account** since 2026-12-09 · every guess uses them → R-LED-46
+      - a name fixed by a few letters → read that way next time · per account too (D-SCN-37)
       - restaurant venue learned from its QR · a pick outside the dining category unlearns it
     source: SCANNER §4.21, CATEGORIZATION §3
-    related: [R-LED-46, R-LED-48]
+    related: [R-LED-46, R-LED-48, D-SCN-37]
     tests:
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: a correction is stored under the signed-in profile and answers the next read of the misread
+      - file: test/features/receipt/bloc/scanner_cubit_review_test.dart
+        name: teaches the account the spelling, a rewrite teaches none
       - file: test/features/receipt/bloc/scanner_cubit_live_test.dart
         name: recategorising a restaurant scan away from Dining learns it is not one
       - file: test/features/receipt/bloc/scanner_cubit_live_test.dart

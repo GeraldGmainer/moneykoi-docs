@@ -122,3 +122,21 @@ items:
       - an earlier booking with the text still suggests its category · both confirm dialogs name that
       - wrong pick → change the row's category · built 2026-12-09 · E-LED-42
     related: [E-LED-42, R-LED-50]
+  - id: D-LED-19
+    question: Booking form · guess the category for a text written there?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **guess when the text is done** (Gerald, 2026-12-09) · new bookings only · same guess as quick booking
+      - only while no category was picked by hand · a saved guess teaches nothing · edits never re-guess
+      - also weighed: learned texts only · keep the opening guess alone · built 2026-12-09 · E-LED-43
+    related: [R-LED-54, E-LED-43, E-LED-44]
+  - id: D-LED-20
+    question: Shopping list · use the learned categories for a new item?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **read them, never teach** (Gerald, 2026-12-09) · a hand-picked text lands in its category
+      - a move inside the list changes no booking guess
+      - also weighed: read and teach · built-in words only · built 2026-12-09
+    related: [R-LED-54, R-SHP-11]
