@@ -1499,3 +1499,65 @@ items:
       - file: src/lib/calculator.test.ts
         repo: web
         name: evaluates a leading or nested minus, as the keypad in the app does
+  - id: E-BKG-147
+    group: The booking form
+    title: "× dropped a description, tag or file without asking"
+    when: "new booking, no amount and no category yet · a description typed, a tag picked or a file attached · ×"
+    then: |
+      - was: the form closed at once and the text, tag or file was gone · found in a form review 2026-12-09
+      - fixed 2026-12-09: *Discard / Keep editing* · the running trip's tag the form opened with still closes at once
+    status: fixed
+    risk: medium
+    related: [R-BKG-02, E-BKG-150]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: a typed description asks before it is thrown away
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: an attached file asks before it is thrown away
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: "a tag the user added asks; the running trip the form opened with does not"
+  - id: E-BKG-148
+    group: The booking form
+    title: A receipt from the form dropped what was typed
+    when: "new booking · amount, category or date entered · the keypad's camera or *Add receipt* in the bar · the receipt saved"
+    then: |
+      - was: the receipt's save closed the form too, past *Discard / Keep editing* · what was typed was gone without a word · found in a form review 2026-12-09
+      - fixed 2026-12-09: *Discard / Keep editing* before the scanner or the receipt form opens · *Keep editing* stays on the form · an untouched form opens them at once
+      - the receipt still books itself: the typed amount is not carried over, the scanner reads the total
+    status: fixed
+    risk: medium
+    related: [R-BKG-02]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: Add receipt on a form with a typed amount asks first; Keep editing keeps the form and opens nothing
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: the keypad's scan key on a typed amount closes the keypad and asks first
+      - file: test/features/booking/ui/pages/booking_save_page_leave_test.dart
+        name: an untouched form opens the scanner without asking
+  - id: E-BKG-149
+    group: The booking form
+    title: "A pasted `12.50` became 1250"
+    when: "book that writes `12,50` · long-press the amount → paste `12.50` (copied from an English page)"
+    then: |
+      - was: 1250, the dot read as a thousands mark · a pasted `-12,50` was taken and only refused at *Save* · found in a form review 2026-12-09
+      - fixed 2026-12-09: the mark comes from the pasted text · both marks → the last is decimal · one mark with 1–2 digits after it → decimal · `1.234` / `1,234` follow the book's own format · a minus, currency signs and spaces are dropped
+    status: fixed
+    risk: medium
+    related: [C-BKG-045, E-BKG-21]
+    tests:
+      - file: test/features/booking/domain/services/pasted_amount_test.dart
+        name: reads a figure copied from an English page by its own mark, not as 1250
+      - file: test/features/booking/domain/services/pasted_amount_test.dart
+        name: "a lone group of three is what the book writes: 1.234 is a thousand and more"
+      - file: test/features/booking/domain/services/pasted_amount_test.dart
+        name: "a bank statement line keeps its figure: sign, currency and spaces go"
+  - id: E-BKG-150
+    group: Web
+    title: "Web: leaving with only a note still asks nothing"
+    when: "web *Add booking* · only a note typed · leave"
+    then: |
+      - the web copied the app's old rule (a note alone asks nothing) · the app asks since 2026-12-09 (E-BKG-147)
+      - open: the web's leave check should count a note as a change, like a tag
+    status: known-issue
+    risk: low
+    related: [R-BKG-02, E-BKG-147]

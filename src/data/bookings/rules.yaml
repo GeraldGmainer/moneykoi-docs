@@ -16,7 +16,8 @@ items:
     text: |
       - full-width *Save* · on once changed + valid
       - back with changes → *Discard / Keep editing*
-      - barely started → just dropped · create = edit look
+      - barely started → just dropped · create = edit look · a description, tag or file added to a new booking counts as started, the running trip's tag does not (E-BKG-147)
+      - *Add receipt* or the keypad's camera on a form with changes → *Discard / Keep editing* first: the receipt's save closes the form (E-BKG-148)
       - *×* with the keypad up → one tap: keypad closes and the form leaves · asks if changed · back only closes the keypad
       - iPhone: edge swipe on an unchanged form or any page → back · with changes the swipe does nothing, *×* asks (D-BKG-9)
       - a new booking or rule form opens without the last page's snackbar over its keypad

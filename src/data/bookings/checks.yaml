@@ -27,6 +27,8 @@ groups:
         text: "iPhone: open a booking, change nothing → edge swipe goes back · change the amount → swipe does nothing, *×* asks · goals, loans, settings pages, rule editor swipe back · *+* → keypad up → *×* once → form gone"
       - id: C-BKG-045
         text: "iPhone (iOS 16+): copy `42.90` in Notes → *New booking* → long-press the amount → system *Paste* → no *Allow Paste* alert, amount 42.90 · tap away instead → nothing changes, app keeps drawing"
+      - id: C-BKG-091
+        text: "*New booking* → `7` → camera key → *Discard / Keep editing* · *Keep editing* → form with 7 · untouched form → camera opens at once · a description only → × → asks · German-format book: paste `12.50` → 12.50, paste `1.234` → 1.234,00"
       - id: C-BKG-046
         text: "Save a booking → **+** at once → no *Booking created* / *Make recurring* bar over the keypad · ✓ and 0 take taps"
       - id: C-BKG-047
