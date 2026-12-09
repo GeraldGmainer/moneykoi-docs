@@ -143,6 +143,7 @@ items:
     text: |
       - applied only on a restore from *Welcome back* › *Restore*
       - **never** notification switches or goal reminders
+      - learned categories of the book travel too since 2026-12-09 → R-LED-51
     source: BACKUP §4g
     tests:
       - file: test/features/backup/data/backup_settings_store_test.dart
@@ -395,6 +396,7 @@ items:
     text: |
       - category column optional · a bank CSV imports (D-DATA-15, replaces D11)
       - guess since 2026-11-15 (D-DATA-54) · only existing categories, same side · first hit wins:
+        - app, since 2026-12-09: a text given a category by hand, as a whole (R-LED-47) · the web starts at the next line
         - a booking of the book with exactly this payee or purpose
         - a category name of the book as whole words · *Miete November* → *Miete*
         - the bank tables · chains and providers (*SPAR*, *OMV*, *ORF*, *LIWEST* …) · then category words (*Miete*, *Gehalt*, *Kindergarten*) · whole words only

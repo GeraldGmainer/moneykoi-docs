@@ -161,7 +161,7 @@ items:
     group: Quick booking
     title: Guessed category saves directly
     text: |
-      - your history first → category names → keyword tables
+      - a hand pick first (R-LED-47) → your history → category names → keyword tables
       - keyword tables know everyday en + ja words (`milk`, `bus ticket`, `gas`, `starbucks`, `パン`, `電車`) · only words with one obvious category
       - a ticket, bus, train, taxi → *Public Transit*, never *Fuel* · no transit category → no guess
       - a store for everything → **no** guess from its name · Amazon, Galaxus, eBay, AliExpress, Temu

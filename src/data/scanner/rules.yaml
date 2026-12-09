@@ -303,9 +303,10 @@ items:
     group: Review & save
     title: The scanner learns
     text: |
-      - category fixes remembered on the device · quick booking uses them
+      - category fixes remembered **per account** since 2026-12-09 · every guess uses them → R-LED-46
       - restaurant venue learned from its QR · a pick outside the dining category unlearns it
-    source: SCANNER §4.21, QUICK_BOOKING §3
+    source: SCANNER §4.21, CATEGORIZATION §3
+    related: [R-LED-46, R-LED-48]
     tests:
       - file: test/features/receipt/bloc/scanner_cubit_live_test.dart
         name: recategorising a restaurant scan away from Dining learns it is not one

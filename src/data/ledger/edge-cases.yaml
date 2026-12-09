@@ -274,3 +274,115 @@ items:
       - file: src/app/(main)/categories/[id]/activity/page.test.tsx
         repo: web
         name: "\"All\" runs to a booking scheduled past today, so the trend files it in its own year"
+  - id: E-LED-31
+    group: Learned categories
+    title: Pick from another book, category missing
+    when: a learned text · the open book has no such category
+    then: |
+      - silent · the next source guesses · no look-alike taken
+      - the list shows its name + *Not in this book*
+    status: by-design
+    risk: low
+    tests:
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: a pick whose category this book lacks stays silent and the next tier answers
+      - file: test/features/receipt/domain/services/scanner_intelligence_service_test.dart
+        name: 'a pick made in another book is silent where its category is missing: the table answers'
+    related: [R-LED-48]
+  - id: E-LED-32
+    group: Learned categories
+    title: Category renamed after a pick
+    when: a category is renamed after texts were learned for it
+    then: its picks follow · other books resolve the new name
+    status: handled
+    risk: low
+    tests:
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: a renamed category renames its picks on the next load
+      - file: test/features/receipt/domain/services/scanner_intelligence_service_test.dart
+        name: follows a rename through the id
+  - id: E-LED-33
+    group: Learned categories
+    title: Picked category hidden, deleted or given subs
+    when: the picked category is hidden, deleted or became a parent
+    then: pick silent · stays in the list · tap → choose another
+    status: by-design
+    risk: low
+    tests:
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: an archived category or a parent with subs is never the answer
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: a deleted category leaves the pick its last name
+  - id: E-LED-34
+    group: Learned categories
+    title: Same text as income and expense
+    when: one text booked as income and as expense
+    then: one pick per side · the side asked for answers
+    status: handled
+    risk: low
+    tests:
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: income and expense keep their own pick for one text
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: the side the caller knows picks that side
+  - id: E-LED-35
+    group: Learned categories
+    title: Learned word inside another word
+    when: learned *Miete* · typed *Mieten*
+    then: |
+      - no match · typed text counts whole words
+      - under 4 letters → only as the whole text
+    status: by-design
+    risk: low
+    tests:
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: typed text counts whole words only
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: a text shorter than four letters answers only as the whole text
+  - id: E-LED-36
+    group: Learned categories
+    title: Edit that leaves text and category alone
+    when: a booking edited · only amount, date or account changed
+    then: teaches nothing · same for a failed save
+    status: handled
+    risk: low
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: an edit that changes the category teaches it; one that only changes the amount does not
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a save that fails teaches nothing
+  - id: E-LED-37
+    group: Learned categories
+    title: Scanner pick on a merged line
+    when: a category picked on a receipt line that merges several
+    then: teaches nothing · its text is the shop, not a product
+    status: by-design
+    risk: low
+    tests:
+      - file: test/features/receipt/bloc/scanner_cubit_review_test.dart
+        name: 'a merged line teaches nothing: its text is the shop, not a product'
+  - id: E-LED-38
+    group: Learned categories
+    title: "Scanner picks read by the next account"
+    when: shared phone · scanner category picks were one list per phone
+    then: |
+      - fixed 2026-12-09 · picks belong to the account
+      - the old list goes to the first profile opened after the update
+    status: fixed
+    risk: medium
+    tests:
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: another account sees none of them and learns its own
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: move in for whoever opens the app first, and the pref is gone
+    related: [R-SCN-10]
+  - id: E-LED-39
+    group: Learned categories
+    title: Second phone, or the web
+    when: the same account on another phone or in the browser
+    then: |
+      - picks are not there · phone only, no sync (D-LED-10)
+      - a `.moneykoi` backup carries the book's picks to a new phone
+    status: known-issue
+    risk: low
+    related: [R-LED-48, R-LED-51]

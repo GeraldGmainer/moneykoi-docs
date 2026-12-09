@@ -33,3 +33,25 @@ groups:
         text: "Web › Accounts → *Cash & bank*, *Savings & investments*, *Credit & loans*, a subtotal each · credit subtotal = what is owed · a hidden account last in its group · an empty group not shown"
       - id: C-LED-016
         text: "Web 1.11.0 · *Bookings* › *Summary*: expense rows `−`, the Income face `+`, the hero unsigned · Analytics › *Spending*: leaderboard and both breakdown legends signed, donut centres unsigned · a parent's sheet: rows signed, *Total* unsigned · tag page *By category* and a category's activity breakdown signed · same totals and signs as the app (D-LED-8)"
+  - id: learned-categories
+    title: Learned categories · 2026-12-09
+    setup: a build with database v33 · two books in one account for C-LED-022
+    items:
+      - id: C-LED-017
+        text: "Quick booking *kebap 5,90* → change the category → *Save* → type *kebap 7* → the picked category"
+      - id: C-LED-018
+        text: "Booking form: pick a category, write a new text, save → quick booking with that text → same category"
+      - id: C-LED-019
+        text: "Scanner review: change a line's category → scan the receipt again → the line arrives in it"
+      - id: C-LED-020
+        text: "Settings › *Learned categories*: search · tap → other category · bin → *Forget* · menu → *Forget all* → empty page"
+      - id: C-LED-021
+        text: "Log out → another account: list empty · back in the first account → its texts are back"
+      - id: C-LED-022
+        text: "Second book of the account: learned text → same-named category · none there → guess as before, list says *Not in this book*"
+      - id: C-LED-023
+        text: "Update over a phone with scanner picks: they show under *Learned categories* · the scanner still uses them"
+      - id: C-LED-024
+        text: "Bank import: a row whose whole text was hand-picked arrives with that category · Amazon rows stay open"
+      - id: C-LED-025
+        text: "*Learned categories* in light + dark, en / de / ja: rows, empty page, both confirm dialogs read right"

@@ -65,3 +65,35 @@ items:
       - file: test/features/account/ui/pages/account_save_page_test.dart
         name: cancelling the in-use dialog keeps the account as it is
     risk: low
+  - id: J-LED-12
+    group: Learned categories
+    title: Teaches a category once
+    from: quick booking · *kebap 5,90*
+    steps:
+      - wrong guess → tap the category
+      - pick another → *Save*
+      - later · *kebap 7*
+    result: the picked category, every book
+    tests:
+      - file: test/features/booking/quick_add/quick_booking_cubit_test.dart
+        name: a category chip set by hand teaches its text
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: the whole text beats the built-in tables
+    checks: [C-LED-017, C-LED-022]
+    related: [R-LED-46, R-LED-47]
+  - id: J-LED-13
+    group: Learned categories
+    title: Changes or forgets a learned text
+    from: Settings → *Learned categories*
+    steps:
+      - search the text
+      - tap → another category
+      - or bin → *Forget*
+    result: next guess follows · bookings stay
+    tests:
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: a tap changes the category through the picker, locked to the side of the pick
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: the bin forgets one text after a confirm
+    checks: [C-LED-020]
+    related: [R-LED-50]

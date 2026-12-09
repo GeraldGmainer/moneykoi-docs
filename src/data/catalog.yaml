@@ -19,6 +19,16 @@
   webNote: no *Move to…* on the detail page
   docs: ledger
   note: parent/sub · income/expense · favorite · hide · move
+- id: learned-categories
+  name: Learned categories
+  area: money
+  tier: free
+  status: live
+  since: built 2026-12-09 · database v33 · no device test yet
+  web: missing
+  webNote: the browser guesses without the hand picks; they live in the phone's database
+  docs: ledger
+  note: a category picked by hand is remembered for its text, per account
 - id: bookings
   name: Bookings
   area: money
@@ -44,7 +54,7 @@
   area: money
   tier: free
   web: parity
-  webNote: no learned scanner fixes · long press + opens quick entry, the app a create menu (R-HOM-15)
+  webNote: no learned categories (R-LED-48) · long press + opens quick entry, the app a create menu (R-HOM-15)
   docs: bookings
   note: one-line entry
 - id: bulk-edit

@@ -268,3 +268,127 @@ items:
       - file: src/app/(main)/accounts/lib/account-groups.test.ts
         repo: web
         name: reads a credit section in credit as its balance, not as owed (G15)
+  # Learned categories — the personal catalog (app CATEGORIZATION_AI_CONTEXT.md)
+  - id: R-LED-46
+    group: Learned categories
+    title: A hand-picked category is remembered
+    text: |
+      - category picked by hand + its text → remembered · since 2026-12-09 (D-LED-9)
+      - booking form · quick booking · scanner review
+      - a guess left alone teaches **nothing** · import and bulk edit neither
+      - last pick wins · income and expense apart · never transfers or splits
+    source: CATEGORIZATION §3
+    tests:
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: a category picked on a blank form teaches the text written with it
+      - file: test/features/booking/bloc/booking_save_bloc_learning_test.dart
+        name: the guess the form opened with, left alone, teaches nothing
+      - file: test/features/booking/quick_add/quick_booking_cubit_test.dart
+        name: a category chip set by hand teaches its text
+      - file: test/features/booking/quick_add/quick_booking_cubit_test.dart
+        name: a guess left alone teaches nothing
+      - file: test/features/receipt/bloc/scanner_cubit_review_test.dart
+        name: an edit that changes the category teaches the new one under the edited text
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: the last pick for a text wins and keeps one row
+    related: [R-BKG-14, R-SCN-10, R-DATA-40]
+  - id: R-LED-47
+    group: Learned categories
+    title: A learned category answers first
+    text: |
+      - order: hand pick → the book's bookings → category names → MoneyKoi words
+      - the whole text first · then a learned text inside it, whole words
+      - scanner: inside a receipt line too
+      - import: whole text only · after learned payees (D-LED-13)
+    source: CATEGORIZATION §2
+    tests:
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: the whole text beats the built-in tables
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: a booking of the whole text beats a learned text that is only part of it
+      - file: test/shared/categorization/category_suggestion_engine_test.dart
+        name: a learned text counts as whole words only
+      - file: test/features/receipt/domain/services/scanner_intelligence_service_test.dart
+        name: beats the keyword table, for the same line and for a longer one that holds it
+      - file: test/features/data_import/use_cases/prepare_import_use_case_test.dart
+        name: 'only the whole text counts: a learned text inside a bank line guesses nothing'
+    related: [R-BKG-14, R-DATA-40, R-DATA-85]
+  - id: R-LED-48
+    group: Learned categories
+    title: Belongs to the account, not the book
+    text: |
+      - every book of the account · same category name or same starter category
+      - book without that category → silent · the next source answers
+      - log out → kept · another account **never** sees them
+      - phone only, no sync · free on every plan (D-LED-10, D-LED-11)
+    source: CATEGORIZATION §3
+    tests:
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: another book answers with the same starter category in its own language
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: 'a book without that category stays silent: no look-alike is taken'
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: a sign-out keeps the rows and empties the catalog
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: another account sees none of them and learns its own
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: the first account finds its picks again when it signs back in
+    related: [R-ACC-04]
+  - id: R-LED-49
+    group: Learned categories
+    title: A store for everything teaches nothing
+    text: |
+      - Amazon, eBay, Temu, Galaxus, AliExpress, PayPal alone → not remembered
+      - with more text → remembered · *Amazon Prime*
+    source: CATEGORIZATION §3
+    tests:
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: a store that sells everything teaches nothing by its name alone
+      - file: test/shared/categorization/personal/personal_catalog_test.dart
+        name: a text that says more than the store teaches
+    related: [R-BKG-14, R-DATA-116]
+  - id: R-LED-50
+    group: Learned categories
+    title: Settings › Learned categories
+    text: |
+      - list · search · tap → change the category · bin → *Forget*
+      - menu → *Forget all* · bookings stay
+      - category missing in this book → its name + *Not in this book*
+      - max 5,000 texts · the oldest go first
+    source: CATEGORIZATION §3
+    tests:
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: a row names the text and the category it means in the open book
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: a tap changes the category through the picker, locked to the side of the pick
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: the bin forgets one text after a confirm
+      - file: test/features/category/ui/pages/learned_categories_page_test.dart
+        name: forget all empties the list after a confirm, and the page says what the list is for
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: beyond the cap the oldest pick makes room for the new one
+  - id: R-LED-51
+    group: Learned categories
+    title: Claim, delete, backup, update
+    text: |
+      - claim → the phone's picks move to the account · the account's pick wins a clash
+      - deleted book → picks stay · *Delete account*, *Delete all data* → gone
+      - `.moneykoi` file: the book's picks travel · the phone's own pick wins
+      - update: the scanner's old picks move in, to the first profile opened
+    source: CATEGORIZATION §3 · BACKUP §4g · OFFLINE_TIER §9
+    tests:
+      - file: test/core/offline_first/claim/local_book_retenanter_test.dart
+        name: a claim hands the local profile
+      - file: test/core/offline_first/claim/local_book_retenanter_test.dart
+        name: a text both picked keeps the account
+      - file: test/core/offline_first/claim/local_book_retenanter_test.dart
+        name: a deleted book keeps the picks made in it
+      - file: test/core/offline_first/wiper_test.dart
+        name: 'wipeAll takes the personal catalog of every profile: no repo holds that table'
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: carries the picks of its book and those that name no book
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: a restore follows the remapped category ids into the new book
+      - file: test/shared/categorization/personal/learned_category_store_test.dart
+        name: move in for whoever opens the app first, and the pref is gone
+    related: [R-DATA-13, R-ACC-04]

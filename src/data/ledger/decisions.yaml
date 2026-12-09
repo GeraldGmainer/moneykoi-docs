@@ -48,3 +48,36 @@ items:
       - an exact zero stays bare · labelled totals (*INCOME*, *EXPENSES*, *Spent*) keep no sign
       - since refunds (2026-12-01, D-BKG-41) an expense category can net below zero → `+`
       - **the web the same since 2026-12-01** (Gerald: full parity): Summary rows, tag page *By category*, category activity, the analytics leaderboard, breakdown legends, subcategory sheet and period comparison · web `7c09326`
+  - id: D-LED-9
+    question: What teaches the app a category?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **every hand pick** (Gerald, 2026-12-09) · booking form new or edited, quick booking, scanner review
+      - an accepted guess teaches nothing · bulk edit neither · built 2026-12-09 · R-LED-46
+  - id: D-LED-10
+    question: Where do learned categories live?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **on the phone, per account** · kept after logout like the books · hidden from another account · shared by all books of the account
+      - in the `.moneykoi` backup · no sync yet, rows built ready for it · built 2026-12-09 · R-LED-48, R-LED-51
+  - id: D-LED-11
+    question: Which plan gets learned categories?
+    status: decided
+    date: 2026-12-09
+    answer: "**free, all of it** · the learning and the list page · built 2026-12-09"
+  - id: D-LED-12
+    question: How are learned categories managed?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **a list page** · Settings › *Learned categories* · search, change category, forget one, forget all
+      - same pattern as *Learned payees* · built 2026-12-09 · R-LED-50
+  - id: D-LED-13
+    question: Does the bank import use learned categories?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **reads them, after learned payees** · the whole text, same side · then the book's bookings, then the bank tables
+      - import picks keep teaching payee rules only (D-BANK-18) · Amazon and PayPal rows stay unguessed · built 2026-12-09 · R-DATA-40
