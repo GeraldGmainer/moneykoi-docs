@@ -5,11 +5,11 @@ items:
     from: tap the centre **+**
     steps:
       - amount → **=**
-      - category · favorites first
-      - description, if learned
+      - writes descriptions → description, its guessed category shown · kept → straight to *Save*
+      - category · favorites first · skipped after a kept guess
       - "*Save*"
     result: booking · last account, today
-    checks: [C-BKG-001]
+    checks: [C-BKG-001, C-BKG-092]
   - id: J-BKG-02
     group: Entering
     title: Books a transfer

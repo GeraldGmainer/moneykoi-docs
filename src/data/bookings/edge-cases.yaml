@@ -1561,3 +1561,20 @@ items:
     status: known-issue
     risk: low
     related: [R-BKG-02, E-BKG-147]
+  - id: E-BKG-151
+    group: The booking form
+    title: The description sheet switched itself off after two quick coffees
+    when: "someone who writes descriptions skips the sheet twice in a row · or someone who never does writes one"
+    then: |
+      - was: two skipped sheets in a row → off · one typed description → on · the sheet came and went for occasional writers · the category picker came first, so the learned categories never answered on a new booking
+      - fixed 2026-12-09: the share over the latest 10 new bookings decides (R-BKG-80) · a few skips or one description change nothing
+    status: fixed
+    risk: low
+    related: [R-BKG-80, D-BKG-89]
+    tests:
+      - file: test/features/booking/service/description_prompt_service_test.dart
+        name: a describer who skips a few coffees in a row keeps the sheet
+      - file: test/features/booking/service/description_prompt_service_test.dart
+        name: someone who never writes one is never asked
+      - file: test/features/booking/service/description_prompt_service_test.dart
+        name: the flag of the old rule counts as one described booking, so an update changes nobody

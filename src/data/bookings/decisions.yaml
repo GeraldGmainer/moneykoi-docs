@@ -730,3 +730,15 @@ items:
       - turned down: b) keep: only that part, until the web shows the group (T-BKG-06) · c) web offers no delete for a split part, the app does it
       - **built** 2026-12-07 · web `85db22e` · no server change
     related: [D-BKG-87, R-BKG-79, T-BKG-06]
+  - id: D-BKG-89
+    question: "Booking form · the text before the category, so the learned categories can fill it in?"
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **a) for those who write descriptions: after **=** the text first, its guess shown, the category step only without one** (Gerald, 2026-12-09) · everyone else: category only, as before
+      - who writes them: a typed description on at least 4 of the latest 10 new bookings · no setting · replaces *on after one typed description, off after two skipped sheets*
+      - the form's rows keep their order · the guess shows before it is kept, so a wrong one is not saved unseen
+      - turned down: b) one combined sheet (a text field on the category picker) · c) the text first with the guess filled in unseen
+      - replaces *the form's step order stays amount, category, text* of the same day (D-LED-19)
+      - **built** 2026-12-09
+    related: [R-BKG-80, D-LED-19, D-BKG-5]

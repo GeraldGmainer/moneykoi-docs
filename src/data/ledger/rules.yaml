@@ -396,7 +396,7 @@ items:
     group: Learned categories
     title: The form and the shopping list read it too
     text: |
-      - new booking · text written before a category → guessed (D-LED-19)
+      - new booking · text written before a category → guessed (D-LED-19) · for those who write descriptions **=** opens the text first and shows the guess (R-BKG-80)
       - a hand-picked category is never replaced · a saved guess teaches nothing
       - shopping list · new item → its hand-picked category first (D-LED-20)
       - moving an item inside the list teaches nothing

@@ -90,6 +90,34 @@ items:
         name: saves a booking, normalizing a blank description to null
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
         name: "the import's account becomes the one a new booking starts on, unless one is remembered already (D-DATA-142)"
+  - id: R-BKG-80
+    group: The booking form
+    title: "After **=**: the text first for those who write one"
+    text: |
+      - new booking · **=** → writes descriptions → description sheet first, the category its text would fill in shown under the field (D-BKG-89)
+      - *Apply* or a chip with a guess → done, no category step · tap the guess → text kept, category picker to change it · no guess or closed empty → category picker if still empty
+      - writes none → category picker only · the sheet never opens itself
+      - *writes descriptions* = a typed one on at least 4 of the latest 10 new bookings saved on this phone · no setting
+      - counts only a saved new booking that opened without a text · not an edit, a transfer, a split, a shopping-list item, a scan, an import or *Book again*
+      - a category picked by hand shows no guess · the form's rows keep their order for everyone · the description row shows the guess too
+      - after the update: the old learned flag counts as one booking with a description
+    source: FORMS §8c, CATEGORIZATION §2
+    related: [D-BKG-89, D-BKG-5, R-LED-54, D-LED-19]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: for someone who writes descriptions, Done opens the description first; a kept guess spares the category picker
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a text without a guess goes on to the category picker
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: a tap on the guess keeps the text and opens the picker to change the category
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: someone who writes no descriptions gets only the category picker, and saving counts the booking
+      - file: test/features/booking/service/description_prompt_service_test.dart
+        name: a describer who skips a few coffees in a row keeps the sheet
+      - file: test/features/booking/service/description_prompt_service_test.dart
+        name: a description now and then does not turn the sheet on
+      - file: test/features/booking/bloc/booking_save_bloc_test.dart
+        name: a text the form opened with was not typed, so the booking says nothing about the user
   - id: R-BKG-06
     group: The booking form
     title: Creator kept on edit

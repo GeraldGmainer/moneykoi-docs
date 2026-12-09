@@ -4,7 +4,7 @@ groups:
     title: Entering
     items:
       - id: C-BKG-001
-        text: Keypad → **=** → category · description sheet only once learned · back with changes → *Discard / Keep editing*
+        text: Keypad → **=** → category · the description first only for someone who writes them (C-BKG-092) · back with changes → *Discard / Keep editing*
       - id: C-BKG-002
         text: "Transfer: pick To's account as From → swaps · ⇅ swaps · not income or expense anywhere"
       - id: C-BKG-048
@@ -27,6 +27,8 @@ groups:
         text: "iPhone: open a booking, change nothing → edge swipe goes back · change the amount → swipe does nothing, *×* asks · goals, loans, settings pages, rule editor swipe back · *+* → keypad up → *×* once → form gone"
       - id: C-BKG-045
         text: "iPhone (iOS 16+): copy `42.90` in Notes → *New booking* → long-press the amount → system *Paste* → no *Allow Paste* alert, amount 42.90 · tap away instead → nothing changes, app keeps drawing"
+      - id: C-BKG-092
+        text: "Fresh install → 3 bookings with a description typed in the row → 4th: **=** → description sheet first · type a shop booked before (*Billa*) → its category under the field · *Apply* → no category picker, category filled · tap the category under the field instead → picker · a text never booked → picker after *Apply* · 8 bookings without one → **=** opens the category only · update over a phone that had the sheet on → still first"
       - id: C-BKG-091
         text: "*New booking* → `7` → camera key → *Discard / Keep editing* · *Keep editing* → form with 7 · untouched form → camera opens at once · a description only → × → asks · German-format book: paste `12.50` → 12.50, paste `1.234` → 1.234,00"
       - id: C-BKG-046
