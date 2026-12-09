@@ -430,13 +430,15 @@ items:
   - id: E-SCN-42
     group: Reading
     title: Multipack discount on two lines
-    when: "ADEG · `2 x MULTIPACKNACHLASS -0.80` under two equal lines"
-    then: "both lines share it · before 2026-11-13 the last line took it all"
+    when: "ADEG · `2 x MULTIPACKNACHLASS -0.80` under two equal lines · or a bare `MULTIPACKNACHLASS`, bigger than the line above it"
+    then: "the equal lines share it · before 2026-11-13 the last line took it all · before 2026-12-09 a bare one bigger than the last line was dropped (the review showed a mismatch) · with no equal line above it still is"
     status: fixed
     risk: low
     tests:
       - file: test/features/receipt/domain/parsers/adeg_parser_strategy_test.dart
         name: is shared by the two equal lines above it (adeg_20260708_B)
+      - file: test/features/receipt/domain/parsers/adeg_parser_strategy_test.dart
+        name: a bare one bigger than the last line is shared by the equal lines above it (adeg_20261002_A)
   - id: E-SCN-43
     group: Reading
     title: VAT letter glued to the price
@@ -945,3 +947,41 @@ items:
       - file: test/features/receipt/domain/services/receipt_pipeline_test.dart
         name: the code names shop, date and route; the page gives the total
     checks: [C-SCN-046]
+  - id: E-SCN-88
+    group: Reading
+    title: Parking ticket from a street machine
+    when: "a street parking machine's ticket · no shop name the scanner can trust · no total label, only the amount under *bezahlt:*"
+    then: "one **Transport** line named *Parkschein* · a page with no total label and exactly one euro figure takes it as the total · before 2026-12-09 no total and no route: everything typed by hand · the same rule read a Bauhaus slip whose total row was lost"
+    status: fixed
+    risk: low
+    related: [R-SCN-04]
+    tests:
+      - file: test/features/receipt/domain/services/receipt_data_extractor_test.dart
+        name: "a ticket with no total label: its one euro figure is the total (stadtsteyr_20261012_A)"
+      - file: test/features/receipt/domain/constants/merchant_category_registry_test.dart
+        name: a parking ticket is one Transport line (stadtsteyr_20261012_A)
+  - id: E-SCN-89
+    group: Reading
+    title: Sweets at TEDi
+    when: "TEDi · a food line (VAT letter *B*, 10 %) whose name no keyword knows"
+    then: "**Snacks** · all 13 food lines of the corpus are sweets · before 2026-12-09 *Household*, like the shop's non-food · a line whose letter was not read stays *Household*"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/receipt/domain/parsers/tedi_parser_strategy_test.dart
+        name: a 10 % line no keyword places is Snacks, a 20 % one Household (tedi_20261130_A)
+  - id: E-SCN-90
+    group: Reading
+    title: A shop name the reader split
+    when: "a long shop name split by the reader (*… A POTHEKE*) · *AUanti* for Avanti · *Gesantbetra9* for *Gesamtbetrag*"
+    then: "still the pharmacy (one **Health** line), still Avanti (one **Transport** line), still the total · fixed 2026-12-09 · before, an unknown shop with its items read one by one, and no total on the Avanti slip"
+    status: fixed
+    risk: low
+    related: [E-SCN-39, R-SCN-04]
+    tests:
+      - file: test/features/receipt/domain/services/header_merchant_guesser_test.dart
+        name: a registry name split in two is joined again (apotheke_20261113_A)
+      - file: test/features/receipt/domain/services/merchant_pattern_matcher_test.dart
+        name: header misreads resolve to the canonical merchant
+      - file: test/features/receipt/domain/services/receipt_data_extractor_test.dart
+        name: a long total label two letters off is still the label (avanti_20261024_A)

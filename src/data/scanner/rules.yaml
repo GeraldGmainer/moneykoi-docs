@@ -27,11 +27,13 @@ items:
       - own parser: SPAR · BILLA · LIDL · ADEG · HOFER · TEDI · Smyths · OBI
       - other shops → generic parser
       - restaurant → one *Dining* booking
-      - one-category shops (Baumarkt, IKEA, pharmacy, petrol, DM/BIPA) → one booking
-    source: SCANNER §1, §2
+      - one-category shops (Baumarkt, IKEA, pharmacy, petrol, DM/BIPA) and a parking ticket → one booking (E-SCN-88)
+    source: SCANNER §1, §2, §4.57
     tests:
       - file: test/features/receipt/domain/constants/merchant_category_registry_test.dart
         name: unknown merchants are itemizable with no default category
+      - file: test/features/receipt/domain/constants/merchant_category_registry_test.dart
+        name: a parking ticket is one Transport line (stadtsteyr_20261012_A)
   - id: R-SCN-05
     group: The flow
     title: "*Skip items* = one booking"

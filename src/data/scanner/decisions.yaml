@@ -302,3 +302,12 @@ items:
       - **server switch, closed by default**: nothing offered or stored until `RECEIPT_SHARE_OPEN=1` · set only after the privacy text, the store forms and Anthropic's commercial terms (T-SCN-12)
       - also weighed: ask after the first scan (asks before any trust, a No is final) · a build flag (needs a release to switch on)
     related: [D-SCN-31, T-SCN-12, R-SCN-37]
+  - id: D-SCN-33
+    question: "Müller and other one-line shops: the shop's category or the basket's?"
+    status: open
+    date: 2026-12-09
+    answer: |
+      - today: a Müller receipt is one **Beauty** line, whatever was bought
+      - none of the 3 Müller receipts in the corpus is mainly beauty · the truth files book the larger product's category (decided 2026-09-26: the product, not the venue), so all 3 fail on the category
+      - options: the one-line route reads the items and books the largest one's category · Müller read item by item like OBI · keep Beauty
+    related: [R-SCN-04]
