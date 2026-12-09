@@ -81,3 +81,26 @@ items:
     answer: |
       - **reads them, after learned payees** · the whole text, same side · then the book's bookings, then the bank tables
       - import picks keep teaching payee rules only (D-BANK-18) · Amazon and PayPal rows stay unguessed · built 2026-12-09 · R-DATA-40
+  - id: D-LED-14
+    question: Where does the built-in word list live?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **in the app's code, restructured** (Gerald, 2026-12-09) · one typed list per language · word, category, language, match rule
+      - no database: nothing gained before words are downloaded or edited on the phone · built 2026-12-09 · R-LED-52
+  - id: D-LED-15
+    question: Which languages does category guessing read?
+    status: decided
+    date: 2026-12-09
+    answer: |
+      - **all of them, always · no setting** (Gerald, 2026-12-09) · English app + German receipt still guessed
+      - one word, two meanings → app language, then the phone's · *gas* · built 2026-12-09 · R-LED-52, E-LED-40
+  - id: D-LED-16
+    question: A utilities word without a starter category of its own · where does it land?
+    status: open
+    date: 2026-12-09
+    answer: |
+      - *Erdgas*, *gas bill*, *Müllabfuhr*, German *Gas* · no gas, heating or waste starter category
+      - today: German starter book → *Strom* · English starter book → *Internet & Telephone* · saved without a marker (E-LED-40)
+      - options: no guess unless the book has a fitting category · *Electricity* for the energy words · keep
+    related: [E-LED-40, R-LED-52]

@@ -392,3 +392,24 @@ items:
       - file: test/shared/categorization/personal/learned_category_store_test.dart
         name: move in for whoever opens the app first, and the pref is gone
     related: [R-DATA-13, R-ACC-04]
+  - id: R-LED-52
+    group: Built-in words
+    title: Every language is read
+    text: |
+      - German, English, Japanese words · **all** read, whatever the app language
+      - English app + German receipt → still guessed · no setting
+      - one word, two meanings → app language, then the phone's, then English
+      - *gas*: fuel in English · the energy bill in German
+    source: CATEGORIZATION §4
+    tests:
+      - file: test/shared/categorization/catalog/moneykoi_catalog_test.dart
+        name: German, English and Japanese words all answer
+      - file: test/shared/categorization/catalog/moneykoi_catalog_test.dart
+        name: the app language leads, the phone languages follow, English closes
+      - file: test/shared/categorization/catalog/moneykoi_catalog_test.dart
+        name: 'a Japanese app reads it by the phone: German there, English anywhere else'
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: gas is fuel in English, the energy bill in German
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: every other prompt answers the same in a German app
+    related: [R-LED-46, R-BKG-14, R-SCN-10]

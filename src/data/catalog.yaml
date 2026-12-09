@@ -54,7 +54,7 @@
   area: money
   tier: free
   web: parity
-  webNote: no learned categories (R-LED-48) · long press + opens quick entry, the app a create menu (R-HOM-15)
+  webNote: no learned categories (R-LED-48) · *gas* always fuel, no language order (R-LED-52) · same word list as the app since 2026-12-09 · long press + opens quick entry, the app a create menu (R-HOM-15)
   docs: bookings
   note: one-line entry
 - id: bulk-edit

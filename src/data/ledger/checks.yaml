@@ -55,3 +55,7 @@ groups:
         text: "Bank import: a row whose whole text was hand-picked arrives with that category · Amazon rows stay open"
       - id: C-LED-025
         text: "*Learned categories* in light + dark, en / de / ja: rows, empty page, both confirm dialogs read right"
+      - id: C-LED-026
+        text: "App in English → quick booking *gas 40* → *Fuel* · app in German → *Gas 40* → not *Tanken* · English app + German receipt → lines still get categories"
+      - id: C-LED-027
+        text: "Web, after its deploy · quick entry *bus 2* → *Public Transit* · *coffee 3* → *Water & Drink* · *price list* → no guess"

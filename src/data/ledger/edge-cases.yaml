@@ -386,3 +386,16 @@ items:
     status: known-issue
     risk: low
     related: [R-LED-48, R-LED-51]
+  - id: E-LED-40
+    group: Built-in words
+    title: "*Gas* in a German app"
+    when: German app · or Japanese app on a German phone · *Gas 80*
+    then: |
+      - the energy bill, not *Tanken* · no gas starter category → *Strom*
+      - English starter book → *Internet & Telephone* · open, D-LED-16 · web: always fuel
+    status: known-issue
+    risk: low
+    tests:
+      - file: test/shared/categorization/everyday_words_test.dart
+        name: gas is fuel in English, the energy bill in German
+    related: [R-LED-52, D-LED-16]
