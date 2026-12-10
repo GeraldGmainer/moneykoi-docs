@@ -105,9 +105,9 @@ groups:
     title: Refunds · 2.3.0
     items:
       - id: C-BKG-069
-        text: "After T-BKG-12 · new expense in *Clothing* `80` → *Refund* on → save → the row reads `+€80`, untinted · Budget Book *Clothing* falls by 80 · its budget shows more left · reopen → switch on, `80` · change to `60` → `+€60`"
+        text: "After T-BKG-12 · new expense in *Clothing* `80` → *Refund* on → save → the row reads `+€80`, untinted · Budget Book *Clothing* falls by 80 · its budget shows more left · reopen → *Refund* on (tinted), `80` · change to `60` → `+€60`"
       - id: C-BKG-070
-        text: "*Refund* on → no *Split* in the bar or the category picker · ⋮ has no *Make recurring* · no make-recurring hint after the save · *Income* → switch gone · back to *Expense* → off"
+        text: "*Refund* on → no *Split* in the row or the category picker · ⋮ has no *Make recurring* · no make-recurring hint after the save · *Income* → *Refund* gone · back to *Expense* → off"
       - id: C-BKG-071
         text: "A month with only an €80 refund in *Clothing* → Budget Book row `+€80` · Analytics waterfall: *Clothing* steps up, the closing bar equals the balance · savings rate rises · a round-up goal gets nothing"
       - id: C-BKG-072
@@ -121,13 +121,23 @@ groups:
       - id: C-BKG-076
         text: "Web · *Clothing* 100 spent, 150 refunded → Summary row `+$ 50.00`, last, no % · waterfall steps up, closing = balance · Export CSV → `amount -80`, `signed_amount 80` · a new web book has no *Refunds*"
       - id: C-BKG-087
-        text: "New expense → under the form: *Split into categories*, then *Refund*, then *Attachments*, nothing below · the refund icon, title and switch and the *Attachments* title and *Add file* line up with the rows of the form · two files added → their names start where *Add file* does, small thumbnails (2026-12-04) · tap *?* → the explanation, switch stays off · tap anywhere → it closes · the currency pill is centred on `0,00` · receipt icon next to ⋮ → *Add receipt* page · *Transfer* or an edit → no icon (D-BKG-77) · *Category* → split icon between search and view options → part one's sheet · type in the search → the icon stays, the field keeps its width (D-BKG-78)"
+        text: "New expense → under the form one row *Split · Refund · Attach* (C-BKG-093, since 2026-12-10) · two files added → the *Attachments* title and *Add file* line up with the rows of the form, the names start where *Add file* does, small thumbnails (2026-12-04) · *Refund* on → tap *?* → the explanation, *Refund* stays on · tap anywhere → it closes · the currency pill is centred on `0,00` · receipt icon next to ⋮ → *Add receipt* page · *Transfer* or an edit → no icon (D-BKG-77) · *Category* → split icon between search and view options → part one's sheet · type in the search → the icon stays, the field keeps its width (D-BKG-78)"
+  - id: compact-form
+    title: Compact form rows · 2026-12-10
+    setup: "a real phone, release build · not run on a device yet · rendered in a test at 320, 360 and 412 dp with the app's fonts and German text"
+    items:
+      - id: C-BKG-093
+        text: "360 dp phone · new expense, keypad closed → date, account, category, description, label and the row *Split · Refund · Attach* all above *Save*, nothing to scroll · a filled row: small label above the value · empty *Description* and *Label*: *Optional* under the label · a 20-character description is not cut · thin lines between the rows"
+      - id: C-BKG-094
+        text: "*Refund* → button tinted, hint + *?* under the row, `+` before the amount, *Split* gone · again → off · *Attach* › *Camera* → the card *Attachments* appears, *Attach* leaves the row · × on the file → *Attach* is back · *Transfer* → *Attach* alone · tablet: *Refund* and *Attach* in the row, *Split across categories* above the form"
+      - id: C-BKG-095
+        text: "A phone or emulator narrower than 360 dp · German → *Einnahme · Ausgabe · Umbuchung* without icons, all one size · *Rückerstattung* on one line · 360 dp and wider → icons back · the recurring, goal, budget, loan and investment forms: label above value, nothing cut, the date still steps with ‹ ›"
   - id: files
     title: Files on a booking
     setup: "after T-BKG-15 · a real Android phone + iPhone · Android emulator 2026-12-02, release build · 077 … 080 and 082 … 084 passed there, also the update from 2.3.0 with its bookings and receipts · 081, 085 and 086 not run there"
     items:
       - id: C-BKG-077
-        text: "New expense → *Attachments* › *Add file* › *Camera* → photo → row with thumbnail, `1/3` → *Save* → reopen → still there · a transfer and an existing booking offer the card too"
+        text: "New expense → *Attach* › *Camera* → photo → card *Attachments*, row with thumbnail, `1/3` → *Save* → reopen → still there · a transfer and an existing booking offer *Attach* too"
       - id: C-BKG-078
         text: "*Gallery* → a HEIC photo → a JPEG row under 1 MB · *File* → a PDF and a DOCX → rows with their size · a 6 MB PDF → *The file is larger than 5 MB* · a ZIP → *This file type is not supported…*"
       - id: C-BKG-079
@@ -137,7 +147,7 @@ groups:
       - id: C-BKG-081
         text: "Cloud book, two phones · PDF added on A → B opens the booking → tap → loads → flight mode → opens again · A offline while adding → B: *The file is still on the device it was added on* until A is online"
       - id: C-BKG-082
-        text: "Free plan → the card shows a lock → *Add file* → paywall on *File attachments* · Pro lapsed with files → they open, × removes, adding asks for Pro"
+        text: "Free plan → *Attach* shows a lock → tap → paywall on *File attachments* · Pro lapsed with files → they open, × removes, adding asks for Pro"
       - id: C-BKG-083
         text: "Booking with a file › *Split across categories* → the file on both parts → merge back → still there · delete → *Undo* → file back · delete → Trash › restore → file back and opens"
       - id: C-BKG-084

@@ -473,6 +473,7 @@ items:
       - a refund hides *Split* and *Make recurring*
       - built 2026-12-01 (R-BKG-70)
       - **moved 2026-12-03** (Gerald): below the form, after *Split into categories*, before *Attachments* · a *?* beside the title explains it · the web keeps it under the amount
+      - **changed 2026-12-10** (Gerald, D-BKG-91): a button in the row under the form instead of a switch card · the hint and the *?* show once it is on
       - b) a 4th segment *Refund* · tight at 360 dp · c) a typed minus = refund · hidden, easy to hit by mistake
     related: [D-BKG-41, D-BKG-60, T-BKG-11]
   - id: D-BKG-62
@@ -742,3 +743,39 @@ items:
       - replaces *the form's step order stays amount, category, text* of the same day (D-LED-19)
       - **built** 2026-12-09
     related: [R-BKG-80, D-LED-19, D-BKG-5]
+  - id: D-BKG-90
+    question: "Booking form · the card with date, account, category, description and label is so tall that Save's neighbours are off screen. How do the rows get shorter?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **C: a mini label above the value, 56 dp rows, one row of buttons under the card** (Gerald, 2026-12-10, second round of mockups) · the label stays once there is a value · it costs no width, so a 20-character description fits a 320 dp phone
+      - **in every form** (Gerald, same day) · the shared row is used by 32 screens · recommended was the phone booking form first, to try the look on one screen
+      - turned down, round 1: amount chips, a tile grid, optional chips, quick picks · round 2: value only, icon discs, value chips, a chip bar, mini label + chips
+      - kept from the rule of 2026-09-26: an empty optional row still says *Optional* · the mockup showed a plus instead
+      - **built** 2026-12-10 · app only · the web form is unchanged
+      - mockups: `https://claude.ai/artifact/ANQtwoGwEQXaf7smB4yHvo`
+    related: [R-BKG-81, R-BKG-82, D-BKG-91, D-BKG-92, C-BKG-093, C-BKG-095]
+  - id: D-BKG-91
+    question: "Booking form · Split, Refund and Attachments in one row: how do Refund and the files behave?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **Refund: a toggle, the hint shows once it is on** (Gerald, 2026-12-10) · one tap · the button is tinted · a line with the hint and the *?* opens under the row · the hint is not visible before the first tap
+      - turned down: a tap opens a sheet with the explanation and the switch (a second tap per refund) · the switch card stays under the row (about 72 dp taller)
+      - **Files: a button until the first file** (Gerald, same day) · then the card *Attachments* appears under the row with the list and its own *Add file*, and the button leaves the row · a locked plan shows the lock on the button
+      - turned down: the button always, the card only lists (two places for files at once) · the card always shown (about 110 dp taller on every booking)
+      - the buttons read *Split* · *Refund* · *Attach* (*Aufteilen* · *Rückerstattung* · *Anhängen*): a button is a verb, the mockup said *Datei* · *Rückerstattung* needs 87.5 px, a button has 93 px at 320 dp: no shorter word for small phones
+      - tablets: *Refund* and *Attach* in the row, *Split across categories* stays in the receipt slot
+      - **built** 2026-12-10 · app only · the web keeps its switch under the amount
+    related: [R-BKG-82, R-BKG-70, R-BKG-72, D-BKG-61, D-BKG-90, C-BKG-094]
+  - id: D-BKG-92
+    question: "Booking form · the icons in Income · Expense · Transfer leave *Umbuchung* too little room on small phones. When do they hide?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **b) only below 360 dp** (Gerald, 2026-12-10) · the app's small-phone limit · all three icons go together
+      - known cost: at 360 dp the icons stay and *Umbuchung* is drawn at about 91 %, smaller than the other two words (it needs 82.8 px, beside its icon it has 75.7)
+      - turned down: a) whenever a label would shrink (German: no icons up to 375 dp; recommended) · c) the same with 5 % tolerance (one tuning constant)
+      - large system text still drops the icons on every phone, as before
+      - **built** 2026-12-10 · the recurring form uses the same toggle
+    related: [R-BKG-81, D-BKG-90, C-BKG-095]

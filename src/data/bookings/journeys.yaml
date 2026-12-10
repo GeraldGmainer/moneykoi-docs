@@ -103,7 +103,7 @@ items:
     from: the booking form (new or existing)
     steps:
       - amount = the total · pick the first category
-      - "*Split across categories* (own button under the form) → part one holds the total"
+      - "*Split* (first button in the row under the form; tablet: *Split across categories*) → part one holds the total"
       - "or: category picker → the split icon beside the search → part one's sheet opens with the total · × before any change → the booking unsplit again (D-BKG-82)"
       - "tap part one → lower its amount → *Apply*"
       - "*Add part* → sheet opens with the rest filled in → category → *Apply*"
@@ -111,7 +111,7 @@ items:
     result: one booking per part · one group in the ledger
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
-        name: Split in the action bar swaps the category row for the parts; one part is not saveable, merge puts the row back
+        name: Split in the extras row swaps the category row for the parts; one part is not saveable, merge puts the row back
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: Split in the category picker after Done starts the split and opens part one, whose pick lands on the draft
       - file: test/features/booking/use_cases/split_booking_use_case_test.dart
@@ -145,9 +145,9 @@ items:
     title: Adds a file to a booking
     from: the booking form, new or existing
     steps:
-      - "card *Attachments* → *Add file*"
+      - "*Attach* in the row under the form · with a file already: card *Attachments* → *Add file*"
       - "*Camera* · *Gallery* · *File*"
-      - the file appears as a row
+      - the card *Attachments* shows the file as a row
       - "*Save*"
     result: the booking keeps the file
     tests:
@@ -155,8 +155,8 @@ items:
         name: a picked file is appended to the list
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
         name: a new booking saves its files onto the id it was saved under
-    checks: [C-BKG-077, C-BKG-078, C-BKG-084]
-    related: [R-BKG-72, R-BKG-74]
+    checks: [C-BKG-077, C-BKG-078, C-BKG-084, C-BKG-094]
+    related: [R-BKG-72, R-BKG-74, R-BKG-82]
   - id: J-BKG-35
     group: Fixing
     title: Opens or removes a file

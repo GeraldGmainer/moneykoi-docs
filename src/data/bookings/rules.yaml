@@ -120,6 +120,52 @@ items:
         name: a description now and then does not turn the sheet on
       - file: test/features/booking/bloc/booking_save_bloc_test.dart
         name: a text the form opened with was not typed, so the booking says nothing about the user
+  - id: R-BKG-81
+    group: The booking form
+    title: Rows read label above value, one line high
+    text: |
+      - a filled row: its label small on top, the value below · an empty row: the label alone, grey · an empty optional row adds *Optional* under it
+      - every row is the same height, filled or not: **56 dp**, was 72 · the form card lost about 90 dp, so date, account, category, description, label and the row under them stand above *Save* on a 360 × 740 phone
+      - the label stays once there is a value · a 20-character description is not cut on a 320 dp phone
+      - every form, not just this one: recurring, goal, budget, loan, investment, import (D-BKG-90) · the date row was already built this way
+      - the booking card's rows are divided by a hairline · other forms keep their wider gap for now
+      - *Income · Expense · Transfer*: no icons on a phone narrower than **360 dp**, so the three words stay one size · from 360 dp the icons stay and *Umbuchung* is drawn a little smaller (D-BKG-92)
+      - web: unchanged
+    source: FORMS §8, §8b
+    related: [D-BKG-90, D-BKG-92, R-BKG-82]
+    tests:
+      - file: test/shared/ui/common/koi_list_tile_test.dart
+        name: a filled row, an empty one and an empty optional one are all one-line high
+      - file: test/shared/ui/common/koi_list_tile_test.dart
+        name: a filled optional row shows its label above the value instead
+      - file: test/features/booking/ui/widgets/transaction_type_input_test.dart
+        name: below 360 dp no segment carries a glyph, at 360 dp every one does
+  - id: R-BKG-82
+    group: The booking form
+    title: "One row under the form: *Split* · *Refund* · *Attach*"
+    text: |
+      - one card with up to three buttons, instead of three cards · phone: all three · tablet: *Refund* and *Attach*, *Split across categories* stays in the receipt slot
+      - *Split*: an expense or income that is not split and not a refund
+      - *Refund*: an expense that is not split · one tap turns it on, the button is tinted and a line with the hint and a *?* opens under the row · again → off (R-BKG-70)
+      - *Attach*: while the booking has no file · with a file the card *Attachments* appears under the row, with the list and its own *Add file*, and the button leaves the row (R-BKG-72)
+      - a transfer shows *Attach* alone · no button left → no row
+      - the words are never shortened or wrapped: *Rückerstattung* fits a third of a 320 dp phone
+      - web: unchanged
+    source: FORMS › The booking form's action row, ATTACHMENTS §8, BOOKING_SPLIT
+    related: [D-BKG-91, D-BKG-61, R-BKG-70, R-BKG-72, R-BKG-73, R-BKG-81]
+    tests:
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: an expense without a file offers Split, Refund and the file button in one row, and no Attachments card
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: a refund that is on is announced as toggled, carries its hint and help, and a tap turns it off
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: income has no Refund, a transfer only the file button
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: with a file the button leaves the row and the Attachments card lists it with its own add row
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: a transfer with a file shows the card alone, no empty row above it
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: three cells fit a 320 dp phone without an overflow
   - id: R-BKG-06
     group: The booking form
     title: Creator kept on edit
@@ -733,20 +779,20 @@ items:
         name: a refund never rounds up into savings
   - id: R-BKG-70
     group: Refunds
-    title: The *Refund* switch in the booking form
+    title: "*Refund* in the booking form"
     text: |
-      - Expense only, below the form: after *Split into categories*, before *Attachments* · the amount is typed as a positive figure
+      - Expense only · a button in the row under the form, between *Split* and *Attach* (R-BKG-82; a switch in its own card until 2026-12-10, D-BKG-91) · the amount is typed as a positive figure
       - switched on: the title reads *New refund* (*Edit refund*) and a `+` stands before the amount, untinted, as the row reads after saving (D-BKG-81, 2026-12-04) · web: no title, its button reads *Add refund* and the preview `+`
-      - a *?* beside *Refund* explains it in a bubble above the mark, clear of the row's hint · the next tap anywhere closes it and does nothing else · it closes by itself after 10 s
+      - switched on: the button is tinted and a line under the row says what it does · its *?* explains it in a bubble above the mark · the next tap anywhere closes it and does nothing else · it closes by itself after 10 s
       - *Income* or *Transfer* turns it off · back to *Expense*: off
       - a refund offers no *Split* and no *Make recurring*
       - a refund in another currency: both amounts stored negative
       - quick entry, the scanner, recurring rules and split parts make no refunds
     source: CATEGORY › Refunds, FORMS
-    related: [D-BKG-61, D-BKG-81, R-BKG-69]
+    related: [D-BKG-61, D-BKG-81, D-BKG-91, R-BKG-69, R-BKG-82]
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
-        name: the Refund switch sits between Split and Attachments of an expense only, and leaving Expense turns it off
+        name: Refund is a toggle between Split and the file button of an expense only, shows its hint and help once on, and leaving Expense turns it off (D-BKG-61)
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: with Refund on, the title says New refund and a plus stands before the amount (D-BKG-81)
       - file: test/features/booking/ui/widgets/amount_display_test.dart
@@ -796,13 +842,13 @@ items:
     group: Files
     title: Up to 3 files per booking
     text: |
-      - booking form → card *Attachments* → *Add file* → *Camera* · *Gallery* · *File*
+      - booking form → *Attach* in the row under the form → *Camera* · *Gallery* · *File* · with a file: card *Attachments* → *Add file* (R-BKG-82; the card was always shown until 2026-12-10)
       - new and existing bookings · expense, income and transfer
       - **3** files per booking · the header counts `2/3` · at 3 *Add file* is gone
       - written with *Save* · × discards · removing asks nothing (D-BKG-68)
       - replaced *Attach receipt* and *Replace receipt* on an existing booking (D-BKG-64)
     source: ATTACHMENTS §1, §6
-    related: [D-BKG-64, D-BKG-68, R-BKG-73, R-BKG-74]
+    related: [D-BKG-64, D-BKG-68, D-BKG-91, R-BKG-73, R-BKG-74, R-BKG-82]
     tests:
       - file: test/features/attachment/domain/attachment_rules_test.dart
         name: the limits are 3 files and 5 MB
@@ -818,7 +864,7 @@ items:
     group: Files
     title: Adding a file is Pro
     text: |
-      - without **Pro**: the card shows a lock · *Add file* opens the paywall on *File attachments*
+      - without **Pro**: *Attach* and the card show a lock · *Attach* and *Add file* open the paywall on *File attachments*
       - a file already there opens and can be removed on every plan
       - one exception since 2026-12-02: the file a booking was imported from (a bank's PDF, or a CSV or statement of one new booking) is attached without Pro, the import pays for it (R-DATA-134, R-DATA-141, D-DATA-124)
       - reaching the other devices is Cloud (R-BKG-76)
@@ -827,6 +873,8 @@ items:
     tests:
       - file: test/features/attachment/ui/booking_attachment_section_test.dart
         name: without the plan the card wears the lock and adding opens the paywall on this feature
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: the file button wears the lock on a plan without attachments
       - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
         name: adding without the plan is refused before anything is written
       - file: test/features/attachment/use_cases/sync_booking_attachments_use_case_test.dart
