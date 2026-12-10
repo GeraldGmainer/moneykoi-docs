@@ -18,7 +18,7 @@ groups:
       - id: C-SET-007
         text: Personalize → *Expenses* listed right under the switch, *Income* below · *Sub-categories* off → preview shrinks to the groups, counter updates → book has no sub-categories · Home quick-add shows Food & Drink, Personal & Shopping, Transportation
       - id: C-SET-008
-        text: Tips & features → every row's *Open* lands on its feature (calendar tab, budgets tab, recurring page, scanner with the intro again) · back returns to the list
+        text: Tips & features → every row's *Open* lands on its feature (calendar tab, budgets tab, recurring page, scanner with the intro again; *Add receipt* with its intro, then the page; *Split a purchase* and *Refunds* their intro only) · back returns to the list
       - id: C-SET-009
         text: Tips & features on Free → Forecast, Shared books, Investments wear the lock and open the paywall · after Pro the lock is gone · iOS has no widgets row
       - id: C-SET-010

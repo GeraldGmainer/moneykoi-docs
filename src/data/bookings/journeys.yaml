@@ -103,7 +103,7 @@ items:
     from: the booking form (new or existing)
     steps:
       - amount = the total · pick the first category
-      - "*Split* (first button in the row under the form; tablet: *Split across categories*) → part one holds the total"
+      - "*Split* (first button in the row under the form; tablet: *Split across categories*) → part one holds the total · the first time in a book: a 2-page intro, *Skip* or *Split* goes on (R-BKG-83)"
       - "or: category picker → the split icon beside the search → part one's sheet opens with the total · × before any change → the booking unsplit again (D-BKG-82)"
       - "tap part one → lower its amount → *Apply*"
       - "*Add part* → sheet opens with the rest filled in → category → *Apply*"

@@ -106,14 +106,19 @@ items:
       - *Receipt scanner* ticks on a scan or on any saved receipt, one typed in through *Add receipt* too (2026-11-03) · the Home checklist's *Scan a receipt* still needs a scan
       - locked rows keep the lock and open the paywall first · no row for a feature the plan cannot offer · widgets row Android only
       - the scanner row replays the pre-scan intro
-    source: GETTING_STARTED §5
+      - *Add receipt*, *Split a purchase* and *Refunds* replay their first-use intro (R-BKG-83, 2026-12-10) · *Add receipt* then opens the page · split and refund close with *Got it* · *Add receipt* ticks with the scanner row, split on a split purchase, refund on a refund
+    source: GETTING_STARTED §5, §5a
     tests:
       - file: test/features/getting_started/view_models/tips_catalog_test.dart
         name: a locked feature keeps its row, with the lock; an absent one loses it
       - file: test/features/getting_started/use_cases/get_tips_usage_use_case_test.dart
         name: every tick comes from its own trace
       - file: test/features/getting_started/use_cases/get_tips_usage_use_case_test.dart
-        name: a receipt typed in by hand ticks the receipt scanner too
+        name: a receipt typed in by hand ticks the receipt scanner and Add receipt
+      - file: test/features/getting_started/ui/tips_page_test.dart
+        name: the split and refund rows replay their intro, which a plain button closes
+      - file: test/features/getting_started/ui/tips_page_test.dart
+        name: the Add receipt row replays its intro; the system back opens nothing
       - file: test/features/getting_started/ui/tips_page_test.dart
         name: "a destination row goes through the navigator: a tab is switched with its focus, a page is pushed"
     related: [R-HOM-40]

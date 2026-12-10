@@ -166,6 +166,37 @@ items:
         name: a transfer with a file shows the card alone, no empty row above it
       - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
         name: three cells fit a 320 dp phone without an overflow
+  - id: R-BKG-83
+    group: The booking form
+    title: A short intro the first time *Split*, *Refund* or *Add receipt* is used
+    text: |
+      - a full page like the scanner's, drawn pictures, no video · *Split*: 2 pages · *Refund*: 1 · *Add receipt*: 2 (D-BKG-95)
+      - only once per phone, and only while the book has never used it: no split purchase, no refund, no receipt (scanned or typed) · a book that has one never shows it (D-BKG-94)
+      - the tap goes on: the last button (*Split* · *Book as refund* · *Add receipt*) or *Skip* starts the split, turns the refund on, opens the page · back cancels, the intro still counts as seen (D-BKG-96)
+      - *Split*: the button under the form, the tablets' *Split across categories* and the split icon in the form's category picker · *Refund*: turning it on, never off · *Add receipt*: the + menu, the + gestures and the receipt icon in the booking form's app bar (D-BKG-97)
+      - not the bank import's split, not *Split by receipt* · replays: *Tips & features* (R-SET-13)
+      - a sign-out keeps it seen · leaving the demo resets it · web: none
+    source: GETTING_STARTED §5a, BOOKING_SPLIT, CATEGORY › Refunds, SCANNER §4.17
+    related: [D-BKG-94, D-BKG-95, D-BKG-96, D-BKG-97, R-SET-13, R-BKG-82]
+    tests:
+      - file: test/features/booking/service/feature_intros_test.dart
+        name: a book that never used a feature gets its intro, once it is marked it is not due again
+      - file: test/features/booking/service/feature_intros_test.dart
+        name: a book that already holds a split, a refund or a receipt skips that intro and remembers it
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the first Split opens its two-page intro; Skip goes on to the split and marks it seen
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the last page of the split intro is named after the split, and the system back leaves the booking unsplit
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the split icon in the category picker goes through the same intro before part one opens
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the first Refund opens a one-page intro whose button turns the refund on
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: an intro that is not due lets Split and Refund act at once, and turning a refund off never asks
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: Add receipt in the app bar shows its intro first; the system back stays on the form
+      - file: test/features/booking/data/booking_data_sources_extra_test.dart
+        name: a refund is a categorised row below zero; one pending deletion does not count
   - id: R-BKG-06
     group: The booking form
     title: Creator kept on edit

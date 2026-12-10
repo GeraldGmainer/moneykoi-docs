@@ -790,3 +790,42 @@ items:
       - b) back to 16 dp in the booking form · costs 60 dp: on a 360 × 740 phone the row *Split · Refund · Attach* falls behind *Save* again
       - c) leave it: the booking form is the one that has to fit
     related: [D-BKG-90, R-BKG-81, C-BKG-093, C-BKG-095]
+  - id: D-BKG-94
+    question: "Split, refund and add receipt get a short intro on the first tap, like the scanner's. It clashes with the new-user rules ('established users never see it', 'one sentence, show the payoff, not the manual'). Who sees it?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - asked by Gerald the same day: an intro for split on its button and in the category picker, *same for refund*, *same for add receipt* (+ menu, app bar icon) · *not much text, simple, like the scanner onboarding*
+      - **a) only whoever never used it** (Gerald, 2026-12-10) · the first tap on this phone, unless the book already holds a split, a refund or a receipt · people who know the feature are not interrupted
+      - turned down: b) everyone once per phone (also weekly splitters after the update) · c) only phones set up in the last 14 days (older users who never tried it never get it)
+      - an exception to the new-user rules on purpose · the scanner's intro is the precedent: its own first-use moment for new and old users
+      - **built** 2026-12-10 · app only
+    related: [R-BKG-83, D-BKG-95, D-BKG-96, D-BKG-97, C-BKG-096, C-BKG-097, C-BKG-098]
+  - id: D-BKG-95
+    question: "Split, refund and add receipt intros · how long?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **a) split 2 pages, refund 1** (Gerald, 2026-12-10) · split: one purchase, several categories (€42 supermarket → 30 groceries + 12 essentials) · the parts add up, each a booking, merge undoes it · refund: money back lowers the category's spending, in the month it comes back
+      - add receipt, asked as *what it does, how to use it*: 2 pages · a receipt item by item, each item a booking · total first, then the items, saving books them all
+      - pictures drawn in the app's look, in the book's currency · no videos to record
+      - turned down: b) 1 page each · c) split 3, refund 2
+    related: [R-BKG-83, D-BKG-94]
+  - id: D-BKG-96
+    question: "Split, refund and add receipt intros · what happens to the tap that opened it?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **a) the action goes on** (Gerald, 2026-12-10) · the last button or *Skip* → the split starts, the refund turns on, the page opens · the last button says so: *Split*, *Book as refund*, *Add receipt* · back → nothing changes, the intro counts as seen
+      - turned down: b) back to the form, tap again · c) two buttons on the last page (*Split now* / *Not now*)
+    related: [R-BKG-83, D-BKG-94]
+  - id: D-BKG-97
+    question: "Split, refund and add receipt intros · where, and can they be seen again?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **a) the booking form (phone + tablet) and a replay in *Tips & features*** (Gerald, 2026-12-10) · rows *Add receipt*, *Split a purchase*, *Refunds*, like the scanner row
+      - add receipt: every way in to the page typed by hand · + menu, + gestures, the receipt icon in the booking form's app bar
+      - not the bank import's split, not *Split by receipt* (the receipt already lists its lines)
+      - turned down: b) also the bank import · c) the form only, no replay
+    related: [R-BKG-83, R-SET-13, D-BKG-94]

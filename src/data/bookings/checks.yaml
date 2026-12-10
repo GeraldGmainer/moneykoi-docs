@@ -132,6 +132,16 @@ groups:
         text: "*Refund* → button tinted, hint + *?* under the row, `+` before the amount, *Split* gone · again → off · *Attach* › *Camera* → the card *Attachments* appears, *Attach* leaves the row · × on the file → *Attach* is back · *Transfer* → *Attach* alone · tablet: *Refund* and *Attach* in the row, *Split across categories* above the form"
       - id: C-BKG-095
         text: "A phone or emulator narrower than 360 dp · German → *Einnahme · Ausgabe · Umbuchung* without icons, all one size · *Rückerstattung* on one line · 360 dp and wider → icons back · the recurring, goal, budget, loan and investment forms: label above value, nothing cut, the date still steps with ‹ ›"
+  - id: first-use-intros
+    title: First-use intros · 2026-12-10
+    setup: "a real phone, release build · a fresh book without splits, refunds or receipts · not run on a device yet · rendered in a test at 320 and 360 dp, German and English"
+    items:
+      - id: C-BKG-096
+        text: "New expense `42` → *Split* → 2-page intro (supermarket 42 → 30 + 12) · *Next* → the last button reads *Split* → tap → the parts are there · new booking → *Split* → no intro · same from the split icon in the category picker · back on the intro → no split · a book that already has a split: no intro at all"
+      - id: C-BKG-097
+        text: "Expense → *Refund* → 1-page intro → *Book as refund* → on, tinted, `+` before the amount · off and on again → no intro · back on the intro → stays off · a book with a refund: no intro"
+      - id: C-BKG-098
+        text: "+ menu → *Add receipt* → 2-page intro → *Add receipt* → the receipt page with the total sheet · again → no intro · the receipt icon in the booking form's app bar after a scan or a typed receipt → no intro · Tips & features → *Add receipt*, *Split a purchase*, *Refunds* → their intro again · sign out and in → still not shown · JPY book → the pictures read ¥4,200, not ¥42"
   - id: files
     title: Files on a booking
     setup: "after T-BKG-15 · a real Android phone + iPhone · Android emulator 2026-12-02, release build · 077 … 080 and 082 … 084 passed there, also the update from 2.3.0 with its bookings and receipts · 081, 085 and 086 not run there"
