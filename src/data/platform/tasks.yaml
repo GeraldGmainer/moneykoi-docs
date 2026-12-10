@@ -792,8 +792,11 @@ items:
     detail: |
       - shows: Free-plan quotas (DB size + its 30-day average + when it reaches 500 MB, storage, MAU estimate, edge calls, realtime), RAM/swap/CPU/disk, requests per service, health, advisors, backups
       - works without steps: the live server figures (the existing secret key reads Supabase's metrics endpoint)
-      - 1 · push `moneykoi-supabase` `develop` (dev), then `main` (prod, CI runs `db push`) · `20261210120000_admin_supabase_usage.sql` · takes the first size snapshot itself
-      - 2 · prod › SQL Editor · the cron line below · one row a day from then on · the growth chart and the reach date need 7 days of rows
+      - 1 · prod › SQL Editor · paste `moneykoi-supabase/supabase/migrations/20261210120000_admin_supabase_usage.sql` + the cron line below, run once · no push: the 10 other unpushed `develop` commits stay private (Gerald, 2026-12-10)
+      - the file is safe to run twice · your normal `develop` → `main` push later applies it again without harm and records it in the migration history
+      - takes the first size snapshot itself · one row a day from then on · the growth chart and the reach date need 7 days of rows
+      - check: `select * from public.admin_db_size_daily;` → one row for today · `select jobname, schedule from cron.job where jobname = 'admin-db-size-daily';` → one row
+      - 2 · try the page locally first, no admin push needed: `cd moneykoi-admin && npm run dev` → `/dashboard/infra` (`.env.local` points at prod)
       - 3 · supabase.com › Account › Access Tokens › *Generate new token*, name `moneykoi-admin` · **full control of the account** (Supabase has no read-only token) · the admin only sends GETs · revoke there any time
       - 4 · `SUPABASE_ACCESS_TOKEN=` in `moneykoi-admin/.env.local` and on Vercel (Production, **Sensitive**) · redeploy
       - 5 · push `moneykoi-admin` `main`
