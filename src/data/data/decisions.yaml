@@ -1439,3 +1439,13 @@ items:
       - found: 771 euro rows imported as dollars without a word
       - turned down: convert at today's rate · block the import until the account is in that currency
     related: [R-DATA-36, E-DATA-200, D-DATA-85]
+  - id: D-DATA-146
+    question: "Import · a file handed over (open with, share) while an import holds one: stack, replace or ask? And where does back go?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **ask**: *Replace the open import?* · *Replace* closes it and what is open on it · *Keep* stays, the new file is dropped · one import at a time (Gerald, 2026-12-10, emulator round F31)
+      - **back to the sender**: left before importing → the app that handed the file over (Android) · no File step to go back to · once imported, back and *Done* stay in Money Koi
+      - found: two imports stacked, back landed on the import's start page, never in Files
+      - turned down: replace without asking (an unfinished import thrown away) · keep stacking and change only back
+    related: [R-DATA-91, E-DATA-85, D-DATA-57]

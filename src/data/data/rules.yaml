@@ -1003,6 +1003,8 @@ items:
       - decided by **content**: a zip → restore · a table of 2+ columns → import · else *This file can't be opened*
       - into the active book · the File step says *Into {book}*
       - a member gets the owner-or-admin note · nothing is read
+      - an import already holding a file → *Replace the open import?* · *Replace* / *Keep* · never two imports (D-DATA-146, 2026-12-10) · was: the new one opened above
+      - left before importing → back in the app that handed it over (Android) · back never shows the File step · once imported, back and *Done* stay in Money Koi · iPhone: its status bar's way back (D-DATA-146)
     source: BOOKING_IMPORT §19
     tests:
       - file: test/features/data_import/service/opened_file_sniffer_test.dart
@@ -1019,7 +1021,13 @@ items:
         name: starts the wizard loaded, into the active book
       - file: test/features/data_import/bloc/import_wizard_bank_test.dart
         name: is kept while the import is locked, and opens once a purchase unlocks it
-    related: [D-DATA-39, J-DATA-07, D-DATA-113, E-DATA-110, J-DATA-34]
+      - file: test/features/data_import/bloc/import_wizard_cubit_test.dart
+        name: "a file another app handed over has no File step to go back to: back from Columns leaves the page (F31)"
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: left before importing, after the leave question, returns to the app that sent it
+      - file: test/features/data_import/ui/booking_import_flows_test.dart
+        name: once imported, back stays in the app, like Done
+    related: [D-DATA-39, J-DATA-07, D-DATA-113, E-DATA-110, J-DATA-34, D-DATA-146]
   - id: R-DATA-92
     group: Bank import
     title: Import reminder

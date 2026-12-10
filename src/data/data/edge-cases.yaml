@@ -470,14 +470,21 @@ items:
   - id: E-DATA-85
     group: Bank import
     title: A second CSV while one is open
-    when: import holds a file · another `.csv` is opened
-    then: "the new import opens above · the first stays on back · an import holding nothing is replaced"
+    when: import holds a file · another `.csv` is opened or shared in
+    then: |
+      - *Replace the open import?* · *Replace* → the new file, what was open on the old one closed with it · *Keep* → the old import as left, the new file dropped (D-DATA-146, 2026-12-10)
+      - an import holding nothing is replaced without asking
+      - was: the new import opened above, the first came back on back (F31)
     status: by-design
     risk: low
     tests:
       - file: test/features/backup/ui/backup_open_listener_test.dart
         name: a second CSV replaces an import that holds nothing yet
-    related: [R-DATA-91]
+      - file: test/features/backup/ui/backup_open_listener_test.dart
+        name: Keep stays with the open import and drops the new file
+      - file: test/features/backup/ui/backup_open_listener_test.dart
+        name: Replace closes it and what is open on it, and opens the new file in its place
+    related: [R-DATA-91, D-DATA-146]
   - id: E-DATA-86
     group: Bank import
     title: Phone that never saved a format

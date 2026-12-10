@@ -164,6 +164,10 @@ groups:
         text: "Tap a `.csv` in Files and in a mail attachment · Android + iPhone · app closed and app open → import loaded, *Into {book}* · a `.moneykoi` still opens the restore · a photo → *This file can't be opened*"
       - id: C-DATA-085
         text: "Android, 2.2.1 internal build · Files › a `.csv` › *Share* → *In Money Koi importieren* listed → import loaded (Pro: bank, Free: simple) · app closed and open on another page · a PDF → Money Koi not listed · a `.moneykoi` tap still opens the restore · one recents card (D-DATA-57)"
+      - id: C-DATA-184
+        text: "Android · Files › a bank `.csv` › *Share* → Money Koi → back on the first screen → *Leave* → Files again, not the import's start page · Money Koi from recents → the page it was on · share again → import it → back or *Done* → stays in Money Koi (D-DATA-146)"
+      - id: C-DATA-185
+        text: "Android · a bank import left mid-flow → share another `.csv` in → *Replace the open import?* · *Keep* → the first import as left · again → *Replace* → the new file, one back → *Leave* → Files (D-DATA-146)"
       - id: C-DATA-063
         text: "Result → *Remind in a month* → permission asked → reminder *Time for the bank file* fires 30 days later (time travel) → tap opens the import for that book, from another book too"
       - id: C-DATA-064
