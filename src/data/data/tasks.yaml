@@ -226,7 +226,10 @@ items:
   - id: T-DATA-24
     title: Import corpus · two Austrian sample files read differently
     owner: ai
+    status: done
     detail: |
+      - **done 2026-12-10** · green: both `.expect.json` recorded again on 2026-12-03 09:59 by another session · `moneykoi-imports` is no git repo, so no commit names it
+      - the new lines are intended (D-DATA-111): the cells hold placeholders · livebank's payee is its *A name* cell, not the booking type · oberbank's rows without a name each get a line of their own
       - `import_corpus_test.dart` fails locally for `public-ofxstatement-austrian/livebank.csv` and `oberbank.csv` · CI does not see it: the corpus is the sibling repo `moneykoi-imports`
       - the payee lines changed: *Datenträger-Umsatz* / *Internetauftrag* → *A name* / *A text* · oberbank's *(no name) ×3* → three lines named after columns (*End2EndID, Empfängername, …*)
       - green on the tag `v2.3.0` (Nov 29), red from `56ac86651` (Nov 30 13:26) on · an import commit of Nov 29–30 did it, e.g. `7fb832f5a` (rows without a name never share a payee line) or `56ac86651` (the text column with the most different values) · not bisected

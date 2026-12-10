@@ -622,7 +622,8 @@ items:
       - card payment (no name label) → the merchant, without terminal number, `K1`, date and time · `Zahlungsreferenz: SPAR 2361 K1 21.05. 09:09 …` → `SPAR`
       - a text without labels: only IBANs + digit runs ≥ 4 go · all noise → the original stays
       - a PDF statement's prefix goes too · `Card Purchase 01/09 Corner Bakery` → `Corner Bakery` · `Kartenzahlung Payment Reference/E2E-Ref. EDEKA …` → `EDEKA …` · a card return keeps *Card Purchase Return* · the whole text stays the grey line (D-DATA-135, 2026-12-04, app and web)
-      - labels from the real ELBA files (2026-11-11) · prefixes from public sample statements (Chase, Metro, PNC, Ally, Westpac, Deutsche Bank)
+      - Barclays `Card Payment to Lidl On 05 Sep` → `Lidl` · Chase `Zelle Payment To Wife Jpm999…` → `Wife` (2026-12-10)
+      - labels from the real ELBA files (2026-11-11) · prefixes from public sample statements (Chase, Metro, PNC, Ally, Westpac, Deutsche Bank, Barclays)
     source: BOOKING_IMPORT §20
     tests:
       - file: test/features/data_import/domain/import_bank_row_test.dart
@@ -1302,6 +1303,7 @@ items:
       - only the payees that still have an open row, most first · rows already in the book never (F1) · since 2026-11-24 (D-DATA-72), was: the *Categories* step with every payee
       - **one dense list** (D-DATA-109, 2026-11-30) · *Expenses*, then *Income*, each under a plain header · one side only → no header · was: an *Expenses · Income* switch, about 3 cards per screen
       - a line: name and total · under it **one line**: the bank's text + *{n} bookings ⌄* · a line of one booking shows its **date** there, nothing to open
+      - an ELBA text without its field labels (2026-12-10, F21) · `Online Banking vom 20.10 · Miete November`, never `Zahlungsreferenz:`, IBAN or BIC · the opened bookings too
       - the chips in **one row that scrolls sideways**, then *More categories* (2026-12-04, round F45; was *Other category*, read as the category *Other* beside it) · what they offer → R-DATA-123
       - **a line = one payee and one kind of payment** (D-DATA-89, 2026-11-26) · the kind is the first three words of the bank's text, numbers, dates and month names ignored · one landlord → *Miete*, *Betriebskosten*, *Heizkosten*, each its own card · a person's *Geburtstag* and *Familienbeihilfe* apart · was: one line per payee, 57 rows of five kinds under one name
       - Amazon and shop-less PayPal stay one line · their texts are order numbers

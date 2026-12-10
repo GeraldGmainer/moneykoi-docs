@@ -2040,7 +2040,8 @@ items:
     then: |
       - was: imported 1:1 as euros without a word · found on the emulator 2026-12-04
       - since 2026-12-04, app and web: a statement that names its currency (GBP, CHF …) gets the overview's warning, *The file is in GBP: amounts are imported as written, as EUR* · as for a CSV's currency column, nothing is converted
-      - still open: a statement printing only `$` names no code (USD, AUD, CAD …) and gets no warning · converting, or importing into a foreign account, is open for Gerald
+      - since 2026-12-10: a statement printing only `$` warns *The file is in $* in a book without `$` · a dollar book (USD, AUD, CAD …) takes it as its own
+      - still open: converting, or importing into a foreign account, is open for Gerald
     status: known-issue
     risk: medium
     tests:
@@ -2049,6 +2050,11 @@ items:
       - file: src/app/(main)/bookings/import/lib/currency-check.test.ts
         repo: web
         name: "names a statement PDF's currency without a column; the book's own or none is no warning"
+      - file: test/features/data_import/domain/import_currency_check_test.dart
+        name: a statement that prints only $ is warned in a book whose symbol has no $
+      - file: src/app/(main)/bookings/import/lib/currency-check.test.ts
+        repo: web
+        name: a statement that prints only $ is warned in a book whose symbol has no $
     related: [R-DATA-132]
   - id: E-DATA-188
     group: Booking PDF
