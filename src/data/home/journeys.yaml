@@ -37,6 +37,24 @@ items:
         name: scan receipt opens the scanner
     checks: [C-HOM-027]
     related: [R-HOM-15]
+  - id: J-HOM-07
+    group: Bar
+    title: Sets up the + for quick entry and scanning
+    from: Settings → Navigation (Pro) → *Create button*
+    steps:
+      - "*Swipe up* → *Quick entry* · *Swipe left* → *Scan receipt*"
+      - back on Home · swipe up from the + and lift
+    result: the quick-entry sheet opens · a swipe left opens the scanner · a tap still opens the form
+    note: |
+      - *Tap* can open any of the five instead of the form
+      - holding the + still opens the full menu, the swiped rows marked ↑ ←
+    tests:
+      - file: test/features/settings/ui/pages/navigation_settings_page_test.dart
+        name: a swipe picked from the sheet is saved to the profile at once
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a swipe runs the action set for its direction
+    checks: [C-HOM-044]
+    related: [R-HOM-16]
   - id: J-HOM-03
     group: Widgets
     title: Places a category widget

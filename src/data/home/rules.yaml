@@ -136,12 +136,13 @@ items:
     group: Bottom bar & drawer
     title: Hold + → the create menu
     text: |
-      - tap **+** → the full booking form, as before
+      - tap **+** → the full booking form, as before · or what Settings › Navigation set for the tap (R-HOM-16)
       - hold **+** → a card above it, page dimmed, + turns into × · top to bottom: *Bank import* (*Import bank file* until 2026-11-27: the longest row of the menu, now the paywall's own word) (Pro, lock on Free → paywall, since 2.2.1) · *New booking* · *Add receipt* (typed by hand) · *Scan receipt* · *Quick entry*
       - *Quick entry* nearest the thumb · it was what holding + did before
       - hold, slide onto a row, lift → opens it · lift elsewhere → the menu stays for a tap
       - tap the dimmed page, the × or Android back → closes, nothing opens
       - bottom bar and the floating + (1 tab) · the tablet rail's *New booking* has no menu
+      - always all five rows, whatever the + is set to · a row a swipe reaches shows a small ↑ ← → (R-HOM-16)
     source: NAVIGATION §5a (decided 2026-11-16)
     tests:
       - file: test/main/ui/widgets/create_menu_test.dart
@@ -153,6 +154,36 @@ items:
       - file: test/main/ui/widgets/double_back_to_close_test.dart
         name: with the create menu open, back closes the menu instead
     related: [D-HOM-16, R-BKG-10]
+  - id: R-HOM-16
+    group: Bottom bar & drawer
+    title: Set what the + does — tap and three swipes
+    text: |
+      - Settings › Navigation › *Create button* · Pro, the same lock as the bar editor
+      - **Tap** → one of *New booking* (default) · *Quick entry* · *Scan receipt* · *Add receipt* · *Bank import*
+      - **Swipe up**, **left**, **right** → one of the same five, or *Off* (default) · the swipe starts on the + and runs when the finger lifts · the + shows the action's icon once the finger is far enough · slide back → nothing runs
+      - **hold** stays the create menu with all five (R-HOM-15) · a finger that moves before the hold kicks in is a swipe, not the menu
+      - one setup for the whole account: every book and every phone · saved with the profile like the bars
+      - Pro ends → the setup stays, the editor locks (as a saved bar, R-HOM-11) · *Bank import* on the tap still asks for the plan, as its menu row does
+      - tablet rail: its button names and runs the tap's action · no swipes there
+      - TalkBack / VoiceOver: the + is announced as the tap's action · each swipe is a custom action
+      - web: its phone + is not affected (the setup is app-only)
+    source: NAVIGATION §5b (decided 2026-12-10, D-HOM-27)
+    tests:
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a tap runs the action set for it, and the + is announced as that action
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: a swipe runs the action set for its direction
+      - file: test/main/ui/widgets/shell_create_button_test.dart
+        name: the hold menu still lists all five and marks the rows a swipe reaches
+      - file: test/main/ui/widgets/create_button_test.dart
+        name: a swipe past the arm distance shows its action on the + and runs it on lift, not before
+      - file: test/main/ui/widgets/create_button_test.dart
+        name: the tap still runs after the bounce alone, without waiting for a swipe
+      - file: test/main/bloc/create_button_setup_cubit_test.dart
+        name: a lapsed plan keeps the saved setup, like a saved bar
+      - file: test/features/settings/ui/pages/navigation_settings_page_test.dart
+        name: a swipe picked from the sheet is saved to the profile at once
+    related: [D-HOM-27, R-HOM-15, R-HOM-11]
 
   # Android widgets
   - id: R-HOM-20

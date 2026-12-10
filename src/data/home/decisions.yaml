@@ -252,3 +252,15 @@ items:
       - the 2026-08 plan had server triggers on new bookings · since 2026-10 that would reach Cloud only
       - offered: b) the pond becomes a Cloud feature · c) drop it
       - not built · `plan_later/GAMIFICATION_PLAN.md` §4 rewritten the same day · with Cloud the XP syncs between phones · nothing leaves the phone without Cloud
+  - id: D-HOM-27
+    question: "The + button · what tap does, and which extra gestures reach quick entry and the scanner fast?"
+    status: decided
+    date: 2026-12-10
+    answer: |
+      - **tap + swipe up, left, right**, each set to one of the five create actions (Gerald, 2026-12-10) · hold stays the full menu
+      - **Pro**, the bar editor's lock · swipes off until set · Pro ends → the setup stays
+      - **one setup per account**, synced on the profile · not per book, not per phone
+      - offered: swipe up + sideways (one action for both sides) · swipe up + double tap · per book · this phone only · defaults for everyone
+      - double tap was not taken: every tap would wait 300 ms for a possible second one (80 ms today)
+      - **built** 2026-12-10 (R-HOM-16)
+    related: [R-HOM-16, R-HOM-15]
