@@ -519,9 +519,11 @@ items:
     related: [T-PLAT-26, T-PLAT-09]
   - id: D-PLAT-47
     question: Move Supabase prod from Free to Pro ($25/month)?
-    status: open
+    status: decided
     date: 2026-12-10
     answer: |
+      - **stay on Free, decide by the dashboard** (Gerald, 2026-12-10) · upgrade when admin › Infrastructure shows the 30-day average near 500 MB or the reach date under 60 days
+      - accepted meanwhile: no server backups · Nano RAM in swap
       - 2026-12-10, prod: database **304 MB of 500 MB** (61 %) · Free judges it on the billing period's average · past it Supabase can restrict the org (402 on every request)
       - 84 % of it is the price feed (market data: `price_raw` 120 MB, `price_fx_usd` 51, `fx_rate_daily` 45, …) · user data ≈ 10 MB · the feed's growth decides the date, not users
       - **no server backups on Free** · Pro keeps daily backups for 7 days
