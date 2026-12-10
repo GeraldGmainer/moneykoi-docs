@@ -97,8 +97,12 @@ items:
   - id: T-BKG-14
     title: Refunds · any credit in the import can be a refund
     owner: ai
+    status: done
     waitsFor: [T-BKG-13]
     detail: |
+      - **done 2026-12-10** · app `db50a26dd` · web `5234d0d` · R-DATA-126 · check C-DATA-183
+      - every credit's picker keeps the switch, opens on Income · a refund's or a marketplace credit's on Expenses · the domain needed no change
+      - left: a refund still teaches no payee rule → the payee's next credit is asked again
       - D-DATA-117: a credit row's category picker (row pill, triage *Other category*, row editor) gets the Expenses / Income switch the marketplace credits have, **opening on Income**
       - an expense category books it as a refund (`ImportReviewRow.isRefund` → `-amount`, already built in T-BKG-13) · app + web
       - after build 46 (2.4.0, published 2026-12-06): the next release, Dec 13

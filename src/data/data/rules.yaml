@@ -2288,18 +2288,33 @@ items:
     text: |
       - a bank row of money in that carries an expense category is booked as a **refund**: a negative amount in that category, lowering its spend (D-BKG-41) · it reads `+` in the row, the triage card and the sample
       - an expense row never takes an income category (unchanged)
-      - a marketplace's credit: its category picker (row pill, triage *More categories*, row editor) opens on **Expenses**, the switch to Income stays · another expense category keeps it a refund, an income category makes it plain income
-      - an ordinary payee's credit stays locked to income categories for now · every credit gets the switch in 2.3.1 (D-DATA-117, T-BKG-14)
+      - every credit's picker (row pill, triage *More categories*, row editor) keeps the Expenses / Income switch · opens on **Income** (D-DATA-117)
+      - a marketplace's credit and a row already a refund open on **Expenses** · an income category makes it plain income
+      - money out stays locked to expense categories
       - a refund offers no *Split* in the row editor, as in the booking form (D-BKG-61) · a refund teaches no payee rule
       - a refund typed by hand that is found as a credit row's duplicate gives the row its category: ticked anyway, it books as a refund
     source: BOOKING_IMPORT §8a, §8b, §9a, §12
-    related: [D-DATA-105, D-BKG-41, R-DATA-116, T-BKG-13, E-BKG-108]
-    checks: [C-DATA-157, C-DATA-159]
+    related: [D-DATA-105, D-DATA-117, D-BKG-41, R-DATA-116, T-BKG-13, T-BKG-14, E-BKG-108]
+    checks: [C-DATA-157, C-DATA-159, C-DATA-183]
     tests:
       - file: test/features/data_import/domain/import_review_builder_test.dart
         name: money the bank says came in keeps an expense category and is written as a refund in it
       - file: test/features/data_import/ui/import_row_edit_test.dart
         name: a refund is never split, as in the booking form
+      - file: test/features/data_import/ui/import_row_edit_test.dart
+        name: money in opens the picker on income with the type switch open
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: money in opens on income with the type switch open
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: an expense category picked for an income payee is its answer
+      - file: test/features/data_import/ui/import_pick_flows_test.dart
+        name: a refund opens on the expense side, where its category is
+      - file: src/app/(main)/bookings/import/components/rows-editor.test.tsx
+        repo: web
+        name: any credit opens its pill on income with the type switch
+      - file: src/app/(main)/bookings/import/components/payee-triage.test.tsx
+        repo: web
+        name: an income line opens its picker on income with the type switch
       - file: test/features/data_import/use_cases/bank_import_use_cases_test.dart
         name: a refund teaches nothing
       - file: test/features/data_import/domain/import_opening_shift_test.dart

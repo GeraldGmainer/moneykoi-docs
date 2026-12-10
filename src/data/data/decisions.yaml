@@ -1182,6 +1182,7 @@ items:
     answer: |
       - **a) every credit can be a refund** (Gerald, 2026-12-01) · a credit row's picker gets the Expenses / Income switch, opening on Income · an expense category books it as a refund (D-BKG-41), as the booking form's switch does
       - after build 46: 2.3.1 · app + web · T-BKG-14
+      - **built 2026-12-10** (T-BKG-14) · for the Dec 13 release · R-DATA-126
       - b) only Amazon and PayPal, as built · c) now, in build 46
     related: [D-DATA-105, D-BKG-41, R-DATA-126, T-BKG-14]
   - id: D-DATA-118

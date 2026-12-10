@@ -344,6 +344,11 @@ groups:
         text: "Tap an Amazon credit's category pill → the picker opens on *Expenses* · switch to *Income* → plain income · row editor of a refund → no *Split*"
       - id: C-DATA-160
         text: "Export a book with a refund → import the CSV into a fresh book → the refund comes back `+€80` in its category (E-BKG-109)"
+  - id: refunds-any-credit
+    title: Any credit as a refund · Dec 13
+    items:
+      - id: C-DATA-183
+        text: "App + web · a non-Amazon credit's pill → picker on *Income*, switch shown · *Expenses* › *Clothing* → `+€x` in *Clothing*, no *Split* · an expense row → no switch (D-DATA-117)"
   - id: booking-pdf
     title: A bank's PDF of one booking
     setup: "a booking PDF from the own bank app · a DKB *Umsatzdetails* PDF · a statement PDF · a scanned PDF · T-DATA-20"
