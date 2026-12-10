@@ -517,3 +517,14 @@ items:
       - replaces T-PLAT-26's open *Play promo code?* · unblocks the press emails
       - source: admin `users/[id]/entitlement-card.tsx` · `sales/sales-view.tsx:148,267` · `admin_set_cloud_entitlement`
     related: [T-PLAT-26, T-PLAT-09]
+  - id: D-PLAT-47
+    question: Move Supabase prod from Free to Pro ($25/month)?
+    status: open
+    date: 2026-12-10
+    answer: |
+      - 2026-12-10, prod: database **304 MB of 500 MB** (61 %) · Free judges it on the billing period's average · past it Supabase can restrict the org (402 on every request)
+      - 84 % of it is the price feed (market data: `price_raw` 120 MB, `price_fx_usd` 51, `fx_rate_daily` 45, …) · user data ≈ 10 MB · the feed's growth decides the date, not users
+      - **no server backups on Free** · Pro keeps daily backups for 7 days
+      - Nano compute: 409 MB RAM, ~550 MB in swap, memory commitment 114 % (Supabase: *severe*) · Pro includes Micro (1 GB)
+      - admin › Infrastructure shows the size, its average and the projected reach date (T-PLAT-55)
+    related: [T-PLAT-55]

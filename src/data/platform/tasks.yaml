@@ -786,6 +786,21 @@ items:
       - D-ACC-7
       - R-ACC-67
       - T-PLAT-13
+  - id: T-PLAT-55
+    title: Turn on the Supabase stats in admin › Infrastructure
+    owner: gerald
+    detail: |
+      - shows: Free-plan quotas (DB size + its 30-day average + when it reaches 500 MB, storage, MAU estimate, edge calls, realtime), RAM/swap/CPU/disk, requests per service, health, advisors, backups
+      - works without steps: the live server figures (the existing secret key reads Supabase's metrics endpoint)
+      - 1 · push `moneykoi-supabase` `develop` (dev), then `main` (prod, CI runs `db push`) · `20261210120000_admin_supabase_usage.sql` · takes the first size snapshot itself
+      - 2 · prod › SQL Editor · the cron line below · one row a day from then on · the growth chart and the reach date need 7 days of rows
+      - 3 · supabase.com › Account › Access Tokens › *Generate new token*, name `moneykoi-admin` · **full control of the account** (Supabase has no read-only token) · the admin only sends GETs · revoke there any time
+      - 4 · `SUPABASE_ACCESS_TOKEN=` in `moneykoi-admin/.env.local` and on Vercel (Production, **Sensitive**) · redeploy
+      - 5 · push `moneykoi-admin` `main`
+      - no API anywhere for egress (Free: 5 GB) or Supabase's own MAU count → the page links to Supabase › Usage
+    command: |
+      select cron.schedule('admin-db-size-daily', '43 23 * * *', 'select internal.admin_db_size_snapshot()');
+    related: [D-PLAT-47]
   - id: T-PLAT-54
     title: Ship the feature-flag removal · admin first, then the table drop
     owner: gerald
