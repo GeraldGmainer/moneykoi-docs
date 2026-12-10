@@ -779,3 +779,14 @@ items:
       - large system text still drops the icons on every phone, as before
       - **built** 2026-12-10 · the recurring form uses the same toggle
     related: [R-BKG-81, D-BKG-90, C-BKG-095]
+  - id: D-BKG-93
+    question: "Form cards · thin lines between the rows in every form, as in the booking form?"
+    status: open
+    date: 2026-12-10
+    answer: |
+      - **after the phone test** (Gerald, 2026-12-10) · C-BKG-093 … 095 first · no change until then
+      - today: only the booking form card has 1 dp lines · recurring, goal, budget, loan and investment keep the 16 dp gap between rows
+      - a) thin lines in every form card · about 15 dp shorter per row · the same divider is used in 47 places, also by cards that are not forms
+      - b) back to 16 dp in the booking form · costs 60 dp: on a 360 × 740 phone the row *Split · Refund · Attach* falls behind *Save* again
+      - c) leave it: the booking form is the one that has to fit
+    related: [D-BKG-90, R-BKG-81, C-BKG-093, C-BKG-095]
