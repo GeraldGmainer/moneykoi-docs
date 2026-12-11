@@ -878,4 +878,67 @@ items:
       - **a lower amount card on short screens, next release** (Gerald, 2026-12-11) · screens under about 700 pt · checked on a phone first · the release of 2026-12-13 ships as is
       - found: release round 2026-12-11 (I2) · 667 pt tall: the row sits one scroll down · C-BKG-093 promises it for a 360 dp phone only, which passes
       - turned down: build it before Sunday (no phone check) · leave it, the SE scrolls
-    related: [C-BKG-093]
+      - **replaced the same day** by D-BKG-105 (every phone) and D-BKG-108 (built now)
+    related: [C-BKG-093, D-BKG-105, D-BKG-108]
+  - id: D-BKG-103
+    question: "Booking form · a new expense is confirmed twice: **✓** on the keypad, then *Save*. What finishes a new booking?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **the category pick saves** (Gerald, 2026-12-11) · only after **✓** on a new booking, with nothing missing · 4 → 3 taps
+      - a toast names amount, category and account, with *Edit* · the form is not shown again
+      - the *Category* row keeps *Save* · a text or chip with a guess still shows the form first (D-BKG-89)
+      - cost: a label, refund, file or another account before **✓**, or through *Edit*
+      - turned down: the orange key reads *Save* once nothing is missing · keep ✓, pick, *Save*
+      - found: form review 2026-12-11 · rendered at 4 phone sizes · `https://claude.ai/artifact/L9Cbi6pVeFpzvKp2KHF21V`
+    related: [R-BKG-80, D-BKG-89, D-BKG-108]
+  - id: D-BKG-104
+    question: "Booking form · amount typed, no category: *Save* is grey and no row says why. How does the form say what is missing?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **the missing row says *Required*** (Gerald, 2026-12-11) · once an amount is typed · under the label, where optional rows say *Optional*
+      - *Category*, *Account*, *From account*, *To account* · *Save* keeps its rule: grey until complete
+      - found: the red *Required* only showed after a tap on *Save*, which a grey *Save* never takes
+      - turned down: *Save* stays tappable and opens the missing picker (every other form keeps it grey) · keep
+    related: [R-BKG-81, D-BKG-108]
+  - id: D-BKG-105
+    question: "Booking form · the keypad covers the form from the *Account* row at 360 × 740. Which phones get the lower amount card?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **every phone** (Gerald, 2026-12-11) · the calculation line takes room only while there is a calculation · replaces *short screens only* (D-BKG-102)
+      - one more row above the keypad at every size · one layout, checked on any phone
+      - cost: the amount moves down a line when the first + − × ÷ is typed
+      - found: 360 × 740 with status and navigation bar: *Save* covered 38 dp of *Split · Refund · Attach* · C-BKG-093 held only from 800 dp of height
+      - turned down: up to 800 pt of height (two layouts) · under 700 pt as decided
+    related: [D-BKG-102, C-BKG-093, D-BKG-108]
+  - id: D-BKG-106
+    question: "Category picker · *Favorites* and *Recents* each scroll sideways: 2 full chips and a cut one per row at 360 dp. How are the quick picks laid out?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **one wrapped block** (Gerald, 2026-12-11) · favorites first, then recents · up to 3 lines · no sideways scroll · *More* opens the rest
+      - smaller chips · more one-tap categories in less height
+      - every category picker: booking form, recurring, budgets, scanner, import, quick entry
+      - turned down: tiles, four per row (long names cut, a new look) · keep two sideways rows
+    related: [D-BKG-85, D-BKG-108]
+  - id: D-BKG-107
+    question: "Booking form · the date's ‹ › close the keypad, and an edit shows a dimmed *Income · Expense · Transfer*. Fix both?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **both** (Gerald, 2026-12-11)
+      - ‹ › step the date and leave the keypad up · a tap on the date itself still closes it
+      - an edit shows no type switch · the title names the type · income ↔ expense stays in the category picker's switch
+      - turned down: only ‹ › · neither
+    related: [R-BKG-81, D-BKG-108]
+  - id: D-BKG-108
+    question: "Booking form changes D-BKG-103…107 · build before the release of 2026-12-13, or after?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **now, everything** (Gerald, 2026-12-11) · on main · rides in Sunday's build unless held back
+      - recommended was after the release: the entry flow changes two days before it, no phone check yet
+      - checked by tests and renders only · device checks C-BKG-099…103
+    related: [D-BKG-103, D-BKG-104, D-BKG-105, D-BKG-106, D-BKG-107]
