@@ -96,3 +96,12 @@ items:
       - the book's · keeps the paywall line *Everyone in a Cloud book gets every feature*
       - not chosen: own Cloud required · per book without billing grace
       - R-PRIV-49
+  - id: D-PRIV-14
+    question: "MCP: must the AI app's token itself only read?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - found 2026-12-11: outside the `mcp` function the token could write, delete the account and open a full web session · a phished *Allow* on a fake "Claude Desktop" (localhost) handed that over
+      - Gerald: "do everything so that we can release this weekend"
+      - built 2026-12-11: the token only reads, in the database, files, live updates and every other server function · consent warns on a localhost return address · R-PRIV-51
+      - not chosen: drop localhost (Claude Code could not connect) · ship as built

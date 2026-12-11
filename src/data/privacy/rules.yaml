@@ -370,7 +370,7 @@ items:
     group: AI assistants
     title: Read-only, Cloud books only
     text: |
-      - an AI assistant reads · **never** writes
+      - an AI assistant reads · **never** writes · the token itself too · R-PRIV-51
       - books in `cloud_tenants` only · the web's gate
       - reads: books · accounts · categories · bookings · spending · overview · budgets · goals
       - figures from the Analytics + budget RPCs · match the app
@@ -393,6 +393,7 @@ items:
       - the assistant sends the browser to `my.moneykoi.com/oauth/consent`
       - signed out → login → back to the consent
       - shows: who asks · what it reads · **return host** · data goes to that app
+      - returns to this computer (Claude Code) → red note: allow only right after starting it there · never paste the next address anywhere
       - *Allow* / *Deny* · earlier consent → straight back
     source: moneykoi-web AUTH_PROFILE_WEB §4.11
     tests:
@@ -405,6 +406,9 @@ items:
       - file: src/app/oauth/consent/page.test.tsx
         repo: web
         name: a client without a name is
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: "a return address on this computer → a warning, Allow stays"
     related: [R-PRIV-44, R-PRIV-46]
   - id: R-PRIV-46
     group: AI assistants
@@ -494,3 +498,28 @@ items:
         repo: supabase
         name: "limits: analytics range at most 5 years, deep paging capped"
     related: [R-PRIV-44, T-PRIV-08]
+  - id: R-PRIV-51
+    group: AI assistants
+    title: The token itself only reads
+    text: |
+      - whoever holds an AI app's token reads the same as the `mcp` tools · nothing more
+      - database: only books, members, accounts, categories, bookings, goals, currencies, settings + the analytics and budget figures · read-only
+      - anything else → refused: writes, invites, other tables, other server calls
+      - files, live updates: none
+      - account deletion, web sign-in by QR, recurring catch-up, invite emails: refused
+      - password, email, 2-factor: Supabase Auth refuses the token itself
+    source: moneykoi-supabase mcp/README.md › The token itself only reads · 20261207120000_mcp_rate_limit.sql §3–§5
+    tests:
+      - file: supabase/functions/_shared/oauth_token_test.ts
+        repo: supabase
+        name: "oauth token: a client_id claim marks an OAuth app's token"
+      - file: supabase/functions/account/handler_test.ts
+        repo: supabase
+        name: "an AI assistant's OAuth token is 403 before anything is read or called"
+      - file: supabase/functions/web-sign-in/handler_test.ts
+        repo: supabase
+        name: "an AI assistant's OAuth token can never approve, inspect or decline"
+      - file: supabase/functions/mcp/userinfo_test.ts
+        repo: supabase
+        name: "userinfo: a refused token (revoked grant, gone user, bad signature) is null"
+    related: [D-PRIV-14, R-PRIV-44, R-PRIV-47]

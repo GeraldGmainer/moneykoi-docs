@@ -339,3 +339,38 @@ items:
         repo: web
         name: "cuts a clicked element’s path at a value it cannot close"
     related: [R-PRIV-43]
+  - id: E-PRIV-56
+    group: AI assistants
+    title: "AI app's token could write outside the MCP server"
+    when: "an AI app's token sent straight to the database or another server function"
+    then: "refused, files and live updates too · fixed 2026-12-11, supabase `2b133a8`, before the first deploy · before: writes, invite codes, account deletion, a full web session by QR approval"
+    status: fixed
+    risk: high
+    tests:
+      - file: supabase/functions/account/handler_test.ts
+        repo: supabase
+        name: "an AI assistant's OAuth token is 403 before anything is read or called"
+      - file: supabase/functions/web-sign-in/handler_test.ts
+        repo: supabase
+        name: "an AI assistant's OAuth token can never approve, inspect or decline"
+    related: [R-PRIV-51, D-PRIV-14]
+  - id: E-PRIV-57
+    group: AI assistants
+    title: "Phished Allow for a fake desktop app"
+    when: "a link to a fake \"Claude Desktop\" (return address localhost) · *Allow* · then the address the browser lands on is pasted for someone"
+    then: "that person reads the Cloud books, nothing more (R-PRIV-51) · the consent shows a red note against exactly this · *Connected apps* › *Disconnect* ends it"
+    status: known-issue
+    risk: medium
+    tests:
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: "a return address on this computer → a warning, Allow stays"
+    related: [R-PRIV-45, R-PRIV-47]
+  - id: E-PRIV-58
+    group: AI assistants
+    title: "Booking text that talks to the AI"
+    when: "a bank transfer's reference or a co-member's description written as an order to the AI, read through the MCP server"
+    then: "the server tells the AI such text is data · nothing can be changed · an AI app with web access could still be talked into sending what it read on: only the AI app can close that"
+    status: known-issue
+    risk: medium
+    related: [R-PRIV-44]

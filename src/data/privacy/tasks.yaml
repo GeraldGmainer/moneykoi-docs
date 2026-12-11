@@ -93,15 +93,33 @@ items:
       - 1 · Supabase prod › Authentication › URL Configuration: Site URL = `https://my.moneykoi.com`? · if `moneykoi.com` → **stop**, ask: it moves every auth email link · Redirect URLs hold `https://my.moneykoi.com/**`? · a Google or Apple sign-in on the consent page comes back to `/oauth/consent?authorization_id=…`
       - 2 · deploy the web first (`/oauth/consent`, *Connected apps*)
       - 3 · Authentication › **OAuth Server**: enable · Authorization Path `/oauth/consent` · dynamic client registration **on**
-      - 4 · push `moneykoi-supabase` `develop` (3 commits) · that deploys nothing: CI's prod job runs on `main`, still the 2024 commit on GitHub · so by hand (command): `db push` (`20261207120000_mcp_rate_limit.sql`), then deploy `mcp` · without the migration every tool call is refused
+      - 4 · push `moneykoi-supabase` `develop` · that deploys nothing: CI's prod job runs on `main`, still the 2024 commit on GitHub · so by hand (command): `db push` (`20261207120000_mcp_rate_limit.sql`), then deploy `mcp` **and** `account`, `web-sign-in`, `materialize-recurring`, `send-book-invite` · those four refuse an AI app's token since D-PRIV-14: an old copy on prod still takes it · without the migration every tool call is refused
+      - `db push` applies every pending file, not only this one: `20261208120000_import_formats_own_entries`, `20261208150000_receipt_share` (its function stays closed), `20261209120000_drop_feature_flags`, `20261210120000_admin_supabase_usage` (pasted already, safe twice)
+      - right after: the guard check (command, C-PRIV-060) · three rows `true`, else stop: the token could still write
       - 5 · push the site's privacy policy (S-48 in `moneykoi-site/.agents/OPEN_DECISIONS.md`) together
-      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 059
+      - 6 · connect Claude Code (command) · then claude.ai › Settings › Connectors › *Add custom connector* · checks C-PRIV-050 – 064 · the curls need an AI app's token: MCP Inspector (command) signs in and shows it
       - emergency: kill switch (command) · R-PRIV-48
     command: |
       # 4 · by hand: the push alone deploys nothing
       cd /Users/gerald/Projects/moneykoi/moneykoi-supabase
       supabase link --project-ref cwheprirreyscppmbybp && supabase db push
       supabase functions deploy mcp --project-ref cwheprirreyscppmbybp
+      supabase functions deploy account --project-ref cwheprirreyscppmbybp
+      supabase functions deploy web-sign-in --project-ref cwheprirreyscppmbybp
+      supabase functions deploy materialize-recurring --project-ref cwheprirreyscppmbybp
+      supabase functions deploy send-book-invite --project-ref cwheprirreyscppmbybp
+
+      -- 4 · C-PRIV-060 · guard live (read-only, SQL editor): three rows, each true
+      select 'db_pre_request', prosrc like '%oauth_request_guard%' from pg_proc where proname = 'db_pre_request'
+      union all select 'readable_tenant_ids', prosrc like '%client_id%' from pg_proc where proname = 'readable_tenant_ids'
+      union all select 'storage policy', exists (select 1 from pg_policies where schemaname = 'storage' and policyname = 'oauth_apps_no_files');
+
+      -- 4 · C-PRIV-060 · the guard refuses a write (rolls back, changes nothing): expect ERROR 42501 … can only read
+      begin;
+      select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000000","role":"authenticated","client_id":"check"}', true);
+      select set_config('request.method', 'PATCH', true), set_config('request.path', '/booking', true);
+      select public.db_pre_request();
+      rollback;
 
       -- 4 · after the push, read-only (SQL editor): the counter exists, busiest users today
       select user_id, day_count, last_call_at from internal.mcp_rate
@@ -111,10 +129,19 @@ items:
       curl -s https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp/oauth-protected-resource
       claude mcp add --transport http money-koi https://cwheprirreyscppmbybp.supabase.co/functions/v1/mcp
 
+      # 6 · C-PRIV-062/063 · an AI app's token: MCP Inspector → Streamable HTTP + the mcp URL → sign in → copy the access token
+      npx @modelcontextprotocol/inspector
+      U=https://cwheprirreyscppmbybp.supabase.co; KEY=<publishable key>; TOKEN=<the inspector's access token>
+      curl -s -o /dev/null -w "read bookings %{http_code} (200)\n" "$U/rest/v1/booking?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN"
+      curl -s -o /dev/null -w "change a booking %{http_code} (403)\n" -X PATCH "$U/rest/v1/booking?id=eq.00000000-0000-0000-0000-000000000000" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{}'
+      curl -s -o /dev/null -w "invites %{http_code} (403)\n" "$U/rest/v1/book_invite?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN"
+      curl -s -o /dev/null -w "auth user %{http_code} (403)\n" -X PUT "$U/auth/v1/user" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"data":{}}'
+      curl -s -o /dev/null -w "account fn %{http_code} (403)\n" -X POST "$U/functions/v1/account" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"action":"apple-token"}'
+
       # emergency · switch the MCP server off, then on again
       supabase secrets set MCP_DISABLED=1 --project-ref cwheprirreyscppmbybp
       supabase secrets unset MCP_DISABLED --project-ref cwheprirreyscppmbybp
-    related: [D-PRIV-11, R-PRIV-44]
+    related: [D-PRIV-11, D-PRIV-14, R-PRIV-44, R-PRIV-51]
   - id: T-PRIV-09
     title: Lock down the admin accounts
     owner: gerald
