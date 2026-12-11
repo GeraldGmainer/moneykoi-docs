@@ -146,13 +146,13 @@ items:
     text: |
       - one card with up to three buttons, instead of three cards · phone: all three · tablet: *Refund* and *Attach*, *Split across categories* stays in the receipt slot
       - *Split*: an expense or income that is not split and not a refund
-      - *Refund*: an expense that is not split · one tap turns it on, the button is tinted and a line with the hint and a *?* opens under the row · again → off (R-BKG-70)
+      - *Refund*: an expense that is not split · one tap turns it on, the button is tinted and a line with the hint and a *?* opens under the row · again → off (R-BKG-70) · the *?* replays the refund intro, closed with *Got it* (D-BKG-101)
       - *Attach*: while the booking has no file · with a file the card *Attachments* appears under the row, with the list and its own *Add file*, and the button leaves the row (R-BKG-72)
       - a transfer shows *Attach* alone · no button left → no row
       - the words are never shortened or wrapped: *Rückerstattung* fits a third of a 320 dp phone
       - web: unchanged
     source: FORMS › The booking form's action row, ATTACHMENTS §8, BOOKING_SPLIT
-    related: [D-BKG-91, D-BKG-61, R-BKG-70, R-BKG-72, R-BKG-73, R-BKG-81]
+    related: [D-BKG-91, D-BKG-101, D-BKG-61, R-BKG-70, R-BKG-72, R-BKG-73, R-BKG-81]
     tests:
       - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
         name: an expense without a file offers Split, Refund and the file button in one row, and no Attachments card
@@ -171,14 +171,14 @@ items:
     title: A short intro the first time *Split*, *Refund* or *Add receipt* is used
     text: |
       - a full page like the scanner's, drawn pictures, no video · *Split*: 2 pages · *Refund*: 1 · *Add receipt*: 2 (D-BKG-95)
-      - tag and title above the picture, the explanation under it · the scanner's intro pages too (2026-12-11)
+      - tag and title above the picture, the explanation under it · the scanner's intro pages too (D-BKG-101)
       - only once per phone, and only while the book has never used it: no split purchase, no refund, no receipt (scanned or typed) · a book that has one never shows it (D-BKG-94)
       - the tap goes on: the last button (*Split* · *Book as refund* · *Add receipt*) or *Skip* starts the split, turns the refund on, opens the page · back cancels, the intro still counts as seen (D-BKG-96)
       - *Split*: the button under the form, the tablets' *Split across categories* and the split icon in the form's category picker · *Refund*: turning it on, never off · *Add receipt*: the + menu, the + gestures and the receipt icon in the booking form's app bar (D-BKG-97)
-      - not the bank import's split, not *Split by receipt* · replays: *Tips & features* (R-SET-13)
+      - not the bank import's split, not *Split by receipt* · replays: *Tips & features* (R-SET-13) · the refund also from the *?* on its hint (D-BKG-101)
       - a sign-out keeps it seen · leaving the demo resets it · web: none
     source: GETTING_STARTED §5a, BOOKING_SPLIT, CATEGORY › Refunds, SCANNER §4.17
-    related: [D-BKG-94, D-BKG-95, D-BKG-96, D-BKG-97, R-SET-13, R-BKG-82]
+    related: [D-BKG-94, D-BKG-95, D-BKG-96, D-BKG-97, D-BKG-101, R-SET-13, R-BKG-82]
     tests:
       - file: test/features/booking/service/feature_intros_test.dart
         name: a book that never used a feature gets its intro, once it is marked it is not due again
@@ -198,6 +198,8 @@ items:
         name: a drawn card sits between the title and the body
       - file: test/features/receipt/ui/widgets/onboarding/scanner_onboarding_steps_test.dart
         name: a portrait clip sits between the title and the body
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: the ? on the refund hint replays the refund intro, closed with Got it, and leaves the refund on
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: Add receipt in the app bar shows its intro first; the system back stays on the form
       - file: test/features/booking/data/booking_data_sources_extra_test.dart

@@ -139,7 +139,7 @@ groups:
       - id: C-BKG-096
         text: "New expense `42` → *Split* → 2-page intro (supermarket 42 → 30 + 12) · *Next* → the last button reads *Split* → tap → the parts are there · new booking → *Split* → no intro · same from the split icon in the category picker · back on the intro → no split · a book that already has a split: no intro at all"
       - id: C-BKG-097
-        text: "Expense → *Refund* → 1-page intro → *Book as refund* → on, tinted, `+` before the amount · off and on again → no intro · back on the intro → stays off · a book with a refund: no intro"
+        text: "Expense → *Refund* → 1-page intro → *Book as refund* → on, tinted, `+` before the amount · off and on again → no intro · back on the intro → stays off · a book with a refund: no intro · *?* on the hint → the same page, title above the picture, *Got it* closes it, the refund stays on"
       - id: C-BKG-098
         text: "+ menu → *Add receipt* → 2-page intro → *Add receipt* → the receipt page with the total sheet · again → no intro · the receipt icon in the booking form's app bar after a scan or a typed receipt → no intro · Tips & features → *Add receipt*, *Split a purchase*, *Refunds* → their intro again · sign out and in → still not shown · JPY book → the pictures read ¥4,200, not ¥42"
   - id: files

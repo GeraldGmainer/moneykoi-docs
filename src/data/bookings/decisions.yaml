@@ -858,3 +858,15 @@ items:
       - nothing else rides along (asked the same day): no *With files* filter (T-BKG-17 stays open) · no facet usage event
       - **built** 2026-12-11 · app only
     related: [R-BB-09, R-BB-06, C-BB-012]
+  - id: D-BKG-101
+    question: "Refund · what does the *?* on the hint open, and where do the intros put their title?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **the *?* replays the refund intro** (Gerald, 2026-12-11) · the same page as the first tap and *Tips & features*, with the sample card · its button reads *Got it* · the refund stays as it was
+      - turned down: a bottom sheet with the three help sentences, for the refund only (the forecast's *?* would stay a bubble: two kinds of *?*) · every *?* a bottom sheet (reverses the bubble of 2026-12-04 for the forecast too)
+      - the long help text is gone · the *?* is announced as *How refunds work*
+      - **tag and title above the picture, the explanation under it, on every intro page** (Gerald, same day) · split, refund, add receipt and the scanner's pages, clips included, so swiping the scanner's help never moves the title
+      - turned down: only pages with a drawn card (the scanner's help would mix both orders) · only the three booking intros (a second layout in one page type)
+      - **built** 2026-12-11 · app only
+    related: [R-BKG-82, R-BKG-83, D-BKG-91, C-BKG-097]
