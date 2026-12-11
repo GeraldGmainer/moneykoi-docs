@@ -210,3 +210,26 @@ items:
     tests:
       - file: test/features/budget_book/ui/modal/booking_count_test.dart
         name: without a filter the widen action is not offered, whatever lies outside the period
+  - id: E-BB-23
+    group: Small screens
+    title: Search suggestions under the filter's count
+    when: "iPhone SE or a 360×640 phone · filter sheet · keyboard up · a search text with suggestions · German count on two lines"
+    then: "the chips scroll up above *Apply* once they are in · fixed 2026-12-11 · before, the count and *Apply* covered half of them"
+    status: fixed
+    risk: low
+    related: [R-BB-08]
+    tests:
+      - file: test/features/budget_book/ui/modal/filter_modal_test.dart
+        name: on a short phone over the keyboard the suggestions scroll up out from under the count and apply
+  - id: E-BB-24
+    group: Periods
+    title: A week across two months named only the second one
+    when: "Week view or a picked week · German or Japanese · Nov 30 – Dec 6"
+    then: "*30. November – 6. Dezember* · *11月30日 – 12月6日* · fixed 2026-12-11 · before, *30. – 6. Dezember* read as 30 Dec, and Japanese always read *30. – 6. 12月*"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/calendar/date_converter_test.dart
+        name: a German week across two months names both
+      - file: test/shared/ui/calendar/date_converter_test.dart
+        name: a Japanese week reads month and day on both ends

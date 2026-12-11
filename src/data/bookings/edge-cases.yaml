@@ -1578,3 +1578,14 @@ items:
         name: someone who never writes one is never asked
       - file: test/features/booking/service/description_prompt_service_test.dart
         name: the flag of the old rule counts as one described booking, so an update changes nobody
+  - id: E-BKG-152
+    group: The booking form
+    title: The intros' sample amounts were underlined in yellow
+    when: "the first *Split*, *Refund* or *Add receipt* · their sample rows"
+    then: "plain amounts · fixed 2026-12-11 · before, every sample figure had Flutter's double yellow underline (the intro page had no Material), the scanner's own intro too"
+    status: fixed
+    risk: low
+    related: [C-BKG-096, C-BKG-097, C-BKG-098]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: the first Refund opens a one-page intro whose button turns the refund on
