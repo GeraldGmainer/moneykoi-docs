@@ -171,6 +171,7 @@ items:
     title: A short intro the first time *Split*, *Refund* or *Add receipt* is used
     text: |
       - a full page like the scanner's, drawn pictures, no video · *Split*: 2 pages · *Refund*: 1 · *Add receipt*: 2 (D-BKG-95)
+      - tag and title above the picture, the explanation under it · the scanner's intro pages too (2026-12-11)
       - only once per phone, and only while the book has never used it: no split purchase, no refund, no receipt (scanned or typed) · a book that has one never shows it (D-BKG-94)
       - the tap goes on: the last button (*Split* · *Book as refund* · *Add receipt*) or *Skip* starts the split, turns the refund on, opens the page · back cancels, the intro still counts as seen (D-BKG-96)
       - *Split*: the button under the form, the tablets' *Split across categories* and the split icon in the form's category picker · *Refund*: turning it on, never off · *Add receipt*: the + menu, the + gestures and the receipt icon in the booking form's app bar (D-BKG-97)
@@ -193,6 +194,10 @@ items:
         name: the first Refund opens a one-page intro whose button turns the refund on
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: an intro that is not due lets Split and Refund act at once, and turning a refund off never asks
+      - file: test/features/receipt/ui/widgets/onboarding/scanner_onboarding_steps_test.dart
+        name: a drawn card sits between the title and the body
+      - file: test/features/receipt/ui/widgets/onboarding/scanner_onboarding_steps_test.dart
+        name: a portrait clip sits between the title and the body
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: Add receipt in the app bar shows its intro first; the system back stays on the form
       - file: test/features/booking/data/booking_data_sources_extra_test.dart

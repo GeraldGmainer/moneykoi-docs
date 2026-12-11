@@ -1589,6 +1589,17 @@ items:
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: the first Refund opens a one-page intro whose button turns the refund on
+  - id: E-BKG-155
+    group: The booking form
+    title: The tinted *Refund* button looked cut off
+    when: "booking form · *Refund* on"
+    then: "the tint runs to the card's edge and ends on a line across the whole card · no short divider beside it · fixed 2026-12-11 · before, an inset divider stood next to the tint and the line under it started 16 dp in, so the tint's corners looked broken"
+    status: fixed
+    risk: low
+    related: [R-BKG-82]
+    tests:
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: a lit Refund has no inset line beside its wash and its hint line spans the card
   - id: E-BKG-153
     group: Trash
     title: "*deleted Yesterday* mid-line"
