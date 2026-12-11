@@ -559,3 +559,13 @@ items:
     tests:
       - file: test/features/account/ui/pages/account_save_page_test.dart
         name: an IBAN is checked, then shown only by its last four
+  - id: E-ACC-94
+    group: Claim
+    title: Apple sign-in spun the Google button
+    when: "iPhone · Settings › Money Koi Cloud or an invite · *Sign in with Apple*"
+    then: "every button inert, no spinner: Apple's own sheet is the feedback · Google's spinner only after a tap on Google, as on the welcome screen · fixed 2026-12-11"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/cloud_tier/claim_intro_page_test.dart
+        name: "Apple's own sheet is the feedback: no spinner turns on the Google button while Apple signs in"

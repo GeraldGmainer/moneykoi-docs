@@ -1599,3 +1599,14 @@ items:
     tests:
       - file: test/shared/ui/calendar/date_converter_test.dart
         name: every phrase starts lowercase in English and German
+  - id: E-BKG-154
+    group: Files
+    title: A file added from the row landed off screen
+    when: "phone · new expense or refund · *Attach* › *Gallery*, *Camera* or *Files*"
+    then: "the form scrolls until the new *Attachments* card is in view · fixed 2026-12-11 · before, the only visible change was *Attach* leaving the row"
+    status: fixed
+    risk: low
+    related: [C-BKG-094]
+    tests:
+      - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
+        name: a file added from the row scrolls its new card into view on a short screen
