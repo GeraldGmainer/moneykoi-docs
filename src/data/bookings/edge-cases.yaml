@@ -1589,3 +1589,13 @@ items:
     tests:
       - file: test/features/booking/ui/pages/booking_save_page_test.dart
         name: the first Refund opens a one-page intro whose button turns the refund on
+  - id: E-BKG-153
+    group: Trash
+    title: "*deleted Yesterday* mid-line"
+    when: "Trash · a booking deleted yesterday · English or German"
+    then: "*deleted yesterday 10:40 AM* · *gelöscht gestern 10:40* · the same under *Last backup:* and a record's dates · fixed 2026-12-11"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/shared/ui/calendar/date_converter_test.dart
+        name: every phrase starts lowercase in English and German

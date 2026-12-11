@@ -13,7 +13,7 @@ items:
       - file: test/features/budget_book/ui/modal/period_scope_section_test.dart
         name: is one row until the change affordance opens chips and picker
       - file: test/features/budget_book/ui/modal/period_scope_section_test.dart
-        name: on a narrow phone the way back drops under the label instead of cutting it
+        name: on a narrow phone the way back drops under the label, flush with it, instead of cutting it
     related: [D-BKG-99]
   - id: R-BB-02
     group: Scope

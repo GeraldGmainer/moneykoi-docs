@@ -352,3 +352,47 @@ items:
       - file: src/app/(main)/forecast/lib/forecast-engine.test.ts
         repo: web
         name: an early one drops the coming installment, a late one keeps it
+  - id: E-BUD-61
+    group: Loans
+    title: A loan repaid in full still counted as open
+    when: "a book without an account, or before the sync · *Phone loan* 120 at 250 a month · the last payment closes it"
+    then: "*Paid off*, no next payment date on its row, its installment out of *Monthly obligations* · fixed 2026-12-11 · before, the row kept *Jan 11, 2027* and the total kept the 250 until someone marked it settled"
+    status: fixed
+    risk: medium
+    related: [C-BUD-046]
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: a loan repaid in full stops counting before any server marks it paid off
+      - file: test/features/budget_goals/ui/loans/loans_view_test.dart
+        name: a loan repaid in full shows no next payment before a server marks it paid off
+  - id: E-BUD-62
+    group: Loans
+    title: Debt-free date a month late with an installment due today
+    when: "5,000 at 350 a month · the payment day is today, not paid yet"
+    then: "*Debt-free by Feb 11, 2028*, the 15th installment · the same after paying today's · app and web · fixed 2026-12-11 · before, counted from today: *Mar 11, 2028*, and every monthly loan read up to a month late · weekly and yearly loans still count from today"
+    status: fixed
+    risk: medium
+    related: [R-BUD-54, C-BUD-045]
+    tests:
+      - file: test/features/budget_goals/loan_math_test.dart
+        name: "projectedDebtFree counts from the next open installment: one due today is the first of the payments"
+      - file: test/features/budget_goals/ui/loans/loan_detail_header_test.dart
+        name: an installment still due today is the first of the payments, so paying it leaves the debt-free date where it was
+      - file: src/app/(main)/loans/lib/loan-math.test.ts
+        repo: web
+        name: "projectedDebtFree counts from the next open installment: one due today is the first of the payments"
+  - id: E-BUD-63
+    group: Loans
+    title: Payoff order offered beside a paid-off debt
+    when: "two borrowed loans · one repaid in full"
+    then: "no *Plan a payoff order* · it needs two open debts · the button lines up with the cards · app and web · fixed 2026-12-11 · before, a paid-off debt counted as a choice and the button stuck out 4 pt on each side"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_goals/ui/loans/loans_view_test.dart
+        name: a debt repaid in full is no choice, so one open debt beside it offers no strategy page
+      - file: test/features/budget_goals/ui/loans/loans_view_test.dart
+        name: the strategy button lines up with the cards around it
+      - file: src/app/(main)/loans/page.test.tsx
+        repo: web
+        name: does not count a debt repaid in full towards the payoff-order choice

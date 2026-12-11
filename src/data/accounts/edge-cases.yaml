@@ -548,3 +548,14 @@ items:
       - file: e2e/booking-lifecycle.spec.ts
         repo: web
         name: returns to the page that was asked for
+  - id: E-ACC-93
+    group: Account form
+    title: Word suggestions over the IBAN
+    when: "iPhone · account form · *IBAN*"
+    then: "no suggestion bar, nothing learned from the IBAN · fixed 2026-12-11 · before, iOS offered *I · THE · I'M* above the keys"
+    status: fixed
+    risk: low
+    related: [D-DATA-145]
+    tests:
+      - file: test/features/account/ui/pages/account_save_page_test.dart
+        name: an IBAN is checked, then shown only by its last four

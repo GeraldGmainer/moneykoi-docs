@@ -233,3 +233,23 @@ items:
         name: a German week across two months names both
       - file: test/shared/ui/calendar/date_converter_test.dart
         name: a Japanese week reads month and day on both ends
+  - id: E-BB-25
+    group: Small screens
+    title: The way back to a period indented under it
+    when: "360 dp · German · a week widened to all time · filter sheet"
+    then: "*Zurück zu …* drops under *Alle Zeiträume*, flush with it · fixed 2026-12-11 · before, the button's padding pushed it about 12 px in"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_book/ui/modal/period_scope_section_test.dart
+        name: on a narrow phone the way back drops under the label, flush with it, instead of cutting it
+  - id: E-BB-26
+    group: Small screens
+    title: Filter chips against the app bar
+    when: "a filter or a widened period · chips row under the two-line title"
+    then: "8 pt between the title and the chips · fixed 2026-12-11 · before, 4 pt read as glued to it"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_book/ui/widgets/active_filter_bar_test.dart
+        name: the chips keep a gap to the app bar above them
