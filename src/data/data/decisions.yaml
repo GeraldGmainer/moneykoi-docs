@@ -1461,3 +1461,13 @@ items:
       - turned down: keep *with Pro* and fix only the check · IBAN matching Pro-only even inside the free imports (D-DATA-145 to the letter, cuts into D-DATA-67)
       - **built** 2026-12-11 · app and web
     related: [D-DATA-145, D-DATA-67, C-DATA-176]
+  - id: D-DATA-148
+    question: "Import · a book without an account names its member *Guest user*, so a transfer to the user's own other bank is never recognised. Change it?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **ask once on the first import** (Gerald, 2026-12-11) · a file with transfers to a person while the profile still reads *Guest user* → *Is <name> me?* once · *Yes* saves the name to the profile, then the own-transfer question works
+      - next release · not built
+      - found: release round 2026-12-11 (A15) · until the profile is renamed, own transfers stay plain expenses (D-DATA-100)
+      - turned down: a name field in Quick Start (one more step for every no-account user, Quick Start stays one tap) · leave it as D-DATA-100
+    related: [D-DATA-100]

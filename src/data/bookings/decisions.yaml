@@ -942,3 +942,13 @@ items:
       - recommended was after the release: the entry flow changes two days before it, no phone check yet
       - checked by tests and renders only · device checks C-BKG-099…103
     related: [D-BKG-103, D-BKG-104, D-BKG-105, D-BKG-106, D-BKG-107]
+  - id: D-BKG-109
+    question: "Tablet booking form · the keypad has no receipt-camera key under *AC*, the phone has it. Add it?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **now, before the release of 2026-12-13** (Gerald, 2026-12-11) · portrait and landscape · same rule as the phone: a new booking that is no transfer
+      - recommended was the next release, after a scanner pass on an iPad · checked by tests only · device check C-BKG-104 in the final round (T-PLAT-56)
+      - found: release round 2026-12-11 (I11) · missing since at least August, not new
+      - turned down: next release with an iPad check · leave it, the + button opens the scanner on a tablet too
+    related: [E-BKG-156, C-BKG-104, T-PLAT-56]

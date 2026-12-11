@@ -105,3 +105,12 @@ items:
       - Gerald: "do everything so that we can release this weekend"
       - built 2026-12-11: the token only reads, in the database, files, live updates and every other server function · consent warns on a localhost return address · R-PRIV-51
       - not chosen: drop localhost (Claude Code could not connect) · ship as built
+  - id: D-PRIV-15
+    question: "MCP · *list_books* named a user's books that are not Cloud as *not readable*; the database now hides them. Should the AI app learn they exist?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **only Cloud books** (Gerald, 2026-12-11) · as built · matches the consent text *Only Cloud books* · nothing about other books reaches the AI app
+      - the server instructions may still say that books on the phone only are not visible
+      - turned down: names of the other books, marked not readable (book names reach the AI app, the consent does not say so) · a count only
+    related: [R-PRIV-51, E-PRIV-60, C-PRIV-066]

@@ -1621,3 +1621,16 @@ items:
     tests:
       - file: test/features/booking/ui/widgets/booking_extras_bar_test.dart
         name: a file added from the row scrolls its new card into view on a short screen
+  - id: E-BKG-156
+    group: Booking form
+    title: The tablet keypad had no scan key
+    when: "tablet, portrait or landscape · new expense or income"
+    then: "the keypad shows the camera key under *AC*, as the phone does · a transfer and an existing booking show none · fixed 2026-12-11 (D-BKG-109) · before, the slot stayed empty"
+    status: fixed
+    risk: low
+    related: [D-BKG-109, C-BKG-104]
+    tests:
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: keypad carries the scan key on a new expense, as the phone does, and none on a transfer
+      - file: test/features/booking/ui/pages/booking_save_page_test.dart
+        name: keypad has no scan key while a saved booking is edited

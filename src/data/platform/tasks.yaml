@@ -842,3 +842,12 @@ items:
       - first run: check App Store Connect › the version › App Review Information shows *Sign-in required* ticked, the account and the notes · the version reads *Waiting for Review*
       - a new in-app purchase still goes in by hand: deliver refuses a submission that already holds items it did not add
     related: [D-PLAT-45, R-PLAT-04, T-PLAT-35]
+  - id: T-PLAT-56
+    title: Final device round on the release build, Saturday 2026-12-12
+    owner: gerald
+    detail: |
+      - decided 2026-12-11: Android + iOS on the exact build that ships, after `prepare-release` · one agent, about 60 tool calls on Android and 40 on iOS
+      - start it in a session: *final device round, T-PLAT-56*
+      - covers everything after build `a364947ac`: Apple sign-in spinner · a new file scrolls into view (E-BKG-154) · IBAN hint by plan (C-DATA-176) · *Busiest accounts* subtitle · tablet scan key (C-BKG-104) · the booking form changes D-BKG-103…107 (C-BKG-099…103) · refund intro on the *?* · hidden accounts on Home · the reworked charts
+      - a finding that blocks: fix or hold back before the upload · the rest goes to the next release
+    related: [D-BKG-108, D-BKG-109, D-DATA-147]

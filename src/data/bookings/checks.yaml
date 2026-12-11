@@ -142,6 +142,12 @@ groups:
         text: "Expense → *Refund* → 1-page intro → *Book as refund* → on, tinted, `+` before the amount · off and on again → no intro · back on the intro → stays off · a book with a refund: no intro · *?* on the hint → the same page, title above the picture, *Got it* closes it, the refund stays on"
       - id: C-BKG-098
         text: "+ menu → *Add receipt* → 2-page intro → *Add receipt* → the receipt page with the total sheet · again → no intro · the receipt icon in the booking form's app bar after a scan or a typed receipt → no intro · Tips & features → *Add receipt*, *Split a purchase*, *Refunds* → their intro again · sign out and in → still not shown · JPY book → the pictures read ¥4,200, not ¥42"
+  - id: tablet-keypad
+    title: Tablet keypad · 2026-12-11
+    setup: "an iPad or Android tablet, release build · not run on a device yet · tests only (D-BKG-109)"
+    items:
+      - id: C-BKG-104
+        text: "New expense, portrait and landscape → camera key under *AC* → scanner opens · `12` typed first → asks before leaving the form · *Transfer* → key gone · an existing booking → no key (E-BKG-156)"
   - id: files
     title: Files on a booking
     setup: "after T-BKG-15 · a real Android phone + iPhone · Android emulator 2026-12-02, release build · 077 … 080 and 082 … 084 passed there, also the update from 2.3.0 with its bookings and receipts · 081, 085 and 086 not run there"
