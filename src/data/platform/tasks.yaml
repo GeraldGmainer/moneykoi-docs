@@ -842,6 +842,19 @@ items:
       - first run: check App Store Connect › the version › App Review Information shows *Sign-in required* ticked, the account and the notes · the version reads *Waiting for Review*
       - a new in-app purchase still goes in by hand: deliver refuses a submission that already holds items it did not add
     related: [D-PLAT-45, R-PLAT-04, T-PLAT-35]
+  - id: T-PLAT-57
+    title: Every release · server first, then the stores · 2.5.0 on 2026-12-13
+    owner: gerald
+    detail: |
+      - 2026-12-11: prod has every table and column the 2.5.0 app reads (probe below, 33 of 33) · so the multi-currency, order link and attachment files are on prod: T-BKG-01, T-BKG-15 can be ticked
+      - the probe sees no CHECK: refunds relax two (T-BKG-12) · `supabase migration list --linked` shows `20261201120000_booking_refund_amount` in *Remote* or not
+      - T-PRIV-08's waiting batch (`20261207…` to `20261210…`, its function deploys) is safe for released apps: its new policies refuse only a token with a `client_id` claim (AI apps) · 2.5.0 does not need it, receipt sharing stays hidden until `receipt-share` answers open
+      - every release: run the probe on the commit that ships · a gap → the migration first, the upload after (E-OFF-48) · `prepare-release` §4b runs it and lists each pending server file as safe or not for released apps
+      - force update: builds from 2.3.0 on read the floor (admin › *Versions*) · 2.2.1 and older can't be forced (iOS: `[:mav:]` in the store description, Android none)
+    command: |
+      cd ~/Projects/moneykoi/moneykoi-app && python3 -I tool/check_server_schema.py prod
+      cd ~/Projects/moneykoi/moneykoi-supabase && supabase migration list --linked
+    related: [E-OFF-48, T-BKG-12, T-PRIV-08, E-HOM-42]
   - id: T-PLAT-56
     title: Final device round on the release build, Saturday 2026-12-12
     owner: gerald

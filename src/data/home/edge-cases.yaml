@@ -374,8 +374,8 @@ items:
   - id: E-HOM-42
     group: Bar
     title: An older app version saves its bar
-    when: the + set up on one phone · a second phone runs an app from before 2026-12-10 and changes its bottom bar
-    then: that save drops the + setup · every phone is back on tap = form, no swipes · set it again
+    when: the + set up on one phone · a second phone runs an app from before 2026-12-10 (2.4.0 or older) and changes its bottom bar, its Home cards or its notification settings
+    then: that save drops the + setup (the three are one saved row) · every phone is back on tap = form, no swipes · set it again
     status: known-issue
     risk: low
     related: [R-HOM-16]

@@ -223,6 +223,17 @@ items:
         name: an unreachable server pauses the whole batch after three rounds, not three per row
       - file: test/core/offline_first/queue/queue_batch_test.dart
         name: an offline-paused batch goes up again as one request on reconnect
+  - id: E-OFF-48
+    group: The outbox
+    title: Server behind the app
+    when: "the app sends a column or reads a table the server lacks · a migration not applied on the local stack, dev or prod"
+    then: |
+      - every change of that table is refused at once (`PGRST204`) and marked failed · kept on the phone, nothing lost
+      - the next app start after the migration pushes them again · debug builds name the missing columns at sign-in
+      - prod: checked before every store upload (T-PLAT-57) · seen 2026-12-11 on the local stack: 21 bookings, `booking.order_ref` and `attachment` missing
+    status: by-design
+    risk: high
+    related: [T-PLAT-57]
   - id: E-OFF-47
     group: The outbox
     title: Loading bar almost always on without internet

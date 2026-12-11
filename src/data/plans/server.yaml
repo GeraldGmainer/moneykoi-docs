@@ -9,6 +9,7 @@ gerald:
       - text: "`select version from supabase_migrations.schema_migrations where version >= '20260928' order by 1;`"
       - text: "CI runs `supabase db push` on `main` · it applies every pending migration"
   - section: "Migrations"
+  - ref: T-PLAT-57
   - ref: T-MON-01
   - ref: T-MON-25
   - ref: T-ACC-01
