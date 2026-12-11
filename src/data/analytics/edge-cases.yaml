@@ -493,3 +493,16 @@ items:
         name: a short badge leaves the title the rest of the row
       - file: test/shared/ui/card/card_header_test.dart
         name: a long badge stops at half the row
+  - id: E-ANL-47
+    group: Numbers
+    title: Bar tooltip gone as the finger lifted
+    when: "tap a bar · Home *Spending trend*, Analytics bar cards"
+    then: "the tooltip stays 2 s like the line charts' · a tap above a short bar works too · a tall bar's tooltip stays inside the card · fixed 2026-12-11 · before, it flashed for a moment, only a hit on the bar itself counted, and the tallest bar's tooltip covered the card's title and range chip"
+    status: fixed
+    risk: low
+    related: [R-ANL-46]
+    tests:
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: a tap keeps the tooltip as long as the line chart does
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: a drag slides the tooltip from bar to bar, and it outlasts the finger

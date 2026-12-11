@@ -29,6 +29,8 @@ groups:
         text: "Book with 2+ years of bookings → Home *Balance history* on *All* → labels read *Aug ’23 · Apr ’24 …*, none run together on a small phone · *1 year* → *Apr Aug Dez*, no year · Analytics income vs expense over 2 years → bars labelled with the year too · Japanese → *24年12月*"
       - id: C-ANL-020
         text: "Import a year of bank bookings → *Last 12 months* → no % on income or expenses · comparison card: *No full earlier period to compare* · Home *Cash flow*: no trend pill · web: the same on */analytics* and Home"
+      - id: C-ANL-021
+        text: "Phone · Home *Balance history* → drag one finger sideways → the tooltip follows · lift → it stays ~2 s · pinch → zooms, nothing pinned · two fingers → pans · a vertical drag on the chart scrolls Home · same on an investment's value chart · *Spending trend* → tap a short bar's empty column → tooltip 2 s, inside the card for the tallest bar, with *€* · drag across the bars · Analytics income vs expense → the same"
   - id: price-changes
     title: Price changes (built 2026-11-14)
     items:

@@ -374,3 +374,16 @@ items:
     status: known-issue
     risk: medium
     related: [R-PRIV-44]
+  - id: E-PRIV-59
+    group: Hide amounts
+    title: "A chart tooltip reads ••••"
+    when: "hide amounts on (eye on Home) · tap a chart"
+    then: "the value reads `••••`, small enough to look like *…* · the date stays · by design (R-PRIV-11) · a count is no amount: *How many bookings a month* shows its number since 2026-12-11, before it was masked too"
+    status: by-design
+    risk: low
+    related: [R-PRIV-11, R-ANL-46]
+    tests:
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: hidden amounts mask money
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: "a count is no amount: no currency, and hide amounts leaves it readable"

@@ -331,3 +331,30 @@ items:
         name: has no trend pills, like Analytics
         repo: web
     related: [D-ANL-23, E-ANL-42]
+  - id: R-ANL-46
+    group: Numbers
+    title: Charts read by touch, the tooltip stays 2 s
+    text: |
+      - line charts: drag one finger → the tooltip follows it · tap → that point · long-press and drag → the same
+      - Home *Balance history* + investment value chart: pinch → zoom · two fingers → pan while zoomed · one finger never pans (Gerald 2026-12-11)
+      - bar charts: tap anywhere in a bar's column, also above a short bar · drag → from bar to bar
+      - finger lifted → the tooltip stays 2 s, line and bar alike · the page scrolls instead → no tooltip left behind
+      - a tall bar's tooltip stays inside the chart · Home *Spending trend*'s value carries the currency (*65k €*), as on the line charts
+    source: ANALYTICS §6 Charts & theming
+    checks: [C-ANL-021]
+    tests:
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a one-finger drag scrubs a zoomable chart and the tooltip outlasts the finger
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a pinch zooms and pins nothing, even with one finger held still
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: a second finger during a scrub neither pans nor takes the scrub over
+      - file: test/shared/ui/chart/budget_line_chart_test.dart
+        name: scrolling the page across the chart leaves no tooltip behind
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: a tap keeps the tooltip as long as the line chart does
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: the empty column above a short bar answers, not just the bar
+      - file: test/shared/ui/chart/pinned_bar_chart_test.dart
+        name: money carries the book currency, like the line chart
+    related: [E-ANL-47, E-PRIV-59]
