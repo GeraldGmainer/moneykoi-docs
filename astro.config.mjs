@@ -21,7 +21,7 @@ export default defineConfig({
     starlight({
       title: 'Money Koi Docs',
       logo: { src: './src/assets/logo.png' },
-      favicon: '/favicon.png',
+      favicon: '/favicon.svg',
       customCss: ['./src/styles/custom.css'],
       pagination: false,
       sidebar: [
@@ -43,6 +43,9 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
       // Applied before first paint so a remembered width or text size does not jump in after load.
       head: [
+        // favicon.svg is the tab icon; .ico covers browsers without SVG favicons, the PNG iOS home screens.
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         {
           tag: 'script',
           content:
