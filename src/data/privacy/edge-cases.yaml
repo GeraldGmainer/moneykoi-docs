@@ -387,3 +387,36 @@ items:
         name: hidden amounts mask money
       - file: test/shared/ui/chart/pinned_bar_chart_test.dart
         name: "a count is no amount: no currency, and hide amounts leaves it readable"
+  - id: E-PRIV-60
+    group: AI assistants
+    title: The read-only token read more than the tools
+    when: "an AI app's token used on the database directly, not through *mcp*"
+    then: |
+      - fixed 2026-12-11, before the OAuth server went live (release round B3, B4, B5, B9)
+      - an embed in a permitted read (`/tenant?select=…,book_invite(…)`) returned invite emails and tokens · now empty: every other table is sealed for the token
+      - `/profile_setting` returned the import key next to the IBAN hashes, so an IBAN could be worked out offline · now `403`, the two settings come through `mcp_settings`
+      - live updates still sent accounts, categories, books and members · now no row outside a REST read
+      - a book that is not Cloud was readable on REST · now empty, and *list_books* leaves it out
+      - a new server table needs `SELECT internal.oauth_seal_tables();` at the end of its migration
+    status: fixed
+    risk: high
+    related: [R-PRIV-51, D-PRIV-14, C-PRIV-065]
+    tests:
+      - file: supabase/functions/mcp/data_test.ts
+        repo: supabase
+        name: "settings: one call to mcp_settings as the caller, never profile_setting"
+  - id: E-PRIV-61
+    group: AI assistants
+    title: Consent page in a frame, or leaving for an untrusted app
+    when: "`/oauth/consent` shown inside another site · or *Deny* / an earlier consent for an app whose return address is not approved"
+    then: "the browser refuses the frame · *Deny* stays on the page: *Request denied. This tab can be closed.* · an earlier consent to such an address reads *App not approved* · fixed 2026-12-11 (release round B7, B8)"
+    status: fixed
+    risk: medium
+    related: [R-PRIV-51, C-PRIV-067]
+    tests:
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: Deny on an untrusted return address → denied here, the browser does not go there
+      - file: src/app/oauth/consent/page.test.tsx
+        repo: web
+        name: already allowed for an untrusted address → stays here, App not approved, the code never leaves

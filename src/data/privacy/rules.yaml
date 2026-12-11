@@ -503,12 +503,14 @@ items:
     title: The token itself only reads
     text: |
       - whoever holds an AI app's token reads the same as the `mcp` tools · nothing more
-      - database: only books, members, accounts, categories, bookings, goals, currencies, settings + the analytics and budget figures · read-only
-      - anything else → refused: writes, invites, other tables, other server calls
-      - files, live updates: none
+      - database: only books, members, accounts, categories, bookings, goals, currencies + the analytics and budget figures · read-only
+      - settings: only the month's first day and the week start, through `mcp_settings` · never the settings row with the import key
+      - only Cloud books, held by the database too: a book that is not Cloud reads empty, *list_books* leaves it out
+      - anything else → refused: writes, invites, other tables, other server calls · an embed in a permitted read (`/tenant?select=…,book_invite(…)`) reads empty
+      - files, live updates: none · no row reaches the token outside a REST read
       - account deletion, web sign-in by QR, recurring catch-up, invite emails: refused
       - password, email, 2-factor: Supabase Auth refuses the token itself
-    source: moneykoi-supabase mcp/README.md › The token itself only reads · 20261207120000_mcp_rate_limit.sql §3–§5
+    source: moneykoi-supabase mcp/README.md › The token itself only reads · 20261207120000_mcp_rate_limit.sql §3–§8
     tests:
       - file: supabase/functions/_shared/oauth_token_test.ts
         repo: supabase

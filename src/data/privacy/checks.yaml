@@ -96,7 +96,7 @@ groups:
       - id: C-PRIV-059
         text: "Ask for spending since 2015 → the AI splits it into ≤ 5-year calls or says the limit"
       - id: C-PRIV-060
-        text: "Right after `db push`, SQL editor: the guard check in T-PRIV-08 → three rows `true` · the refusal snippet → `42501 … can only read` (R-PRIV-51)"
+        text: "Right after `db push` and `oauth_seal_tables()`, SQL editor: the guard check in T-PRIV-08 → six rows `true` · the unsealed-tables query → only the 9 read tables · the refusal snippet → `42501 … can only read` (R-PRIV-51)"
       - id: C-PRIV-061
         text: "Claude Code `claude mcp add …` → consent shows the red note *returns to a program on this computer* + `localhost:<port>` · *Allow* → a question works"
       - id: C-PRIV-062
@@ -105,3 +105,9 @@ groups:
         text: "Same token: `PUT /auth/v1/user` → `403` · `account` function → `403` · nothing changed on the account"
       - id: C-PRIV-064
         text: "claude.ai after the deploy: C-PRIV-052 still matches the app · no *could not read* answers (the guard lets every tool through)"
+      - id: C-PRIV-065
+        text: "Same token, the curls in T-PRIV-08: invites embedded in `/tenant` → every list empty · `/profile_setting` → `403` · `mcp_settings` → month anchor and week start only · a book that is not Cloud via `X-Tenant-Id` → `[]` (E-PRIV-60)"
+      - id: C-PRIV-066
+        text: "An account with a Cloud book and a book on the phone only: claude.ai *list_books* names only the Cloud book · before 2026-12-11 the other appeared as not readable"
+      - id: C-PRIV-067
+        text: "Web `/oauth/consent` inside an `<iframe>` on another site → the browser refuses to show it · an untrusted app's *Deny* → *Request denied. This tab can be closed.*, the address stays on my.moneykoi.com (E-PRIV-61)"
