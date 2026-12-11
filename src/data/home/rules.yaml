@@ -345,6 +345,29 @@ items:
         name: investments and debts get their own rows; a negative net worth is adverse
     checks: [C-HOM-028]
     related: [D-HOM-2]
+  - id: R-HOM-44
+    group: Home cards
+    title: Hidden accounts on Home
+    text: |
+      - a hidden account is no row in the header's account list or the *Accounts* card (app + web) · its balance stays in every total
+      - one muted line under the rows: *2 hidden* + what they add · only when that is not 0, so the rows always add up to the total · tap → *Accounts*
+      - *Accounts* card: the line only with its *Total* on · a hidden account picked in the card's settings is an ordinary row
+      - all hidden accounts at 0 → no line, header and card look as if they were not there
+      - decided 2026-12-11 (D-HOM-28)
+    source: HOME_CARDS §6.7, ACCOUNTS (Hide)
+    related: [D-HOM-28, R-LED-40]
+    tests:
+      - file: test/features/home/view_models/glance_cards_test.dart
+        name: leave the rows but stay in the total, named by one line
+      - file: test/features/home/view_models/glance_cards_test.dart
+        name: a hidden account picked by hand is a row
+      - file: test/features/home/ui/widgets/total_balance_overview_test.dart
+        name: leaves hidden accounts out of the rows and names what they add to the total
+      - file: test/features/home/ui/widgets/total_balance_overview_test.dart
+        name: hidden accounts that add nothing get no line
+      - file: src/app/(main)/dashboard/lib/accounts-card.test.ts
+        repo: web
+        name: leave the rows but stay in the total, named by one line
   - id: R-HOM-42
     group: New users
     title: Just-in-time hints

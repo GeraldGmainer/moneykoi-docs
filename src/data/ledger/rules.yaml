@@ -186,6 +186,7 @@ items:
     title: Account types · assets vs debts
     text: |
       - name (20) · type · icon · color · hide
+      - hide → out of the pickers and Home's account lists · bookings and balance still count, every total included (R-HOM-44)
       - optional *IBAN* (not cash) and *Card number, last 4 digits* (credit cards) for the bank import (R-DATA-144)
       - starting balance **with its date**, both or neither
       - balance typed → date = today (Today / Yesterday / 2 days ago in the sheet) · balance cleared → date too

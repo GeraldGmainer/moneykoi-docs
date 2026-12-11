@@ -21,7 +21,7 @@ groups:
       - id: C-LED-010
         text: New account + balance + date → shown as a level · balance without date refused
       - id: C-LED-011
-        text: Delete account used by a transfer → refused · last → refused · Hide → only pickers
+        text: Delete account used by a transfer → refused · last → refused · Hide → gone from pickers and Home's account lists, total unchanged
   - id: release-2-1-findings
     title: 2.1 · device round 2026-11-11
     items:

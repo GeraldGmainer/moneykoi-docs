@@ -58,7 +58,7 @@ items:
     steps:
       - "*Still in use · Cash holds 60 bookings*"
       - "*Hide instead*"
-    result: "*Account hidden · Undo* · gone from the pickers, history kept · an unused account gets a red *Delete* confirm instead"
+    result: "*Account hidden · Undo* · gone from the pickers and Home's account lists, history and total kept · an unused account gets a red *Delete* confirm instead"
     tests:
       - file: test/features/account/ui/pages/account_save_page_test.dart
         name: an account with bookings offers hiding before any delete confirm

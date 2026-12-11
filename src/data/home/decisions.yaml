@@ -252,6 +252,16 @@ items:
       - the 2026-08 plan had server triggers on new bookings · since 2026-10 that would reach Cloud only
       - offered: b) the pond becomes a Cloud feature · c) drop it
       - not built · `plan_later/GAMIFICATION_PLAN.md` §4 rewritten the same day · with Cloud the XP syncs between phones · nothing leaves the phone without Cloud
+  - id: D-HOM-28
+    question: "Hidden accounts · leave Home's account lists? and the total balance?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **out of the header's list and the *Accounts* card, app + web · still in every total** (Gerald, 2026-12-11)
+      - a line *2 hidden · 3,938.14* under the rows, **only when that sum is not 0**
+      - why the total stays: it would otherwise differ from the home-screen widget, Analytics and the web's *Net worth*, and a hidden account with money in it would drop out of the total after the update
+      - offered: drop them from the total too · hide the rows without a line · the header only · app only
+      - built 2026-12-11 (R-HOM-44)
   - id: D-HOM-27
     question: "The + button · what tap does, and which extra gestures reach quick entry and the scanner fast?"
     status: decided
