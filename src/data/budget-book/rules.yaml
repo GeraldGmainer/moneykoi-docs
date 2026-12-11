@@ -7,15 +7,27 @@ items:
       - **filter**: account, category, member, tag, type, fixed/variable, search
       - **period**: all · year · month · week · day · custom
       - period mode remembered · filter not
-    source: BUDGET_BOOK §3
+      - filter sheet: period is one row · *Change* opens chips + picker
+    source: BUDGET_BOOK §3 (one row decided 2026-12-11, D-BKG-99)
+    tests:
+      - file: test/features/budget_book/ui/modal/period_scope_section_test.dart
+        name: is one row until the change affordance opens chips and picker
+      - file: test/features/budget_book/ui/modal/period_scope_section_test.dart
+        name: on a narrow phone the way back drops under the label instead of cutting it
+    related: [D-BKG-99]
   - id: R-BB-02
     group: Scope
     title: Counts name their scope
     text: |
       - count = matches in this period
-      - *Search all time* only when matches exist elsewhere
-    source: BUDGET_BOOK §4
+      - *Search all time* only with a filter set + matches elsewhere
+      - count + *Apply* stay above the keyboard
+    source: BUDGET_BOOK §3, §4
     tests:
+      - file: test/features/budget_book/ui/modal/booking_count_test.dart
+        name: without a filter the widen action is not offered, whatever lies outside the period
+      - file: test/features/budget_book/ui/modal/filter_modal_test.dart
+        name: the sheet stands on the keyboard, so the count and apply stay in view while typing
       - file: test/features/budget_book/ui/modal/booking_count_test.dart
         name: a whole-book count is never shown bare while a period is paged
       - file: test/features/budget_book/ui/modal/booking_count_test.dart
@@ -26,6 +38,7 @@ items:
     text: |
       - tomorrow opens as before
       - *Back to June 2026* · *Reset* · clear last filter → back
+      - the filter sheet's period row offers *Back to …* too
     source: BUDGET_BOOK §5
     tests:
       - file: test/features/budget_book/ui/modal/booking_count_test.dart
@@ -64,6 +77,42 @@ items:
     text: |
       - sub = exact
       - *Transfer* clears the category filter
+  - id: R-BB-08
+    group: Scope
+    title: A search looks through all time
+    text: |
+      - first search text → **all time**, by itself · from year, month, week, day
+      - clear the text · *Reset* · *Back to June 2026* → the period again
+      - a period picked in the sheet wins · a custom range stays
+      - not remembered · web: a search stays in its period
+    source: BUDGET_BOOK §5 (decided 2026-12-11, D-BKG-98)
+    tests:
+      - file: test/features/budget_book/bloc/budget_book_bloc_test.dart
+        name: the first search text widens to all time without persisting it
+      - file: test/features/budget_book/bloc/budget_book_bloc_test.dart
+        name: clearing the text returns to the period and keeps the other facets
+      - file: test/features/budget_book/bloc/budget_book_bloc_test.dart
+        name: a custom range keeps a search inside it
+      - file: test/features/budget_book/ui/modal/filter_modal_test.dart
+        name: a period picked in the sheet is kept by a search typed after it
+    related: [R-BB-03, D-BKG-98]
+  - id: R-BB-09
+    group: Scope
+    title: Suggestions while typing
+    text: |
+      - filter sheet: up to **8** chips under the search field
+      - descriptions + merchants already booked · best match first, then most used
+      - tap → searches that text, keyboard closes
+      - only texts the other filters still match · app only
+    source: BUDGET_BOOK §1 (decided 2026-12-11, D-BKG-100)
+    tests:
+      - file: test/features/budget_book/ui/modal/filter_modal_test.dart
+        name: typing offers what the book holds, and a pick searches it at once
+      - file: test/features/budget_book/view_models/search_suggestions_test.dart
+        name: a text that starts with the query leads, then a word that does, then the rest
+      - file: test/features/budget_book/use_cases/load_search_suggestions_use_case_test.dart
+        name: reads the bookings of the other facets over all time, without the text being typed
+    related: [R-BB-06, D-BKG-100]
   - id: R-BB-10
     group: Views
     title: "Summary: categorized money only"

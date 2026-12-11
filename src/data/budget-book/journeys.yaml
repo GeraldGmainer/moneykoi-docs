@@ -14,14 +14,18 @@ items:
     title: Finds a booking
     from: Budget Book → filter
     steps:
-      - search "billa"
-      - '"3 in June · 41 elsewhere" → *Search all time*'
+      - type "bil" → tap chip *Billa*
+      - all time by itself · "44 bookings"
       - "*Back to June 2026*"
     result: matches · then the month again
     tests:
+      - file: test/features/budget_book/ui/modal/filter_modal_test.dart
+        name: typing offers what the book holds, and a pick searches it at once
+      - file: test/features/budget_book/bloc/budget_book_bloc_test.dart
+        name: the first search text widens to all time without persisting it
       - file: test/features/budget_book/ui/widgets/budget_book_widgets_more_test.dart
         name: a filter with matches elsewhere offers to search all time without closing anything
-    checks: [C-BB-002]
+    checks: [C-BB-002, C-BB-012]
   - id: J-BB-03
     group: Reading
     title: Reads the calendar

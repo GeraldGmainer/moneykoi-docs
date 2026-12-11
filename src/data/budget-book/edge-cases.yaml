@@ -199,3 +199,14 @@ items:
     tests:
       - file: test/features/budget_book/service/summary_data_generator_test.dart
         name: a month of refunds only has nothing to draw and no shares
+  - id: E-BB-22
+    group: Filters
+    title: "*Search all time* without a filter"
+    when: "Filter sheet opened · no filter set · a book older than the period"
+    then: "the count alone · fixed 2026-12-11 · before, *865 in November · Search all time (19,221)* in every sheet"
+    status: fixed
+    risk: low
+    related: [R-BB-02]
+    tests:
+      - file: test/features/budget_book/ui/modal/booking_count_test.dart
+        name: without a filter the widen action is not offered, whatever lies outside the period

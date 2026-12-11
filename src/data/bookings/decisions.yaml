@@ -829,3 +829,32 @@ items:
       - not the bank import's split, not *Split by receipt* (the receipt already lists its lines)
       - turned down: b) also the bank import · c) the form only, no replay
     related: [R-BKG-83, R-SET-13, D-BKG-94]
+  - id: D-BKG-98
+    question: "Budget Book filter · a search text: this period or all time?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **a) all time, by itself** (Gerald, 2026-12-11) · as long as the text stands · clear it or *Reset* → the period again · not remembered
+      - a period picked in the sheet wins · a custom range stays · the web keeps its period
+      - turned down: b) the period stays, two segments under the field (*November · 3* / *All time · 44*) · c) as before, only the footer's *Search all time*
+      - **built** 2026-12-11 · app only
+    related: [R-BB-08, R-BB-03, C-BB-012]
+  - id: D-BKG-99
+    question: "Budget Book filter · how much room does the period take?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **a) one row** (Gerald, 2026-12-11) · *November · Change* · chips + picker open on tap · widened by a search → *All time · Back to November*
+      - turned down: b) as before, the chips always in view · c) out of the sheet, the period only in the header
+      - **built** 2026-12-11
+    related: [R-BB-01, C-BB-013]
+  - id: D-BKG-100
+    question: "Budget Book filter · suggestions for the search text?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **a) chips while typing** (Gerald, 2026-12-11) · up to 8 descriptions + merchants · tap → search, keyboard closes · only texts the other filters still match
+      - turned down: b) rows with counts (*Billa · 41 bookings*) · c) chips + the most used on an empty field
+      - nothing else rides along (asked the same day): no *With files* filter (T-BKG-17 stays open) · no facet usage event
+      - **built** 2026-12-11 · app only
+    related: [R-BB-09, R-BB-06, C-BB-012]

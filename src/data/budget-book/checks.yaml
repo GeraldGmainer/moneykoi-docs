@@ -6,7 +6,7 @@ groups:
       - id: C-BB-001
         text: "Summary: no transfers/corrections in totals, listed in Transactions · grouped/flat · row → activity"
       - id: C-BB-002
-        text: Search → *in this period* · *Search all time* → *Back to …* · reopen → old period
+        text: "Filter by an account → *in this period* · *Search all time* → *Back to …* · reopen → old period · no filter set → no *Search all time*"
       - id: C-BB-003
         text: Calendar month/year/all · today ringed · future outlined · start 25 → two grids
       - id: C-BB-004
@@ -17,6 +17,10 @@ groups:
         text: "Small_Phone, new book → Book tab: header *October 2026* · smaller koi · *Add booking* above the bar, no stripe"
       - id: C-BB-007
         text: Empty book → *Add booking* + *Scan a receipt* on every tab · scan lands on the scanner
+      - id: C-BB-012
+        text: "Month view → filter → type *bil* → chips under the field, count + *Apply* above the keyboard · tap a chip → keyboard closes, *All time* + *Back to …* · clear the text → the month again · restart → the month (R-BB-08, R-BB-09)"
+      - id: C-BB-013
+        text: "Filter → *Period* is one row · *Change* → chips + picker · pick a week, then type → stays in that week · small phone, week + *Back to …* → two lines, nothing cut · de + ja (R-BB-01)"
   - id: release-2-0-0
     title: 2.0.0 · 2026-11-08
     items:
