@@ -396,3 +396,13 @@ items:
       - file: src/app/(main)/loans/page.test.tsx
         repo: web
         name: does not count a debt repaid in full towards the payoff-order choice
+  - id: E-BUD-64
+    group: Loans
+    title: Payoff order toggle wider than the cards
+    when: "Loans › *Plan a payoff order*"
+    then: "*Snowball · Avalanche* and its caption line up with the cards below · fixed 2026-12-11 · before, 4 dp out on each side"
+    status: fixed
+    risk: low
+    tests:
+      - file: test/features/budget_goals/ui/pages/debt_strategy_page_test.dart
+        name: the strategy toggle lines up with the cards below it
