@@ -396,7 +396,7 @@ groups:
       - id: C-DATA-175
         text: "*Choose file* → the Giro CSV → the overview names the checking account of C-DATA-174, nothing asked · the credit card → *Card number, last 4 digits* → paste the whole card number → only its last 4 stay → the Visa CSV → the card account, nothing asked (D-DATA-145)"
       - id: C-DATA-176
-        text: "Free · the IBAN and card digits save, the hint says *with Pro* · the Giro CSV → *Which account is this file from?* as before"
+        text: "Free with free imports left · the hint reads *Recognized in bank files* · a typed IBAN picks its account for the Giro CSV, no *Which account is this file from?* (D-DATA-67) · Free with the three used up → *…with Pro* under the field · Pro → no *with Pro* (D-DATA-147)"
       - id: C-DATA-177
         text: "Web · the same account's sheet shows *•••• 3000* and the card digits typed on the phone · empty the IBAN → *Save changes* → the phone's form shows no IBAN after a sync"
       - id: C-DATA-179

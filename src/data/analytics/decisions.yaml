@@ -216,3 +216,12 @@ items:
       - still owing or at 0 → *Liabilities*, as before · net worth unchanged
       - **built** 2026-12-07 · app `3dd25603c` · web `eca264e`: regrouped in the browser, no server change · web *Accounts* page totals too, its *Credit & loans* subtotal in credit no longer says *Owed*
     related: [R-ANL-03, E-ANL-43]
+  - id: D-ANL-25
+    question: "*Busiest accounts* · ranked by money moved, while its subtitle says *booked to most often*?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **money moved** (Gerald, 2026-12-11) · subtitle *The accounts the most money moved through* · the order and the share bars stay · each row keeps its booking count
+      - found: release round 2026-12-11 (A17) · Cash with 333 bookings above Credit Card with 334
+      - turned down: rank and share by booking count · leave the mismatch
+      - **built** 2026-12-11 · app only, the web has no such card

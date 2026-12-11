@@ -1449,3 +1449,15 @@ items:
       - found: two imports stacked, back landed on the import's start page, never in Files
       - turned down: replace without asking (an unfinished import thrown away) · keep stacking and change only back
     related: [R-DATA-91, E-DATA-85, D-DATA-57]
+  - id: D-DATA-147
+    question: "Account form · the IBAN and card hints say *with Pro*, while the three free imports match them too?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **the hint follows what works** (Gerald, 2026-12-11) · Pro, or Free with free imports left: *Recognized in bank files* / *in card statements* · Free with the three used up: *…with Pro*
+      - web: never *with Pro* · every web book is a Cloud book, which includes the import
+      - C-DATA-176 rewritten to D-DATA-67: inside the free imports the typed IBAN picks the account
+      - found: release round 2026-12-11 (A5, A6) · Pro users read a hint naming the plan they had
+      - turned down: keep *with Pro* and fix only the check · IBAN matching Pro-only even inside the free imports (D-DATA-145 to the letter, cuts into D-DATA-67)
+      - **built** 2026-12-11 · app and web
+    related: [D-DATA-145, D-DATA-67, C-DATA-176]

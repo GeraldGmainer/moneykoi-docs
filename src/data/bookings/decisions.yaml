@@ -870,3 +870,12 @@ items:
       - turned down: only pages with a drawn card (the scanner's help would mix both orders) · only the three booking intros (a second layout in one page type)
       - **built** 2026-12-11 · app only
     related: [R-BKG-82, R-BKG-83, D-BKG-91, C-BKG-097]
+  - id: D-BKG-102
+    question: "iPhone SE · a new expense puts *Split · Refund · Attach* below *Save*?"
+    status: decided
+    date: 2026-12-11
+    answer: |
+      - **a lower amount card on short screens, next release** (Gerald, 2026-12-11) · screens under about 700 pt · checked on a phone first · the release of 2026-12-13 ships as is
+      - found: release round 2026-12-11 (I2) · 667 pt tall: the row sits one scroll down · C-BKG-093 promises it for a 360 dp phone only, which passes
+      - turned down: build it before Sunday (no phone check) · leave it, the SE scrolls
+    related: [C-BKG-093]
